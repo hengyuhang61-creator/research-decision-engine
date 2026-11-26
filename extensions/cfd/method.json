@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "lid-cavity-re100",
+  "title": "Steady lid-driven square cavity at Re=100",
+  "question": "At Re=100, how does uniform mesh refinement affect the native cost and cavity-center velocity compared with Ghia et al., and how does pseudo-CFL change convergence in a fixed pressure-based branch?",
+  "sources": [
+    {"id": "ghia1982", "url": "https://doi.org/10.1016/0021-9991(82)90058-4", "locator": "Ghia, Ghia and Shin (1982), J. Comput. Phys. 48(3), 387–411, Tables I and II, Re=100 columns and x/L=y/L=0.5 rows", "kind": "paper"},
+    {"id": "cfdvv-re100", "url": "https://github.com/vvp-cfd/cfd-vv-suite/tree/d428d076fad18b486947deb341bcf51773ecc24f/tools/cfdvv/cases/verification/incompressible/lid-driven-cavity/reference/numerical", "locator": "ghia_re100_vertical.csv and ghia_re100_horizontal.csv, center-only numerical transcription", "kind": "data"},
+    {"id": "su2-cavity-tutorial", "url": "https://github.com/su2code/Tutorials/blob/310ae180a7789803df0bba1bf53bbe73ec2e6e1e/incompressible_flow/Inc_Lid_Driven_Cavity/incomp_pb_liddrivencavity.cfg", "locator": "pressure-based SIMPLE, second-order central convection, moving-wall boundary conditions", "kind": "code"},
+    {"id": "su2-pressure-based", "url": "https://github.com/su2code/SU2/pull/2812", "locator": "SIMPLE pressure correction, CFL stability limitations, lid-driven cavity example", "kind": "code"}
+  ],
+  "requirements": ["Unit square; unit density and unit lid speed; constant viscosity 0.01; stationary side and bottom walls", "One SU2 OpenMP thread; either default density-based FDS/MUSCL or pressure-based SIMPLE/CDS", "Exact geometric centerlines on odd uniformly spaced Cartesian meshes", "Native velocity residual log10 RMS at most -8 in both components before treating a branch as a converged numerical comparison"],
+  "missing": [],
+  "capability": "su2.lid-cavity",
+  "decisions": {
+    "mesh_nodes": {"type": "integer", "default": 65, "choices": [17, 33, 65, 129], "unit": "nodes per side", "meaning": "Uniform square mesh with (mesh_nodes - 1)^2 quadrilateral cells."},
+    "max_iterations": {"type": "integer", "default": 3500, "min": 1, "max": 10000, "unit": "pseudo-iterations", "meaning": "Native SU2 iteration cap. The residual rule may stop earlier."},
+    "cfl": {"type": "number", "default": 10, "min": 0.1, "max": 50, "unit": "1", "meaning": "Pseudo-time CFL. The pressure-based algorithm near its stability limit can fail. A demonstrated recovery is 5 at 17x17 nodes."},
+    "formulation": {"type": "string", "default": "density-based", "choices": ["density-based", "pressure-based"], "meaning": "Coupled algorithm and convection scheme: density-based FDS/MUSCL or pressure-based SIMPLE/CDS."}
+  },
+  "verification": {
+    "metrics": ["mesh_nodes", "cells", "iterations", "log10_rms_u", "log10_rms_v", "u_center", "v_center", "ghia_center_abs_l2"],
+    "bounds": {"log10_rms_u": {"max": -8}, "log10_rms_v": {"max": -8}},
+    "replay_atol": 1e-8,
+    "replay_rtol": 1e-7
+  },
+  "status": "candidate"
+}

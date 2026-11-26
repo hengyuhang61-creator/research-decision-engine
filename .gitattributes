@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png -text
+*.fig -text
+*.mat -text
+*.slx -text
+examples/extensions/outlet-traction/outlet_traction_witness.py -text
+examples/extensions/outlet-traction/outlet-traction.csv -text
+examples/extensions/outlet-traction/LICENSE -text

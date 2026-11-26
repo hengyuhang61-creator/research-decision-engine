@@ -1,0 +1,128 @@
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from .engine import collect, compare, handoff, learn, replay, run, verify
+from .export import paperflow
+from .registry import Registry
+from .specification import compile_plan
+from .task import plan_task
+
+
+def _summary(study):
+    return {"id": study["plan"]["id"], "runtime": study["runtime"], "manifest": "study.json",
+            "branches": [{key: row[key] for key in ("id", "runtime", "capability")}
+                         for row in study["branches"]]}
+
+
+def _parser():
+    parser = argparse.ArgumentParser(prog="rde", description="Run and replay scientific decisions")
+    parser.add_argument("--registry", type=Path, help="Local trusted adapter and method registry")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("doctor", help="Inspect local scientific tool availability")
+    discover = commands.add_parser("discover", help="Match available capabilities to typed requirements")
+    for key in ("operation", "domain", "method", "software", "question"):
+        discover.add_argument("--" + key)
+    discover.add_argument("--input-type", action="append", dest="input_types")
+    discover.add_argument("--output-type", action="append", dest="output_types")
+    method = commands.add_parser("method", help="Inspect a method and its source locators")
+    method.add_argument("id", nargs="?")
+    plan = commands.add_parser("plan", help="Select a method and compile a branch plan")
+    plan.add_argument("task", type=Path)
+    plan.add_argument("--out", type=Path, help="Save a selected-method study specification")
+    for name in ("run", "replay"):
+        entry = commands.add_parser(name, help=f"{name.capitalize()} in a new isolated output directory")
+        entry.add_argument("study", type=Path)
+        entry.add_argument("output", type=Path)
+    for name in ("compare", "verify", "calibrate"):
+        entry = commands.add_parser(name, help=f"{name.capitalize()} a completed study")
+        entry.add_argument("study", type=Path)
+    host = commands.add_parser("handoff", help="Prepare frozen requests for a host-managed native session")
+    host.add_argument("study", type=Path)
+    host.add_argument("output", type=Path)
+    host.add_argument("--replay", action="store_true", help="Use a verified previous study as input")
+    receiver = commands.add_parser("collect", help="Validate native host receipts and finalize the study")
+    receiver.add_argument("study", type=Path)
+    register = commands.add_parser("register", help="Register a reviewed local capability")
+    register.add_argument("extension", type=Path)
+    register.add_argument("--trust-local-code", action="store_true")
+    extract = commands.add_parser("import-paper", help="Import an extracted, sourced method candidate")
+    extract.add_argument("method", type=Path)
+    acquire = commands.add_parser("learn", help="Qualify a method using a successful study and replay")
+    for argument in ("study", "replay", "output"):
+        acquire.add_argument(argument, type=Path)
+    acquire.add_argument("--register", action="store_true")
+    export = commands.add_parser("export", help="Export a PaperFlow 0.1 evidence manifest")
+    export.add_argument("study", type=Path)
+    export.add_argument("output", type=Path)
+    install_skill = commands.add_parser("install-skill", help="Install the Agent Skill into a skills directory")
+    install_skill.add_argument("skills_directory", type=Path)
+    return parser
+
+
+def _install_skill(destination):
+    import shutil
+
+    skill = Path(__file__).parent / "skill"
+    if not skill.is_dir():
+        skill = Path(__file__).parents[2] / "skills" / "research-decision-engine"
+    target = destination.resolve() / "research-decision-engine"
+    shutil.copytree(skill, target)
+    return {"skill": str(target / "SKILL.md")}
+
+
+def main(argv=None):
+    args = _parser().parse_args(argv)
+    status = 0
+    try:
+        command = args.command
+        if command == "install-skill":
+            data = _install_skill(args.skills_directory)
+        elif command == "verify":
+            data = _summary(verify(args.study)) | {"integrity": "verified"}
+        elif command in {"compare", "calibrate"}:
+            data = compare(args.study)
+        elif command == "export":
+            data = paperflow(args.study, args.output)
+        elif command == "collect":
+            data = _summary(collect(args.study))
+            status = 0 if data["runtime"] == "passed" else 1
+        else:
+            registry = Registry(args.registry)
+            if command == "doctor":
+                data = {"python": sys.version.split()[0], "registry": str(registry.root),
+                        "capabilities": registry.discover()}
+            elif command == "discover":
+                options = {key: value for key, value in vars(args).items()
+                           if key not in {"registry", "command", "question"} and value is not None}
+                data = registry.discover(options, question=args.question or "")
+            elif command == "method":
+                data = registry.method(args.id) if args.id else list(registry.methods.values())
+            elif command == "plan":
+                data = plan_task(args.task, registry, args.out)
+            elif command == "run":
+                data = _summary(run(compile_plan(args.study, registry), args.output, registry))
+                status = 0 if data["runtime"] == "passed" else 1
+            elif command == "replay":
+                data = _summary(replay(args.study, args.output, registry))
+                status = 0 if data["runtime"] == "passed" else 1
+            elif command == "handoff":
+                previous = args.study.resolve() if args.replay else None
+                plan = verify(previous)["plan"] if previous else compile_plan(args.study, registry)
+                data = handoff(plan, args.output, registry, frozen_from=previous)
+            elif command == "import-paper":
+                data = registry.import_paper(args.method)
+            elif command == "register":
+                data = registry.register(args.extension, trust_local_code=args.trust_local_code)
+            else:
+                data = learn(args.study, args.replay, args.output, registry if args.register else None)
+        print(json.dumps(data, ensure_ascii=True, indent=2, allow_nan=False))
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print(f"rde: {error}", file=sys.stderr)
+        return 2
+    return status
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "id": "lorenz-original-table",
+  "question": "Can Simulink Heun with the original time increment regenerate the published Lorenz Table 1 checkpoints?",
+  "method": "lorenz-fixed-step",
+  "mode": "fixed",
+  "decisions": {"solver": "ode2", "steps": 160},
+  "timeout_seconds": 150
+}

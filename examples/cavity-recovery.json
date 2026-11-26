@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "cavity-cfl-recovery",
+  "question": "Does changing only pseudo-time CFL recover the native SU2 pressure-based cavity solver at fixed 17×17 nodes?",
+  "method": "lid-cavity-re100",
+  "mode": "human",
+  "fixed": {"formulation": "pressure-based", "mesh_nodes": 17, "max_iterations": 3500},
+  "design": {"axes": {"cfl": [50, 5]}},
+  "timeout_seconds": 90
+}

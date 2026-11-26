@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "lorenz-work-precision",
+  "question": "How do explicit Euler and fourth-order Runge–Kutta trade off accuracy and nominal function evaluations on the original Lorenz convection ODE initial-value problem through time 1.6?",
+  "mode": "agent",
+  "requirements": {"domain": "dynamical-systems", "operation": "work-precision"},
+  "design": {"axes": {"solver": ["ode1", "ode4"], "steps": [80, 160, 320]}},
+  "objectives": [
+    {"metric": "endpoint_error_l2", "direction": "min", "weight": 0.8},
+    {"metric": "nominal_rhs_evaluations", "direction": "min", "weight": 0.2}
+  ],
+  "timeout_seconds": 150
+}

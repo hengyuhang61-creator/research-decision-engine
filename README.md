@@ -1,0 +1,44 @@
+# Research Decision Engine
+
+RDE turns research decisions into executable scientific studies. A researcher or AI defines a question, the evidence needed and the decisions to vary. RDE discovers eligible methods and software, freezes the inputs, runs branches, and keeps the native files and quantitative findings together.
+
+## Install and run
+
+Install from the [Founding Release](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v0.1.0rc1).
+
+```sh
+uv tool install "research-decision-engine[mcp] @ https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v0.1.0rc1/research_decision_engine-0.1.0rc1-py3-none-any.whl"
+rde install-skill .agents/skills
+rde doctor
+```
+
+Provide your agent with the research question. The installed [Agent Skill](skills/research-decision-engine/SKILL.md) explains how to read public sources, match an eligible capability and bind the evidence. In clients using a different skills directory, pass its actual path to `install-skill`.
+
+The open CFD case requires [SU2 8.6.0 OpenMP](https://github.com/su2code/SU2/releases/tag/v8.6.0). Put `SU2_CFD` on PATH or set `RDE_SU2_CFD` to the executable. Use the source checkout for the decision examples.
+
+```sh
+git clone https://github.com/hengyuhang61-creator/research-decision-engine.git
+cd research-decision-engine
+mkdir runs
+rde plan examples/cavity-task.json --out runs/cavity-spec.json
+rde run runs/cavity-spec.json runs/cavity
+rde compare runs/cavity
+rde verify runs/cavity
+rde replay runs/cavity runs/cavity-replay
+```
+
+The optional Lorenz case uses licensed MATLAB and Simulink. Expose `matlab` on PATH or set `RDE_MATLAB`. The [Lorenz study](docs/cases/Lorenz-1963-study.md) includes a PowerShell 7 host runner for Windows environments where the nested MATLAB launcher needs a separate native invocation.
+
+## Founding studies
+
+- **CFD mesh cost and accuracy.** SU2 solves a steady Re=100 lid-driven square cavity on three meshes. A separate pressure-based experiment records native divergence and recovery as CFL changes. [Study and figure](docs/cases/cavity-study.md)
+- **Numerical dynamics.** Simulink compares Euler, Heun and RK4 on the original Lorenz initial-value problem. The study includes the editable model, numerical data and a check against the historical printed table. [Study and evidence](docs/cases/Lorenz-1963-study.md)
+- **Existing evidence reuse.** Register the reviewed SolverFails example and replay the same three archived SU2 outlet states using two acceptance gates. [Study](examples/outlet-traction.json) · [Source and license](examples/extensions/outlet-traction/NOTICE.md)
+
+## Extend RDE
+
+- **SDK.** Import `Registry`, `compile_plan`, `run`, `compare`, `verify`, `replay` and `learn` from `rde`.
+- **MCP.** Launch `rde-mcp` over stdio with `RDE_MCP_WORKSPACE` set to a dedicated directory. The service exposes the same engine as the CLI.
+- **Methods.** Import a structured source extraction, register reviewed adapters and qualify a reusable method using a successful run and an independent replay.
+
+The [protocol](docs/protocol.md) describes scientific decisions, environment checks, failure handling and evidence. The [schemas](spec) are machine readable. The [sources](references) and [upstream audit](docs/related-work) give the pinned inputs and licenses.

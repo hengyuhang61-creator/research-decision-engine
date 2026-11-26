@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "solvers.outlet-traction",
+  "description": "Replay the published SolverFails mass-only acceptance failure using native SU2 outlet samples and local traction balance.",
+  "domain": "computational-fluid-dynamics",
+  "operations": [
+    "audit",
+    "verify",
+    "replay"
+  ],
+  "methods": [
+    "outlet-traction-witness"
+  ],
+  "input_types": [],
+  "output_types": [
+    "scientific metrics",
+    "native node replay"
+  ],
+  "software": [
+    "Python"
+  ],
+  "requires": {
+    "executables": [],
+    "python_modules": []
+  },
+  "command": "adapter.py",
+  "evidence": [
+    "outlet-traction.csv",
+    "outlet-replay.json"
+  ],
+  "limits": [
+    "Archived one-step manufactured planar shear. No new solve or physical validation."
+  ],
+  "alternatives": [
+    "Use the MachAtlas archive to verify original solver files"
+  ],
+  "recovery": [
+    "Reacquire the original SolverFails v0.4.2 release if the sample fails verification"
+  ],
+  "cost": 0.04,
+  "quality": 0.8,
+  "reproducibility": 0.98
+}

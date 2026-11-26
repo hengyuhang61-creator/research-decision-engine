@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "id": "outlet-traction",
+  "question": "Does the chosen acceptance gate alter the verdict on the same archived SU2 outlet states?",
+  "method": "outlet-traction-witness",
+  "design": {"axes": {"gate": ["mass_only", "mass_and_momentum"]}},
+  "objectives": [{"metric": "known_false_acceptances", "direction": "min"}]
+}

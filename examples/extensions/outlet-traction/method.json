@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "outlet-traction-witness",
+  "title": "Mass-only outlet acceptance counterexample",
+  "question": "Which native samples are falsely accepted without the transverse momentum balance?",
+  "capability": "solvers.outlet-traction",
+  "sources": [
+    {
+      "id": "solverfails-v042",
+      "url": "https://github.com/hengyuhang61-creator/solverfails/releases/tag/v0.4.2",
+      "locator": "outlet-traction-regression.zip, MIT replay and 51 native node samples",
+      "kind": "code",
+      "sha256": "d8464f81e3532beb70304319046f2b73afa93050c93098cad2577c3d61d3278f"
+    },
+    {
+      "id": "machatlas-v032",
+      "url": "https://github.com/hengyuhang61-creator/machatlas/releases/tag/v0.3.2",
+      "locator": "viscous-outlet-native.zip and original SU2 histories, restart files and meshes",
+      "kind": "data",
+      "sha256": "89bf993b6bb44f6430129e49c61ca315fcdcd0563c0779e23f1c01ec4e553a64"
+    },
+    {
+      "id": "su2-2829",
+      "url": "https://github.com/su2code/SU2/pull/2829",
+      "locator": "Viscous supersonic outlet terms; published mechanistic sensitivity case",
+      "kind": "code"
+    }
+  ],
+  "requirements": [
+    "Frozen public SU2 v8.6.0 outlet sample and analytic manufactured-shear balance"
+  ],
+  "missing": [],
+  "decisions": {
+    "gate": {
+      "type": "string",
+      "default": "mass_and_momentum",
+      "choices": [
+        "mass_only",
+        "mass_and_momentum"
+      ],
+      "group": "quality",
+      "meaning": "Choose the numerical acceptance gate applied to the same three archived native node sets."
+    }
+  },
+  "verification": {
+    "metrics": [
+      "accepted_count",
+      "known_false_acceptances",
+      "pressure_case_outlet_rate"
+    ],
+    "bounds": {
+      "pressure_case_outlet_rate": {
+        "min": -2020,
+        "max": -1980
+      }
+    }
+  },
+  "status": "candidate"
+}

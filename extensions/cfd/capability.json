@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "su2.lid-cavity",
+  "description": "Solve incompressible two-dimensional laminar Re=100 lid-driven square-cavity flow in native SU2. Compare controlled mesh refinement, solver formulations and pseudo-CFL choices with the Ghia et al. cavity-center reference.",
+  "domain": "computational-fluid-dynamics",
+  "operations": ["simulate", "reproduce", "verify", "compare", "calibrate"],
+  "methods": ["lid-cavity-re100", "finite-volume", "Navier-Stokes", "SIMPLE", "CFD", "mesh refinement", "lid driven cavity"],
+  "input_types": [],
+  "output_types": ["SU2 mesh", "SU2 configuration", "SU2 restart CSV", "VTK unstructured field", "centerline CSV", "scientific metrics"],
+  "software": ["SU2 8.6.0 OpenMP"],
+  "requires": {"executables": ["SU2_CFD"], "python_modules": []},
+  "command": "adapter.py",
+  "evidence": ["solver.log", "history.csv", "solver-execution.json", "cavity.su2", "cavity.cfg", "restart_flow.csv", "flow.vtu", "centerlines.csv", "result.json"],
+  "limits": ["Re=100 stationary, incompressible two-dimensional benchmark", "Ghia center point is a numerical reference and does not establish experimental validation", "One-thread benchmark uses pinned SU2 8.6.0"],
+  "alternatives": ["Reimplement a separately qualified setup in OpenFOAM; numerical equivalence requires its own check"],
+  "recovery": ["Read solver.log and diagnosis.json when native residuals diverge", "For the reproduced pressure-based 17-node CFL 50 divergence create a fresh branch at CFL 5, preserving original evidence", "A missing solver is resolved by installing the official 8.6.0 OpenMP build and enabling SU2_CFD on PATH"],
+  "cost": 0.32,
+  "quality": 0.72
+}

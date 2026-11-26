@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite this software and the individual scientific methods used in your study."
+title: "Research Decision Engine"
+type: software
+authors:
+  - name: "Research Decision Engine contributors"
+version: 0.1.0rc1
+license: MIT
+repository-code: https://github.com/hengyuhang61-creator/research-decision-engine

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "lorenz-fixed-step",
+  "title": "Lorenz convection equations and fixed-step solver decisions",
+  "question": "How do fixed-step solver choice and step count change short-horizon numerical error and nominal evaluation work for the Lorenz original Table 1 initial-value problem?",
+  "sources": [
+    {
+      "id": "lorenz-1963",
+      "url": "https://doi.org/10.1175/1520-0469%281963%29020%3C0130%3ADNF%3E2.0.CO%3B2",
+      "locator": "Sections 4–5, equations (9),(10),(13),(14),(25)–(27), pages 133 and 135",
+      "kind": "paper",
+      "title": "Deterministic Nonperiodic Flow",
+      "version": "Edward N. Lorenz (1963), Journal of the Atmospheric Sciences 20(2), 130–141"
+    },
+    {
+      "id": "lorenz-1963-table1",
+      "url": "https://www.astro.puc.cl/~rparra/tools/PAPERS/lorenz1962.pdf",
+      "locator": "Section 7 and Table 1, pages 136–137 (PDF pages 7–8)",
+      "kind": "data",
+      "title": "Lorenz (1963) Table 1 published numerical checkpoints",
+      "sha256": "34b896b044eee782591cfa2d6e7695ce6e09a60804e5f9ae2018ffdb7c31c4d1",
+      "license": "Numerical facts transcribed with attribution; paper scan linked only"
+    },
+    {
+      "id": "burkardt-lorenz-deriv",
+      "url": "https://people.sc.fsu.edu/~jburkardt/m_src/lorenz_ode/lorenz_deriv.m",
+      "locator": "Three right-hand-side expressions; initialization documented separately in lorenz_parameters.m",
+      "kind": "code",
+      "title": "John Burkardt's independent MATLAB Lorenz right-hand-side implementation",
+      "version": "2020-11-12",
+      "sha256": "88c684155df46fd464af9788138082f18bdb9cdd27a26ddbbdee5ebdfac21e12",
+      "license": "MIT"
+    },
+    {
+      "id": "mathworks-simulink-fixed-step",
+      "url": "https://www.mathworks.com/help/simulink/ug/fixed-step-solvers-in-simulink.html",
+      "locator": "Explicit Fixed-Step Continuous Solvers table",
+      "kind": "manual",
+      "title": "Fixed-Step Solvers in Simulink"
+    }
+  ],
+  "requirements": ["Three-state Lorenz equations with sigma=10, rho=28, beta=8/3", "Initial state (0,1,0) and dimensionless time 0 through 1.6", "Simulink continuous integrator blocks plus licensed MATLAB R2025b and Simulink 25.2 as tested", "Original readback is comparable for Heun with 160 steps using the paper's truncate-toward-zero display rule"],
+  "missing": [],
+  "capability": "simulink-lorenz",
+  "decisions": {
+    "solver": {
+      "type": "string",
+      "default": "ode2",
+      "choices": ["ode1", "ode2", "ode4"],
+      "meaning": "Simulink explicit forward Euler, Heun, or classical fourth-order Runge–Kutta integration",
+      "group": "technical",
+      "calibration": {"kind": "deterministic", "response": "1, 2, or 4 nominal RHS evaluations per integration step"}
+    },
+    "steps": {
+      "type": "integer",
+      "default": 160,
+      "min": 50,
+      "max": 8000,
+      "unit": "steps",
+      "meaning": "Number of equal advances over model time 0 through 1.6",
+      "group": "technical",
+      "calibration": {"kind": "deterministic", "response": "h = 1.6 / steps. Doubling steps halves the time increment and doubles nominal RHS work at a fixed solver"}
+    }
+  },
+  "verification": {
+    "metrics": ["endpoint_error_l2", "max_error_l2", "reference_spread_l2", "nominal_rhs_evaluations", "steps", "step_model"],
+    "bounds": {"reference_spread_l2": {"min": 0, "max": 1e-8}, "endpoint_error_l2": {"min": 0}, "max_error_l2": {"min": 0}},
+    "replay_atol": 1e-8,
+    "replay_rtol": 1e-6
+  },
+  "status": "candidate"
+}

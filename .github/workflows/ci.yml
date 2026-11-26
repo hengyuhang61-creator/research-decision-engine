@@ -1,0 +1,44 @@
+name: RDE verification
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  protocol:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ".[mcp]"
+      - run: python -m unittest discover -s tests
+      - run: rde doctor
+  native-su2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install .
+      - name: Install official SU2 OpenMP release
+        shell: bash
+        run: |
+          curl --fail --location --silent --show-error --retry 3 \
+            https://github.com/su2code/SU2/releases/download/v8.6.0/SU2_v8.6.0_linux64-omp.zip \
+            --output su2.zip
+          echo 'b306dcb7e76caec54e376542916aae14a32abd6c2f6fa8b871ec10ffe80b41ac  su2.zip' | sha256sum --check
+          unzip -q su2.zip -d su2
+          su2_executable="$(find "$PWD/su2" -type f -name SU2_CFD -print -quit)"
+          test -n "$su2_executable"
+          chmod +x "$su2_executable"
+          echo "RDE_SU2_CFD=$su2_executable" >> "$GITHUB_ENV"
+      - run: rde run examples/cavity-quick.json runs/cavity
+      - run: rde replay runs/cavity runs/cavity-replay
+      - run: rde learn runs/cavity runs/cavity-replay runs/reusable-method

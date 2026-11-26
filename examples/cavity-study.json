@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "cavity-refinement",
+  "question": "How does uniform density-based finite-volume mesh refinement affect Ghia center-velocity discrepancy and work at Re=100?",
+  "method": "lid-cavity-re100",
+  "mode": "hybrid",
+  "requirements": {"domain": "computational-fluid-dynamics", "operation": "simulate"},
+  "fixed": {"formulation": "density-based", "cfl": 10, "max_iterations": 3500},
+  "design": {"kind": "factorial", "axes": {"mesh_nodes": [17, 33, 65]}, "repetitions": 1, "budget_percent": 100},
+  "objectives": [
+    {"metric": "ghia_center_abs_l2", "direction": "min", "weight": 0.8},
+    {"metric": "cells", "direction": "min", "weight": 0.2}
+  ],
+  "timeout_seconds": 300
+}

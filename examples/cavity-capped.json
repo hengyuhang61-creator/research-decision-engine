@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "id": "cavity-refinement-capped",
+  "extends": "cavity-study.json",
+  "design": {"kind": "factorial", "axes": {"mesh_nodes": [17, 33, 65]}, "repetitions": 1, "budget_percent": 50}
+}

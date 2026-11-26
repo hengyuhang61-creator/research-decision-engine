@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "research-decision-engine"
+version = "0.1.0rc1"
+description = "Decision-driven scientific studies with executable methods and verifiable evidence"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["jsonschema>=4.23,<5"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.12,<2"]
+science = ["matplotlib>=3.9,<4", "scipy>=1.13,<2"]
+
+[project.scripts]
+rde = "rde.cli:main"
+rde-mcp = "rde.mcp_server:main"
+
+[project.urls]
+Repository = "https://github.com/hengyuhang61-creator/research-decision-engine"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rde"]
+[tool.hatch.build.targets.wheel.force-include]
+"spec" = "rde/spec"
+"extensions" = "rde/extensions"
+"skills/research-decision-engine" = "rde/skill"

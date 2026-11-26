@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "simulink-lorenz",
+  "description": "Simulate the Lorenz convection ODE in editable MATLAB Simulink blocks. Compare explicit Euler, Heun, and classical Runge–Kutta fixed steps against two adaptive MATLAB references and reproduce the 1963 published table where applicable. 洛伦兹动力系统，固定步长对照，数值复算。",
+  "domain": "dynamical-systems",
+  "operations": ["ode-integration", "work-precision", "table-reproduction"],
+  "methods": ["lorenz-fixed-step"],
+  "input_types": ["lorenz-benchmark-json", "lorenz-printed-checkpoints-csv"],
+  "output_types": ["slx", "mat", "fig", "csv", "png", "json"],
+  "software": ["MATLAB", "Simulink", "MATLAB R2025b", "Simulink 25.2"],
+  "requires": {"executables": ["matlab"], "python_modules": []},
+  "command": "adapter.py",
+  "evidence": ["MATLAB R2025b and Simulink 25.2 native batch executed a saved and reopened block model", "The historical Heun run checks 99 printed components of Lorenz Table 1"],
+  "limits": ["A licensed MATLAB installation with Simulink is required for native execution", "Qualification covers a short, dimensionless initial-value problem and does not establish physical or long-horizon validity"],
+  "alternatives": ["The linked Burkardt MATLAB ODE example provides an independent implementation with different initial conditions and time horizon"],
+  "recovery": ["If MATLAB is not on PATH, use RDE_MATLAB to point to the executable", "If a branch fails, inspect matlab-native.log and retry in a new empty study directory after resolving the reported error"],
+  "cost": 0.65,
+  "quality": 0.9,
+  "reproducibility": 0.85
+}

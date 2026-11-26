@@ -1,0 +1,10 @@
+{
+  "initial_state": [0, 1, 0],
+  "sigma": 10,
+  "rho": 28,
+  "beta_numerator": 8,
+  "beta_denominator": 3,
+  "stop_model_time": 1.6,
+  "paper_steps": 160,
+  "source": "Lorenz (1963), Section 7 and Table 1 (pages 136–137)"
+}
