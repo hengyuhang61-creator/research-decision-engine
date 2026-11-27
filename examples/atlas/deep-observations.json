@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "works": [
+    {
+      "visibility": "public",
+      "sha256": "070605fb5f20bc699c89c5f961d7aa13a63127029d8eaf8f0d8fb9344448d588",
+      "analysis": {
+        "question": "When do computed quantities exhibit an interpretable grid convergence trend?",
+        "method": "Compare solutions on multiple grids and examine the assumptions behind the asymptotic error approximation before extrapolating.",
+        "limitations": "Workshop submissions include variants of the same code. Counts of data sets do not establish independent implementations, and an asymptotic fit is contingent on the grid sequence and quantity."
+      },
+      "observations": [
+        {"parameter": "grid_refinement_study", "value": true, "unit": "boolean", "page": 4, "conditions": "Second workshop data-submission protocol", "quote": "for this workshop a grid refinement study was required."},
+        {"parameter": "submitted_data_sets", "value": 29, "unit": "data sets", "page": 4, "conditions": "Count of submissions, including variants of the same code", "quote": "A total of 29 data sets were submitted"}
+      ]
+    },
+    {
+      "visibility": "public",
+      "sha256": "87bdaaf486d9a249e4af49537bf30040c58f6ca07c54dc3f234aad5b67dfc926",
+      "analysis": {
+        "question": "How can finite element definitions be supplied as inspectable symbolic objects?",
+        "method": "Represent basis functions symbolically and retain an algebra-capable representation for applications to reference cells.",
+        "limitations": "The paper describes a definition library. Each application still needs to check the chosen element family, degree, cell and numerical assembly."
+      },
+      "observations": [
+        {"parameter": "symbolic_backend", "value": "SymPy", "unit": "software", "page": 1, "conditions": "Basis-function representation in Symfem", "quote": "The symbolic representations are created using Sympy"},
+        {"parameter": "basis_function_scope", "value": "cell", "unit": "domain", "page": 1, "conditions": "Standard description of finite element discretisation", "quote": "defining a set of basis functions on each cell in the mesh"}
+      ]
+    },
+    {
+      "visibility": "public",
+      "sha256": "482c2718c95de1aa6c685319cdb1260236df5220ee41a38f8a5d06987b573de0",
+      "analysis": {
+        "question": "Can downscaling and ensemble processing make global runoff products useful for local discharge estimates?",
+        "method": "Compare routed and averaged model variants with station observations using separate streamflow skill metrics. Keep station coverage visible when choosing the ensemble method.",
+        "limitations": "The 3S basin case depends on stream networks, observational availability and regional hydrology. A score from one basin does not establish performance in other catchments."
+      },
+      "observations": [
+        {"parameter": "study_basin", "value": "3S", "unit": "catchment", "page": 3, "conditions": "The Sekong, Sesan and Srepok study area in the Mekong basin", "quote": "The 3S basin is a major tributary of the Mekong River"},
+        {"parameter": "streamflow_metric", "value": "Kling–Gupta efficiency", "unit": "dimensionless", "page": 12, "conditions": "Station-level comparison of simulated with observed discharge", "quote": "Kling–Gupta efﬁciency (KGE; Gupta et al., 2009)"},
+        {"parameter": "streamflow_metric", "value": "Nash–Sutcliffe efficiency", "unit": "dimensionless", "page": 12, "conditions": "Companion to KGE for station-level discharge time series", "quote": "Nash–Sutcliffe efﬁciency (NSE; Nash and Sutcliffe, 1970)"}
+      ]
+    }
+  ]
+}

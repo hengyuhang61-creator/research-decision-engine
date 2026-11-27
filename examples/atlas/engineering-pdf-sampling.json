@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "strata": [
+    {"id": "civil-airfoils-low-speed", "discipline": "aerodynamics", "provider": "ntrs", "years": [1950, 2025], "query": "low speed airfoil"},
+    {"id": "civil-transport-wing-aeroelasticity", "discipline": "structural-engineering", "provider": "ntrs", "years": [1960, 2025], "query": "transport aeroelasticity"},
+    {"id": "cfd-grid-convergence", "discipline": "fluid-mechanics", "provider": "ntrs", "years": [1990, 2025], "query": "grid convergence"},
+    {"id": "civil-landing-gear-noise", "discipline": "aerodynamics", "provider": "ntrs", "years": [1990, 2025], "query": "landing gear noise"},
+    {"id": "solar-hvac-controls", "discipline": "control-engineering", "provider": "joss", "years": [2016, 2025], "query": "control system identification optimal control energy buildings"},
+    {"id": "open-fea-research", "discipline": "structural-engineering", "provider": "joss", "years": [2016, 2025], "query": "finite element mechanics structural elasticity computational mesh"},
+    {"id": "open-geometry-cad", "discipline": "mechanical-design", "provider": "joss", "years": [2016, 2025], "query": "computer aided design CAD geometry engineering geometric modeling mesh"},
+    {"id": "open-statistical-models", "discipline": "statistics", "provider": "joss", "years": [2016, 2025], "query": "Bayesian inference uncertainty quantification regression statistical software"},
+    {"id": "open-numerical-models", "discipline": "applied-mathematics", "provider": "joss", "years": [2016, 2025], "query": "ordinary differential equation partial differential equation numerical discretisation solver"},
+    {"id": "open-computational-materials", "discipline": "materials", "provider": "joss", "years": [2016, 2025], "query": "computational materials elastic properties continuum material modeling"},
+    {"id": "land-surface-models", "discipline": "earth-environment", "provider": "gmd", "years": [2008, 2025], "query": "land surface energy carbon water flux model benchmark"},
+    {"id": "flood-and-hydrological-models", "discipline": "hydrology", "provider": "gmd", "years": [2008, 2025], "query": "river flood hydrological model validation streamflow"},
+    {"id": "climate-data-assimilation", "discipline": "earth-environment", "provider": "gmd", "years": [2008, 2025], "query": "ensemble data assimilation climate model observational benchmark"}
+  ]
+}

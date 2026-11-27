@@ -223,7 +223,7 @@ def _discover(connection, sources, selected, per_stratum):
 
 
 def acquire_corpus(directory, *, sampling=None, per_stratum=12, providers=None,
-                   workers=12, retry_failed=False, reserve_gib=30):
+                   workers=12, retry_failed=False, reserve_gib=30, known_corpora=()):
     """Cache discovery lists and retrieve candidate full texts, keeping failed attempts resumable."""
     import httpx
 
@@ -236,6 +236,15 @@ def acquire_corpus(directory, *, sampling=None, per_stratum=12, providers=None,
         raise ValueError("Corpus disk reserve reached")
     selected = _plan(sampling, providers)
     acquired = Counter()
+    known_keys, known_dois, known_titles = set(), set(), set()
+    for prior in known_corpora:
+        with _database(prior, readonly=True) as connection:
+            for row in connection.execute("SELECT key, doi, title_key FROM documents WHERE status='ready'"):
+                known_keys.add(row["key"])
+                if row["doi"]:
+                    known_dois.add(row["doi"])
+                if row["title_key"]:
+                    known_titles.add(row["title_key"])
     timeout = httpx.Timeout(16, connect=8, pool=30)
     limits = httpx.Limits(max_connections=workers + 4, max_keepalive_connections=workers, keepalive_expiry=20)
     with _database(directory) as connection, httpx.Client(timeout=timeout, limits=limits) as client:
@@ -254,7 +263,9 @@ def acquire_corpus(directory, *, sampling=None, per_stratum=12, providers=None,
         pending = []
         for entry in candidates:
             key = _key(entry)
-            if key not in seen:
+            if key in known_keys or _doi(entry) in known_dois or _title(entry) in known_titles:
+                acquired["already_held"] += 1
+            elif key not in seen:
                 seen.add(key)
                 pending.append((key, entry))
         # Stream bounded waves so waiting for a slow document never queues the entire corpus in RAM.
@@ -340,7 +351,7 @@ def profile_corpus(directory, *, workers=4, retry_failed=False):
                 if digest(source) != row["sha256"]:
                     raise ValueError("Raw source SHA-256 mismatch")
                 return _json(parse_document(source, json.loads(row["metadata"]), details=False)), None
-            except (ValueError, OSError, TypeError, KeyError) as error:
+            except (ValueError, OSError, TypeError, KeyError, MemoryError) as error:
                 return None, f"{type(error).__name__}: {error}"
 
         with ThreadPoolExecutor(max_workers=workers) as pool:

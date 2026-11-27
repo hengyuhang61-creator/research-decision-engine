@@ -254,18 +254,9 @@ def _jats(path):
     return sections, figures, tables, formulas, paper_updates, extras
 
 
-def _pdf(path):
-    try:
-        from pypdf import PdfReader
-        from pypdf.errors import PdfReadError
-    except ImportError as error:
-        raise ValueError("PDF paper profiles require rde[knowledge] (pypdf)") from error
-    try:
-        pages = PdfReader(path).pages
-        len(pages)
-    except PdfReadError as error:
-        raise ValueError(f"Invalid or inaccessible PDF: {error}") from error
+def _pdf(pages, *, allow_software_note=False):
     sections, figures, tables, formulas, boxes = [], {}, {}, {}, []
+    headings = set()
     heading, kind = "PDF text", "body"
     paragraph_items, first_locator = [], "page:1"
     for page_index, page in enumerate(pages, 1):
@@ -276,6 +267,8 @@ def _pdf(path):
                 continue
             location = f"page:{page_index}/text-line:{line_index}"
             possible_title = _heading(line)
+            if allow_software_note and possible_title in {"summary", "statement of need", "references"}:
+                headings.add(possible_title)
             if possible_title in SECTION_KINDS:
                 if paragraph_items:
                     sections.append((kind, heading, first_locator, paragraph_items, Counter()))
@@ -307,7 +300,8 @@ def _pdf(path):
                      for _, text in items)
     body_words = sum(len(WORD.findall(text)) for key, _, _, items, _ in sections
                      if key not in {"abstract", "references"} for _, text in items)
-    if body_words < 350 or (meaningful < 100 and body_words < 750):
+    is_software_note = len(boxes) >= 2 and len(headings) == 3 and body_words >= 350
+    if not is_software_note and (body_words < 350 or (meaningful < 100 and body_words < 750)):
         raise ValueError("PDF text coverage is insufficient to distinguish full article from an abstract or scan")
     return sections, list(figures.values()), list(tables.values()), list(formulas.values()), {}, {
         "page_count": len(boxes), "page_sizes_pt": dict(Counter(f"{width:g}×{height:g}" for width, height in boxes)),
@@ -413,7 +407,21 @@ def parse_document(path, metadata, *, details=True):
     structured = source_format in {"jats", "xml", "nxml", "application/xml", "text/xml", "jats_xml"}
     if not structured and source_format not in {"pdf", "application/pdf"}:
         raise ValueError("Use a JATS XML document or a text PDF")
-    sections, figures, tables, formulas, updates, extras = _jats(path) if structured else _pdf(path)
+    if structured:
+        sections, figures, tables, formulas, updates, extras = _jats(path)
+    else:
+        try:
+            from pypdf import PdfReader
+            from pypdf.errors import PyPdfError
+        except ImportError as error:
+            raise ValueError("PDF paper profiles require rde[knowledge] (pypdf)") from error
+        try:
+            with path.open("rb") as stream:
+                is_joss_vor = metadata.get("source") == "joss" and metadata.get("content_version") == "vor"
+                sections, figures, tables, formulas, updates, extras = _pdf(
+                    PdfReader(stream).pages, allow_software_note=is_joss_vor)
+        except PyPdfError as error:
+            raise ValueError(f"Invalid or inaccessible PDF: {error}") from error
     paper = _paper(metadata, updates, path, "jats" if structured else "pdf")
     english = str(paper["language"]).lower().replace("_", "-").split("-", 1)[0] in {"en", "eng", "english"}
     body = [pair for kind, _, _, paragraphs, _ in sections if kind not in {"abstract", "references"}

@@ -11,19 +11,30 @@ from xml.etree import ElementTree as ET
 from .knowledge import _ATOM, _arxiv_record
 
 PMC = "pmc-oa-opendata.s3.amazonaws.com"
+# Each journal has a fixed DOI family, publisher host and article type. A
+# Crossref license for some other version never authorizes this PDF.
+CROSSREF_PDF_JOURNALS = {
+    "joss": ("2475-9066", "10.21105/joss.", "joss.theoj.org", "Journal of Open Source Software", "research-software-paper"),
+    "gmd": ("1991-9603", "10.5194/gmd-", "gmd.copernicus.org", "Geoscientific Model Development", "journal-article"),
+}
 HOSTS = {
     PMC, "www.ebi.ac.uk", "eutils.ncbi.nlm.nih.gov", "api.openalex.org", "api.crossref.org",
     "export.arxiv.org", "arxiv.org", "api.plos.org", "journals.plos.org",
     "ntrs.nasa.gov", "api.unpaywall.org", "content.openalex.org",
     "corpus-prod.f505aadad1e46610c8f8563037eb3c4b.r2.cloudflarestorage.com",
+    "joss.theoj.org", "gmd.copernicus.org",
 }
 USER_AGENT = "ResearchDecisionEngine/0.4 (scholarly corpus; https://github.com/hengyuhang61-creator/research-decision-engine)"
 GAPS = {"eutils.ncbi.nlm.nih.gov": 0.41, "export.arxiv.org": 3.2, "arxiv.org": 1.1,
         "www.ebi.ac.uk": 0.5, "api.plos.org": 0.6, "journals.plos.org": 0.7,
-        "api.crossref.org": 1.1, "ntrs.nasa.gov": 0.6}
+        "api.crossref.org": 1.1, "ntrs.nasa.gov": 0.8, "joss.theoj.org": 0.6, "gmd.copernicus.org": 0.6}
 SENSITIVE_TITLES = re.compile(
     r"\b(virolog\w*|virus(?:es)?|viral|pathogen\w*|bioweapon\w*|weapon\w*|warhead\w*|hiv|sars|covid|influenza|ebola|"
     r"explosive\w*|gain.of.function|aerosoli[sz]\w*|phage\w*|fentanyl\w*)\b", re.I)
+_NTRS_OUT_OF_SCOPE = re.compile(
+    r"\b(ballistic\w*|missile\w*|military|fighter\w*|ordnance|stealth|munition\w*|"
+    r"hypersonic\w*|scramjet\w*|warfare|bomb\w*)\b", re.I)
+_VO_R_LICENSE = re.compile(r"https?://creativecommons\.org/licenses/by/[34]\.0/?\Z")
 
 
 class PublicSources:
@@ -32,12 +43,12 @@ class PublicSources:
         self.locks = {host: Lock() for host in GAPS}
         self.last = dict.fromkeys(GAPS, 0.0)
 
-    def fetch(self, url, *, params=None, limit=24 * 1024 * 1024, missing=False):
+    def fetch(self, url, *, params=None, limit=24 * 1024 * 1024, missing=False, required_host=None):
         for _ in range(5):
             target = urlsplit(url)
             host = target.hostname
             if (target.scheme != "https" or host not in HOSTS or target.port not in (443, None)
-                    or target.username or target.password):
+                    or target.username or target.password or (required_host and host != required_host)):
                 raise ValueError(f"Unsupported scholarly endpoint: {host}")
             if host in GAPS:
                 with self.locks[host]:
@@ -134,22 +145,59 @@ class PublicSources:
             records = []
             for r in value["results"]:
                 if (r.get("distribution") != "PUBLIC" or r.get("status") != "CURATED"
-                        or not r.get("downloadsAvailable")):
+                        or not r.get("downloadsAvailable") or r.get("sensitiveInformation") is True
+                        or r.get("cui") is True or _NTRS_OUT_OF_SCOPE.search(r["title"])):
                     continue
                 link = next((d.get("links", {}).get("pdf") for d in r.get("downloads", [])
                              if not d.get("draft") and d.get("links", {}).get("pdf")), None)
                 if not link:
                     continue
-                published = str(r.get("publicationDate") or "")[:4]
+                publications = sorted(str(p["publicationDate"]) for p in r.get("publications", [])
+                                      if p.get("publicationDate"))
+                published = str(r.get("publicationDate") or (publications[0] if publications else ""))[:4]
                 year = int(published) if published.isdecimal() else None
                 if year and not start <= year <= end:
                     continue
-                records.append({"id": str(r["id"]), "title": r["title"], "format": "pdf",
+                records.append({"id": str(r["id"]), "title": r["title"], "format": "pdf", "language": "en",
                                 "type": r.get("stiType"), "journal": "NASA NTRS", "license": "UNKNOWN",
                                 "distribution": r["distribution"], "public_download": link, "year": year,
+                                "content_version": "repository-attachment",
                                 "rights_statement": (r.get("copyright") or {}).get("determinationType")})
             detail = {"provider_hits": value.get("stats", {}).get("total"),
                       "year_basis": "reported publication date where available"}
+        elif source in CROSSREF_PDF_JOURNALS:
+            issn, prefix, host, journal, kind = CROSSREF_PDF_JOURNALS[source]
+            raw = self.fetch(f"https://api.crossref.org/journals/{issn}/works", params={
+                "query.bibliographic": query, "rows": min(limit * 2, 1000),
+                "filter": f"from-pub-date:{start}-01-01,until-pub-date:{end}-12-31,type:journal-article",
+                "select": "DOI,title,author,published,license,link,relation",
+            })
+            value = json.loads(raw)["message"]
+            records = []
+            for r in value["items"]:
+                doi = r["DOI"].casefold()
+                title = next(iter(r.get("title", [])), "")
+                year = r["published"]["date-parts"][0][0]
+                link = next((x["URL"] for x in r.get("link", [])
+                             if x.get("content-version") == "vor"
+                             and _publisher_pdf(x.get("URL", ""), host)), None)
+                license_url = next((x["URL"] for x in r.get("license", [])
+                                    if x.get("content-version") == "vor"
+                                    and x.get("delay-in-days", 0) == 0
+                                    and _VO_R_LICENSE.fullmatch(x.get("URL", ""))), None)
+                if (not doi.startswith(prefix) or not title or not link or not license_url
+                        or not start <= year <= end or r.get("relation", {}).get("is-preprint-of")
+                        or re.match(r"^(corrigendum|erratum|retraction|correction)\b", title, re.I)):
+                    continue
+                author_names = [" ".join(filter(None, (a.get("given"), a.get("family")))) or a.get("name")
+                                for a in r.get("author", [])]
+                records.append({"id": doi, "doi": doi, "title": title, "authors": list(filter(None, author_names)),
+                                "year": year, "format": "pdf", "language": "en", "type": kind, "journal": journal,
+                                "license": license_url.replace("http:", "https:"), "content_version": "vor",
+                                "public_download": link, "metadata_url": f"https://api.crossref.org/works/{doi}"})
+                if len(records) >= limit:
+                    break
+            detail = {"provider_hits": value["total-results"], "license_basis": "Crossref VoR CC BY + publisher PDF"}
         else:
             raise ValueError(f"Unknown corpus provider: {source}")
         return records, detail | {"query": query, "response_bytes": len(raw)}
@@ -212,6 +260,14 @@ class PublicSources:
                 raise ValueError("NASA record does not identify a public PDF attachment")
             download = "https://ntrs.nasa.gov" + link
             declared_md5 = None
+        elif source in CROSSREF_PDF_JOURNALS:
+            _, prefix, host, _, _ = CROSSREF_PDF_JOURNALS[source]
+            download = str(record.get("public_download") or "")
+            if (not identifier.startswith(prefix) or not _publisher_pdf(download, host)
+                    or record.get("content_version") != "vor" or not _VO_R_LICENSE.fullmatch(record.get("license", ""))):
+                raise ValueError("Journal record does not identify an approved publisher PDF")
+            record.update(url="https://doi.org/" + identifier, source=source)
+            declared_md5 = None
         else:
             raise ValueError(f"Unsupported corpus source: {source}")
         if SENSITIVE_TITLES.search(record.get("title") or ""):
@@ -219,11 +275,17 @@ class PublicSources:
         return record | {"download_url": download}, declared_md5
 
     def fulltext(self, record, declared_md5):
-        raw = self.fetch(record["download_url"])
+        journal = CROSSREF_PDF_JOURNALS.get(record["provider"])
+        raw = self.fetch(record["download_url"], required_host=journal[2] if journal else None)
         if declared_md5 and md5(raw, usedforsecurity=False).hexdigest() != declared_md5:
             raise ValueError("Published PMC MD5 does not match downloaded bytes")
         return raw
 
+
+def _publisher_pdf(url, host):
+    target = urlsplit(url)
+    return (target.scheme == "https" and target.netloc.lower() in {host, host + ":443"}
+            and target.path.endswith(".pdf"))
 
 
 def unpaywall_locations(identifier, contact):
