@@ -160,7 +160,7 @@
       "default": 1,
       "range": [
         1,
-        20
+        100
       ],
       "limitations": [
         "Repeated instances can use the same observations."

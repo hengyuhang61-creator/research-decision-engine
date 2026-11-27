@@ -7,8 +7,7 @@ from .specification import _check_value
 
 def parameter_catalog():
     catalog = read(SCHEMAS / "research-standards.json")
-    methods = {method["id"]: method for path in BUILTINS.glob("*/method*.json")
-               if (method := read(path))}
+    methods = {method["id"]: method for method in map(read, BUILTINS.glob("*/method*.json"))}
     for key, entry in catalog["parameters"].items():
         entry["id"] = key
         entry.setdefault("dependencies", {})

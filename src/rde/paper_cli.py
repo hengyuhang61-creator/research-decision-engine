@@ -12,7 +12,8 @@ def configure(commands):
     pull.add_argument("corpus", type=Path)
     pull.add_argument("--sampling", type=Path)
     pull.add_argument("--per-stratum", type=int, default=12)
-    pull.add_argument("--provider", action="append", choices=("pmc", "europe-pmc", "plos", "arxiv", "openalex", "ntrs"))
+    pull.add_argument("--provider", action="append", choices=("pmc", "europe-pmc", "plos", "arxiv", "openalex", "ntrs", "joss", "gmd"))
+    pull.add_argument("--known-corpus", action="append", default=[], type=Path)
     pull.add_argument("--workers", type=int, default=12)
     pull.add_argument("--reserve-gib", type=int, default=30)
     pull.add_argument("--retry-failed", action="store_true")
@@ -68,7 +69,8 @@ def execute(args):
     action = args.atlas_action
     if action == "acquire":
         return acquire_corpus(args.corpus, sampling=args.sampling, providers=args.provider, per_stratum=args.per_stratum,
-                              workers=args.workers, retry_failed=args.retry_failed, reserve_gib=args.reserve_gib)
+                              workers=args.workers, retry_failed=args.retry_failed, reserve_gib=args.reserve_gib,
+                              known_corpora=args.known_corpus)
     if action == "resolve-oa":
         from .paper_sources import unpaywall_locations
 

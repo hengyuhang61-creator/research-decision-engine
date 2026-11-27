@@ -46,3 +46,8 @@ pre{background:#101820;border:1px solid var(--line);color:var(--text);padding:1.
 #standard-run{display:block;min-height:2.4em;padding:.35em 0;color:var(--accent)}
 #publication img{background:#fff;object-fit:contain}
 @media(max-width:560px){#standard-detail dl{display:block}#standard-detail dd{margin-bottom:.6rem}}
+.source-list{display:flex;flex-wrap:wrap;gap:.5rem .9rem;list-style:none;padding:0;color:var(--muted);font-size:.87rem}
+.source-list li{padding:.28rem .45rem;border:1px solid var(--line)}
+.standard-figure{margin:1rem 0 0;max-width:720px}
+.standard-figure img{width:100%;height:auto;display:block}
+.standard-figure figcaption{margin-top:.5rem;color:var(--muted)}

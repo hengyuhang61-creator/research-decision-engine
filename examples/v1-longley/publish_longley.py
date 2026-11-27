@@ -36,7 +36,25 @@ def atom(identifier, move, evidence, full, concise):
             "variants": {"full": full, "concise": concise}}
 
 
-def writing_inputs(branch):
+def measured_factorial(rows):
+    passed = sum(row.get("certified_match", 0) for row in rows if row["arithmetic"] == "float64")
+    misses = sum(row["arithmetic"] == "float32" and row["runtime"] == "passed" and not row["certified_match"]
+                 for row in rows)
+    errors = sum(row["runtime"] != "passed" for row in rows)
+    ranks = {state: sorted(row["rank"] for row in rows if row["arithmetic"] == "float32"
+                           and row["solver"] != "normal" and row["scaling"] == state and "rank" in row)
+             for state in (False, True)}
+    cond = {state: next(row["design_condition"] for row in rows if row["arithmetic"] == "float64"
+                        and row["scaling"] == state and row["solver"] == "svd") for state in (False, True)}
+    return {"headline": f"We found {passed} double-precision passes, {misses} single-precision gate misses, "
+                        f"and {errors} native failures.",
+            "ranks": f"The single-precision least-squares drivers had ranks {', '.join(map(str, ranks[False]))} "
+                     f"without scaling and {', '.join(map(str, ranks[True]))} with scaling.",
+            "condition": f"The double-precision design-matrix condition number went from {cond[False]:.3e} unscaled "
+                         f"to {cond[True]:.3e} scaled."}
+
+
+def writing_inputs(branch, results):
     m = branch["result"]["metrics"]
     d = branch["decisions"]
     error = f"{m['max_coefficient_relative_error']:.3e}"
@@ -77,11 +95,8 @@ def writing_inputs(branch):
             atom("designated-result", "result", "verified-fit", result + " This residual sum comparison uses the published "
                  "certified SSE as denominator. The coefficient maximum is taken over the original-unit terms.", result),
             atom("factorial-result", "result", "verified-factorial",
-                 "We found that all 6 double-precision configurations passed. Of the 6 single-precision configurations, "
-                 "5 finished without meeting the scientific criterion and 1 failed in the Gram-matrix solve. Both unscaled "
-                 "single-precision least-squares drivers returned rank 6; after scaling they returned rank 7.",
-                 "We found 6 double-precision passes, 5 single-precision gate misses, and 1 native failure. "
-                 "Scaling changed the two single-precision least-squares ranks from 6 to 7."),
+                 results["headline"] + " The controlled comparison used the same model and observations. " + results["ranks"],
+                 results["headline"] + " " + results["ranks"]),
             atom("fallback-result", "result", "verified-recovery",
                  "We observed an automatic fallback from rejected scaled single-precision QR to accepted scaled double-precision "
                  "SVD. The response and predictor data were frozen across both attempts. The reference fit gives rank 7 in "
@@ -91,12 +106,10 @@ def writing_inputs(branch):
         ],
         "discussion": [
             atom("conditioning", "mechanism", "verified-factorial",
-                 "The raw design has a condition number near 4.86e9, whereas standardization lowers it to about 111. "
-                 "Recovery of numerical rank in single precision therefore coexists with original-unit coefficient errors "
-                 "above the gate, because back-transformation can still amplify deviations, especially in the intercept. "
-                 "The evidence also shows the cost of relying only on a small fitted residual or a successful process exit.",
-                 "Conditioning changed from about 4.86e9 to about 111. Rank recovery did not guarantee the required coefficient accuracy, "
-                 "because diagnostics were evaluated after transformation to original units."),
+                 results["condition"] + " Numerical rank and small residuals provide separate information from coefficient "
+                 "accuracy. Back-transformation can amplify deviations because it rescales each coefficient and combines "
+                 "the slopes with the predictor means when reconstructing the intercept.",
+                 results["condition"] + " We assessed coefficient accuracy after back-transformation, independently of rank."),
             atom("benchmark-limit", "limitation", "nist-longley",
                  "We did not evaluate predictive validity, economic interpretation, or the distribution of errors over "
                  "independent datasets. Platform-specific LAPACK and BLAS choices can change the detailed rounding, rank "
@@ -130,6 +143,9 @@ def render_set(native, out):
     render_equation(equation, out / "residual-equation")
     verify_equation(out / "residual-equation")
     attempts = workflow["steps"]["fit"]["attempts"]
+    if [attempt["accepted"] for attempt in attempts] != [False, True]:
+        raise ValueError("The selected environment did not reproduce the quick-to-reference fallback contrast")
+    results = measured_factorial(summary["configurations"])
     publication_results = {}
     for name, attempt, variant, profile, figure, formats in (
         ("report", 1, "full", "research-report", "wide", ["pdf", "docx", "markdown", "quarto", "latex", "typst", "html"]),
@@ -140,7 +156,7 @@ def render_set(native, out):
         evidence = attempts[attempt]
         study = verify(native / "recovery" / evidence["path"])
         branch = study["branches"][0]
-        writing = writing_inputs(branch)
+        writing = writing_inputs(branch, results)
         policy = {"variant": variant, "sections": {"results": {"word_max": 140 if variant == "concise" else 230,
                                                               "require_moves": ["result"]},
                                                      "methods": {"require_moves": ["method"]}}}
@@ -156,7 +172,7 @@ def render_set(native, out):
                 blocks += [{"equation": latex}]
             if role == "results":
                 blocks += [{"figure": {"path": f"figure-{figure}/figure.svg", "id": "fig-conditioning",
-                                       "caption": "Completed Longley solves. Some points overlap. The singular unscaled single-precision normal-equation attempt produced no plottable observation.",
+                                       "caption": "Completed Longley solves. Some points overlap. Native failures have no plottable observation.",
                                        "alt": "Condition number versus maximum relative coefficient error by arithmetic."}},
                            {"table": {"caption": "Original-unit comparison of the twelve factorial configurations.",
                                       "headers": ["Solver", "Type", "Scale", "Rank", "Max. error"],
@@ -172,9 +188,7 @@ def render_set(native, out):
                     "and an exact rational solution supplies an independent arithmetic reference. "
                     f"The designated configuration returned rank {m['rank']} and a maximum coefficient relative error of "
                     f"{m['max_coefficient_relative_error']:.3e}. "
-                    "All double-precision configurations passed the predeclared gate. "
-                    "One single-precision Gram solve failed, while standardization restored numerical rank in the two "
-                    "single-precision least-squares drivers without meeting the coefficient criterion. "
+                    + results["headline"] + " " + results["ranks"] + " "
                     "The results characterize numerical reproducibility on this benchmark.")
         manuscript = {"schema_version": 1, "title": "Numerical conditioning in the NIST Longley benchmark",
                       "abstract": abstract, "authors": ["Research Decision Engine contributors"],

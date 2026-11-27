@@ -1,7 +1,7 @@
 """Command-line integration for research standards, Atlas 2 and publication."""
 from pathlib import Path
 
-from .io import read, write
+from .io import read, validate, write
 
 
 def configure(commands):
@@ -18,13 +18,25 @@ def configure(commands):
     build.add_argument("--factory-export", type=Path)
     build.add_argument("--project-root", action="append", default=[], type=Path)
     build.add_argument("--annotations", type=Path)
-    actions.add_parser("summary").add_argument("index", type=Path)
+    summary = actions.add_parser("summary")
+    summary.add_argument("index", type=Path)
+    summary.add_argument("--include-private", action="store_true")
     records = actions.add_parser("records")
     records.add_argument("index", type=Path)
     records.add_argument("--layer", default="professional")
     records.add_argument("--discipline")
     records.add_argument("--limit", type=int, default=20)
     records.add_argument("--include-private", action="store_true")
+    reference = actions.add_parser("reference")
+    reference.add_argument("index", type=Path)
+    reference.add_argument("feature")
+    reference.add_argument("--discipline")
+    reference.add_argument("--work-type")
+    reference.add_argument("--material")
+    evidence = actions.add_parser("evidence")
+    evidence.add_argument("index", type=Path)
+    evidence.add_argument("key")
+    evidence.add_argument("--include-private", action="store_true")
 
     publication = commands.add_parser("publication", help="Inspect journal profiles and render evidence-bound manuscripts")
     actions = publication.add_subparsers(dest="action", required=True)
@@ -33,8 +45,10 @@ def configure(commands):
     manuscript.add_argument("manuscript", type=Path)
     manuscript.add_argument("output", type=Path)
     manuscript.add_argument("--profile")
-    manuscript.add_argument("--config", type=Path, help="Decision profile whose publication.profile is used as the default")
+    manuscript.add_argument("--config", type=Path, help="Decision profile with output settings")
+    manuscript.add_argument("--writing-sections", type=Path, help="Authored evidence-bound variants for manuscript text blocks")
     manuscript.add_argument("--format", action="append", dest="formats")
+    manuscript.add_argument("--native-latex", action="store_true", help="Emit a supported publisher document class")
     actions.add_parser("verify").add_argument("output", type=Path)
 
     expression = commands.add_parser("expression", help="Measure writing and produce figures or editable equations")
@@ -67,13 +81,18 @@ def execute(args):
         return catalog
 
     if args.command == "atlas2":
-        from .paper_atlas import atlas_records, atlas_summary, build_atlas
+        from .paper_atlas import atlas_evidence, atlas_records, atlas_reference, atlas_summary, build_atlas
         if args.action == "build":
             return build_atlas(args.index, corpora=args.corpus, library=args.library,
                                factory_export=args.factory_export, project_roots=args.project_root,
                                deep_annotations=args.annotations)
         if args.action == "summary":
-            return atlas_summary(args.index)
+            return atlas_summary(args.index, include_private=args.include_private)
+        if args.action == "reference":
+            return atlas_reference(args.index, args.feature, discipline=args.discipline, work_type=args.work_type,
+                                   material=args.material)
+        if args.action == "evidence":
+            return atlas_evidence(args.index, args.key, include_private=args.include_private)
         return atlas_records(args.index, layer=args.layer, discipline=args.discipline,
                              limit=args.limit, include_private=args.include_private)
 
@@ -83,10 +102,18 @@ def execute(args):
             return journal_profile(args.profile) if args.profile else list_journals()
         if args.action == "verify":
             return verify_publication(args.output)
-        publication = read(args.config).get("publication", {}) if args.config else {}
-        return publish_manuscript(read(args.manuscript), args.output,
-                                  profile=args.profile or publication.get("profile", "research-report"),
-                                  formats=args.formats, asset_root=args.manuscript.resolve().parent)
+        publication = validate("paper-decision", read(args.config)).get("publication", {}) if args.config else {}
+        profile = args.profile or publication.get("profile", "research-report")
+        manuscript = read(args.manuscript)
+        if args.writing_sections:
+            from .manuscript_workflow import apply_writing
+            manuscript, _ = apply_writing(manuscript, read(args.writing_sections),
+                                          {"variant": publication.get("writing_variant", "full")}, venue=profile)
+        elif publication.get("writing_variant") == "concise":
+            raise ValueError("A concise variant requires authored --writing-sections")
+        return publish_manuscript(manuscript, args.output, profile=profile,
+                                  formats=args.formats, asset_root=args.manuscript.resolve().parent,
+                                  native_latex=args.native_latex)
 
     if args.action == "writing":
         from .writing_atlas import analyze_writing, control_writing

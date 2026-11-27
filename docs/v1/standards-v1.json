@@ -1,0 +1,2862 @@
+{
+  "atlas": {
+    "discipline": {
+      "aerodynamics": 49,
+      "aerospace-propulsion": 243,
+      "applied-mathematics": 25,
+      "built-environment": 176,
+      "chemistry": 737,
+      "computer-science-ai": 734,
+      "control-engineering": 26,
+      "control-systems": 515,
+      "earth-environment": 835,
+      "economics-statistics": 715,
+      "electrical-engineering": 646,
+      "fluid-dynamics": 780,
+      "fluid-mechanics": 16,
+      "hydrology": 24,
+      "life-science": 767,
+      "materials": 797,
+      "mathematics": 570,
+      "mechanical-cad": 629,
+      "mechanical-design": 23,
+      "medicine": 747,
+      "physics": 198,
+      "social-science": 634,
+      "statistics": 26,
+      "structural-engineering": 44,
+      "structural-mechanics": 696
+    },
+    "layers": {
+      "deep": 3,
+      "layout": 435,
+      "professional": 10526,
+      "statistical": 10526
+    },
+    "material": {
+      "jats": 10211,
+      "pdf": 441
+    },
+    "parse_status": {
+      "failed": 126,
+      "ok": 10526
+    },
+    "rights": {
+      "cc by": 7122,
+      "cc by-nc": 1078,
+      "cc by-nc-nd": 1362,
+      "cc by-nc-sa": 210,
+      "cc by-nd": 6,
+      "cc by-sa": 1,
+      "cc0": 55,
+      "http://creativecommons.org/licenses/by-nc-nd/3.0": 1,
+      "http://creativecommons.org/licenses/by-nc-nd/4.0/": 2,
+      "http://creativecommons.org/licenses/by/4.0/": 9,
+      "http://creativecommons.org/licenses/cc-by-nc/4.0/": 7,
+      "http://www.excli.de/documents/assignment_of_rights.pdf": 2,
+      "http://www.frontiersin.org/licenseagreement": 2,
+      "http://www.informaworld.com/mpp/uploads/iopenaccess_tcs.pdf": 2,
+      "https://academic.oup.com/journals/pages/open_access/funder_policies/chorus/standard_publication_model": 1,
+      "https://creativecommons.org/licenses/by-nc/4.0/": 1,
+      "https://creativecommons.org/licenses/by/3.0/": 20,
+      "https://creativecommons.org/licenses/by/4.0/": 195,
+      "https://person-research.org/journal/": 1,
+      "tdm": 17,
+      "unknown": 558
+    },
+    "source": {
+      "arxiv": 136,
+      "gmd": 74,
+      "joss": 141,
+      "ntrs": 90,
+      "plos": 93,
+      "pmc-oa-aws": 10118
+    },
+    "source_share_pct": {
+      "arxiv": 1.277,
+      "gmd": 0.695,
+      "joss": 1.324,
+      "ntrs": 0.845,
+      "plos": 0.873,
+      "pmc-oa-aws": 94.987
+    },
+    "total_records": 10652,
+    "unique_fulltext_files": 10652,
+    "unique_work_identities": 10652,
+    "work_type": {
+      "abstract": 114,
+      "addendum": 1,
+      "announcement": 2,
+      "article-commentary": 19,
+      "book-review": 5,
+      "brief-report": 149,
+      "case-report": 76,
+      "case-study": 3,
+      "chapter-article": 23,
+      "conference-paper": 48,
+      "correction": 41,
+      "data-paper": 67,
+      "discussion": 8,
+      "editorial": 85,
+      "expression-of-concern": 1,
+      "journal-article": 8821,
+      "letter": 59,
+      "meeting-report": 1,
+      "methods-article": 9,
+      "news": 2,
+      "other": 63,
+      "preprint": 141,
+      "presentation": 6,
+      "product-review": 2,
+      "protocol": 2,
+      "rapid-communication": 10,
+      "registered-report-protocol": 1,
+      "reply": 1,
+      "research-software-paper": 141,
+      "retraction": 11,
+      "review": 587,
+      "study-protocol": 3,
+      "systematic-review": 6,
+      "technical-report": 24,
+      "unknown": 120
+    }
+  },
+  "catalog": {
+    "observations": [
+      {
+        "context": "Longley residual SSE, 16 cases, seven coefficients and nine residual degrees of freedom",
+        "parameter": "validation.coefficient-gate",
+        "role": "certified_sse",
+        "source": {
+          "locator": "Certified coefficients, ANOVA and observations",
+          "url": "https://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat"
+        },
+        "unit": "squared response units",
+        "value": 836424.055505915
+      },
+      {
+        "context": "Longley observed benchmark",
+        "parameter": "statistics.linear-solver",
+        "role": "sample_size",
+        "source": {
+          "locator": "Certified coefficients, ANOVA and observations",
+          "url": "https://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat"
+        },
+        "unit": "observations",
+        "value": 16
+      },
+      {
+        "context": "Driven-cavity fine-grid tabulation",
+        "parameter": "numeric.cavity-grid",
+        "role": "reference_resolution",
+        "source": {
+          "locator": "Tables I and II, Re=100 column",
+          "url": "https://doi.org/10.1016/0021-9991(82)90058-4"
+        },
+        "unit": "nodes per side",
+        "value": 129
+      },
+      {
+        "context": "Lorenz Table 1 integration",
+        "parameter": "numeric.integrator-steps",
+        "role": "reference_step_size",
+        "source": {
+          "locator": "Section 7 and Table 1",
+          "url": "https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%3E2.0.CO;2"
+        },
+        "unit": "dimensionless time per step",
+        "value": 0.01
+      }
+    ],
+    "parameters": {
+      "artifact.source-binding": {
+        "conflicts": [],
+        "default": null,
+        "dependencies": {},
+        "id": "artifact.source-binding",
+        "limitations": [
+          "Integrity and scientific validity are separately established."
+        ],
+        "mapping": "Study manifest",
+        "name": {
+          "en": "Artifact source binding",
+          "zh": "制品来源绑定"
+        },
+        "observation": "Verify recorded artifact hashes",
+        "range": null,
+        "readback": "Verify recorded artifact hashes",
+        "scope": [
+          "general"
+        ],
+        "sources": [
+          {
+            "locator": "FAIR principles F1–F4, R1.2 and R1.3",
+            "url": "https://doi.org/10.1038/sdata.2016.18"
+          }
+        ],
+        "status": "IMPLEMENTED",
+        "type": "digest",
+        "unit": "SHA-256"
+      },
+      "behavior.evidence-challenge": {
+        "conflicts": [],
+        "default": null,
+        "dependencies": {},
+        "id": "behavior.evidence-challenge",
+        "limitations": [
+          "No general behavior probability is established."
+        ],
+        "mapping": null,
+        "name": {
+          "en": "Evidence challenge",
+          "zh": "证据质询"
+        },
+        "observation": "Measure abstention on incomplete or conflicting evidence",
+        "range": [
+          "routine",
+          "independent"
+        ],
+        "readback": "Measure abstention on incomplete or conflicting evidence",
+        "scope": [
+          "general"
+        ],
+        "sources": [
+          {
+            "locator": "Executable research protocol and Paper Atlas evidence",
+            "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0"
+          }
+        ],
+        "status": "EXPERIMENTAL",
+        "type": "category",
+        "unit": "named behavior"
+      },
+      "discipline.workflow-domain": {
+        "conflicts": [],
+        "default": null,
+        "dependencies": {},
+        "id": "discipline.workflow-domain",
+        "limitations": [
+          "A workflow can span domains."
+        ],
+        "mapping": "RDS requirements.domain",
+        "name": {
+          "en": "Workflow discipline",
+          "zh": "学科"
+        },
+        "observation": "Filter available execution capabilities",
+        "range": null,
+        "readback": "Filter available execution capabilities",
+        "scope": [
+          "general"
+        ],
+        "sources": [
+          {
+            "locator": "Executable research protocol and Paper Atlas evidence",
+            "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0"
+          }
+        ],
+        "status": "IMPLEMENTED",
+        "type": "category",
+        "unit": "domain ID"
+      },
+      "experiment.repetitions": {
+        "conflicts": [],
+        "default": 1,
+        "dependencies": {},
+        "id": "experiment.repetitions",
+        "limitations": [
+          "Repeated instances can use the same observations."
+        ],
+        "mapping": "RDS design.repetitions",
+        "name": {
+          "en": "Repeat count",
+          "zh": "重复次数"
+        },
+        "observation": "Count recorded repeats",
+        "range": [
+          1,
+          100
+        ],
+        "readback": "Count recorded repeats",
+        "scope": [
+          "general"
+        ],
+        "sources": [
+          {
+            "locator": "Executable research protocol and Paper Atlas evidence",
+            "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0"
+          }
+        ],
+        "status": "IMPLEMENTED",
+        "type": "integer",
+        "unit": "runs per configuration"
+      },
+      "figure.axis-scale": {
+        "conflicts": [],
+        "default": "linear",
+        "dependencies": {},
+        "id": "figure.axis-scale",
+        "limitations": [
+          "A log axis needs positive data."
+        ],
+        "mapping": "Figure specification",
+        "name": {
+          "en": "Axis scale",
+          "zh": "坐标刻度"
+        },
+        "observation": "Read native axis transformation and tick labels",
+        "range": [
+          "linear",
+          "log"
+        ],
+        "readback": "Read native axis transformation and tick labels",
+        "scope": [
+          "Cartesian figures"
+        ],
+        "sources": [
+          {
+            "locator": "Executable research protocol and Paper Atlas evidence",
+            "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0"
+          }
+        ],
+        "status": "OUTPUT_VERIFIED",
+        "type": "category",
+        "unit": "axis transform"
+      },
+      "figure.physical-width": {
+        "conflicts": [],
+        "default": 125,
+        "dependencies": {},
+        "id": "figure.physical-width",
+        "limitations": [
+          "Publisher page layout may impose narrower widths."
+        ],
+        "mapping": "Figure specification",
+        "name": {
+          "en": "Figure width",
+          "zh": "图幅宽度"
+        },
+        "observation": "Read SVG dimensions and PDF page box",
+        "range": [
+          50,
+          172
+        ],
+        "readback": "Read SVG dimensions and PDF page box",
+        "scope": [
+          "vector figures"
+        ],
+        "sources": [
+          {
+            "locator": "Executable research protocol and Paper Atlas evidence",
+            "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0"
+          }
+        ],
+        "status": "OUTPUT_VERIFIED",
+        "type": "number",
+        "unit": "mm"
+      },
+      "geometry.beam-height": {
+        "choices": null,
+        "conflicts": [
+          "User lock, explicit study value or experiment axis"
+        ],
+        "default": 20,
+        "dependencies": {},
+        "description": "Cross-section depth along z.",
+        "id": "geometry.beam-height",
+        "limitations": [
+          "Rectangular solid."
+        ],
+        "mapping": "RDS decisions.height_mm",
+        "metrics": [
+          "height_mm",
+          "volume_mm3"
+        ],
+        "name": {
+          "en": "Solid height",
+          "zh": "实体高度"
+        },
+        "native": {
+          "method": "parametric-cantilever-step",
+          "setting": "height_mm"
+        },
+        "observation": "branches[].decisions.height_mm",
+        "range": [
+          10,
+          50
+        ],
+        "readback": [
+          "height_mm",
+          "volume_mm3"
+        ],
+        "scope": [
+          "parametric-cantilever-step"
+        ],
+        "sources": [
+          {
+            "id": "build123d-step",
+            "kind": "code",
+            "locator": "export_step, OpenCASCADE STEP export and millimetre units",
+            "url": "https://github.com/gumyr/build123d/blob/38effd343e1508964673faf59300a5cc68fbedc1/src/build123d/exporters3d.py"
+          }
+        ],
+        "status": "EXECUTABLE",
+        "type": "number",
+        "unit": "mm"
+      },
+      "geometry.beam-length": {
+        "choices": null,
+        "conflicts": [
+          "User lock, explicit study value or experiment axis"
+        ],
+        "default": 200,
+        "dependencies": {},
+        "description": "Axial length from clamp to end.",
+        "id": "geometry.beam-length",
+        "limitations": [
+          "Rectangular solid."
+        ],
+        "mapping": "RDS decisions.length_mm",
+        "metrics": [
+          "length_mm",
+          "volume_mm3"
+        ],
+        "name": {
+          "en": "Solid length",
+          "zh": "实体长度"
+        },
+        "native": {
+          "method": "parametric-cantilever-step",
+          "setting": "length_mm"
+        },
+        "observation": "branches[].decisions.length_mm",
+        "range": [
+          100,
+          500
+        ],
+        "readback": [
+          "length_mm",
+          "volume_mm3"
+        ],
+        "scope": [
+          "parametric-cantilever-step"
+        ],
+        "sources": [
+          {
+            "id": "build123d-step",
+            "kind": "code",
+            "locator": "export_step, OpenCASCADE STEP export and millimetre units",
+            "url": "https://github.com/gumyr/build123d/blob/38effd343e1508964673faf59300a5cc68fbedc1/src/build123d/exporters3d.py"
+          }
+        ],
+        "status": "EXECUTABLE",
+        "type": "number",
+        "unit": "mm"
+      },
+      "geometry.beam-width": {
+        "choices": null,
+        "conflicts": [
+          "User lock, explicit study value or experiment axis"
+        ],
+        "default": 20,
+        "dependencies": {},
+        "description": "Cross-section width along y.",
+        "id": "geometry.beam-width",
+        "limitations": [
+          "Rectangular solid."
+        ],
+        "mapping": "RDS decisions.width_mm",
+        "metrics": [
+          "width_mm",
+          "volume_mm3"
+        ],
+        "name": {
+          "en": "Solid width",
+          "zh": "实体宽度"
+        },
+        "native": {
+          "method": "parametric-cantilever-step",
+          "setting": "width_mm"
+        },
+        "observation": "branches[].decisions.width_mm",
+        "range": [
+          10,
+          50
+        ],
+        "readback": [
+          "width_mm",
+          "volume_mm3"
+        ],
+        "scope": [
+          "parametric-cantilever-step"
+        ],
+        "sources": [
+          {
+            "id": "build123d-step",
+            "kind": "code",
+            "locator": "export_step, OpenCASCADE STEP export and millimetre units",
+            "url": "https://github.com/gumyr/build123d/blob/38effd343e1508964673faf59300a5cc68fbedc1/src/build123d/exporters3d.py"
+          }
+        ],
+        "status": "EXECUTABLE",
+        "type": "number",
+        "unit": "mm"
+      },
+      "hypothesis.falsifier": {
+        "conflicts": [],
+        "default": null,
+        "dependencies": {},
+        "id": "hypothesis.falsifier",
+        "limitations": [
+          "Scientific adequacy requires review."
+        ],
+        "mapping": null,
+        "name": {
+          "en": "Falsifier",
+          "zh": "证伪条件"
+        },
+        "observation": "Inspect the predeclared disconfirming outcome",
+        "range": null,
+        "readback": "Inspect the predeclared disconfirming outcome",
+        "scope": [
+          "general"
+        ],
+        "sources": [
+          {
+            "locator": "Executable research protocol and Paper Atlas evidence",
+            "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0"
+          }
+        ],
+        "status": "DESCRIPTIVE",
+        "type": "text",
+        "unit": "text"
+      },
+      "layout.columns": {
+        "conflicts": [],
+        "default": 1,
+        "dependencies": {},
+        "id": "layout.columns",
+        "limitations": [
+          "Available configurations depend on the profile."
+        ],
+        "mapping": "Publication profile",
+        "name": {
+          "en": "Page column count",
+          "zh": "栏数"
+        },
+        "observation": "Read rendered layout and source",
+        "range": [
+          1,
+          2
+        ],
+        "readback": "Read rendered layout and source",
+        "scope": [
+          "general"
+        ],
+        "sources": [
+          {
+            "locator": "Executable research protocol and Paper Atlas evidence",
+            "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0"
+          }
+        ],
+        "status": "OUTPUT_VERIFIED",
+        "type": "integer",
+        "unit": "columns"
+      },
+      "mathematics.formula-density": {
+        "conflicts": [],
+        "default": null,
+        "dependencies": {},
+        "id": "mathematics.formula-density",
+        "limitations": [
+          "Depends on encoding and cohort."
+        ],
+        "mapping": null,
+        "name": {
+          "en": "Formula density percentile",
+          "zh": "公式密度百分位"
+        },
+        "observation": "Tie-aware percentile of nodes per thousand words",
+        "range": [
+          0,
+          100
+        ],
+        "readback": "Tie-aware percentile of nodes per thousand words",
+        "scope": [
+          "JATS"
+        ],
+        "sources": [
+          {
+            "locator": "Executable research protocol and Paper Atlas evidence",
+            "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0"
+          }
+        ],
+        "status": "DESCRIPTIVE",
+        "type": "percentile",
+        "unit": "selected cohort percentile"
+      },
+      "mathematics.variable-units": {
+        "conflicts": [],
+        "default": null,
+        "dependencies": {},
+        "id": "mathematics.variable-units",
+        "limitations": [
+          "Matching dimensions alone does not qualify a model."
+        ],
+        "mapping": "Typed equation specification",
+        "name": {
+          "en": "Equation variable units",
+          "zh": "公式变量单位"
+        },
+        "observation": "Check symbolic dimension consistency",
+        "range": null,
+        "readback": "Check symbolic dimension consistency",
+        "scope": [
+          "mathematical models"
+        ],
+        "sources": [
+          {
+            "locator": "MathML Core markup",
+            "url": "https://www.w3.org/TR/mathml-core/"
+          }
+        ],
+        "status": "MAPPED",
+        "type": "dimension vector",
+        "unit": "SI base dimensions"
+      },
+      "method.executable": {
+        "conflicts": [],
+        "default": null,
+        "dependencies": {},
+        "id": "method.executable",
+        "limitations": [
+          "Text relevance gives no scientific qualification."
+        ],
+        "mapping": "RDS method",
+        "name": {
+          "en": "Executable method",
+          "zh": "可执行方法"
+        },
+        "observation": "Read the frozen method and adapter",
+        "range": null,
+        "readback": "Read the frozen method and adapter",
+        "scope": [
+          "general"
+        ],
+        "sources": [
+          {
+            "locator": "Executable research protocol and Paper Atlas evidence",
+            "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0"
+          }
+        ],
+        "status": "IMPLEMENTED",
+        "type": "category",
+        "unit": "method ID"
+      },
+      "numeric.beam-mesh": {
+        "choices": [
+          16,
+          32,
+          64
+        ],
+        "conflicts": [
+          "User lock, explicit study value or experiment axis"
+        ],
+        "default": 32,
+        "dependencies": {},
+        "description": "Axial trilinear hex elements. Each transverse axis has axial_cells / 8 elements.",
+        "id": "numeric.beam-mesh",
+        "limitations": [
+          "Bundled hexahedral mesh."
+        ],
+        "mapping": "RDS decisions.axial_cells",
+        "metrics": [
+          "hex_elements",
+          "tip_deflection_mm"
+        ],
+        "name": {
+          "en": "Beam axial cells",
+          "zh": "梁轴向单元数"
+        },
+        "native": {
+          "method": "cantilever-tip-deflection",
+          "setting": "axial_cells"
+        },
+        "observation": "branches[].decisions.axial_cells",
+        "range": [
+          16,
+          32,
+          64
+        ],
+        "readback": [
+          "hex_elements",
+          "tip_deflection_mm"
+        ],
+        "scope": [
+          "cantilever-tip-deflection"
+        ],
+        "sources": [
+          {
+            "id": "mit-beam-deflection",
+            "kind": "manual",
+            "locator": "MIT 2.080J Structural Mechanics lecture 5, shell and beam theory: solution method for beam deflections",
+            "url": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/resources/mit2_080jf13_lecture5/"
+          },
+          {
+            "id": "skfem-solid-elasticity",
+            "kind": "code",
+            "locator": "Example 11, trilinear hexahedra and isotropic linear elasticity assembly",
+            "url": "https://github.com/kinnala/scikit-fem/blob/a9c43abbc3b17c36a059132c9f571447b755920e/docs/examples/ex11.py"
+          },
+          {
+            "id": "build123d-step",
+            "kind": "code",
+            "locator": "export_step, OpenCASCADE STEP export and millimetre units",
+            "url": "https://github.com/gumyr/build123d/blob/38effd343e1508964673faf59300a5cc68fbedc1/src/build123d/exporters3d.py"
+          }
+        ],
+        "status": "EXECUTABLE",
+        "type": "integer",
+        "unit": "elements"
+      },
+      "numeric.cavity-cfl": {
+        "choices": null,
+        "conflicts": [
+          "User lock, explicit study value or experiment axis"
+        ],
+        "default": 10,
+        "dependencies": {},
+        "description": "Pseudo-time CFL. The pressure-based algorithm near its stability limit can fail. A demonstrated recovery is 5 at 17x17 nodes.",
+        "id": "numeric.cavity-cfl",
+        "limitations": [
+          "Convergence effects are formulation-specific."
+        ],
+        "mapping": "RDS decisions.cfl",
+        "metrics": [
+          "iterations",
+          "log10_rms_u",
+          "log10_rms_v"
+        ],
+        "name": {
+          "en": "Pseudo-time CFL",
+          "zh": "伪时间 CFL"
+        },
+        "native": {
+          "method": "lid-cavity-re100",
+          "setting": "cfl"
+        },
+        "observation": "branches[].decisions.cfl",
+        "range": [
+          0.1,
+          50
+        ],
+        "readback": [
+          "iterations",
+          "log10_rms_u",
+          "log10_rms_v"
+        ],
+        "scope": [
+          "lid-cavity-re100"
+        ],
+        "sources": [
+          {
+            "id": "ghia1982",
+            "kind": "paper",
+            "locator": "Ghia, Ghia and Shin (1982), J. Comput. Phys. 48(3), 387–411, Tables I and II, Re=100 columns and x/L=y/L=0.5 rows",
+            "url": "https://doi.org/10.1016/0021-9991(82)90058-4"
+          },
+          {
+            "id": "cfdvv-re100",
+            "kind": "data",
+            "locator": "ghia_re100_vertical.csv and ghia_re100_horizontal.csv, center-only numerical transcription",
+            "url": "https://github.com/vvp-cfd/cfd-vv-suite/tree/d428d076fad18b486947deb341bcf51773ecc24f/tools/cfdvv/cases/verification/incompressible/lid-driven-cavity/reference/numerical"
+          },
+          {
+            "id": "su2-cavity-tutorial",
+            "kind": "code",
+            "locator": "pressure-based SIMPLE, second-order central convection, moving-wall boundary conditions",
+            "url": "https://github.com/su2code/Tutorials/blob/310ae180a7789803df0bba1bf53bbe73ec2e6e1e/incompressible_flow/Inc_Lid_Driven_Cavity/incomp_pb_liddrivencavity.cfg"
+          },
+          {
+            "id": "su2-pressure-based",
+            "kind": "code",
+            "locator": "SIMPLE pressure correction, CFL stability limitations, lid-driven cavity example",
+            "url": "https://github.com/su2code/SU2/pull/2812"
+          }
+        ],
+        "status": "EXECUTABLE",
+        "type": "number",
+        "unit": "dimensionless"
+      },
+      "numeric.cavity-grid": {
+        "choices": [
+          17,
+          33,
+          65,
+          129
+        ],
+        "conflicts": [
+          "User lock, explicit study value or experiment axis"
+        ],
+        "default": 65,
+        "dependencies": {},
+        "description": "Uniform square mesh with (mesh_nodes - 1)^2 quadrilateral cells.",
+        "id": "numeric.cavity-grid",
+        "limitations": [
+          "Uniform bundled cavity mesh."
+        ],
+        "mapping": "RDS decisions.mesh_nodes",
+        "metrics": [
+          "mesh_nodes",
+          "cells",
+          "ghia_center_abs_l2"
+        ],
+        "name": {
+          "en": "Cavity grid",
+          "zh": "方腔节点数"
+        },
+        "native": {
+          "method": "lid-cavity-re100",
+          "setting": "mesh_nodes"
+        },
+        "observation": "branches[].decisions.mesh_nodes",
+        "range": [
+          17,
+          33,
+          65,
+          129
+        ],
+        "readback": [
+          "mesh_nodes",
+          "cells",
+          "ghia_center_abs_l2"
+        ],
+        "scope": [
+          "lid-cavity-re100"
+        ],
+        "sources": [
+          {
+            "id": "ghia1982",
+            "kind": "paper",
+            "locator": "Ghia, Ghia and Shin (1982), J. Comput. Phys. 48(3), 387–411, Tables I and II, Re=100 columns and x/L=y/L=0.5 rows",
+            "url": "https://doi.org/10.1016/0021-9991(82)90058-4"
+          },
+          {
+            "id": "cfdvv-re100",
+            "kind": "data",
+            "locator": "ghia_re100_vertical.csv and ghia_re100_horizontal.csv, center-only numerical transcription",
+            "url": "https://github.com/vvp-cfd/cfd-vv-suite/tree/d428d076fad18b486947deb341bcf51773ecc24f/tools/cfdvv/cases/verification/incompressible/lid-driven-cavity/reference/numerical"
+          },
+          {
+            "id": "su2-cavity-tutorial",
+            "kind": "code",
+            "locator": "pressure-based SIMPLE, second-order central convection, moving-wall boundary conditions",
+            "url": "https://github.com/su2code/Tutorials/blob/310ae180a7789803df0bba1bf53bbe73ec2e6e1e/incompressible_flow/Inc_Lid_Driven_Cavity/incomp_pb_liddrivencavity.cfg"
+          },
+          {
+            "id": "su2-pressure-based",
+            "kind": "code",
+            "locator": "SIMPLE pressure correction, CFL stability limitations, lid-driven cavity example",
+            "url": "https://github.com/su2code/SU2/pull/2812"
+          }
+        ],
+        "status": "EXECUTABLE",
+        "type": "integer",
+        "unit": "nodes per side"
+      },
+      "numeric.cavity-iterations": {
+        "choices": null,
+        "conflicts": [
+          "User lock, explicit study value or experiment axis"
+        ],
+        "default": 3500,
+        "dependencies": {},
+        "description": "Native SU2 iteration cap. The residual rule may stop earlier.",
+        "id": "numeric.cavity-iterations",
+        "limitations": [
+          "An iteration limit is an allocation."
+        ],
+        "mapping": "RDS decisions.max_iterations",
+        "metrics": [
+          "iterations"
+        ],
+        "name": {
+          "en": "Cavity iteration limit",
+          "zh": "方腔迭代上限"
+        },
+        "native": {
+          "method": "lid-cavity-re100",
+          "setting": "max_iterations"
+        },
+        "observation": "branches[].decisions.max_iterations",
+        "range": [
+          1,
+          10000
+        ],
+        "readback": [
+          "iterations"
+        ],
+        "scope": [
+          "lid-cavity-re100"
+        ],
+        "sources": [
+          {
+            "id": "ghia1982",
+            "kind": "paper",
+            "locator": "Ghia, Ghia and Shin (1982), J. Comput. Phys. 48(3), 387–411, Tables I and II, Re=100 columns and x/L=y/L=0.5 rows",
+            "url": "https://doi.org/10.1016/0021-9991(82)90058-4"
+          },
+          {
+            "id": "cfdvv-re100",
+            "kind": "data",
+            "locator": "ghia_re100_vertical.csv and ghia_re100_horizontal.csv, center-only numerical transcription",
+            "url": "https://github.com/vvp-cfd/cfd-vv-suite/tree/d428d076fad18b486947deb341bcf51773ecc24f/tools/cfdvv/cases/verification/incompressible/lid-driven-cavity/reference/numerical"
+          },
+          {
+            "id": "su2-cavity-tutorial",
+            "kind": "code",
+            "locator": "pressure-based SIMPLE, second-order central convection, moving-wall boundary conditions",
+            "url": "https://github.com/su2code/Tutorials/blob/310ae180a7789803df0bba1bf53bbe73ec2e6e1e/incompressible_flow/Inc_Lid_Driven_Cavity/incomp_pb_liddrivencavity.cfg"
+          },
+          {
+            "id": "su2-pressure-based",
+            "kind": "code",
+            "locator": "SIMPLE pressure correction, CFL stability limitations, lid-driven cavity example",
+            "url": "https://github.com/su2code/SU2/pull/2812"
+          }
+        ],
+        "status": "EXECUTABLE",
+        "type": "integer",
+        "unit": "iterations"
+      },
+      "numeric.integrator": {
+        "choices": [
+          "ode1",
+          "ode2",
+          "ode4"
+        ],
+        "conflicts": [
+          "User lock, explicit study value or experiment axis"
+        ],
+        "default": "ode2",
+        "dependencies": {},
+        "description": "Simulink explicit forward Euler, Heun, or classical fourth-order Runge–Kutta integration",
+        "id": "numeric.integrator",
+        "limitations": [
+          "Fixed-step Lorenz adapter requires licensed MATLAB with Simulink."
+        ],
+        "mapping": "RDS decisions.solver",
+        "metrics": [
+          "endpoint_error_l2",
+          "nominal_rhs_evaluations"
+        ],
+        "name": {
+          "en": "Time integrator",
+          "zh": "时间积分格式"
+        },
+        "native": {
+          "method": "lorenz-fixed-step",
+          "setting": "solver"
+        },
+        "observation": "branches[].decisions.solver",
+        "range": [
+          "ode1",
+          "ode2",
+          "ode4"
+        ],
+        "readback": [
+          "endpoint_error_l2",
+          "nominal_rhs_evaluations"
+        ],
+        "scope": [
+          "lorenz-fixed-step"
+        ],
+        "sources": [
+          {
+            "id": "lorenz-1963",
+            "kind": "paper",
+            "locator": "Sections 4–5, equations (9),(10),(13),(14),(25)–(27), pages 133 and 135",
+            "title": "Deterministic Nonperiodic Flow",
+            "url": "https://doi.org/10.1175/1520-0469%281963%29020%3C0130%3ADNF%3E2.0.CO%3B2",
+            "version": "Edward N. Lorenz (1963), Journal of the Atmospheric Sciences 20(2), 130–141"
+          },
+          {
+            "id": "lorenz-1963-table1",
+            "kind": "data",
+            "license": "Numerical facts transcribed with attribution; paper scan linked only",
+            "locator": "Section 7 and Table 1, pages 136–137 (PDF pages 7–8)",
+            "sha256": "34b896b044eee782591cfa2d6e7695ce6e09a60804e5f9ae2018ffdb7c31c4d1",
+            "title": "Lorenz (1963) Table 1 published numerical checkpoints",
+            "url": "https://www.astro.puc.cl/~rparra/tools/PAPERS/lorenz1962.pdf"
+          },
+          {
+            "id": "burkardt-lorenz-deriv",
+            "kind": "code",
+            "license": "MIT",
+            "locator": "Three right-hand-side expressions; initialization documented separately in lorenz_parameters.m",
+            "sha256": "88c684155df46fd464af9788138082f18bdb9cdd27a26ddbbdee5ebdfac21e12",
+            "title": "John Burkardt's independent MATLAB Lorenz right-hand-side implementation",
+            "url": "https://people.sc.fsu.edu/~jburkardt/m_src/lorenz_ode/lorenz_deriv.m",
+            "version": "2020-11-12"
+          },
+          {
+            "id": "mathworks-simulink-fixed-step",
+            "kind": "manual",
+            "locator": "Explicit Fixed-Step Continuous Solvers table",
+            "title": "Fixed-Step Solvers in Simulink",
+            "url": "https://www.mathworks.com/help/simulink/ug/fixed-step-solvers-in-simulink.html"
+          }
+        ],
+        "status": "EXECUTABLE",
+        "type": "string",
+        "unit": "algorithm"
+      },
+      "numeric.integrator-steps": {
+        "choices": null,
+        "conflicts": [
+          "User lock, explicit study value or experiment axis"
+        ],
+        "default": 160,
+        "dependencies": {},
+        "description": "Number of equal advances over model time 0 through 1.6",
+        "id": "numeric.integrator-steps",
+        "limitations": [
+          "Frozen integration horizon."
+        ],
+        "mapping": "RDS decisions.steps",
+        "metrics": [
+          "steps",
+          "endpoint_error_l2"
+        ],
+        "name": {
+          "en": "Time steps",
+          "zh": "时间步数"
+        },
+        "native": {
+          "method": "lorenz-fixed-step",
+          "setting": "steps"
+        },
+        "observation": "branches[].decisions.steps",
+        "range": [
+          50,
+          8000
+        ],
+        "readback": [
+          "steps",
+          "endpoint_error_l2"
+        ],
+        "scope": [
+          "lorenz-fixed-step"
+        ],
+        "sources": [
+          {
+            "id": "lorenz-1963",
+            "kind": "paper",
+            "locator": "Sections 4–5, equations (9),(10),(13),(14),(25)–(27), pages 133 and 135",
+            "title": "Deterministic Nonperiodic Flow",
+            "url": "https://doi.org/10.1175/1520-0469%281963%29020%3C0130%3ADNF%3E2.0.CO%3B2",
+            "version": "Edward N. Lorenz (1963), Journal of the Atmospheric Sciences 20(2), 130–141"
+          },
+          {
+            "id": "lorenz-1963-table1",
+            "kind": "data",
+            "license": "Numerical facts transcribed with attribution; paper scan linked only",
+            "locator": "Section 7 and Table 1, pages 136–137 (PDF pages 7–8)",
+            "sha256": "34b896b044eee782591cfa2d6e7695ce6e09a60804e5f9ae2018ffdb7c31c4d1",
+            "title": "Lorenz (1963) Table 1 published numerical checkpoints",
+            "url": "https://www.astro.puc.cl/~rparra/tools/PAPERS/lorenz1962.pdf"
+          },
+          {
+            "id": "burkardt-lorenz-deriv",
+            "kind": "code",
+            "license": "MIT",
+            "locator": "Three right-hand-side expressions; initialization documented separately in lorenz_parameters.m",
+            "sha256": "88c684155df46fd464af9788138082f18bdb9cdd27a26ddbbdee5ebdfac21e12",
+            "title": "John Burkardt's independent MATLAB Lorenz right-hand-side implementation",
+            "url": "https://people.sc.fsu.edu/~jburkardt/m_src/lorenz_ode/lorenz_deriv.m",
+            "version": "2020-11-12"
+          },
+          {
+            "id": "mathworks-simulink-fixed-step",
+            "kind": "manual",
+            "locator": "Explicit Fixed-Step Continuous Solvers table",
+            "title": "Fixed-Step Solvers in Simulink",
+            "url": "https://www.mathworks.com/help/simulink/ug/fixed-step-solvers-in-simulink.html"
+          }
+        ],
+        "status": "EXECUTABLE",
+        "type": "integer",
+        "unit": "steps"
+      },
+      "physics.beam-load": {
+        "choices": null,
+        "conflicts": [
+          "User lock, explicit study value or experiment axis"
+        ],
+        "default": 100,
+        "dependencies": {},
+        "description": "Total downward load smeared uniformly over the right end face.",
+        "id": "physics.beam-load",
+        "limitations": [
+          "Linear elasticity and bundled traction."
+        ],
+        "mapping": "RDS decisions.force_n",
+        "metrics": [
+          "tip_deflection_mm",
+          "vertical_force_rel_imbalance"
+        ],
+        "name": {
+          "en": "Beam load",
+          "zh": "梁载荷"
+        },
+        "native": {
+          "method": "cantilever-tip-deflection",
+          "setting": "force_n"
+        },
+        "observation": "branches[].decisions.force_n",
+        "range": [
+          10,
+          500
+        ],
+        "readback": [
+          "tip_deflection_mm",
+          "vertical_force_rel_imbalance"
+        ],
+        "scope": [
+          "cantilever-tip-deflection"
+        ],
+        "sources": [
+          {
+            "id": "mit-beam-deflection",
+            "kind": "manual",
+            "locator": "MIT 2.080J Structural Mechanics lecture 5, shell and beam theory: solution method for beam deflections",
+            "url": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/resources/mit2_080jf13_lecture5/"
+          },
+          {
+            "id": "skfem-solid-elasticity",
+            "kind": "code",
+            "locator": "Example 11, trilinear hexahedra and isotropic linear elasticity assembly",
+            "url": "https://github.com/kinnala/scikit-fem/blob/a9c43abbc3b17c36a059132c9f571447b755920e/docs/examples/ex11.py"
+          },
+          {
+            "id": "build123d-step",
+            "kind": "code",
+            "locator": "export_step, OpenCASCADE STEP export and millimetre units",
+            "url": "https://github.com/gumyr/build123d/blob/38effd343e1508964673faf59300a5cc68fbedc1/src/build123d/exporters3d.py"
+          }
+        ],
+        "status": "EXECUTABLE",
+        "type": "number",
+        "unit": "N"
+      },
+      "physics.beam-modulus": {
+        "choices": null,
+        "conflicts": [
+          "User lock, explicit study value or experiment axis"
+        ],
+        "default": 70,
+        "dependencies": {},
+        "description": "Isotropic linear elastic Young modulus.",
+        "id": "physics.beam-modulus",
+        "limitations": [
+          "Linear elastic model."
+        ],
+        "mapping": "RDS decisions.young_gpa",
+        "metrics": [
+          "tip_deflection_mm"
+        ],
+        "name": {
+          "en": "Young's modulus",
+          "zh": "杨氏模量"
+        },
+        "native": {
+          "method": "cantilever-tip-deflection",
+          "setting": "young_gpa"
+        },
+        "observation": "branches[].decisions.young_gpa",
+        "range": [
+          10,
+          300
+        ],
+        "readback": [
+          "tip_deflection_mm"
+        ],
+        "scope": [
+          "cantilever-tip-deflection"
+        ],
+        "sources": [
+          {
+            "id": "mit-beam-deflection",
+            "kind": "manual",
+            "locator": "MIT 2.080J Structural Mechanics lecture 5, shell and beam theory: solution method for beam deflections",
+            "url": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/resources/mit2_080jf13_lecture5/"
+          },
+          {
+            "id": "skfem-solid-elasticity",
+            "kind": "code",
+            "locator": "Example 11, trilinear hexahedra and isotropic linear elasticity assembly",
+            "url": "https://github.com/kinnala/scikit-fem/blob/a9c43abbc3b17c36a059132c9f571447b755920e/docs/examples/ex11.py"
+          },
+          {
+            "id": "build123d-step",
+            "kind": "code",
+            "locator": "export_step, OpenCASCADE STEP export and millimetre units",
+            "url": "https://github.com/gumyr/build123d/blob/38effd343e1508964673faf59300a5cc68fbedc1/src/build123d/exporters3d.py"
+          }
+        ],
+        "status": "EXECUTABLE",
+        "type": "number",
+        "unit": "GPa"
+      },
+      "physics.beam-poisson": {
+        "choices": null,
+        "conflicts": [
+          "User lock, explicit study value or experiment axis"
+        ],
+        "default": 0.33,
+        "dependencies": {},
+        "description": "Isotropic linear elastic Poisson ratio.",
+        "id": "physics.beam-poisson",
+        "limitations": [
+          "Isotropic material."
+        ],
+        "mapping": "RDS decisions.poisson",
+        "metrics": [
+          "tip_deflection_mm",
+          "free_l2_rel_residual"
+        ],
+        "name": {
+          "en": "Poisson ratio",
+          "zh": "泊松比"
+        },
+        "native": {
+          "method": "cantilever-tip-deflection",
+          "setting": "poisson"
+        },
+        "observation": "branches[].decisions.poisson",
+        "range": [
+          0,
+          0.45
+        ],
+        "readback": [
+          "tip_deflection_mm",
+          "free_l2_rel_residual"
+        ],
+        "scope": [
+          "cantilever-tip-deflection"
+        ],
+        "sources": [
+          {
+            "id": "mit-beam-deflection",
+            "kind": "manual",
+            "locator": "MIT 2.080J Structural Mechanics lecture 5, shell and beam theory: solution method for beam deflections",
+            "url": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/resources/mit2_080jf13_lecture5/"
+          },
+          {
+            "id": "skfem-solid-elasticity",
+            "kind": "code",
+            "locator": "Example 11, trilinear hexahedra and isotropic linear elasticity assembly",
+            "url": "https://github.com/kinnala/scikit-fem/blob/a9c43abbc3b17c36a059132c9f571447b755920e/docs/examples/ex11.py"
+          },
+          {
+            "id": "build123d-step",
+            "kind": "code",
+            "locator": "export_step, OpenCASCADE STEP export and millimetre units",
+            "url": "https://github.com/gumyr/build123d/blob/38effd343e1508964673faf59300a5cc68fbedc1/src/build123d/exporters3d.py"
+          }
+        ],
+        "status": "EXECUTABLE",
+        "type": "number",
+        "unit": "dimensionless"
+      },
+      "physics.cavity-formulation": {
+        "choices": [
+          "density-based",
+          "pressure-based"
+        ],
+        "conflicts": [
+          "User lock, explicit study value or experiment axis"
+        ],
+        "default": "density-based",
+        "dependencies": {},
+        "description": "Coupled algorithm and convection scheme: density-based FDS/MUSCL or pressure-based SIMPLE/CDS.",
+        "id": "physics.cavity-formulation",
+        "limitations": [
+          "Frozen cavity flow conditions."
+        ],
+        "mapping": "RDS decisions.formulation",
+        "metrics": [
+          "iterations",
+          "ghia_center_abs_l2"
+        ],
+        "name": {
+          "en": "Solver formulation",
+          "zh": "求解器格式"
+        },
+        "native": {
+          "method": "lid-cavity-re100",
+          "setting": "formulation"
+        },
+        "observation": "branches[].decisions.formulation",
+        "range": [
+          "density-based",
+          "pressure-based"
+        ],
+        "readback": [
+          "iterations",
+          "ghia_center_abs_l2"
+        ],
+        "scope": [
+          "lid-cavity-re100"
+        ],
+        "sources": [
+          {
+            "id": "ghia1982",
+            "kind": "paper",
+            "locator": "Ghia, Ghia and Shin (1982), J. Comput. Phys. 48(3), 387–411, Tables I and II, Re=100 columns and x/L=y/L=0.5 rows",
+            "url": "https://doi.org/10.1016/0021-9991(82)90058-4"
+          },
+          {
+            "id": "cfdvv-re100",
+            "kind": "data",
+            "locator": "ghia_re100_vertical.csv and ghia_re100_horizontal.csv, center-only numerical transcription",
+            "url": "https://github.com/vvp-cfd/cfd-vv-suite/tree/d428d076fad18b486947deb341bcf51773ecc24f/tools/cfdvv/cases/verification/incompressible/lid-driven-cavity/reference/numerical"
+          },
+          {
+            "id": "su2-cavity-tutorial",
+            "kind": "code",
+            "locator": "pressure-based SIMPLE, second-order central convection, moving-wall boundary conditions",
+            "url": "https://github.com/su2code/Tutorials/blob/310ae180a7789803df0bba1bf53bbe73ec2e6e1e/incompressible_flow/Inc_Lid_Driven_Cavity/incomp_pb_liddrivencavity.cfg"
+          },
+          {
+            "id": "su2-pressure-based",
+            "kind": "code",
+            "locator": "SIMPLE pressure correction, CFL stability limitations, lid-driven cavity example",
+            "url": "https://github.com/su2code/SU2/pull/2812"
+          }
+        ],
+        "status": "EXECUTABLE",
+        "type": "string",
+        "unit": "formulation ID"
+      },
+      "question.research-question": {
+        "conflicts": [],
+        "default": null,
+        "dependencies": {},
+        "id": "question.research-question",
+        "limitations": [
+          "Presence of a question gives no claim about scientific significance."
+        ],
+        "mapping": "RDS question",
+        "name": {
+          "en": "Research question",
+          "zh": "研究问题"
+        },
+        "observation": "Read frozen study question",
+        "range": null,
+        "readback": "Read frozen study question",
+        "scope": [
+          "general"
+        ],
+        "sources": [
+          {
+            "locator": "Executable research protocol and Paper Atlas evidence",
+            "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0"
+          }
+        ],
+        "status": "REQUIRED",
+        "type": "text",
+        "unit": "text"
+      },
+      "resource.configuration-budget": {
+        "conflicts": [],
+        "default": 100,
+        "dependencies": {},
+        "id": "resource.configuration-budget",
+        "limitations": [
+          "Wall time is measured separately."
+        ],
+        "mapping": "RDS design.budget_percent",
+        "name": {
+          "en": "Configuration share",
+          "zh": "配置预算比例"
+        },
+        "observation": "Read candidate and executed branch counts",
+        "range": [
+          1,
+          100
+        ],
+        "readback": "Read candidate and executed branch counts",
+        "scope": [
+          "general"
+        ],
+        "sources": [
+          {
+            "locator": "Executable research protocol and Paper Atlas evidence",
+            "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0"
+          }
+        ],
+        "status": "EXECUTION_VERIFIED",
+        "type": "budget fraction",
+        "unit": "percent of configurations"
+      },
+      "resource.residual-budget": {
+        "choices": null,
+        "conflicts": [
+          "User lock, explicit study value or experiment axis"
+        ],
+        "default": 200,
+        "dependencies": {},
+        "description": "Total residual vector evaluations including finite-difference Jacobian calls",
+        "id": "resource.residual-budget",
+        "limitations": [
+          "Counts finite difference calls."
+        ],
+        "mapping": "RDS decisions.budget",
+        "metrics": [
+          "residual_calls",
+          "certified_match"
+        ],
+        "name": {
+          "en": "Residual evaluation budget",
+          "zh": "残差调用预算"
+        },
+        "native": {
+          "method": "nist-strd-fit",
+          "setting": "budget"
+        },
+        "observation": "branches[].decisions.budget",
+        "range": [
+          10,
+          10000
+        ],
+        "readback": [
+          "residual_calls",
+          "certified_match"
+        ],
+        "scope": [
+          "nist-strd-fit"
+        ],
+        "sources": [
+          {
+            "id": "nist-strd-nonlinear",
+            "kind": "data",
+            "locator": "Reference datasets, model equations, starting values, and certified results in each ASCII file",
+            "url": "https://www.itl.nist.gov/div898/strd/nls/nls_main.shtml"
+          },
+          {
+            "id": "scipy-least-squares",
+            "kind": "manual",
+            "locator": "Solver methods, scaling, and evaluation count notes",
+            "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html"
+          }
+        ],
+        "status": "EXECUTABLE",
+        "type": "integer",
+        "unit": "evaluations"
+      },
+      "statistics.arithmetic": {
+        "choices": [
+          "float32",
+          "float64"
+        ],
+        "conflicts": [
+          "User lock, explicit study value or experiment axis"
+        ],
+        "default": "float64",
+        "dependencies": {},
+        "description": "Precision of design, response, and solver result.",
+        "id": "statistics.arithmetic",
+        "limitations": [
+          "Solver operands and result use the selected type. Original-unit postprocessing uses double precision."
+        ],
+        "mapping": "RDS decisions.arithmetic",
+        "metrics": [
+          "rank",
+          "max_coefficient_relative_error"
+        ],
+        "name": {
+          "en": "Solver arithmetic",
+          "zh": "求解器算术精度"
+        },
+        "native": {
+          "method": "nist-longley-linear",
+          "setting": "arithmetic"
+        },
+        "observation": "branches[].decisions.arithmetic",
+        "range": [
+          "float32",
+          "float64"
+        ],
+        "readback": [
+          "rank",
+          "max_coefficient_relative_error"
+        ],
+        "scope": [
+          "nist-longley-linear"
+        ],
+        "sources": [
+          {
+            "id": "nist-longley",
+            "kind": "data",
+            "locator": "Certified regression statistics, ANOVA residual sum of squares and all 16 observations",
+            "url": "https://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat"
+          },
+          {
+            "id": "scipy-linear",
+            "kind": "manual",
+            "locator": "LAPACK drivers and returned numerical rank",
+            "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lstsq.html"
+          }
+        ],
+        "status": "EXECUTABLE",
+        "type": "string",
+        "unit": "floating-point dtype"
+      },
+      "statistics.linear-solver": {
+        "choices": [
+          "svd",
+          "qr",
+          "normal"
+        ],
+        "conflicts": [
+          "User lock, explicit study value or experiment axis"
+        ],
+        "default": "svd",
+        "dependencies": {},
+        "description": "GELSD, GELSY, or the Gram-matrix equations with a positive-definite solve.",
+        "id": "statistics.linear-solver",
+        "limitations": [
+          "Longley certified benchmark."
+        ],
+        "mapping": "RDS decisions.solver",
+        "metrics": [
+          "rank",
+          "max_coefficient_relative_error"
+        ],
+        "name": {
+          "en": "Linear solver",
+          "zh": "线性回归求解器"
+        },
+        "native": {
+          "method": "nist-longley-linear",
+          "setting": "solver"
+        },
+        "observation": "branches[].decisions.solver",
+        "range": [
+          "svd",
+          "qr",
+          "normal"
+        ],
+        "readback": [
+          "rank",
+          "max_coefficient_relative_error"
+        ],
+        "scope": [
+          "nist-longley-linear"
+        ],
+        "sources": [
+          {
+            "id": "nist-longley",
+            "kind": "data",
+            "locator": "Certified regression statistics, ANOVA residual sum of squares and all 16 observations",
+            "url": "https://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat"
+          },
+          {
+            "id": "scipy-linear",
+            "kind": "manual",
+            "locator": "LAPACK drivers and returned numerical rank",
+            "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lstsq.html"
+          }
+        ],
+        "status": "EXECUTABLE",
+        "type": "string",
+        "unit": "algorithm"
+      },
+      "statistics.nonlinear-driver": {
+        "choices": [
+          "trf-unit",
+          "trf-jac",
+          "lm-unit",
+          "lm-jac",
+          "dogbox-unit",
+          "dogbox-rescue"
+        ],
+        "conflicts": [
+          "User lock, explicit study value or experiment axis"
+        ],
+        "default": "trf-unit",
+        "dependencies": {},
+        "description": "SciPy driver and scale policy. The rescue policy spends remaining calls on TRF if Dogbox did not beat the mean-response baseline.",
+        "id": "statistics.nonlinear-driver",
+        "limitations": [
+          "NIST supplied model equations and fits."
+        ],
+        "mapping": "RDS decisions.strategy",
+        "metrics": [
+          "residual_calls",
+          "certified_match"
+        ],
+        "name": {
+          "en": "Nonlinear strategy",
+          "zh": "非线性求解策略"
+        },
+        "native": {
+          "method": "nist-strd-fit",
+          "setting": "strategy"
+        },
+        "observation": "branches[].decisions.strategy",
+        "range": [
+          "trf-unit",
+          "trf-jac",
+          "lm-unit",
+          "lm-jac",
+          "dogbox-unit",
+          "dogbox-rescue"
+        ],
+        "readback": [
+          "residual_calls",
+          "certified_match"
+        ],
+        "scope": [
+          "nist-strd-fit"
+        ],
+        "sources": [
+          {
+            "id": "nist-strd-nonlinear",
+            "kind": "data",
+            "locator": "Reference datasets, model equations, starting values, and certified results in each ASCII file",
+            "url": "https://www.itl.nist.gov/div898/strd/nls/nls_main.shtml"
+          },
+          {
+            "id": "scipy-least-squares",
+            "kind": "manual",
+            "locator": "Solver methods, scaling, and evaluation count notes",
+            "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html"
+          }
+        ],
+        "status": "EXECUTABLE",
+        "type": "string",
+        "unit": "algorithm and scaling"
+      },
+      "statistics.scaling": {
+        "choices": null,
+        "conflicts": [
+          "User lock, explicit study value or experiment axis"
+        ],
+        "default": true,
+        "dependencies": {},
+        "description": "Center/scale each predictor and transform coefficients back to original units.",
+        "id": "statistics.scaling",
+        "limitations": [
+          "Centers and scales predictors with inverse transformation."
+        ],
+        "mapping": "RDS decisions.scaling",
+        "metrics": [
+          "design_condition",
+          "max_coefficient_relative_error"
+        ],
+        "name": {
+          "en": "Predictor scaling",
+          "zh": "预测量标准化"
+        },
+        "native": {
+          "method": "nist-longley-linear",
+          "setting": "scaling"
+        },
+        "observation": "branches[].decisions.scaling",
+        "range": [
+          null,
+          null
+        ],
+        "readback": [
+          "design_condition",
+          "max_coefficient_relative_error"
+        ],
+        "scope": [
+          "nist-longley-linear"
+        ],
+        "sources": [
+          {
+            "id": "nist-longley",
+            "kind": "data",
+            "locator": "Certified regression statistics, ANOVA residual sum of squares and all 16 observations",
+            "url": "https://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat"
+          },
+          {
+            "id": "scipy-linear",
+            "kind": "manual",
+            "locator": "LAPACK drivers and returned numerical rank",
+            "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lstsq.html"
+          }
+        ],
+        "status": "EXECUTABLE",
+        "type": "boolean",
+        "unit": "boolean"
+      },
+      "strategy.objective-weight": {
+        "conflicts": [],
+        "default": 1,
+        "dependencies": {},
+        "id": "strategy.objective-weight",
+        "limitations": [
+          "Weights act only within the chosen study objectives."
+        ],
+        "mapping": "RDS objectives[].weight",
+        "name": {
+          "en": "Objective weight",
+          "zh": "目标权重"
+        },
+        "observation": "Inspect ranking and metric directions",
+        "range": [
+          0,
+          null
+        ],
+        "readback": "Inspect ranking and metric directions",
+        "scope": [
+          "general"
+        ],
+        "sources": [
+          {
+            "locator": "Executable research protocol and Paper Atlas evidence",
+            "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0"
+          }
+        ],
+        "status": "IMPLEMENTED",
+        "type": "number",
+        "unit": "relative weight"
+      },
+      "tool.software": {
+        "conflicts": [],
+        "default": null,
+        "dependencies": {},
+        "id": "tool.software",
+        "limitations": [
+          "Availability depends on the host."
+        ],
+        "mapping": "RDS software or capability",
+        "name": {
+          "en": "Software selection",
+          "zh": "软件选择"
+        },
+        "observation": "Inspect live and recorded capability",
+        "range": null,
+        "readback": "Inspect live and recorded capability",
+        "scope": [
+          "general"
+        ],
+        "sources": [
+          {
+            "locator": "Executable research protocol and Paper Atlas evidence",
+            "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0"
+          }
+        ],
+        "status": "IMPLEMENTED",
+        "type": "category",
+        "unit": "software ID"
+      },
+      "validation.coefficient-gate": {
+        "choices": null,
+        "conflicts": [
+          "User lock, explicit study value or experiment axis"
+        ],
+        "default": 1e-06,
+        "dependencies": {},
+        "description": "Maximum relative error for each original-unit coefficient and the residual sum of squares.",
+        "id": "validation.coefficient-gate",
+        "limitations": [
+          "Scope limited to Longley."
+        ],
+        "mapping": "RDS decisions.tolerance",
+        "metrics": [
+          "certified_match",
+          "max_coefficient_relative_error",
+          "sse_relative_error"
+        ],
+        "name": {
+          "en": "Certified fit tolerance",
+          "zh": "认证拟合容差"
+        },
+        "native": {
+          "method": "nist-longley-linear",
+          "setting": "tolerance"
+        },
+        "observation": "branches[].decisions.tolerance",
+        "range": [
+          1e-12,
+          0.01
+        ],
+        "readback": [
+          "certified_match",
+          "max_coefficient_relative_error",
+          "sse_relative_error"
+        ],
+        "scope": [
+          "nist-longley-linear"
+        ],
+        "sources": [
+          {
+            "id": "nist-longley",
+            "kind": "data",
+            "locator": "Certified regression statistics, ANOVA residual sum of squares and all 16 observations",
+            "url": "https://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat"
+          },
+          {
+            "id": "scipy-linear",
+            "kind": "manual",
+            "locator": "LAPACK drivers and returned numerical rank",
+            "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lstsq.html"
+          }
+        ],
+        "status": "EXECUTABLE",
+        "type": "number",
+        "unit": "relative error"
+      },
+      "validation.precision-profile": {
+        "conflicts": [
+          "User locks and explicit experiment axes"
+        ],
+        "default": null,
+        "dependencies": {},
+        "id": "validation.precision-profile",
+        "limitations": [
+          "Preset gives no model-form or physical uncertainty rating."
+        ],
+        "mapping": "RDS decisions",
+        "name": {
+          "en": "Numerical precision profile",
+          "zh": "数值精度预设"
+        },
+        "observation": "Read the expanded native parameters",
+        "range": [
+          "quick",
+          "reference"
+        ],
+        "readback": "Read the expanded native parameters",
+        "scope": [
+          "nist-longley-linear",
+          "lid-cavity-re100",
+          "cantilever-tip-deflection",
+          "lorenz-fixed-step"
+        ],
+        "sources": [
+          {
+            "locator": "Executable research protocol and Paper Atlas evidence",
+            "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0"
+          }
+        ],
+        "status": "CASE_BOUND",
+        "type": "category",
+        "unit": "method-specific bundle",
+        "variants": {
+          "cantilever-tip-deflection": {
+            "quick": {
+              "axial_cells": 16
+            },
+            "reference": {
+              "axial_cells": 64
+            }
+          },
+          "lid-cavity-re100": {
+            "quick": {
+              "mesh_nodes": 17
+            },
+            "reference": {
+              "mesh_nodes": 65
+            }
+          },
+          "lorenz-fixed-step": {
+            "quick": {
+              "steps": 120
+            },
+            "reference": {
+              "steps": 480
+            }
+          },
+          "nist-longley-linear": {
+            "quick": {
+              "arithmetic": "float32",
+              "scaling": true,
+              "solver": "qr"
+            },
+            "reference": {
+              "arithmetic": "float64",
+              "scaling": true,
+              "solver": "svd"
+            }
+          }
+        }
+      },
+      "writing.method-function": {
+        "conflicts": [],
+        "default": null,
+        "dependencies": {},
+        "id": "writing.method-function",
+        "limitations": [
+          "Lexical matches provide a proxy for rhetorical roles."
+        ],
+        "mapping": "Writing Atlas",
+        "name": {
+          "en": "Method reporting function",
+          "zh": "方法写作功能"
+        },
+        "observation": "Read move annotations, marker matches and evidence links",
+        "range": null,
+        "readback": "Read move annotations, marker matches and evidence links",
+        "scope": [
+          "methods"
+        ],
+        "sources": [
+          {
+            "locator": "Methods reporting functions",
+            "url": "https://www.phrasebank.manchester.ac.uk/describing-methods/"
+          }
+        ],
+        "status": "PROXY_REFERENCE",
+        "type": "category",
+        "unit": "rhetorical move"
+      },
+      "writing.sentence-length": {
+        "conflicts": [],
+        "default": null,
+        "dependencies": {},
+        "id": "writing.sentence-length",
+        "limitations": [
+          "Abbreviations and equations can mask boundaries."
+        ],
+        "mapping": null,
+        "name": {
+          "en": "Mean sentence length",
+          "zh": "平均句长"
+        },
+        "observation": "Estimate sentence boundaries and count tokens",
+        "range": [
+          1,
+          null
+        ],
+        "readback": "Estimate sentence boundaries and count tokens",
+        "scope": [
+          "English prose"
+        ],
+        "sources": [
+          {
+            "locator": "Executable research protocol and Paper Atlas evidence",
+            "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0"
+          }
+        ],
+        "status": "PROXY_REFERENCE",
+        "type": "number",
+        "unit": "words per sentence"
+      }
+    },
+    "schema_version": 2
+  },
+  "configurations": [
+    {
+      "arithmetic": "float32",
+      "branch": "b0001-r1",
+      "certified_match": 0,
+      "certified_sse": 836424.055505915,
+      "design_condition": 4859256408.865996,
+      "max_coefficient_relative_error": 7.105051508628198,
+      "rank": 6,
+      "runtime": "passed",
+      "scaling": false,
+      "solver": "svd",
+      "sse": 2257959.5312149804,
+      "sse_relative_error": 1.6995392066399182,
+      "tolerance": 1e-06
+    },
+    {
+      "arithmetic": "float32",
+      "branch": "b0002-r1",
+      "certified_match": 0,
+      "certified_sse": 836424.055505915,
+      "design_condition": 4859256408.865996,
+      "max_coefficient_relative_error": 7.1050666710182275,
+      "rank": 6,
+      "runtime": "passed",
+      "scaling": false,
+      "solver": "qr",
+      "sse": 2257822.6192932604,
+      "sse_relative_error": 1.6993755194278886,
+      "tolerance": 1e-06
+    },
+    {
+      "arithmetic": "float32",
+      "branch": "b0003-r1",
+      "runtime": "failed",
+      "scaling": false,
+      "solver": "normal",
+      "tolerance": 1e-06
+    },
+    {
+      "arithmetic": "float32",
+      "branch": "b0004-r1",
+      "certified_match": 0,
+      "certified_sse": 836424.055505915,
+      "design_condition": 110.54414317123349,
+      "max_coefficient_relative_error": 4.6494396394054956e-05,
+      "rank": 7,
+      "runtime": "passed",
+      "scaling": true,
+      "solver": "svd",
+      "sse": 836424.0555330002,
+      "sse_relative_error": 3.2382097003846866e-11,
+      "tolerance": 1e-06
+    },
+    {
+      "arithmetic": "float32",
+      "branch": "b0005-r1",
+      "certified_match": 0,
+      "certified_sse": 836424.055505915,
+      "design_condition": 110.54414317123349,
+      "max_coefficient_relative_error": 3.835015209741074e-05,
+      "rank": 7,
+      "runtime": "passed",
+      "scaling": true,
+      "solver": "qr",
+      "sse": 836424.0555546512,
+      "sse_relative_error": 5.826739091219224e-11,
+      "tolerance": 1e-06
+    },
+    {
+      "arithmetic": "float32",
+      "branch": "b0006-r1",
+      "certified_match": 0,
+      "certified_sse": 836424.055505915,
+      "design_condition": 110.54414317123349,
+      "max_coefficient_relative_error": 0.0017215822583048863,
+      "rank": 7,
+      "runtime": "passed",
+      "scaling": true,
+      "solver": "normal",
+      "sse": 836424.0875882923,
+      "sse_relative_error": 3.83565932349228e-08,
+      "tolerance": 1e-06
+    },
+    {
+      "arithmetic": "float64",
+      "branch": "b0007-r1",
+      "certified_match": 1,
+      "certified_sse": 836424.055505915,
+      "design_condition": 4859257015.45489,
+      "max_coefficient_relative_error": 1.1900347267152872e-11,
+      "rank": 7,
+      "runtime": "passed",
+      "scaling": false,
+      "solver": "svd",
+      "sse": 836424.0555056359,
+      "sse_relative_error": 3.3362201889985954e-13,
+      "tolerance": 1e-06
+    },
+    {
+      "arithmetic": "float64",
+      "branch": "b0008-r1",
+      "certified_match": 1,
+      "certified_sse": 836424.055505915,
+      "design_condition": 4859257015.45489,
+      "max_coefficient_relative_error": 9.313038356239532e-12,
+      "rank": 7,
+      "runtime": "passed",
+      "scaling": false,
+      "solver": "qr",
+      "sse": 836424.0555056555,
+      "sse_relative_error": 3.1019631308026874e-13,
+      "tolerance": 1e-06
+    },
+    {
+      "arithmetic": "float64",
+      "branch": "b0009-r1",
+      "certified_match": 1,
+      "certified_sse": 836424.055505915,
+      "design_condition": 4859257015.45489,
+      "max_coefficient_relative_error": 5.7024271486262344e-08,
+      "rank": 7,
+      "runtime": "passed",
+      "scaling": false,
+      "solver": "normal",
+      "sse": 836424.0555062736,
+      "sse_relative_error": 4.2876813211023546e-13,
+      "tolerance": 1e-06
+    },
+    {
+      "arithmetic": "float64",
+      "branch": "b0010-r1",
+      "certified_match": 1,
+      "certified_sse": 836424.055505915,
+      "design_condition": 110.54415344231353,
+      "max_coefficient_relative_error": 1.4329384295558888e-13,
+      "rank": 7,
+      "runtime": "passed",
+      "scaling": true,
+      "solver": "svd",
+      "sse": 836424.0555057761,
+      "sse_relative_error": 1.6608936448392342e-13,
+      "tolerance": 1e-06
+    },
+    {
+      "arithmetic": "float64",
+      "branch": "b0011-r1",
+      "certified_match": 1,
+      "certified_sse": 836424.055505915,
+      "design_condition": 110.54415344231353,
+      "max_coefficient_relative_error": 1.5249295386137977e-13,
+      "rank": 7,
+      "runtime": "passed",
+      "scaling": true,
+      "solver": "qr",
+      "sse": 836424.0555062797,
+      "sse_relative_error": 4.360956040727615e-13,
+      "tolerance": 1e-06
+    },
+    {
+      "arithmetic": "float64",
+      "branch": "b0012-r1",
+      "certified_match": 1,
+      "certified_sse": 836424.055505915,
+      "design_condition": 110.54415344231353,
+      "max_coefficient_relative_error": 1.1653689627632124e-11,
+      "rank": 7,
+      "runtime": "passed",
+      "scaling": true,
+      "solver": "normal",
+      "sse": 836424.0555067458,
+      "sse_relative_error": 9.9342756243459e-13,
+      "tolerance": 1e-06
+    }
+  ],
+  "profiles": [
+    {
+      "default_formats": [
+        "markdown",
+        "typst",
+        "pdf"
+      ],
+      "id": "research-report",
+      "inherits": "report",
+      "label": "Research report",
+      "layout": {
+        "columns": 1,
+        "figure_width_mm": 125,
+        "font_pt": 11,
+        "margin_x_mm": 24,
+        "margin_y_mm": 21,
+        "max_figure_width_mm": 160,
+        "number_equations": true,
+        "number_sections": true,
+        "paper": "a4"
+      },
+      "source_url": "https://github.com/hengyuhang61-creator/research-decision-engine",
+      "status": "rde-layout",
+      "type": "technical-report",
+      "version": 1
+    },
+    {
+      "default_formats": [
+        "latex",
+        "typst",
+        "pdf"
+      ],
+      "id": "compact-conference",
+      "inherits": "compact",
+      "label": "Compact conference draft",
+      "layout": {
+        "columns": 2,
+        "figure_width_mm": 74,
+        "font_pt": 10,
+        "margin_x_mm": 18,
+        "margin_y_mm": 19,
+        "max_figure_width_mm": 80,
+        "number_equations": true,
+        "number_sections": true,
+        "paper": "us-letter"
+      },
+      "section_titles": {
+        "introduction": "Problem and prior work",
+        "methods": "Method",
+        "results": "Results"
+      },
+      "source_url": "https://github.com/hengyuhang61-creator/research-decision-engine",
+      "status": "rde-layout",
+      "type": "conference-paper",
+      "version": 1
+    },
+    {
+      "default_formats": [
+        "latex",
+        "typst",
+        "pdf"
+      ],
+      "id": "theoretical-study",
+      "inherits": "report",
+      "label": "Theoretical study",
+      "layout": {
+        "columns": 1,
+        "figure_width_mm": 125,
+        "font_pt": 11,
+        "margin_x_mm": 24,
+        "margin_y_mm": 21,
+        "max_figure_width_mm": 160,
+        "number_equations": true,
+        "number_sections": true,
+        "paper": "a4"
+      },
+      "section_titles": {
+        "discussion": "Scope of the result",
+        "introduction": "Problem and definitions",
+        "methods": "Analysis",
+        "results": "Results and proof"
+      },
+      "source_url": "https://github.com/hengyuhang61-creator/research-decision-engine",
+      "status": "rde-layout",
+      "type": "theoretical-paper",
+      "version": 1
+    },
+    {
+      "default_formats": [
+        "docx",
+        "html",
+        "pdf"
+      ],
+      "id": "systematic-review",
+      "inherits": "review",
+      "label": "Systematic review draft",
+      "layout": {
+        "columns": 1,
+        "figure_width_mm": 115,
+        "font_pt": 11,
+        "margin_x_mm": 25,
+        "margin_y_mm": 25,
+        "max_figure_width_mm": 150,
+        "number_equations": false,
+        "number_sections": false,
+        "paper": "a4"
+      },
+      "official_requirements": {
+        "required_sections": [
+          "methods",
+          "results"
+        ]
+      },
+      "section_titles": {
+        "methods": "Search, eligibility, and synthesis",
+        "results": "Study selection and synthesis"
+      },
+      "source_url": "https://www.prisma-statement.org/prisma-2020-checklist",
+      "status": "rde-layout",
+      "type": "review",
+      "unmapped": [
+        "PRISMA checklist and flow diagram must be completed for the specific review."
+      ],
+      "version": 1
+    },
+    {
+      "checked_on": "2026-11-27",
+      "default_formats": [
+        "latex",
+        "typst",
+        "pdf"
+      ],
+      "id": "aiaa-journal-full-paper",
+      "inherits": "report",
+      "label": "AIAA Journal · full paper",
+      "layout": {
+        "columns": 1,
+        "figure_width_mm": 125,
+        "font_pt": 11,
+        "margin_x_mm": 24,
+        "margin_y_mm": 21,
+        "max_figure_width_mm": 160,
+        "number_equations": true,
+        "number_sections": true,
+        "paper": "a4"
+      },
+      "observed_practice": {
+        "status": "unmeasured"
+      },
+      "official_requirements": {
+        "abstract_words": {
+          "max": 200,
+          "min": 100,
+          "single_paragraph": true
+        }
+      },
+      "outlet": "AIAA Journal",
+      "source_url": "https://aiaa.org/publications/journals/journal-author/preparation-of-an-abstract-and-biography/",
+      "status": "source-backed-draft",
+      "template": {
+        "mode": "local-import",
+        "url": "https://aiaa.org/publications/journals/Journal-Author/"
+      },
+      "type": "research-article",
+      "unmapped": [
+        "AIAA excludes numeric references, acronyms, and abbreviations in abstracts. Nomenclature, affiliations, citation styling, and the current manuscript template require review."
+      ],
+      "version": 1
+    },
+    {
+      "checked_on": "2026-11-27",
+      "csl": "ieee.csl",
+      "default_formats": [
+        "latex",
+        "typst",
+        "pdf"
+      ],
+      "id": "ieee-tac-paper",
+      "inherits": "compact",
+      "label": "IEEE TAC · paper",
+      "layout": {
+        "columns": 2,
+        "figure_width_mm": 74,
+        "font_pt": 10,
+        "margin_x_mm": 18,
+        "margin_y_mm": 19,
+        "max_figure_width_mm": 80,
+        "number_equations": true,
+        "number_sections": true,
+        "paper": "us-letter"
+      },
+      "native_latex": {
+        "class": "IEEEtran",
+        "one_column_options": [
+          "journal",
+          "onecolumn"
+        ],
+        "options": [
+          "journal"
+        ],
+        "source_url": "https://ctan.org/pkg/ieeetran"
+      },
+      "observed_practice": {
+        "status": "unmeasured"
+      },
+      "official_requirements": {
+        "abstract_words": {
+          "max": 300,
+          "single_paragraph": true
+        }
+      },
+      "outlet": "IEEE Transactions on Automatic Control",
+      "source_url": "https://www.ieeecss.org/publication/transactions-automatic-control/author-info",
+      "status": "source-backed-draft",
+      "template": {
+        "mode": "local-import",
+        "url": "https://template-selector.ieee.org/"
+      },
+      "type": "research-article",
+      "unmapped": [
+        "Abstract equations, references, and footnotes, official template and page limits are outside the automated checks. The 75-word Technical Notes and Correspondence limit belongs to a different article type."
+      ],
+      "version": 1
+    },
+    {
+      "checked_on": "2026-11-27",
+      "default_formats": [
+        "latex",
+        "typst",
+        "pdf"
+      ],
+      "id": "acm-hypertext-full",
+      "inherits": "review",
+      "label": "ACM Hypertext 2026 · full paper",
+      "layout": {
+        "columns": 1,
+        "figure_width_mm": 115,
+        "font_pt": 11,
+        "margin_x_mm": 25,
+        "margin_y_mm": 25,
+        "max_figure_width_mm": 150,
+        "number_equations": false,
+        "number_sections": false,
+        "paper": "a4"
+      },
+      "observed_practice": {
+        "status": "unmeasured"
+      },
+      "official_requirements": {},
+      "outlet": "ACM Conference on Hypertext and Social Media (2026)",
+      "source_url": "https://ht.acm.org/ht2026/open-calls/submission-instructions/",
+      "status": "source-backed-draft",
+      "template": {
+        "mode": "local-import",
+        "url": "https://www.acm.org/publications/proceedings-template"
+      },
+      "type": "conference-paper",
+      "unmapped": [
+        "ACM article class, anonymization and track-specific page limits need separate checks. This edition is dated 2026."
+      ],
+      "version": 1
+    },
+    {
+      "checked_on": "2026-11-27",
+      "csl": "american-physical-society-et-al.csl",
+      "default_formats": [
+        "latex",
+        "typst",
+        "pdf"
+      ],
+      "id": "physical-review-e-article",
+      "inherits": "compact",
+      "label": "Physical Review E · article",
+      "layout": {
+        "columns": 2,
+        "figure_width_mm": 74,
+        "font_pt": 10,
+        "margin_x_mm": 18,
+        "margin_y_mm": 19,
+        "max_figure_width_mm": 80,
+        "number_equations": true,
+        "number_sections": true,
+        "paper": "us-letter"
+      },
+      "native_latex": {
+        "abstract_before_title": true,
+        "class": "revtex4-2",
+        "one_column_options": [
+          "aps",
+          "pre",
+          "preprint"
+        ],
+        "options": [
+          "aps",
+          "pre",
+          "reprint"
+        ],
+        "source_url": "https://journals.aps.org/revtex"
+      },
+      "observed_practice": {
+        "status": "unmeasured"
+      },
+      "official_requirements": {},
+      "outlet": "Physical Review E",
+      "source_url": "https://journals.aps.org/pre/authors",
+      "status": "source-backed-draft",
+      "template": {
+        "mode": "local-import",
+        "url": "https://journals.aps.org/revtex"
+      },
+      "type": "research-article",
+      "unmapped": [
+        "APS recommends REVTeX. Editorial article taxonomy and class-specific styling require review."
+      ],
+      "version": 1
+    },
+    {
+      "checked_on": "2026-11-27",
+      "csl": "american-society-of-mechanical-engineers.csl",
+      "default_formats": [
+        "latex",
+        "typst",
+        "pdf"
+      ],
+      "id": "asme-jfe-research",
+      "inherits": "report",
+      "label": "ASME Journal of Fluids Engineering · research paper",
+      "layout": {
+        "columns": 1,
+        "figure_width_mm": 125,
+        "font_pt": 11,
+        "margin_x_mm": 24,
+        "margin_y_mm": 21,
+        "max_figure_width_mm": 160,
+        "number_equations": true,
+        "number_sections": true,
+        "paper": "a4"
+      },
+      "observed_practice": {
+        "status": "unmeasured"
+      },
+      "official_requirements": {
+        "abstract_words": {
+          "max": 250
+        }
+      },
+      "outlet": "Journal of Fluids Engineering",
+      "source_url": "https://www.asme.org/publications-submissions/journals/information-for-authors/journal-guidelines/writing-a-research-paper",
+      "status": "source-backed-draft",
+      "template": {
+        "mode": "local-import",
+        "url": "https://www.asme.org/publications-submissions/journals/information-for-authors"
+      },
+      "type": "research-article",
+      "unmapped": [
+        "The selected limit comes from ASME journals' shared instructions. Check the JFE-specific policies and the applicable manuscript template."
+      ],
+      "version": 1
+    },
+    {
+      "checked_on": "2026-11-27",
+      "default_formats": [
+        "docx",
+        "latex",
+        "pdf"
+      ],
+      "id": "elsevier-meta-plants-research",
+      "inherits": "review",
+      "label": "Elsevier Meta Plants · research article",
+      "layout": {
+        "columns": 1,
+        "figure_width_mm": 115,
+        "font_pt": 11,
+        "margin_x_mm": 25,
+        "margin_y_mm": 25,
+        "max_figure_width_mm": 150,
+        "number_equations": false,
+        "number_sections": false,
+        "paper": "a4"
+      },
+      "observed_practice": {
+        "status": "unmeasured"
+      },
+      "official_requirements": {
+        "abstract_words": {
+          "max": 250
+        }
+      },
+      "outlet": "Meta Plants",
+      "source_url": "https://www.sciencedirect.com/journal/meta-plants/publish/guide-for-authors",
+      "status": "source-backed-draft",
+      "template": {
+        "mode": "local-import",
+        "url": "https://www.elsevier.com/researcher/author/policies-and-guidelines/latex-instructions"
+      },
+      "type": "research-article",
+      "unmapped": [
+        "This rule applies to Meta Plants. Outlet-specific declarations and image submission policies remain manual."
+      ],
+      "version": 1
+    },
+    {
+      "checked_on": "2026-11-27",
+      "csl": "nature.csl",
+      "default_formats": [
+        "docx",
+        "latex",
+        "pdf"
+      ],
+      "id": "scientific-reports-article",
+      "inherits": "review",
+      "label": "Scientific Reports · article",
+      "layout": {
+        "columns": 1,
+        "figure_width_mm": 115,
+        "font_pt": 11,
+        "margin_x_mm": 25,
+        "margin_y_mm": 25,
+        "max_figure_width_mm": 150,
+        "number_equations": false,
+        "number_sections": false,
+        "paper": "a4"
+      },
+      "observed_practice": {
+        "status": "unmeasured"
+      },
+      "official_requirements": {
+        "abstract_words": {
+          "max": 200
+        },
+        "required_declarations": [
+          "data-availability"
+        ],
+        "title_max_words": 20
+      },
+      "outlet": "Scientific Reports",
+      "source_url": "https://www.nature.com/srep/author-instructions/submission-guidelines",
+      "status": "source-backed-draft",
+      "template": {
+        "mode": "local-import",
+        "url": "https://www.springernature.com/gp/authors/campaigns/latex-author-support"
+      },
+      "type": "research-article",
+      "unmapped": [
+        "Abstract citations, declaration contents, contribution statements, preferred word count, and graphics checks need review."
+      ],
+      "version": 1
+    },
+    {
+      "checked_on": "2026-11-27",
+      "default_formats": [
+        "docx",
+        "pdf"
+      ],
+      "id": "wiley-ijnme-research",
+      "inherits": "review",
+      "label": "Wiley IJNME · original research",
+      "layout": {
+        "columns": 1,
+        "figure_width_mm": 115,
+        "font_pt": 11,
+        "margin_x_mm": 25,
+        "margin_y_mm": 25,
+        "max_figure_width_mm": 150,
+        "number_equations": false,
+        "number_sections": false,
+        "paper": "a4"
+      },
+      "observed_practice": {
+        "status": "unmeasured"
+      },
+      "official_requirements": {
+        "required_sections": [
+          "introduction",
+          "methods",
+          "results",
+          "conclusion"
+        ]
+      },
+      "outlet": "International Journal for Numerical Methods in Engineering",
+      "source_url": "https://onlinelibrary.wiley.com/page/journal/10970207/homepage/forauthors.html",
+      "status": "source-backed-draft",
+      "template": {
+        "mode": "local-import",
+        "url": "https://authorservices.wiley.com/author-resources/Journal-Authors/Prepare/writing-for-wiley-journals.html"
+      },
+      "type": "research-article",
+      "unmapped": [
+        "Free Format supports editable manuscripts or separate files. The supplied profile implements the documented section checklist. The cover page and editorial declarations require review."
+      ],
+      "version": 1
+    },
+    {
+      "checked_on": "2026-11-27",
+      "default_formats": [
+        "docx",
+        "pdf"
+      ],
+      "id": "engineering-optimization-draft",
+      "inherits": "review",
+      "label": "Engineering Optimization · journal draft",
+      "layout": {
+        "columns": 1,
+        "figure_width_mm": 115,
+        "font_pt": 11,
+        "margin_x_mm": 25,
+        "margin_y_mm": 25,
+        "max_figure_width_mm": 150,
+        "number_equations": false,
+        "number_sections": false,
+        "paper": "a4"
+      },
+      "observed_practice": {
+        "status": "unmeasured"
+      },
+      "official_requirements": {},
+      "outlet": "Engineering Optimization",
+      "source_url": "https://www.tandfonline.com/journals/geno20/about-this-journal",
+      "status": "outlet-linked-draft",
+      "template": {
+        "mode": "local-import",
+        "url": "https://www.tandfonline.com/action/journalInformation?journalCode=geno20&show=instructions"
+      },
+      "type": "research-article",
+      "unmapped": [
+        "The specific author instructions endpoint could not be read in the source audit. This outlet uses the RDE review layout pending rule verification."
+      ],
+      "version": 1
+    },
+    {
+      "checked_on": "2026-11-27",
+      "csl": "plos.csl",
+      "declaration_titles": {
+        "data-availability": "Data Availability"
+      },
+      "default_formats": [
+        "docx",
+        "html",
+        "pdf"
+      ],
+      "id": "plos-one-research",
+      "inherits": "review",
+      "label": "PLOS One · research article",
+      "layout": {
+        "columns": 1,
+        "figure_width_mm": 115,
+        "font_pt": 11,
+        "margin_x_mm": 25,
+        "margin_y_mm": 25,
+        "max_figure_width_mm": 150,
+        "number_equations": false,
+        "number_sections": false,
+        "paper": "a4"
+      },
+      "observed_practice": {
+        "figures": 3,
+        "measured_width_mm": [
+          84.4,
+          127.1,
+          148.3
+        ],
+        "median_width_mm": 127.1,
+        "method": "Physical width of placed figure bounding box on publisher PDF page.",
+        "papers": 2,
+        "scope": "Three placements in two groundwater articles. Independent of author-guide rules and draft defaults.",
+        "source_url": "https://github.com/hengyuhang61-creator/research-decision-engine/blob/v0.4.0/docs/stage3/figure-width-response.json",
+        "status": "bounded-measurement"
+      },
+      "official_requirements": {
+        "abstract_words": {
+          "max": 300
+        },
+        "required_declarations": [
+          "data-availability"
+        ],
+        "required_sections": [
+          "introduction",
+          "methods",
+          "results"
+        ]
+      },
+      "outlet": "PLOS One",
+      "section_titles": {
+        "methods": "Materials and methods"
+      },
+      "source_url": "https://journals.plos.org/plosone/s/submission-guidelines",
+      "status": "source-backed-draft",
+      "template": {
+        "mode": "local-import",
+        "url": "https://journals.plos.org/plosone/s/latex"
+      },
+      "type": "research-article",
+      "unmapped": [
+        "The profile accepts separate or shared discussion/conclusion sections through manuscript content. Initial files, citations embedded in the abstract, ethics declarations, figures, and supporting-information filenames require independent review."
+      ],
+      "version": 1
+    },
+    {
+      "checked_on": "2026-11-27",
+      "default_formats": [
+        "latex",
+        "typst",
+        "pdf"
+      ],
+      "id": "siam-jsc-paper",
+      "inherits": "report",
+      "label": "SIAM SISC · paper",
+      "layout": {
+        "columns": 1,
+        "figure_width_mm": 125,
+        "font_pt": 11,
+        "margin_x_mm": 24,
+        "margin_y_mm": 21,
+        "max_figure_width_mm": 160,
+        "number_equations": true,
+        "number_sections": true,
+        "paper": "a4"
+      },
+      "observed_practice": {
+        "status": "unmeasured"
+      },
+      "official_requirements": {
+        "abstract_words": {
+          "max": 250,
+          "single_paragraph": true
+        }
+      },
+      "outlet": "SIAM Journal on Scientific Computing",
+      "source_url": "https://epubs.siam.org/journal-authors",
+      "status": "source-backed-draft",
+      "template": {
+        "mode": "local-import",
+        "url": "https://www.siam.org/publications/siam-journals/author-information/"
+      },
+      "type": "research-article",
+      "unmapped": [
+        "The SISC page limit, mathematics subject classifications, class file, and abbreviated reference format require review."
+      ],
+      "version": 1
+    },
+    {
+      "checked_on": "2026-11-27",
+      "default_formats": [
+        "latex",
+        "typst",
+        "pdf"
+      ],
+      "id": "jfm-paper",
+      "inherits": "report",
+      "label": "Journal of Fluid Mechanics · paper",
+      "layout": {
+        "columns": 1,
+        "figure_width_mm": 125,
+        "font_pt": 11,
+        "margin_x_mm": 24,
+        "margin_y_mm": 21,
+        "max_figure_width_mm": 160,
+        "number_equations": true,
+        "number_sections": true,
+        "paper": "a4"
+      },
+      "observed_practice": {
+        "status": "unmeasured"
+      },
+      "official_requirements": {
+        "abstract_words": {
+          "max": 250,
+          "single_paragraph": true
+        }
+      },
+      "outlet": "Journal of Fluid Mechanics",
+      "source_url": "https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/information/author-instructions/preparing-your-materials",
+      "status": "source-backed-draft",
+      "template": {
+        "mode": "local-import",
+        "url": "https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/information/author-instructions/preparing-your-materials"
+      },
+      "type": "research-article",
+      "unmapped": [
+        "Graphical abstract, section-specific manuscript rules, page fit, JFM class, and online keyword selection require independent review."
+      ],
+      "version": 1
+    },
+    {
+      "abstract_title": "Summary",
+      "checked_on": "2026-11-27",
+      "default_formats": [
+        "markdown",
+        "html",
+        "pdf"
+      ],
+      "id": "joss-software-paper",
+      "inherits": "review",
+      "label": "JOSS · software paper",
+      "layout": {
+        "columns": 1,
+        "figure_width_mm": 115,
+        "font_pt": 11,
+        "margin_x_mm": 25,
+        "margin_y_mm": 25,
+        "max_figure_width_mm": 150,
+        "number_equations": false,
+        "number_sections": false,
+        "paper": "a4"
+      },
+      "observed_practice": {
+        "status": "unmeasured"
+      },
+      "official_requirements": {
+        "required_declarations": [
+          "ai-usage-disclosure"
+        ],
+        "required_sections": [
+          "statement-of-need",
+          "state-of-the-field",
+          "software-design",
+          "research-impact-statement"
+        ]
+      },
+      "outlet": "Journal of Open Source Software",
+      "source_url": "https://joss.readthedocs.io/en/latest/paper.html",
+      "status": "source-backed-draft",
+      "template": {
+        "mode": "local-import",
+        "url": "https://github.com/openjournals/inara"
+      },
+      "type": "software-paper",
+      "unmapped": [
+        "JOSS requires an Inara-compatible source, author affiliations, acknowledgements and software metadata. The draft is not an Inara submission bundle. Review the 750–1750-word guidance separately."
+      ],
+      "version": 1
+    }
+  ]
+}

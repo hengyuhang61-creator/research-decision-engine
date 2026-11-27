@@ -1,5 +1,6 @@
 * text=auto eol=lf
 *.png -text
+*.pdf binary
 *.fig -text
 *.mat -text
 *.slx -text

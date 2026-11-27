@@ -228,6 +228,12 @@ def create_server(workspace, registry=None):
         return atlas_summary(location(index))
 
     @server.tool()
+    def paper_atlas_reference(index: str, feature: str, discipline: str | None = None,
+                              work_type: str | None = None, material: str | None = None) -> dict:
+        """Query a public, deduplicated Atlas 2 reference cohort."""
+        from .paper_atlas import atlas_reference
+        return atlas_reference(location(index), feature, discipline=discipline, work_type=work_type, material=material)
+    @server.tool()
     def journal_profiles(profile: str | None = None) -> list[dict] | dict:
         """Inspect source-linked publication profiles and supported output formats."""
         from .publication import journal_profile, list_journals
@@ -235,12 +241,12 @@ def create_server(workspace, registry=None):
 
     @server.tool()
     def publish_study_manuscript(manuscript: str, output: str, profile: str = "research-report",
-                                 formats: list[str] | None = None) -> dict:
+                                 formats: list[str] | None = None, native_latex: bool = False) -> dict:
         """Publish a structured manuscript. Its assets must stay under the manuscript directory."""
         from .publication import publish_manuscript
         document = location(manuscript)
         return publish_manuscript(read(document), location(output), asset_root=document.parent,
-                                  profile=profile, formats=formats)
+                                  profile=profile, formats=formats, native_latex=native_latex)
 
     @server.tool()
     def verify_study_publication(output: str) -> dict:

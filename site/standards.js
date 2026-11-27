@@ -101,7 +101,14 @@ async function loadStandards() {
   showParameter(data.catalog.parameters[select.value], data.catalog);
   for (const entry of data.profiles) add(form.elements.profile, "option", entry.label).value = entry.id;
   const expansion = document.querySelector("#atlas-expansion");
-  if (data.expansion) expansion.textContent = data.expansion;
+  if (data.atlas) {
+    expansion.textContent = data.atlas.layers.statistical.toLocaleString("en") + " public text profiles · "
+      + data.atlas.layers.layout.toLocaleString("en") + " PDF layouts · " + data.atlas.layers.deep + " source-checked deep references.";
+    const breakdown = document.querySelector("#atlas-source-breakdown");
+    for (const [provider, count] of Object.entries(data.atlas.source)) {
+      add(breakdown, "li", provider.toUpperCase() + " " + count.toLocaleString("en"));
+    }
+  }
   form.elements.profile.value = "research-report";
 
   function update() {
@@ -109,6 +116,12 @@ async function loadStandards() {
     const s = c.standards;
     showRun(data.configurations.find(row => row.solver === s["statistics.linear-solver"] &&
       row.arithmetic === s["statistics.arithmetic"] && row.scaling === s["statistics.scaling"]));
+    const selected = data.profiles.find(profile => profile.id === c.publication.profile);
+    const profileDetail = standards.querySelector("#standard-profile-detail");
+    profileDetail.replaceChildren();
+    profileDetail.append(selected.layout.paper.toUpperCase() + " · " + selected.layout.columns + " column(s) · " +
+      selected.status.replaceAll("-", " ") + ". ");
+    if (selected.source_url?.startsWith("https://")) add(profileDetail, "a", "Source ↗").href = selected.source_url;
     const previous = localStorage.getItem("rde-longley-v1");
     const comparison = standards.querySelector("#standard-comparison");
     if (!previous) { comparison.textContent = ""; return; }

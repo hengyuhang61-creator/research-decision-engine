@@ -1,20 +1,23 @@
 # Research Decision Engine
 
-## Research Paper Atlas
-
-The Atlas acquires actual full texts, profiles paper structure and language, and reports discipline- and format-specific reference distributions. It connects provenance to native RDE decisions and complete editable papers. See the [Atlas guide](docs/paper-atlas.md), [public reference explorer](https://hengyuhang61-creator.github.io/research-decision-engine/#atlas) and [full-paper experiments](examples/stage3-papers).
-
-
 RDE turns research decisions into executable scientific studies. A researcher or AI defines a question, the evidence needed and the decisions to vary. RDE discovers eligible methods and software, freezes the inputs, runs branches, and keeps the native files and quantitative findings together.
+
+## Research standards and publication
+
+- Explore [research standards](docs/research-standards.md), [the four-layer Paper Atlas](docs/atlas2.md), and the [public control panel](https://hengyuhang61-creator.github.io/research-decision-engine/#standards).
+- Run the [NIST Longley benchmark](examples/v1-longley) to compare numerical decisions and reproduce an evidence-gated fallback. Render the same study with distinct prose and publication profiles. The [publication guide](docs/publication.md) describes the Manuscript Specification and editable output formats.
+- Use the [Writing, Figure and Mathematics examples](examples/expression) to measure author-selected section variants, render data-bound scientific figures, and produce editable equations and scientific evidence. The open heat-conduction verification uses SciPy and SymPy.
 
 ## Install and run
 
-Install from the [Research Paper Atlas release](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v0.4.0).
+Install from [RDE 1.0.0](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.0.0).
 
 ```sh
-uv tool install "research-decision-engine[atlas,mcp] @ https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v0.4.0/research_decision_engine-0.4.0-py3-none-any.whl"
+uv tool install "research-decision-engine[atlas,mcp,science] @ https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v1.0.0/research_decision_engine-1.0.0-py3-none-any.whl"
 rde install-skill .agents/skills
 rde doctor
+rde standards statistics.arithmetic
+rde publication profiles
 ```
 
 Provide your agent with the research question. The installed [Agent Skill](skills/research-decision-engine/SKILL.md) explains how to read public sources, match an eligible capability and bind the evidence. In clients using a different skills directory, pass its actual path to `install-skill`.
@@ -40,6 +43,8 @@ The [research site](https://hengyuhang61-creator.github.io/research-decision-eng
 
 | Scientific task | Working entry point | Observed result |
 | --- | --- | --- |
+| Test a regression for numerical reproducibility | [Longley](examples/v1-longley) | Six double-precision passes, five completed single-precision gate misses, and one singular native solve |
+| Verify a numerical PDE solution and scientific figures | [Harmonic heat conduction](examples/expression) | Exact zero Laplacian and observed fine-pair convergence order of 1.996 |
 | Produce a CAD model and solve elasticity | [STEP → FEA workflow](examples/stage2/cantilever.workflow.json) | Three 3D meshes, editable CAD source, STEP and VTK displacement |
 | Study a continuous execution decision | [SU2 CFL study](examples/workflows/cavity-continuous.json) | Five levels and two repeats per level. 468 to 215 native iterations |
 | Preserve a solver failure and recover | [SU2 workflow](examples/workflows/cavity-recovery.json) | Native pressure-based CFL failure, qualified recovery and conditional follow-up |
@@ -59,6 +64,7 @@ Install the `engineering` extra for the CAD and FEA study and the `knowledge` ex
 
 - **SDK.** Import `Registry`, `compile_plan`, `run`, `compare`, `verify`, `replay` and `learn` from `rde`.
 - **MCP.** Launch `rde-mcp` over stdio with `RDE_MCP_WORKSPACE` set to a dedicated directory. The client can submit a typed task through `prepare_task` and execute the returned study through `run_study`.
+- **Publications.** Set `RDE_PANDOC` for document conversion and `RDE_TYPST` for PDF, or expose the trusted executable on PATH. Read the supported venue requirements and use `rde publication verify` to reopen the artifact bundle.
 - **Methods.** Import a structured source extraction, register reviewed adapters and qualify a reusable method using a successful run and an independent replay.
 
 The [protocol](docs/protocol.md) describes scientific decisions, environment checks, failure handling and evidence. The [schemas](spec) are machine readable. The [sources](references) and [upstream audit](docs/related-work) give the pinned inputs and licenses.

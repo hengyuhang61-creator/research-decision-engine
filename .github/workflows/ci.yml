@@ -44,3 +44,14 @@ jobs:
       - run: rde learn runs/cavity runs/cavity-replay runs/reusable-method
       - run: rde workflow examples/workflows/cavity-recovery.json runs/cavity-workflow
       - run: rde verify-workflow runs/cavity-workflow
+  native-longley:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ".[science,atlas]"
+      - name: Compare solver arithmetic against certified Longley statistics
+        run: python examples/v1-longley/run_longley.py runs/longley
+      - run: rde verify-workflow runs/longley/recovery
