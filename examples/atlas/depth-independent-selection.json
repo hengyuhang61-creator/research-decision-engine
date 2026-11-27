@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "matcher_commit": "c85c25b92deb5478d984686e014e02a00962d87c",
+  "selection_basis": "Purposive subject/provider balance by title; source keys and source hashes excluded all earlier review and coverage sets.",
+  "prior_keys_checked": 77,
+  "paper_count": 14,
+  "sources": [
+    {
+      "key": "hess:hess:10.5194/hess-24-4135-2020",
+      "source": "hess",
+      "sha256": "353bc837941113025efaa113a4a472fa5a79f9bfa90de53a1663779240c2229a",
+      "discipline": "hydrology",
+      "title": "Predicting discharge capacity of vegetated compound channels: uncertainty and identifiability of one-dimensional process-based models",
+      "url": "https://doi.org/10.5194/hess-24-4135-2020",
+      "profile": "hydrology"
+    },
+    {
+      "key": "hess:hess:10.5194/hess-23-1211-2019",
+      "source": "hess",
+      "sha256": "310643f79b08becc3d3e73433db198933384369da36598d24aacf071ab8fab29",
+      "discipline": "hydrology",
+      "title": "A comprehensive sensitivity and uncertainty analysis for  discharge and nitrate-nitrogen loads involving multiple  discrete model inputs under future changing conditions",
+      "url": "https://doi.org/10.5194/hess-23-1211-2019",
+      "profile": "hydrology"
+    },
+    {
+      "key": "hess:hess:10.5194/hess-29-4327-2025",
+      "source": "hess",
+      "sha256": "e699b63077ecc1cbd369d743bd1ab7fe2e59a3371c67d37711f94b84b51554aa",
+      "discipline": "hydrology",
+      "title": "Technical note: Operational calibration and performance improvement for a 1D hydrodynamic model in a data-scarce coastal area",
+      "url": "https://doi.org/10.5194/hess-29-4327-2025",
+      "profile": "hydrology"
+    },
+    {
+      "key": "hess:hess:10.5194/hess-20-903-2016",
+      "source": "hess",
+      "sha256": "36f71b18eb9aae35002fed573087ab3fb16cf1464ad663b6c7c71b4b89df6d99",
+      "discipline": "hydrology",
+      "title": "Evaluation of global fine-resolution precipitation products and their uncertainty quantification in ensemble discharge simulations",
+      "url": "https://doi.org/10.5194/hess-20-903-2016",
+      "profile": "hydrology"
+    },
+    {
+      "key": "hess:hess:10.5194/hess-28-545-2024",
+      "source": "hess",
+      "sha256": "acf9e8ecee6e7ee5985174c29db53fa76440a6e2be58d5f9a2cfa04372525d0b",
+      "discipline": "hydrology",
+      "title": "Leveraging gauge networks and strategic discharge measurements to aid the development of continuous streamflow records",
+      "url": "https://doi.org/10.5194/hess-28-545-2024",
+      "profile": "hydrology"
+    },
+    {
+      "key": "nist:nist:10.6028/nist.sp.260-202",
+      "source": "nist",
+      "sha256": "a526f4ee979dcdf196677f7618eceed9ab840e4ae13181de3d0f9bd901a5a443",
+      "discipline": "statistics",
+      "title": "Evaluating, Expressing, and Propagating Measurement Uncertainty for NIST Reference Materials",
+      "url": "https://doi.org/10.6028/nist.sp.260-202",
+      "profile": "statistics"
+    },
+    {
+      "key": "nist:nist:10.6028/nist.tn.2037",
+      "source": "nist",
+      "sha256": "67ea744e7a6bc52478196b7a6b0368b2cb8d32db79fc69c8a9feec403ce4f7c2",
+      "discipline": "statistics",
+      "title": "Measurement uncertainty of the air system in the intelligent building agents laboratory",
+      "url": "https://doi.org/10.6028/nist.tn.2037",
+      "profile": "statistics"
+    },
+    {
+      "key": "nist:nist:10.6028/nist.tn.2342",
+      "source": "nist",
+      "sha256": "72e6032046551dd94348ca4f4fc270f1a5e75a7a3e09e037230e6690f2c77363",
+      "discipline": "statistics",
+      "title": "Measurement and uncertainty analysis of pressure losses in a\n                push-to-connect elbows and couplings",
+      "url": "https://doi.org/10.6028/nist.tn.2342",
+      "profile": "statistics"
+    },
+    {
+      "key": "nist:nist:10.6028/nist.tn.1900",
+      "source": "nist",
+      "sha256": "624d62ac48a0e03f532462c292e0253c3c2ab87434a6ad41aed76b0687cab45a",
+      "discipline": "statistics",
+      "title": "Simple Guide for Evaluating and Expressing the Uncertainty of NIST Measurement Results",
+      "url": "https://doi.org/10.6028/nist.tn.1900",
+      "profile": "statistics"
+    },
+    {
+      "key": "ntrs:ntrs:20150005716",
+      "source": "ntrs",
+      "sha256": "45c10a3f93b535a1a40e58af85fafb93470f6cf3047460f5a33c250a6394209c",
+      "discipline": "fluid-mechanics",
+      "title": "Grid Convergence for Turbulent Flows(Invited)",
+      "url": "https://ntrs.nasa.gov/citations/20150005716",
+      "profile": "cfd"
+    },
+    {
+      "key": "ntrs:ntrs:20170006082",
+      "source": "ntrs",
+      "sha256": "bb1104ef9800ee449dafd1b4aa0c8c98ea7640bd67439914681ca162d7ad700d",
+      "discipline": "aerodynamics",
+      "title": "A Comparative Study of Simulated and Measured Main Landing Gear Noise for Large Civil Transports",
+      "url": "https://ntrs.nasa.gov/citations/20170006082",
+      "profile": "cfd"
+    },
+    {
+      "key": "joss:joss:10.21105/joss.03661",
+      "source": "joss",
+      "sha256": "3c0d29f48a5cad0ae4a7c7ef9ad78c169008f2835ffda229594b7d6c9b7b7525",
+      "discipline": "statistics",
+      "title": "infer: An R package for tidyverse-friendly statistical inference",
+      "url": "https://doi.org/10.21105/joss.03661",
+      "profile": "statistics"
+    },
+    {
+      "key": "joss:joss:10.21105/joss.09160",
+      "source": "joss",
+      "sha256": "bea43aaf6014cf4ed0fa64dedafd35bd2ac0785cc68c8045ffdfef677211fe92",
+      "discipline": "structural-engineering",
+      "title": "FElupe: Finite element analysis for continuum mechanics of solid bodies",
+      "url": "https://doi.org/10.21105/joss.09160",
+      "profile": "finite-element"
+    },
+    {
+      "key": "joss:joss:10.21105/joss.05737",
+      "source": "joss",
+      "sha256": "7db26e706e2a1353dd37661a111901321b8a8800af4c50ae74877e67f7c4a49b",
+      "discipline": "applied-mathematics",
+      "title": "ModeCouplingTheory.jl: A solver for\nmode-coupling-theory-like integro-differential equations",
+      "url": "https://doi.org/10.21105/joss.05737",
+      "profile": "numerical"
+    }
+  ]
+}

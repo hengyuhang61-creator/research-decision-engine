@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "reviewer": "RDE separate source audit of fixed matcher",
+  "design": "No-backfit source-locus review. Purposive four-provider selection fixed by title, disjoint by key and SHA from prior reviews and the 59-paper coverage run. Human-directed reading of source pages and four visual spot checks preceded scoring. Negatives are scoped to the inspected source text.",
+  "matcher_commit": "c85c25b92deb5478d984686e014e02a00962d87c",
+  "selection_sha256": "09abf99ffc7236b1561c404b4d9be431014f41f3f54d094e831ec5902a20846d",
+  "cases": [
+    {
+      "key": "hess:hess:10.5194/hess-24-4135-2020",
+      "sha256": "353bc837941113025efaa113a4a472fa5a79f9bfa90de53a1663779240c2229a",
+      "source_url": "https://doi.org/10.5194/hess-24-4135-2020",
+      "profile": "hydrology",
+      "reviewed_pages": 33,
+      "checks": [
+        {
+          "slot": "comparison",
+          "expected": "present",
+          "page": 4,
+          "excerpt": "were compared with the traditional DCM with Manning roughness coefficients"
+        },
+        {
+          "slot": "figure_caption",
+          "expected": "present",
+          "page": 4,
+          "excerpt": "Figure 1. Two ways to define the parameter identification problem",
+          "value": "1"
+        },
+        {
+          "slot": "nse_metric",
+          "expected": "abstain",
+          "reason": "No NSE criterion reported in the inspected text or figures."
+        }
+      ]
+    },
+    {
+      "key": "hess:hess:10.5194/hess-23-1211-2019",
+      "sha256": "310643f79b08becc3d3e73433db198933384369da36598d24aacf071ab8fab29",
+      "source_url": "https://doi.org/10.5194/hess-23-1211-2019",
+      "profile": "hydrology",
+      "reviewed_pages": 34,
+      "checks": [
+        {
+          "slot": "nse_metric",
+          "expected": "present",
+          "page": 7,
+          "excerpt": "Nash–Sutcliffe efficiency criterion (NSE"
+        },
+        {
+          "slot": "kge_metric",
+          "expected": "present",
+          "page": 7,
+          "excerpt": "Kling–Gupta efficiency criterion (KGE"
+        },
+        {
+          "slot": "bootstrap",
+          "expected": "present",
+          "page": 10,
+          "excerpt": "the PAWN indices applying bootstrapping"
+        },
+        {
+          "slot": "paper_limit",
+          "expected": "present",
+          "page": 3,
+          "excerpt": "conclusions are of course limited to assumptions made in the model setup"
+        }
+      ]
+    },
+    {
+      "key": "hess:hess:10.5194/hess-29-4327-2025",
+      "sha256": "e699b63077ecc1cbd369d743bd1ab7fe2e59a3371c67d37711f94b84b51554aa",
+      "source_url": "https://doi.org/10.5194/hess-29-4327-2025",
+      "profile": "hydrology",
+      "reviewed_pages": 14,
+      "checks": [
+        {
+          "slot": "study_objective",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "we address the challenges posed by data scarcity in hydrodynamic modeling"
+        },
+        {
+          "slot": "comparison",
+          "expected": "present",
+          "page": 7,
+          "excerpt": "compared to model output, with the data being independent of the calibration dataset"
+        },
+        {
+          "slot": "figure_caption",
+          "expected": "present",
+          "page": 6,
+          "excerpt": "Figure 2. Flowchart outlining the calibration and validation methods",
+          "value": "2"
+        },
+        {
+          "slot": "nse_metric",
+          "expected": "abstain",
+          "reason": "The report uses other validation quantities and does not name NSE in the inspected text."
+        }
+      ]
+    },
+    {
+      "key": "hess:hess:10.5194/hess-20-903-2016",
+      "sha256": "36f71b18eb9aae35002fed573087ab3fb16cf1464ad663b6c7c71b4b89df6d99",
+      "source_url": "https://doi.org/10.5194/hess-20-903-2016",
+      "profile": "hydrology",
+      "reviewed_pages": 18,
+      "checks": [
+        {
+          "slot": "nse_metric",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "Nash–Sutcliffe coefficient of efficiency (NSE)"
+        },
+        {
+          "slot": "observed_discharge",
+          "expected": "present",
+          "page": 9,
+          "excerpt": "WEB-DHM was calibrated against observed discharges of Biliu"
+        },
+        {
+          "slot": "figure_caption",
+          "expected": "present",
+          "page": 3,
+          "excerpt": "Figure 1. Biliu basin:",
+          "value": "1"
+        },
+        {
+          "slot": "kge_metric",
+          "expected": "abstain",
+          "reason": "NSE, RMSE and other measures are reported; KGE is absent in the inspected text."
+        }
+      ]
+    },
+    {
+      "key": "hess:hess:10.5194/hess-28-545-2024",
+      "sha256": "acf9e8ecee6e7ee5985174c29db53fa76440a6e2be58d5f9a2cfa04372525d0b",
+      "source_url": "https://doi.org/10.5194/hess-28-545-2024",
+      "profile": "hydrology",
+      "reviewed_pages": 29,
+      "checks": [
+        {
+          "slot": "nse_score",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "median efficiencies of 0.83 (Nash–Sutcliffe, or NSE)",
+          "value": 0.83,
+          "review_context": "Across-site median, not a single gauge estimate."
+        },
+        {
+          "slot": "kge_score",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "and 0.81 (Kling– Gupta, or KGE) across all sites",
+          "value": 0.81,
+          "review_context": "Across-site median, not a single gauge estimate."
+        },
+        {
+          "slot": "bootstrap",
+          "expected": "present",
+          "page": 4,
+          "excerpt": "1000 bootstrap predictions at each prediction point"
+        },
+        {
+          "slot": "comparison",
+          "expected": "present",
+          "page": 6,
+          "excerpt": "we compared it to the MSE and root mean squared error"
+        }
+      ]
+    },
+    {
+      "key": "nist:nist:10.6028/nist.sp.260-202",
+      "sha256": "a526f4ee979dcdf196677f7618eceed9ab840e4ae13181de3d0f9bd901a5a443",
+      "source_url": "https://doi.org/10.6028/nist.sp.260-202",
+      "profile": "statistics",
+      "reviewed_pages": 60,
+      "checks": [
+        {
+          "slot": "equation_example",
+          "expected": "present",
+          "page": 22,
+          "excerpt": "∂c0/∂ct = 25Y53",
+          "review_context": "The PDF text encoding merges the printed decimal glyph. This check concerns locating the sensitivity equation."
+        },
+        {
+          "slot": "comparison",
+          "expected": "present",
+          "page": 19,
+          "excerpt": "by comparison with the tails of a Gaussian distribution"
+        },
+        {
+          "slot": "confidence_level",
+          "expected": "abstain",
+          "reason": "The report's uncertainty intervals are coverage intervals in the examined pages, with no stated frequentist CI level."
+        }
+      ]
+    },
+    {
+      "key": "nist:nist:10.6028/nist.tn.2037",
+      "sha256": "67ea744e7a6bc52478196b7a6b0368b2cb8d32db79fc69c8a9feec403ce4f7c2",
+      "source_url": "https://doi.org/10.6028/nist.tn.2037",
+      "profile": "statistics",
+      "reviewed_pages": 41,
+      "checks": [
+        {
+          "slot": "confidence_interval",
+          "expected": "present",
+          "page": 11,
+          "excerpt": "The calculations use a 95 % confidence interval"
+        },
+        {
+          "slot": "confidence_level",
+          "expected": "present",
+          "page": 11,
+          "excerpt": "The calculations use a 95 % confidence interval",
+          "value": 95
+        },
+        {
+          "slot": "figure_caption",
+          "expected": "present",
+          "page": 13,
+          "excerpt": "Figure 2. Schematic of the IBAL air system showing sensor positions",
+          "value": "2",
+          "review_context": "Actual figure, distinct from a table-of-contents reference."
+        },
+        {
+          "slot": "davies_test",
+          "expected": "abstain",
+          "reason": "No Davies breakpoint test in the article."
+        }
+      ]
+    },
+    {
+      "key": "nist:nist:10.6028/nist.tn.2342",
+      "sha256": "72e6032046551dd94348ca4f4fc270f1a5e75a7a3e09e037230e6690f2c77363",
+      "source_url": "https://doi.org/10.6028/nist.tn.2342",
+      "profile": "statistics",
+      "reviewed_pages": 24,
+      "checks": [
+        {
+          "slot": "confidence_level",
+          "expected": "present",
+          "page": 11,
+          "excerpt": "which is evaluated for a 95 % confidence interval",
+          "value": 95
+        },
+        {
+          "slot": "comparison",
+          "expected": "present",
+          "page": 10,
+          "excerpt": "comparing the friction factor calculated from the upstream and downstream hydraulic grade lines"
+        },
+        {
+          "slot": "figure_caption",
+          "expected": "present",
+          "page": 11,
+          "excerpt": "Figure 3. Dimensions of the test elbow and coupling",
+          "value": "3"
+        },
+        {
+          "slot": "davies_test",
+          "expected": "abstain",
+          "reason": "No Davies breakpoint test in the article."
+        }
+      ]
+    },
+    {
+      "key": "nist:nist:10.6028/nist.tn.1900",
+      "sha256": "624d62ac48a0e03f532462c292e0253c3c2ab87434a6ad41aed76b0687cab45a",
+      "source_url": "https://doi.org/10.6028/nist.tn.1900",
+      "profile": "statistics",
+      "reviewed_pages": 60,
+      "checks": [
+        {
+          "slot": "equation_example",
+          "expected": "present",
+          "page": 54,
+          "excerpt": "m ( )a∑ ∑ t(a, (C)= m log a",
+          "review_context": "Source-located likelihood formula in the worked statistical example. The PDF text layer has split notation."
+        },
+        {
+          "slot": "confidence_level",
+          "expected": "abstain",
+          "reason": "Coverage probability in the inspected text does not establish a reported frequentist CI level."
+        }
+      ]
+    },
+    {
+      "key": "ntrs:ntrs:20150005716",
+      "sha256": "45c10a3f93b535a1a40e58af85fafb93470f6cf3047460f5a33c250a6394209c",
+      "source_url": "https://ntrs.nasa.gov/citations/20150005716",
+      "profile": "cfd",
+      "reviewed_pages": 50,
+      "checks": [
+        {
+          "slot": "grid_refinement",
+          "expected": "present",
+          "page": 2,
+          "excerpt": "through a uniform grid refinement"
+        },
+        {
+          "slot": "turbulence_model",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "Spalart-Allmaras turbulence model for two dimensional turbulent flows",
+          "value": "Spalart–Allmaras"
+        },
+        {
+          "slot": "reference_mach",
+          "expected": "present",
+          "page": 5,
+          "excerpt": "(M∞ =0.15) flow around the NACA 0012 airfoil",
+          "value": 0.15,
+          "review_context": "Applies to the first airfoil test condition, not to all cases in the paper."
+        },
+        {
+          "slot": "figure_caption",
+          "expected": "present",
+          "page": 6,
+          "excerpt": "Figure 1. Domain and boundary conditions",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "key": "ntrs:ntrs:20170006082",
+      "sha256": "bb1104ef9800ee449dafd1b4aa0c8c98ea7640bd67439914681ca162d7ad700d",
+      "source_url": "https://ntrs.nasa.gov/citations/20170006082",
+      "profile": "cfd",
+      "reviewed_pages": 19,
+      "checks": [
+        {
+          "slot": "reference_mach",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "conducted in free-air at a Mach number of 0.17",
+          "value": 0.17,
+          "review_context": "Free-air test condition for the civil transport landing-gear case."
+        },
+        {
+          "slot": "grid_refinement",
+          "expected": "present",
+          "page": 3,
+          "excerpt": "local mesh refinement of the grid size by successive factors of two"
+        },
+        {
+          "slot": "comparison",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "Comparison of these spectra with microphone array measurements"
+        },
+        {
+          "slot": "figure_caption",
+          "expected": "present",
+          "page": 2,
+          "excerpt": "Figure 1. Schematic showing the names of major landing gear components",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "key": "joss:joss:10.21105/joss.03661",
+      "sha256": "3c0d29f48a5cad0ae4a7c7ef9ad78c169008f2835ffda229594b7d6c9b7b7525",
+      "source_url": "https://doi.org/10.21105/joss.03661",
+      "profile": "statistics",
+      "reviewed_pages": 4,
+      "checks": [
+        {
+          "slot": "confidence_interval",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "common hypothesis tests and confidence intervals"
+        },
+        {
+          "slot": "davies_test",
+          "expected": "abstain",
+          "reason": "General statistical inference framework, with no Davies breakpoint test named."
+        },
+        {
+          "slot": "gaussian_mixture",
+          "expected": "abstain",
+          "reason": "No Gaussian mixture estimation method in the inspected source."
+        }
+      ]
+    },
+    {
+      "key": "joss:joss:10.21105/joss.09160",
+      "sha256": "bea43aaf6014cf4ed0fa64dedafd35bd2ac0785cc68c8045ffdfef677211fe92",
+      "source_url": "https://doi.org/10.21105/joss.09160",
+      "profile": "finite-element",
+      "reviewed_pages": 5,
+      "checks": [
+        {
+          "slot": "weak_form",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "transformation of general weak forms into sparse vectors and matrices"
+        },
+        {
+          "slot": "quadrature",
+          "expected": "present",
+          "page": 2,
+          "excerpt": "a finite element formulation and a quadrature rule, a numeric region is created"
+        },
+        {
+          "slot": "figure_caption",
+          "expected": "present",
+          "page": 2,
+          "excerpt": "Figure 1: Schematic representation of classes needed to create a field container",
+          "value": "1"
+        },
+        {
+          "slot": "named_quadrature",
+          "expected": "abstain",
+          "reason": "The paper refers to a quadrature rule without a CellQuadrature call."
+        }
+      ]
+    },
+    {
+      "key": "joss:joss:10.21105/joss.05737",
+      "sha256": "7db26e706e2a1353dd37661a111901321b8a8800af4c50ae74877e67f7c4a49b",
+      "source_url": "https://doi.org/10.21105/joss.05737",
+      "profile": "numerical",
+      "reviewed_pages": 6,
+      "checks": [
+        {
+          "slot": "equation_example",
+          "expected": "present",
+          "page": 2,
+          "excerpt": "∫ t 0 dτ K(t − τ ) ̇F (τ ) = 0",
+          "review_context": "Integral term in the stated generalized equation."
+        },
+        {
+          "slot": "figure_caption",
+          "expected": "present",
+          "page": 3,
+          "excerpt": "Figure 1: The code above yields this figure, which shows the intermediate scattering function",
+          "value": "1"
+        },
+        {
+          "slot": "explicit_tolerance",
+          "expected": "abstain",
+          "reason": "No explicit numerical tolerance in the described solver example."
+        },
+        {
+          "slot": "fourier_basis",
+          "expected": "abstain",
+          "reason": "No Fourier basis in the demonstrated method."
+        }
+      ]
+    }
+  ]
+}
