@@ -87,9 +87,11 @@ def _axis(axis, model, plotting, *, name):
     if limits is not None:
         getattr(plotting, f"set_{name}lim")(limits)
     if digits is not None or scientific:
-        formatter = f".{digits or 4}{'e' if scientific else 'g'}"
-        from matplotlib.ticker import FuncFormatter
+        from matplotlib.ticker import FuncFormatter, NullFormatter
+        precision = digits or 4
+        formatter = f".{precision - 1}e" if scientific else f".{precision}g"
         axis.set_major_formatter(FuncFormatter(lambda value, _: format(value, formatter)))
+        axis.set_minor_formatter(NullFormatter())
 
 
 def _array(value, dims, name):
@@ -205,7 +207,7 @@ def _field(fig, ax, kind, item, values, model):
         if u.shape != shape or v.shape != shape:
             raise ValueError("Vector component grids must have y-by-x shape")
         if kind == "vector":
-            render = ax.quiver(x, y, u, v)
+            render = ax.quiver(x, y, u, v, angles="xy", scale_units="xy", pivot="mid")
             np.testing.assert_array_equal(render.U, u.ravel())
             np.testing.assert_array_equal(render.V, v.ravel())
         else:

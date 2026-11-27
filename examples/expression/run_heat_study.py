@@ -69,8 +69,10 @@ def run(output):
         "data_source": source,
         "panels": [
             {"id": "convergence", "kind": "line", "title": "Grid convergence", "grid": True,
-             "x": {"quantity": "Grid spacing", "unit": "1", "scale": "log", "digits": 3},
-             "y": {"quantity": "Maximum temperature-ratio error", "unit": "1", "scale": "log", "digits": 2, "scientific": True},
+             "x": {"quantity": "Grid spacing", "unit": "1", "scale": "log", "digits": 3,
+                   "ticks": [item["spacing"] for item in reversed(results)]},
+             "y": {"quantity": "Maximum temperature-ratio error", "unit": "1", "scale": "log", "digits": 2,
+                   "scientific": True, "ticks": [0.0003, 0.001, 0.004]},
              "series": [{"data": "convergence", "label": "Finite difference"}]},
             {"id": "map", "kind": "heatmap", "title": "Temperature ratio", "x": axis_x, "y": axis_y,
              "colorbar": colorbar, "series": [{"data": "temperature", "label": "Temperature ratio"}]},
@@ -80,12 +82,12 @@ def run(output):
              "series": [{"data": "flow", "label": "Down-gradient direction"}]},
         ],
     }
+    interior = slice(2, -1, 4)
     values = {"convergence": {"x": [item["spacing"] for item in results], "y": errors},
               "temperature": {"x": xy.tolist(), "y": xy.tolist(), "z": temperature.tolist()},
-              "flow": {"x": xy[::4].tolist(), "y": xy[::4].tolist(),
-                       "u": -vx[::4, ::4], "v": -vy[::4, ::4]}}
-    values["flow"]["u"] = values["flow"]["u"].tolist()
-    values["flow"]["v"] = values["flow"]["v"].tolist()
+              "flow": {"x": xy[interior].tolist(), "y": xy[interior].tolist(),
+                       "u": (-vx[interior, interior]).tolist(),
+                       "v": (-vy[interior, interior]).tolist()}}
     figures = render_figure(figure, values, root / "figure")
     verify_figure(root / "figure")
     math = render_equation(equation(), root / "equation")
