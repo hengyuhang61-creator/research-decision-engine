@@ -152,7 +152,8 @@ def evaluate_policy(candidate, heldout_pairs):
 
 
 def _location(registry):
-    return Path(getattr(registry, "root", registry)).resolve() / "decision-policies.sqlite3"
+    root = registry if isinstance(registry, (str, Path)) else registry.root
+    return Path(root).resolve() / "decision-policies.sqlite3"
 
 
 def _initialize(connection):
