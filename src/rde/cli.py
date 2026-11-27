@@ -80,6 +80,29 @@ def _parser():
     for argument in ("study", "replay", "output"):
         acquire.add_argument(argument, type=Path)
     acquire.add_argument("--register", action="store_true")
+    policy = commands.add_parser("policy", help="Evaluate and manage evidence-bound decisions")
+    actions = policy.add_subparsers(dest="policy_action", required=True)
+    proposed = actions.add_parser("propose")
+    proposed.add_argument("output", type=Path)
+    proposed.add_argument("training", nargs="+", type=Path)
+    for key in ("decision", "baseline", "cost-metric", "success-metric"):
+        proposed.add_argument("--" + key, required=True)
+    evaluated = actions.add_parser("evaluate")
+    evaluated.add_argument("candidate", type=Path)
+    evaluated.add_argument("pairs", type=Path, help="JSON array of baseline/candidate run directory pairs")
+    evaluated.add_argument("output", type=Path)
+    promoted = actions.add_parser("promote")
+    promoted.add_argument("candidate", type=Path)
+    promoted.add_argument("evaluation", type=Path)
+    promoted.add_argument("--expected-active")
+    current = actions.add_parser("status")
+    current.add_argument("method")
+    hint = actions.add_parser("hint")
+    hint.add_argument("method")
+    hint.add_argument("context", type=Path)
+    rollback = actions.add_parser("rollback")
+    rollback.add_argument("method")
+    rollback.add_argument("--expected-active", required=True)
     export = commands.add_parser("export", help="Export a PaperFlow 0.1 evidence manifest")
     export.add_argument("study", type=Path)
     export.add_argument("output", type=Path)
@@ -97,6 +120,32 @@ def _install_skill(destination):
     target = destination.resolve() / "research-decision-engine"
     shutil.copytree(skill, target)
     return {"skill": str(target / "SKILL.md")}
+
+
+def _policy(args, registry):
+    from .evolution import (active_policy, evaluate_policy, policy_hint,
+                            promote_policy, propose_policy, rollback_policy)
+
+    action = args.policy_action
+    if action == "status":
+        return {"policy": active_policy(registry, args.method)}
+    if action == "hint":
+        return {"hint": policy_hint(registry, args.method, read(args.context))}
+    if action == "rollback":
+        return {"active": rollback_policy(registry, args.method, expected_active=args.expected_active)}
+    if action == "promote":
+        return {"active": promote_policy(registry, read(args.candidate), read(args.evaluation),
+                                         expected_active=args.expected_active)}
+    if args.output.exists():
+        raise ValueError("Choose a new policy evidence path")
+    if action == "propose":
+        data = propose_policy(args.training, decision=args.decision, baseline=args.baseline,
+                              cost_metric=args.cost_metric, success_metric=args.success_metric)
+    else:
+        data = evaluate_policy(read(args.candidate), read(args.pairs))
+    write(args.output, data)
+    return {"evidence": str(args.output), "revision": data["revision"],
+            **({"qualifies": data["qualifies"]} if "qualifies" in data else {"selected": data["selected"]})}
 
 
 def main(argv=None):
@@ -144,6 +193,8 @@ def main(argv=None):
                 options = {key: value for key, value in vars(args).items()
                            if key not in {"registry", "command", "question"} and value is not None}
                 data = registry.discover(options, question=args.question or "")
+            elif command == "policy":
+                data = _policy(args, registry)
             elif command == "routes":
                 data = find_routes(registry, args.input, args.target, max_steps=args.max_steps)
             elif command == "workflow":

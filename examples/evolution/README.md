@@ -37,7 +37,9 @@ uv run --locked --extra science python examples/evolution/benchmark.py heldout r
 
 The script downloads and verifies the declared public inputs. A prepopulated `--data-cache` directory can provide the same `.dat` files offline. Each RDE arm retains original inputs, commands, numerical output, logs and checksums. The summary includes paired task metrics and descriptive wall times. The evaluation gate uses residual calls, not wall times. SQLite history records qualifying promotions and rollback, and the study result also preserves rejected candidates.
 
-## SDK
+## CLI and SDK
+
+Use `rde policy status METHOD` to inspect the current revision. The `propose` and `evaluate` subcommands save evidence documents to new paths. Evaluation takes a JSON array of pairs of baseline and candidate study directories. Use `rde policy promote CANDIDATE EVALUATION` for the first qualifying revision and pass `--expected-active` to replace a known revision. Rollback requires the exact active revision. No active policy is used until the agent explicitly inserts its suggested decisions into the study.
 
 1. Run development studies measuring actual pass/fail and measured resource costs for the same set of declared strategy choices. Use `rde.evolution.propose_policy` with these verified study directories and metric names.
 2. Freeze the candidate. Execute independent input pairs under baseline and selected strategies, then use `evaluate_policy` on the resulting directory pairs. The SDK verifies raw results, request settings, approved adapter identity, software version, and input disjointness.

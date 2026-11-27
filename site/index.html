@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Research Decision Engine runs reproducible scientific workflows and measures the effects of research decisions.">
+  <title>Research Decision Engine</title>
+  <link href="site.css" rel="stylesheet">
+  <script defer src="lab.js"></script>
+</head>
+<body>
+  <header>
+    <a class="mark" href="#home" aria-label="Research Decision Engine home">RDE</a>
+    <nav aria-label="Primary">
+      <a href="#research">Research</a><a href="#lab">Decision lab</a><a href="#evolution">Evolution</a><a href="#start">Install</a>
+    </nav>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div>
+        <h1>Research Decision Engine</h1>
+        <p>Build a scientific workflow, run it with native tools, and measure what changes when you change a decision.</p>
+        <div class="links"><a class="primary" href="#start">Install RDE</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine">Browse source ↗</a></div>
+      </div>
+      <div class="hero-results">
+        <div><strong>1.50%</strong><span>Finest-mesh beam deflection discrepancy</span></div>
+        <div><strong>54.1%</strong><span>Fewer SU2 iterations across tested CFL levels</span></div>
+      </div>
+    </section>
+    <section id="research">
+      <h2>Research workflows</h2>
+      <div class="research">
+        <article>
+          <img src="assets/drawing.svg" alt="Dimensioned drawing of a rectangular 200 by 20 by 20 millimeter cantilever" width="720" height="310">
+          <div class="body"><h3>From editable CAD to elasticity</h3><p>RDE transfers a checked STEP file from build123d to scikit-fem. Three 3D meshes measure tip deflection against Euler–Bernoulli beam theory.</p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/docs/cases/cantilever">Geometry, drawing and method ↗</a></div>
+        </article>
+        <article class="evidence"><div class="body"><h3>From a public paper to a Skill</h3><p>Retrieve a public article, check a method mapping against cited pages, run the candidate with an approved adapter, and qualify it after an independent replay.</p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/knowledge">Run the paper-derived example ↗</a><h3>Open evidence</h3><p>Download native fields, calculations, workflow receipts, and the editable report source.</p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v0.2.0">Workflow release and data ↗</a></div></article>
+      </div>
+    </section>
+    <section id="lab">
+      <h2>Decision lab</h2>
+      <p class="muted">Five pseudo-time CFL levels measured twice on the same Re = 100 cavity mesh with SU2 8.6.0.</p>
+      <div class="lab">
+        <img src="assets/cfl-response.png" alt="Measured native iterations decrease from 468 at CFL 6 to 215 at CFL 14" width="1495" height="506">
+        <div class="control">
+          <label for="level">Pseudo-time CFL</label>
+          <input id="level" type="range" min="0" max="4" value="2" disabled>
+          <output id="result" for="level" aria-live="polite">At CFL 10, 291 iterations with a center discrepancy of 0.08308789.</output>
+          <a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/stage2/cfl-study.typ">Editable analysis report ↗</a>
+        </div>
+      </div>
+    </section>
+    <section id="evolution">
+      <h2>Learn from independent scientific tasks</h2>
+      <div class="banner"><strong>8 / 12</strong><p>The first candidate saved calls but lost a certified fit, so RDE kept the default. In the next round on six fresh datasets, the candidate recovered two certified fits, lost none, and saved 11.1% of residual calls. Promotion and rollback were verified.</p></div>
+      <p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/evolution">Benchmark design, paired results and replication ↗</a></p>
+    </section>
+    <section id="start">
+      <h2>Run a study</h2>
+      <p>Install the wheel and the Agent Skill. Choose the CLI, Python SDK, or MCP interface. Optional packages supply the native engineering and paper tools.</p>
+      <pre><code>rde install-skill .agents/skills
+rde routes --target vtu
+rde workflow examples/stage2/cantilever.workflow.json runs/beam
+rde verify-workflow runs/beam</code></pre>
+      <div class="links"><a class="primary" href="https://github.com/hengyuhang61-creator/research-decision-engine/releases/latest">Get the release ↗</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/workflows.md">Workflow guide ↗</a></div>
+    </section>
+  </main>
+  <footer><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/CITATION.cff">Citation</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/CONTRIBUTING.md">Contribute</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/docs/related-work">Sources</a></footer>
+</body>
+</html>

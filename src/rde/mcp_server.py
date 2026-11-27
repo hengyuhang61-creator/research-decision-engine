@@ -105,6 +105,14 @@ def create_server(workspace, registry=None):
         return result
 
     @server.tool()
+    def inspect_decision_policy(method: str, context: dict | None = None) -> dict:
+        """Inspect an active verified strategy and any suggestion for this scientific context."""
+        from .evolution import active_policy, policy_hint
+        local_registry = Registry(registry)
+        return {"policy": active_policy(local_registry, method),
+                "hint": policy_hint(local_registry, method, context) if context is not None else None}
+
+    @server.tool()
     def route_artifacts(inputs: list[str], targets: list[str], max_steps: int = 4) -> dict:
         """Find available capabilities in the order needed to produce the requested artifacts."""
         return find_routes(Registry(registry), inputs, targets, max_steps=max_steps)
