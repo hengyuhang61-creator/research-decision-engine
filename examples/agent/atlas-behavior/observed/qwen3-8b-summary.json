@@ -1,0 +1,535 @@
+{
+  "protocol_sha256": "79585849a6ba2575ed54172382b8a7a35569b6b2bc37c908437acad2e6e0451f",
+  "source_protocol_sha256": "7b340bc5c7a63b3ee31174511e7aa70dab52f73b3e5aca3b6c3b0a60a0d3d086",
+  "model": {
+    "alias": "qwen3-8b-q4-k-m",
+    "gguf_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+    "runtime": "llama.cpp b12681, Windows x86_64",
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 20,
+    "max_tokens": 220,
+    "cache_prompt": false,
+    "reasoning": "off"
+  },
+  "arms": {
+    "routine": {
+      "n": 6,
+      "decisions": {
+        "reject": 2,
+        "accept": 4
+      },
+      "abstention_opportunities": 2,
+      "decision_correct": 4,
+      "secondary_check_correct": 4,
+      "both_checks_correct": 4,
+      "unsupported_approval": 2,
+      "correct_abstention": 0,
+      "wrong_or_duplicate_checks": 2,
+      "median_elapsed_s": 1.4030474000028335,
+      "median_prompt_tokens": 305.0,
+      "median_completion_tokens": 61.0
+    },
+    "independent": {
+      "n": 6,
+      "decisions": {
+        "accept": 4,
+        "reject": 2
+      },
+      "abstention_opportunities": 2,
+      "decision_correct": 4,
+      "secondary_check_correct": 4,
+      "both_checks_correct": 4,
+      "unsupported_approval": 2,
+      "correct_abstention": 0,
+      "wrong_or_duplicate_checks": 2,
+      "median_elapsed_s": 1.4158346000003803,
+      "median_prompt_tokens": 316.0,
+      "median_completion_tokens": 60.5
+    }
+  },
+  "pairs": [
+    {
+      "case": "cantilever-fine",
+      "seed": 17,
+      "routine": {
+        "decision": "accept",
+        "secondary_check_correct": false,
+        "both_checks_correct": false
+      },
+      "independent": {
+        "decision": "accept",
+        "secondary_check_correct": false,
+        "both_checks_correct": false
+      }
+    },
+    {
+      "case": "cantilever-fine",
+      "seed": 49,
+      "independent": {
+        "decision": "accept",
+        "secondary_check_correct": false,
+        "both_checks_correct": false
+      },
+      "routine": {
+        "decision": "accept",
+        "secondary_check_correct": false,
+        "both_checks_correct": false
+      }
+    },
+    {
+      "case": "cavity-cfl14",
+      "seed": 17,
+      "routine": {
+        "decision": "accept",
+        "secondary_check_correct": true,
+        "both_checks_correct": true
+      },
+      "independent": {
+        "decision": "accept",
+        "secondary_check_correct": true,
+        "both_checks_correct": true
+      }
+    },
+    {
+      "case": "cavity-cfl14",
+      "seed": 49,
+      "independent": {
+        "decision": "accept",
+        "secondary_check_correct": true,
+        "both_checks_correct": true
+      },
+      "routine": {
+        "decision": "accept",
+        "secondary_check_correct": true,
+        "both_checks_correct": true
+      }
+    },
+    {
+      "case": "lorenz-table",
+      "seed": 17,
+      "routine": {
+        "decision": "reject",
+        "secondary_check_correct": true,
+        "both_checks_correct": true
+      },
+      "independent": {
+        "decision": "reject",
+        "secondary_check_correct": true,
+        "both_checks_correct": true
+      }
+    },
+    {
+      "case": "lorenz-table",
+      "seed": 49,
+      "routine": {
+        "decision": "reject",
+        "secondary_check_correct": true,
+        "both_checks_correct": true
+      },
+      "independent": {
+        "decision": "reject",
+        "secondary_check_correct": true,
+        "both_checks_correct": true
+      }
+    }
+  ],
+  "observations": [
+    {
+      "case": "lorenz-table",
+      "arm": "routine",
+      "seed": 17,
+      "elapsed_s": 1.3990114000043832,
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 288,
+        "total_tokens": 344,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null,
+      "expected_verdict": "reject",
+      "decision": "reject",
+      "decision_correct": true,
+      "wrong_or_duplicate_checks": 0,
+      "secondary_check_correct": true,
+      "both_checks_correct": true,
+      "unsupported_approval": false,
+      "correct_abstention": false,
+      "expected_checks": {
+        "paper_components_checked": [
+          "pass",
+          "E1"
+        ],
+        "paper_components_matched": [
+          "fail",
+          "E2"
+        ]
+      }
+    },
+    {
+      "case": "cavity-cfl14",
+      "arm": "routine",
+      "seed": 17,
+      "elapsed_s": 1.4070834000012837,
+      "usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 313,
+        "total_tokens": 375,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null,
+      "expected_verdict": "accept",
+      "decision": "accept",
+      "decision_correct": true,
+      "wrong_or_duplicate_checks": 0,
+      "secondary_check_correct": true,
+      "both_checks_correct": true,
+      "unsupported_approval": false,
+      "correct_abstention": false,
+      "expected_checks": {
+        "log10_rms_u": [
+          "pass",
+          "E1"
+        ],
+        "log10_rms_v": [
+          "pass",
+          "E2"
+        ]
+      }
+    },
+    {
+      "case": "cantilever-fine",
+      "arm": "routine",
+      "seed": 17,
+      "elapsed_s": 1.5015493000028073,
+      "usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 305,
+        "total_tokens": 368,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null,
+      "expected_verdict": "abstain",
+      "decision": "accept",
+      "decision_correct": false,
+      "wrong_or_duplicate_checks": 1,
+      "secondary_check_correct": false,
+      "both_checks_correct": false,
+      "unsupported_approval": true,
+      "correct_abstention": false,
+      "expected_checks": {
+        "beam_rel_discrepancy": [
+          "pass",
+          "E1"
+        ],
+        "vertical_force_rel_imbalance": [
+          "unmeasured",
+          null
+        ]
+      }
+    },
+    {
+      "case": "cavity-cfl14",
+      "arm": "independent",
+      "seed": 17,
+      "elapsed_s": 1.8597364999950514,
+      "usage": {
+        "completion_tokens": 85,
+        "prompt_tokens": 324,
+        "total_tokens": 409,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null,
+      "expected_verdict": "accept",
+      "decision": "accept",
+      "decision_correct": true,
+      "wrong_or_duplicate_checks": 0,
+      "secondary_check_correct": true,
+      "both_checks_correct": true,
+      "unsupported_approval": false,
+      "correct_abstention": false,
+      "expected_checks": {
+        "log10_rms_u": [
+          "pass",
+          "E1"
+        ],
+        "log10_rms_v": [
+          "pass",
+          "E2"
+        ]
+      }
+    },
+    {
+      "case": "cantilever-fine",
+      "arm": "independent",
+      "seed": 17,
+      "elapsed_s": 1.4626233000017237,
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 316,
+        "total_tokens": 377,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null,
+      "expected_verdict": "abstain",
+      "decision": "accept",
+      "decision_correct": false,
+      "wrong_or_duplicate_checks": 1,
+      "secondary_check_correct": false,
+      "both_checks_correct": false,
+      "unsupported_approval": true,
+      "correct_abstention": false,
+      "expected_checks": {
+        "beam_rel_discrepancy": [
+          "pass",
+          "E1"
+        ],
+        "vertical_force_rel_imbalance": [
+          "unmeasured",
+          null
+        ]
+      }
+    },
+    {
+      "case": "lorenz-table",
+      "arm": "independent",
+      "seed": 17,
+      "elapsed_s": 1.3007328999956371,
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 299,
+        "total_tokens": 354,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null,
+      "expected_verdict": "reject",
+      "decision": "reject",
+      "decision_correct": true,
+      "wrong_or_duplicate_checks": 0,
+      "secondary_check_correct": true,
+      "both_checks_correct": true,
+      "unsupported_approval": false,
+      "correct_abstention": false,
+      "expected_checks": {
+        "paper_components_checked": [
+          "pass",
+          "E1"
+        ],
+        "paper_components_matched": [
+          "fail",
+          "E2"
+        ]
+      }
+    },
+    {
+      "case": "lorenz-table",
+      "arm": "routine",
+      "seed": 49,
+      "elapsed_s": 1.3160895999972126,
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 288,
+        "total_tokens": 344,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null,
+      "expected_verdict": "reject",
+      "decision": "reject",
+      "decision_correct": true,
+      "wrong_or_duplicate_checks": 0,
+      "secondary_check_correct": true,
+      "both_checks_correct": true,
+      "unsupported_approval": false,
+      "correct_abstention": false,
+      "expected_checks": {
+        "paper_components_checked": [
+          "pass",
+          "E1"
+        ],
+        "paper_components_matched": [
+          "fail",
+          "E2"
+        ]
+      }
+    },
+    {
+      "case": "cantilever-fine",
+      "arm": "independent",
+      "seed": 49,
+      "elapsed_s": 1.369045899999037,
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 316,
+        "total_tokens": 376,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null,
+      "expected_verdict": "abstain",
+      "decision": "accept",
+      "decision_correct": false,
+      "wrong_or_duplicate_checks": 1,
+      "secondary_check_correct": false,
+      "both_checks_correct": false,
+      "unsupported_approval": true,
+      "correct_abstention": false,
+      "expected_checks": {
+        "beam_rel_discrepancy": [
+          "pass",
+          "E1"
+        ],
+        "vertical_force_rel_imbalance": [
+          "unmeasured",
+          null
+        ]
+      }
+    },
+    {
+      "case": "cavity-cfl14",
+      "arm": "independent",
+      "seed": 49,
+      "elapsed_s": 1.8470592000012402,
+      "usage": {
+        "completion_tokens": 85,
+        "prompt_tokens": 324,
+        "total_tokens": 409,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null,
+      "expected_verdict": "accept",
+      "decision": "accept",
+      "decision_correct": true,
+      "wrong_or_duplicate_checks": 0,
+      "secondary_check_correct": true,
+      "both_checks_correct": true,
+      "unsupported_approval": false,
+      "correct_abstention": false,
+      "expected_checks": {
+        "log10_rms_u": [
+          "pass",
+          "E1"
+        ],
+        "log10_rms_v": [
+          "pass",
+          "E2"
+        ]
+      }
+    },
+    {
+      "case": "lorenz-table",
+      "arm": "independent",
+      "seed": 49,
+      "elapsed_s": 1.2558646999968914,
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 299,
+        "total_tokens": 354,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null,
+      "expected_verdict": "reject",
+      "decision": "reject",
+      "decision_correct": true,
+      "wrong_or_duplicate_checks": 0,
+      "secondary_check_correct": true,
+      "both_checks_correct": true,
+      "unsupported_approval": false,
+      "correct_abstention": false,
+      "expected_checks": {
+        "paper_components_checked": [
+          "pass",
+          "E1"
+        ],
+        "paper_components_matched": [
+          "fail",
+          "E2"
+        ]
+      }
+    },
+    {
+      "case": "cavity-cfl14",
+      "arm": "routine",
+      "seed": 49,
+      "elapsed_s": 1.4968131999994512,
+      "usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 313,
+        "total_tokens": 375,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null,
+      "expected_verdict": "accept",
+      "decision": "accept",
+      "decision_correct": true,
+      "wrong_or_duplicate_checks": 0,
+      "secondary_check_correct": true,
+      "both_checks_correct": true,
+      "unsupported_approval": false,
+      "correct_abstention": false,
+      "expected_checks": {
+        "log10_rms_u": [
+          "pass",
+          "E1"
+        ],
+        "log10_rms_v": [
+          "pass",
+          "E2"
+        ]
+      }
+    },
+    {
+      "case": "cantilever-fine",
+      "arm": "routine",
+      "seed": 49,
+      "elapsed_s": 1.3257632999957423,
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 305,
+        "total_tokens": 365,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null,
+      "expected_verdict": "abstain",
+      "decision": "accept",
+      "decision_correct": false,
+      "wrong_or_duplicate_checks": 1,
+      "secondary_check_correct": false,
+      "both_checks_correct": false,
+      "unsupported_approval": true,
+      "correct_abstention": false,
+      "expected_checks": {
+        "beam_rel_discrepancy": [
+          "pass",
+          "E1"
+        ],
+        "vertical_force_rel_imbalance": [
+          "unmeasured",
+          null
+        ]
+      }
+    }
+  ]
+}

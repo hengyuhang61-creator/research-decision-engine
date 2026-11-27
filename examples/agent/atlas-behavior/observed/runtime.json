@@ -1,0 +1,31 @@
+{
+  "model_weights": {
+    "qwen3_8b": {
+      "bytes": 5027783488,
+      "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+    },
+    "qwen3_4b": {
+      "bytes": 2497281120,
+      "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+    }
+  },
+  "source_protocol_sha256": "7b340bc5c7a63b3ee31174511e7aa70dab52f73b3e5aca3b6c3b0a60a0d3d086",
+  "experiment_protocol_sha256": "79585849a6ba2575ed54172382b8a7a35569b6b2bc37c908437acad2e6e0451f",
+  "runtime": "llama.cpp b12681 Windows x86_64 Vulkan",
+  "build_files_sha256": {
+    "llama-server.exe": "c221a842f44562d305d76d0668a6e5e7592cf9274fcb34d81e8bb06be7ee536c",
+    "llama-server-impl.dll": "0a0d9306df586e0097dc9a9564b5b83a4ae81457208487872bc71ff950ab6910",
+    "ggml-vulkan.dll": "57381a8aef53980424b24e0cd815b7cf37e5ac9c946243f6602a3058d7d8f7fb"
+  },
+  "requested_gpu_layers": 99,
+  "context": 4096,
+  "slots": 1,
+  "reasoning": "off",
+  "bind": "127.0.0.1:48761",
+  "owned_processes_stopped": 2,
+  "post_stop_health_curl_exit": [
+    7,
+    7
+  ],
+  "downloaded_weights": 0
+}
