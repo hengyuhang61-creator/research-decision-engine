@@ -5,9 +5,12 @@ from pathlib import Path
 
 from .engine import collect, compare, handoff, learn, replay, run, verify
 from .export import paperflow
+from .io import read, write
 from .registry import Registry
 from .specification import compile_plan
 from .task import plan_task
+from .routes import find_routes
+from .workflow import run_workflow, verify_workflow
 
 
 def _summary(study):
@@ -28,6 +31,17 @@ def _parser():
     discover.add_argument("--output-type", action="append", dest="output_types")
     method = commands.add_parser("method", help="Inspect a method and its source locators")
     method.add_argument("id", nargs="?")
+    routes = commands.add_parser("routes", help="Find live capability chains by artifact type")
+    routes.add_argument("--input", action="append", default=[])
+    routes.add_argument("--target", action="append", required=True)
+    routes.add_argument("--max-steps", type=int, default=4)
+    workflow = commands.add_parser("workflow", help="Run a dependency graph of RDE studies")
+    workflow.add_argument("definition", type=Path)
+    workflow.add_argument("output", type=Path)
+    workflow.add_argument("--jobs", type=int, default=1)
+    workflow.add_argument("--resume", action="store_true")
+    check_graph = commands.add_parser("verify-workflow", help="Verify the workflow and finalized attempts")
+    check_graph.add_argument("workflow", type=Path)
     plan = commands.add_parser("plan", help="Select a method and compile a branch plan")
     plan.add_argument("task", type=Path)
     plan.add_argument("--out", type=Path, help="Save a selected-method study specification")
@@ -47,6 +61,18 @@ def _parser():
     register = commands.add_parser("register", help="Register a reviewed local capability")
     register.add_argument("extension", type=Path)
     register.add_argument("--trust-local-code", action="store_true")
+    literature = commands.add_parser("literature", help="Search public scholarly sources")
+    literature.add_argument("question")
+    literature.add_argument("--provider", action="append")
+    literature.add_argument("--limit", type=int, default=6)
+    acquire_paper = commands.add_parser("acquire-paper", help="Acquire public paper metadata and optional full text")
+    acquire_paper.add_argument("identifier")
+    acquire_paper.add_argument("--full-text", action="store_true")
+    acquire_paper.add_argument("--out", type=Path)
+    extract_method = commands.add_parser("extract-method", help="Check a method mapping against acquired paper evidence")
+    extract_method.add_argument("paper", type=Path)
+    extract_method.add_argument("mapping", type=Path)
+    extract_method.add_argument("output", type=Path)
     extract = commands.add_parser("import-paper", help="Import an extracted, sourced method candidate")
     extract.add_argument("method", type=Path)
     acquire = commands.add_parser("learn", help="Qualify a method using a successful study and replay")
@@ -81,6 +107,25 @@ def main(argv=None):
             data = _install_skill(args.skills_directory)
         elif command == "verify":
             data = _summary(verify(args.study)) | {"integrity": "verified"}
+        elif command == "literature":
+            from .knowledge import search_literature
+            data = search_literature(args.question, providers=tuple(args.provider or ["crossref", "arxiv"]),
+                                     limit=args.limit)
+        elif command == "acquire-paper":
+            from .knowledge import acquire_paper
+            data = acquire_paper(args.identifier, full_text=args.full_text)
+            if args.out:
+                if args.out.exists():
+                    raise ValueError("Choose a new paper evidence path")
+                write(args.out, data)
+        elif command == "extract-method":
+            from .knowledge import paper_to_method
+            data = paper_to_method(read(args.paper), read(args.mapping))
+            args.output.mkdir(parents=True, exist_ok=False)
+            for name in ("method", "evidence"):
+                write(args.output / (name + ".json"), data[name])
+        elif command == "verify-workflow":
+            data = verify_workflow(args.workflow)
         elif command in {"compare", "calibrate"}:
             data = compare(args.study)
         elif command == "export":
@@ -97,6 +142,11 @@ def main(argv=None):
                 options = {key: value for key, value in vars(args).items()
                            if key not in {"registry", "command", "question"} and value is not None}
                 data = registry.discover(options, question=args.question or "")
+            elif command == "routes":
+                data = find_routes(registry, args.input, args.target, max_steps=args.max_steps)
+            elif command == "workflow":
+                data = run_workflow(args.definition, args.output, registry, jobs=args.jobs, resume=args.resume)
+                status = 0 if data["status"] == "passed" else 1
             elif command == "method":
                 data = registry.method(args.id) if args.id else list(registry.methods.values())
             elif command == "plan":

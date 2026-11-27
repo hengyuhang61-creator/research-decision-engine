@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "cavity-recover-and-check",
+  "steps": [
+    {
+      "id": "solve",
+      "study": "cavity-cfl50.json",
+      "fallbacks": [
+        "cavity-cfl5.json"
+      ],
+      "accept": {
+        "log10_rms_u": {
+          "max": -8
+        },
+        "log10_rms_v": {
+          "max": -8
+        }
+      }
+    },
+    {
+      "id": "independent-check",
+      "study": "../cavity-quick.json",
+      "when": {
+        "step": "solve",
+        "metric": "ghia_center_abs_l2",
+        "bounds": {
+          "max": 0.1
+        }
+      }
+    }
+  ]
+}

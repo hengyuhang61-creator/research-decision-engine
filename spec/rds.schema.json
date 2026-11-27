@@ -292,6 +292,7 @@
         "kind": {
           "enum": [
             "factorial",
+            "stratified",
             "ofat",
             "manual"
           ]
@@ -343,6 +344,24 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 9007199254740891
+        },
+        "ranges": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "min": {"type": "number"},
+              "max": {"type": "number"}
+            },
+            "required": ["min", "max"]
+          }
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
         },
         "budget_percent": {
           "type": "number",

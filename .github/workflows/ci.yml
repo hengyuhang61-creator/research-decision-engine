@@ -42,3 +42,5 @@ jobs:
       - run: rde run examples/cavity-quick.json runs/cavity
       - run: rde replay runs/cavity runs/cavity-replay
       - run: rde learn runs/cavity runs/cavity-replay runs/reusable-method
+      - run: rde workflow examples/workflows/cavity-recovery.json runs/cavity-workflow
+      - run: rde verify-workflow runs/cavity-workflow

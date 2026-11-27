@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "cavity-challenged",
+  "question": "Can the pressure-based cavity solver qualify at CFL 50?",
+  "method": "lid-cavity-re100",
+  "mode": "fixed",
+  "decisions": {
+    "formulation": "pressure-based",
+    "cfl": 50,
+    "mesh_nodes": 17
+  },
+  "timeout_seconds": 90
+}

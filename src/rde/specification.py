@@ -1,6 +1,7 @@
 from itertools import product
 from math import ceil, prod
 from pathlib import Path
+from random import Random
 
 from .io import read, valid_id, validate
 
@@ -96,6 +97,26 @@ def _decisions(study, method, variation):
 def _variations(design, baseline):
     kind = design.get("kind", "factorial")
     axes = design.get("axes", {})
+    if kind == "stratified":
+        ranges = design.get("ranges", {})
+        count = design.get("samples", 0)
+        if axes or design.get("branches") or not ranges or count < 1:
+            raise ValueError("Stratified designs require continuous ranges and a sample count")
+        generator = Random(design.get("seed", 0))
+        levels = {}
+        for key, bounds in sorted(ranges.items()):
+            lower, upper = bounds["min"], bounds["max"]
+            if not lower < upper:
+                raise ValueError(f"Invalid continuous range for {key}")
+            strata = list(range(count))
+            generator.shuffle(strata)
+            levels[key] = [lower * (1 - fraction) + upper * fraction
+                           for fraction in ((index + 0.5) / count for index in strata)]
+        combinations = (dict(zip(levels, values)) for values in zip(*levels.values(), strict=True))
+        return ({"id": f"b{index:04d}", "decisions": values}
+                for index, values in enumerate(combinations, start=1)), count, {}
+    if "ranges" in design or "samples" in design:
+        raise ValueError("Continuous ranges and sample counts require a stratified design")
     if kind == "manual":
         if axes or not design.get("branches"):
             raise ValueError("Manual designs require branches and no axes")
@@ -120,10 +141,14 @@ def _variations(design, baseline):
             for index, values in enumerate(combinations, start=1)), count, axes
 
 
-def compile_plan(specification, registry):
-    """Resolve a study document into deterministic, explicitly attributed branches."""
-    path = Path(specification)
-    study = _load(path)
+def compile_plan(specification, registry, *, bound_inputs=None):
+    """Resolve a local specification or frozen workflow recipe into branches."""
+    study = specification.copy() if isinstance(specification, dict) else _load(specification)
+    if bound_inputs:
+        existing = study.get("inputs", {})
+        if conflict := existing.keys() & bound_inputs.keys():
+            raise ValueError(f"Workflow bindings would override declared inputs: {sorted(conflict)}")
+        study["inputs"] = existing | bound_inputs
     name = valid_id(study["id"])
     if not study.get("question") or not study.get("method"):
         raise ValueError("Resolved study requires question and method")
@@ -143,11 +168,18 @@ def compile_plan(specification, registry):
         reasons = {item["id"]: item["reasons"] for item in choices if method["id"] in item["methods"]}
         raise ValueError(f"No eligible capability for {method['id']} ({requested or 'automatic'}): {reasons}")
     design = study.get("design", {})
-    if study.get("mode") == "fixed" and (design.get("axes") or design.get("branches")):
+    if study.get("mode") == "fixed" and (design.get("axes") or design.get("branches") or design.get("ranges")):
         raise ValueError("The fixed mode requires a single decision configuration")
     axes = design.get("axes", {})
-    if axes.keys() - method["decisions"].keys():
+    ranges = design.get("ranges", {})
+    if (axes.keys() | ranges.keys()) - method["decisions"].keys():
         raise ValueError("Experiment references an unknown decision axis")
+    for key, bounds in ranges.items():
+        rule = method["decisions"][key]
+        if rule["type"] != "number" or "choices" in rule:
+            raise ValueError(f"A continuous numeric method decision is required for {key}")
+        _check_value(key, rule, bounds["min"])
+        _check_value(key, rule, bounds["max"])
     base = {key: rule["default"] for key, rule in method["decisions"].items() if "default" in rule}
     base |= study.get("agent_decisions", {}) | study.get("decisions", {}) | study.get("fixed", {})
     combos, total, axes = _variations(design, base)
@@ -191,7 +223,9 @@ def compile_plan(specification, registry):
             "requirements": requirements, "branches": branches, "objectives": objectives,
             "design": {"kind": design.get("kind", "factorial"), "axes": axes,
                        "candidate_configurations": total, "scheduled_configurations": keep,
-                       "repetitions": repetitions, "budget_percent": design.get("budget_percent", 100)},
+                       "repetitions": repetitions, "budget_percent": design.get("budget_percent", 100),
+                       **({"ranges": ranges, "sampling_seed": design.get("seed", 0),
+                           "sampling_rule": "latin-hypercube-midpoint"} if ranges else {})},
             "timeout_seconds": study.get("timeout_seconds", 600),
             "selection": [{key: item[key] for key in ("id", "eligible", "reasons", "declared_policy_score",
                                                       "matched_terms")} for item in choices]}

@@ -4,21 +4,18 @@ from .io import read, validate, write
 from .specification import compile_plan
 
 
-def plan_task(source, registry, output=None):
-    """Resolve a typed task, including capability and method discovery."""
-    path = Path(source).resolve(strict=True)
-    task = validate("rds", read(path))
+def resolve_method(task, registry, *, bound_inputs=None):
+    """Resolve a typed research task against live capabilities and sourced methods."""
     if "method" in task:
-        return compile_plan(path, registry)
-    if output is None:
-        raise ValueError("Provide --out to save the selected method as a runnable study specification")
+        return task
     if not task.get("question") or task.get("extends"):
         raise ValueError("New tasks require a question and cannot inherit before choosing a method")
     requirements = dict(task.get("requirements", {}))
     if "software" in task:
         requirements["software"] = task["software"]
+    inputs = task.get("inputs", {}) | (bound_inputs or {})
     requirements["input_types"] = sorted(set(requirements.get("input_types", [])) |
-                                         {item["type"] for item in task.get("inputs", {}).values()})
+                                         {item["type"] for item in inputs.values()})
     candidates = registry.discover(requirements, question=task["question"])
     options = []
     for capability in candidates:
@@ -38,10 +35,20 @@ def plan_task(source, registry, output=None):
         if (alternative["id"] != method["id"] and
                 set(other["matched_terms"]) == set(capability["matched_terms"])):
             raise ValueError(f"Method choice is ambiguous: {method['id']} or {alternative['id']}")
-    task["method"] = method["id"]
+    return {"mode": "agent"} | task | {"method": method["id"]}
+
+
+def plan_task(source, registry, output=None):
+    """Resolve a typed task, including capability and method discovery."""
+    path = Path(source).resolve(strict=True)
+    task = validate("rds", read(path))
+    if "method" in task:
+        return compile_plan(path, registry)
+    if output is None:
+        raise ValueError("Provide --out to save the selected method as a runnable study specification")
+    task = resolve_method(task, registry)
     task["inputs"] = {key: item | {"path": str((path.parent / item["path"]).resolve(strict=True))}
                       for key, item in task.get("inputs", {}).items()}
-    task.setdefault("mode", "agent")
     output = Path(output)
     if output.exists():
         raise ValueError("Choose a new plan destination")

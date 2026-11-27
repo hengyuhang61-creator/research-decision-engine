@@ -8,6 +8,8 @@ from .io import read, validate, write
 from .registry import Registry
 from .specification import compile_plan
 from .task import plan_task
+from .routes import find_routes
+from .workflow import run_workflow, verify_workflow
 
 
 def create_server(workspace, registry=None):
@@ -71,6 +73,68 @@ def create_server(workspace, registry=None):
         """List supported research operations and their environment readiness."""
         query = {key: value for key, value in locals().items() if key != "question" and value}
         return Registry(registry).discover(query, question=question)
+
+    @server.tool()
+    def search_papers(question: str, providers: list[str] | None = None, limit: int = 6) -> dict:
+        """Search public literature indexes for research sources and locators."""
+        from .knowledge import search_literature
+        return search_literature(question, providers=tuple(providers or ["crossref", "arxiv"]), limit=limit)
+
+    @server.tool()
+    def acquire_paper_evidence(identifier: str, output: str, full_text: bool = True) -> dict:
+        """Acquire a DOI or arXiv paper from public providers and save its evidence."""
+        from .knowledge import acquire_paper
+        target = location(output)
+        if target.exists():
+            raise ValueError("Choose a new paper evidence path")
+        paper = acquire_paper(identifier, full_text=full_text)
+        write(target, paper)
+        return {"paper": target.relative_to(root).as_posix(), "metadata": paper.get("metadata", {}),
+                "available_sections": len(paper.get("sections", []))}
+
+    @server.tool()
+    def check_paper_method(paper: str, mapping: dict, output: str) -> dict:
+        """Check a structured method mapping against acquired paper evidence."""
+        from .knowledge import paper_to_method
+        result = paper_to_method(read(location(paper)), mapping)
+        target = location(output)
+        target.mkdir(parents=True, exist_ok=False)
+        write(target / "method.json", result["method"])
+        write(target / "evidence.json", result["evidence"])
+        return result
+
+    @server.tool()
+    def route_artifacts(inputs: list[str], targets: list[str], max_steps: int = 4) -> dict:
+        """Find available capabilities in the order needed to produce the requested artifacts."""
+        return find_routes(Registry(registry), inputs, targets, max_steps=max_steps)
+
+    def workflow_files(source, definition):
+        validate("workflow", definition)
+        for step in definition["steps"]:
+            for recipe in (step["study"], *step.get("fallbacks", [])):
+                plan_location((source.parent / recipe).relative_to(root))
+
+    @server.tool()
+    def prepare_workflow(definition: dict, output: str) -> dict:
+        """Save a new typed workflow. Each step refers to an existing workspace study."""
+        source = location(output)
+        workflow_files(source, definition)
+        with source.open("x", encoding="utf-8") as stream:
+            import json
+            json.dump(definition, stream, ensure_ascii=False, allow_nan=False, indent=2)
+        return {"workflow": source.relative_to(root).as_posix()}
+
+    @server.tool()
+    def execute_workflow(definition: str, output: str, resume: bool = False) -> dict:
+        """Run an existing workspace workflow with checked artifact bindings."""
+        source = location(definition)
+        workflow_files(source, read(source))
+        return run_workflow(source, location(output), Registry(registry), resume=resume)
+
+    @server.tool()
+    def check_workflow(workflow: str) -> dict:
+        """Validate the workflow checkpoint and all finalized scientific attempts."""
+        return verify_workflow(location(workflow))
 
     @server.tool()
     def inspect_method(method: str) -> dict:

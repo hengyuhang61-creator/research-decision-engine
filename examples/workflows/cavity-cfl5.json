@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "cavity-recovered",
+  "question": "Does reducing CFL recover the same pressure-based cavity setup?",
+  "method": "lid-cavity-re100",
+  "mode": "fixed",
+  "decisions": {
+    "formulation": "pressure-based",
+    "cfl": 5,
+    "mesh_nodes": 17
+  },
+  "timeout_seconds": 90
+}

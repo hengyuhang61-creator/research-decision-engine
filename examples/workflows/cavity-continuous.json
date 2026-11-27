@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "cavity-continuous-cfl",
+  "question": "How does continuous CFL choice affect convergence cost and center error of the same 17-node density-based cavity solve?",
+  "method": "lid-cavity-re100",
+  "fixed": {
+    "mesh_nodes": 17,
+    "formulation": "density-based"
+  },
+  "design": {
+    "kind": "stratified",
+    "ranges": {
+      "cfl": {
+        "min": 5,
+        "max": 15
+      }
+    },
+    "samples": 5,
+    "repetitions": 2,
+    "seed": 20261127
+  },
+  "objectives": [
+    {
+      "metric": "iterations",
+      "direction": "min"
+    },
+    {
+      "metric": "ghia_center_abs_l2",
+      "direction": "min"
+    }
+  ],
+  "timeout_seconds": 90
+}
