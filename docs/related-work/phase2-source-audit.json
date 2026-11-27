@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-11-27",
+  "repositories": {
+    "aiming-lab/AutoResearchClaw": {
+      "commit": "be4ba4755bf1b52220f25e13b2293b5956590070",
+      "files": {
+        "researchclaw/pipeline/debate.py": "2af393d38b5d3189b660fa3f85752600c33a06bc7f6fea5f283d3feccb5ecf0f",
+        "researchclaw/pipeline/runner.py": "d57c549605a02a95a32b135b616cc0cb02ac8bb3a00afe3c958f34bdb269e693",
+        "researchclaw/evolution_aevolve.py": "ada15ddfac08107067173b08cb795e14d432b3bf3f5c134eb72d68591aa0f5a8",
+        "researchclaw/experiment/evaluators/convergence.py": "9c4b8d403921b3784e1593109b225d9022f9465e32c2424724138bd16b7f7cc1",
+        "tests/test_debate_engine.py": "264d59e5ec59ab59d283d6a3598ce9b02d43d4809b5d3d9722c7f8a6091aede9",
+        "tests/test_evolution_aevolve.py": "f548d4dc020ce34f6d1da06b27cda127861173a4e605d3be408022e14da9a817"
+      }
+    },
+    "beita6969/ScienceClaw": {
+      "commit": "6a9907dc27b67b2e743395a4cc90a670704bf310",
+      "files": {
+        "packages/scienceclaw/scienceclaw/evolution/evolver.py": "ac0e9ac020d69828d713ebb3f3a69cbdc4d0b7344c1636a39e3603e507fc9d89",
+        "packages/scienceclaw/scienceclaw/evolution/skill_patch.py": "95d5a7abd2b78415ab8ab8650ea9629f3601b784922528995a779a5a4c92c587",
+        "packages/scienceclaw/scienceclaw/evolution/split.py": "bc437cbe71f4b3716c033ae3c6d7bca1962947a6eac1702e56c81bcc93dfc76f",
+        "packages/scienceclaw/scienceclaw/evolution/validation.py": "05239781121773e906b53f7926380ba8d6647ee92bfc132c352fae21d613cbcd"
+      }
+    },
+    "ECNU-ICALK/AutoSkill": {
+      "commit": "94c47ca488d4ba4117d20272e66d49b9877e68cf",
+      "files": {
+        "AutoSkill4Doc/stages/extractor.py": "41f1170216871e53ce066f6bb1d6e9a55bf6495a382ddffaaf8676c0e2d83501",
+        "AutoSkill4Doc/store/registry.py": "7ee43f02fbc57579c4c7b6c9fd35c2c0343afad302ffb0ddca2ee9a74f36894c",
+        "AutoSkill4Doc/store/retrieval.py": "9b44996c88becc98a126f6bb345600fc0c074af7eee3ee0c0f9584633800bbf3",
+        "AutoSkill4Doc/store/versioning.py": "14c80507b8eec00c9f096e9dfd6f8660fe30dc2d2ec30f5974536ca81919339b",
+        "autoskill/management/extraction.py": "6a0150747d68474f3d75e17d63c72971d546604023c07c28658f8958966d060f"
+      }
+    },
+    "sentient-agi/EvoSkill": {
+      "commit": "36f6f04952293d7054145550c2b9f0b0411bff1c",
+      "files": {
+        "src/loop/runner.py": "59e9546d57bdaac79ac7d4b9c75a2069b908280fbad5234ab9a48897ecb268d6",
+        "src/evaluation/eval_full.py": "3e592615c4b0cbde5d5b0ba383f7283064f864e4501b6fc9df56a207462d620f",
+        "src/evaluation/reward.py": "cd8f57c83d31439e4ae96015df2bb6c3d7936cc9d33339978b97e141296a3ee9",
+        "tests/test_scorer_llm_script.py": "8a5aae64be526dc93c9dd8d20d8bf9fb56683b83389184daffd4cf3ae97310cb"
+      }
+    },
+    "aiming-lab/SkillRL": {
+      "commit": "4d984d455b9b02f0bad283cbe9ab3d66a7e5b89d",
+      "files": {
+        "agent_system/memory/skill_updater.py": "d2c8df9b9bfad2b01d31c9515e97133010ba17c6e37435968d4ba741a71125a9",
+        "agent_system/memory/retrieval_memory.py": "144398d3df722627841dee77d30e8d7f86b98d049acaec12b72b4688cefbec2a",
+        "examples/sft_data_generation/distillation/skill_retrieval.py": "948c041e0abe35ac1ad20dfddb85c763d8074886984f23c50e31eaef06172b18"
+      }
+    },
+    "gepa-ai/gepa": {
+      "commit": "ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309",
+      "files": {
+        "src/gepa/core/adapter.py": "ba79fb40682f7372f386f0d39358fa4866c3d06978d4a658fcbc711617e80694",
+        "src/gepa/proposer/reflective_mutation/reflective_mutation.py": "674d595763c66d4c8d089d1edba14e48ef7ace1dc469fead6304c2325d350dfb",
+        "src/gepa/core/engine.py": "96779c98be8568eeb3899044cb37b0fb87d07a91af2979403dff2a7b6eeba365",
+        "tests/test_acceptance_criterion.py": "ac5c5fdeee583f73089ad260b6d141d7838649833cfc63a652b1f56bdec8bb8a"
+      }
+    },
+    "mims-harvard/ToolUniverse": {
+      "commit": "e3bf1fb8dea2dd0bf4de85050e7f10fb87e4ef57",
+      "files": {
+        "src/tooluniverse/crossref_tool.py": "606ea5af7731a00461a7958ee9f4253810b4cbad07ac5d2f48a3762f747fdcef",
+        "src/tooluniverse/data/crossref_tools.json": "ce7a2fd799aac9d9c78343331a79485bb5d478f10cb410ad0cf2f2d95a48fdf6",
+        "src/tooluniverse/execute_function.py": "6be535fd39dcfda847d2f2def9f8456d0f9b90e77377f2d7f857e063c39eefc2",
+        "tests/unit/test_crossref_total_not_page_size.py": "5b5a67a15a8a0030238a0721d52f2e281a525a1053ec417572a6a8a746a4d316"
+      }
+    }
+  }
+}

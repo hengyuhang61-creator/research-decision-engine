@@ -4,7 +4,7 @@ from argparse import ArgumentParser
 from pathlib import Path
 import shutil
 
-from rde.engine import run, verify
+from rde.engine import learn, replay, run, verify
 from rde.io import read, write
 from rde.knowledge import acquire_paper, paper_to_method
 from rde.registry import Registry
@@ -14,6 +14,7 @@ from rde.specification import compile_plan
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path, help="New directory for the method and study outputs")
+    parser.add_argument("--qualify", action="store_true", help="Repeat the run and write a qualified method Skill")
     arguments = parser.parse_args()
     root = arguments.destination.resolve()
     root.mkdir(parents=True)
@@ -52,6 +53,11 @@ def main():
     if any(branch["runtime"] != "passed" or not all(branch.get("quantitative_checks", {}).values())
            for branch in result["branches"]):
         raise SystemExit(f"The paper method was created, but a study branch failed. See {result_path / 'report.md'}.")
+    if arguments.qualify:
+        replay_path = root / "replay"
+        replay(result_path, replay_path, registry)
+        qualified = learn(result_path, replay_path, root / "skill", registry)
+        print(qualified["status"], root / "skill" / "SKILL.md")
 
 
 if __name__ == "__main__":
