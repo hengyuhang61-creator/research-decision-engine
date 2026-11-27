@@ -44,6 +44,8 @@ def exact_check(source):
 
 def acquire(output, offline):
     # Validate before reserving the research directory.
+    bundled = Path(__file__).with_name("Longley.dat")
+    offline = offline or (bundled if bundled.is_file() else None)
     if offline:
         data = offline.read_bytes()
     else:

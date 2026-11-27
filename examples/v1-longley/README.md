@@ -4,6 +4,8 @@
 
 The input is the public NIST Longley ASCII benchmark. RDE checks its byte digest before the run. The full factorial uses SciPy GELSD, GELSY and a positive-definite solve of the normal equations. Each decision varies independently with `float32` or `float64` and the presence or absence of predictor centering and scaling.
 
+The [byte-identical NIST data file](Longley.dat) accompanies the example so that the study can run when NIST is unavailable. NIST permits copying its public information except material marked as copyrighted. The downloaded benchmark text contains its original NIST attribution and paper reference. The linked journal article is a separate work. [NIST copyrights and disclaimers](https://www.nist.gov/copyrights-disclaimers)
+
 All seven coefficients and the residual sum of squares are checked using relative tolerance `1e-6` after inverse scaling. The model also needs full rank. An exact rational SymPy calculation verifies the normal equations and residual orthogonality independently of floating-point LAPACK. The RDE workflow rejects the quick numerical preset and runs the reference preset under the same criterion.
 
 ```sh

@@ -3,7 +3,7 @@ const form = standards.querySelector("form");
 const detail = standards.querySelector("#standard-detail");
 const status = standards.querySelector("#standard-status");
 const numberFormat = new Intl.NumberFormat("en", { maximumSignificantDigits: 4 });
-const source = "https://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat";
+const source = "assets/Longley.dat";
 const sourceHash = "fc4b0c824f8f0b834eb8e7d1c4c7e0b3cebdd7987bcb085e8f5e1007582480ea";
 
 function add(parent, tag, value) {

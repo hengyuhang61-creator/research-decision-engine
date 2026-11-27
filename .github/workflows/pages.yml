@@ -17,6 +17,7 @@ jobs:
           cp docs/stage2/cfl-response.png docs/stage2/cfl-study-data.json _site/assets/
           cp docs/cases/cantilever/drawing.svg _site/assets/
           cp docs/v1/standards-v1.json docs/v1/longley-response.svg docs/v1/heat-study.svg docs/v1/longley-*.pdf _site/assets/
+          cp examples/v1-longley/Longley.dat _site/assets/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

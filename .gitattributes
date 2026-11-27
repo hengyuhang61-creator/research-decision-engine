@@ -1,6 +1,7 @@
 * text=auto eol=lf
 *.png -text
 *.pdf binary
+examples/v1-longley/Longley.dat binary
 *.fig -text
 *.mat -text
 *.slx -text
