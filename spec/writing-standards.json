@@ -62,6 +62,17 @@
         "writing.exposition-preset"
       ]
     },
+    "writing.reference-sentence-range": {
+      "kind": "writing",
+      "name": "Reference sentence length",
+      "unit": "mean words per sentence",
+      "mapping": "Use descriptive training p10–p90 values from an explicitly selected publication cohort",
+      "measure": "Check the complete rendered manuscript section and abstain when the cohort falls short",
+      "source": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/expression",
+      "status": "ENFORCED_WITH_REFERENCE",
+      "limits": "The measured interval describes the supplied cohort and is not a quality threshold.",
+      "depends": ["writing.section-budget"]
+    },
     "writing.citation-unit": {
       "kind": "writing",
       "name": "Citation attribution unit",

@@ -20,6 +20,12 @@ rde publication render out/writing/manuscript.json out/paper --profile research-
 
 A generated bundle includes the ledger, policy, every completion and rejection, an inventory, and verified manuscript JSON when all required sections pass. Authorized local assets under `assets/` transfer to the generation bundle with hash checks. Use `RDE_WRITING_ENDPOINT` and `RDE_WRITING_MODEL` to expose generation to a host-configured MCP server. The SDK exposes `generate_manuscript` and `verify_manuscript_generation` from `rde.study_writing`.
 
+Record an independent semantic review with [exact prose excerpts](../spec/writing-review.schema.json). Then run `rde writing revise out/writing review.json out/revision`. The tool verifies each review excerpt against the generated prose, regenerates only materially flagged sections, and checks that retained sections and the evidence ledger have not changed. The revision returns for scientific review.
+
+Use `rde writing resume out/withheld out/resumed` after a model or section-budget failure. The command reopens the previous raw attempts, preserves accepted sections, and repairs the remaining ones. A supplied replacement configuration cannot change previously accepted controls or citation grouping.
+
+`rde writing align policy.json reference.json methods --venue 'PLOS ONE' --output aligned.json` takes the exact cohort's training p10–p90 sentence-length interval for a measurable section target. If that cohort has too little evidence, the command abstains. Compare the measured holdout coverage before applying a descriptive reference.
+
 ## Cross-cutting numerical decision standards
 
 `rde evidence-policy` expands an evidence tier into requirements for measured bounds, artifact linkage, method gates, branch coverage and repeat-run agreement. Each conclusion distinguishes a measured rejection from missing evidence. Repeat-run agreement uses the original frozen plan, adapter inventory and method tolerances. The output is limited to its stated numerical claim.

@@ -38,6 +38,16 @@ def configure(commands):
     evidence.add_argument("index", type=Path)
     evidence.add_argument("key")
     evidence.add_argument("--include-private", action="store_true")
+    depth = actions.add_parser("analyze-depth", help="Extract discipline-scoped evidence with source locators")
+    depth.add_argument("index", type=Path)
+    depth.add_argument("key")
+    depth.add_argument("--profile")
+    depth.add_argument("--review", type=Path)
+    depth.add_argument("--include-private", action="store_true")
+    depth_eval = actions.add_parser("evaluate-depth", help="Compare candidates with a frozen source review")
+    depth_eval.add_argument("index", type=Path)
+    depth_eval.add_argument("benchmark", type=Path)
+    depth_eval.add_argument("--include-private", action="store_true")
 
     drafts = commands.add_parser("writing", help="Generate and audit manuscripts from frozen scientific evidence")
     actions = drafts.add_subparsers(dest="action", required=True)
@@ -50,7 +60,41 @@ def configure(commands):
     generate.add_argument("--endpoint", default=os.environ.get("RDE_WRITING_ENDPOINT"))
     generate.add_argument("--model", default=os.environ.get("RDE_WRITING_MODEL"))
     generate.add_argument("--seed", type=int, default=42)
+    revision = actions.add_parser("revise", help="Regenerate materially flagged sections and retain the rest")
+    revision.add_argument("draft", type=Path)
+    revision.add_argument("review", type=Path)
+    revision.add_argument("output", type=Path)
+    revision.add_argument("--endpoint", default=os.environ.get("RDE_WRITING_ENDPOINT"))
+    revision.add_argument("--model", default=os.environ.get("RDE_WRITING_MODEL"))
+    revision.add_argument("--seed", type=int)
+    resume = actions.add_parser("resume", help="Continue a withheld draft without changing accepted sections")
+    resume.add_argument("draft", type=Path)
+    resume.add_argument("output", type=Path)
+    resume.add_argument("--configuration", type=Path)
+    resume.add_argument("--endpoint", default=os.environ.get("RDE_WRITING_ENDPOINT"))
+    resume.add_argument("--model", default=os.environ.get("RDE_WRITING_MODEL"))
+    resume.add_argument("--seed", type=int)
     actions.add_parser("verify").add_argument("output", type=Path)
+    calibration = actions.add_parser("calibrate", help="Measure full-text cohorts and held-out section distributions")
+    calibration.add_argument("output", type=Path)
+    calibration.add_argument("--corpus", required=True, action="append", type=Path)
+    calibration.add_argument("--workers", type=int, default=4)
+    cohort = actions.add_parser("reference", help="Look up a specific reference cohort and section")
+    cohort.add_argument("reference", type=Path)
+    cohort.add_argument("section")
+    cohort.add_argument("--discipline")
+    cohort.add_argument("--article-type")
+    cohort.add_argument("--venue")
+    cohort.add_argument("--source-format", default="jats")
+    cohort.add_argument("--metric")
+    align = actions.add_parser("align", help="Use a measured cohort as a sentence-length target")
+    align.add_argument("configuration", type=Path)
+    align.add_argument("reference", type=Path)
+    align.add_argument("section")
+    align.add_argument("--discipline")
+    align.add_argument("--article-type")
+    align.add_argument("--venue")
+    align.add_argument("--output", type=Path)
 
     evidence_policy = commands.add_parser("evidence-policy", help="Evaluate a declared numerical claim against existing runs")
     actions = evidence_policy.add_subparsers(dest="action", required=True)
@@ -106,18 +150,43 @@ def execute(args):
         return evaluate_evidence_policy(config, args.study, branches=args.branch, replay=args.replay)
 
     if args.command == "writing":
-        from .study_writing import generate_manuscript, verify_manuscript_generation
-        from .writing_standards import resolve_writing_policy, writing_catalog
+        from .study_writing import generate_manuscript, resume_manuscript, revise_manuscript, verify_manuscript_generation
+        from .writing_standards import align_writing_policy, resolve_writing_policy, writing_catalog
         if args.action == "standards":
             return writing_catalog()
         if args.action == "policy":
             return resolve_writing_policy(read(args.configuration))
-        if args.action == "generate":
+        if args.action == "align":
+            report = align_writing_policy(read(args.configuration), args.reference, args.section,
+                                          discipline=args.discipline, article_type=args.article_type, venue=args.venue)
+            if args.output and report["status"] == "ALIGNED":
+                if args.output.exists():
+                    raise ValueError("Choose a new aligned policy output")
+                write(args.output, report["configuration"])
+            return report
+        if args.action == "calibrate":
+            from .writing_calibration import calibrate_writing_corpora
+            report = calibrate_writing_corpora(args.corpus, args.output, workers=args.workers)
+            return {key: value for key, value in report.items() if key != "cohorts"}
+        if args.action == "reference":
+            from .writing_calibration import lookup_writing_reference
+            return lookup_writing_reference(args.reference, args.section, discipline=args.discipline,
+                                            article_type=args.article_type, venue=args.venue,
+                                            source_format=args.source_format, metric=args.metric)
+        if args.action in {"generate", "revise", "resume"}:
             if not args.endpoint or not args.model:
                 raise ValueError("Set the loopback writing endpoint and model name")
-            report = generate_manuscript(read(args.ledger), read(args.configuration), args.output,
-                                         endpoint=args.endpoint, model=args.model, seed=args.seed,
-                                         asset_root=args.ledger.resolve().parent)
+            if args.action == "generate":
+                report = generate_manuscript(read(args.ledger), read(args.configuration), args.output,
+                                             endpoint=args.endpoint, model=args.model, seed=args.seed,
+                                             asset_root=args.ledger.resolve().parent)
+            elif args.action == "revise":
+                report = revise_manuscript(args.draft, read(args.review), args.output, endpoint=args.endpoint,
+                                         model=args.model, seed=args.seed)
+            else:
+                config = read(args.configuration) if args.configuration else None
+                report = resume_manuscript(args.draft, args.output, endpoint=args.endpoint, model=args.model,
+                                           seed=args.seed, config=config)
         else:
             report = verify_manuscript_generation(args.output)
         return {key: report[key] for key in ("status", "model", "study_sha256", "ledger_sha256", "failures")} | {
@@ -133,6 +202,12 @@ def execute(args):
 
     if args.command == "atlas2":
         from .paper_atlas import atlas_evidence, atlas_records, atlas_reference, atlas_summary, build_atlas
+        if args.action in {"analyze-depth", "evaluate-depth"}:
+            from .paper_depth import analyze_paper, evaluate_depth
+            if args.action == "analyze-depth":
+                return analyze_paper(args.index, args.key, profile=args.profile, review=args.review,
+                                     include_private=args.include_private)
+            return evaluate_depth(args.index, args.benchmark, include_private=args.include_private)
         if args.action == "build":
             return build_atlas(args.index, corpora=args.corpus, library=args.library,
                                factory_export=args.factory_export, project_roots=args.project_root,

@@ -127,6 +127,9 @@ def _prompt(role, claims, policy, feedback, study_title):
         rules.append(f"Use about {sentences} complete sentences in total. Explain the comparison and the limits of inference in concrete terms.")
     if feedback:
         rules.append(f"Last attempt was rejected. Required correction: {feedback}")
+    if sentence := policy["sections"][role].get("mean_sentence_words"):
+        rules.append(f"Aim for mean sentence length {sentence[0]:.1f} to {sentence[1]:.1f} words. "
+                     "This will be measured on the complete section including retained claims.")
     payload = [[{"kind": claims[key]["kind"], "topic": claims[key].get("topic") or
                  QUANTITY.sub("the reported value", claims[key]["statement"])} for key in keys] for keys in groups]
     return "\n".join(rules) + "\nOrdered topic groups as JSON. The exact scientific statements will be appended:\n" + json.dumps(payload, ensure_ascii=False)
@@ -164,6 +167,11 @@ def _materialize(text, role, claims, sources, policy):
     lower, upper = policy["sections"][role]["additional_words"]
     if not lower <= total <= upper:
         raise ValueError(f"Observed {total} additional words; expected {lower}–{upper}")
+    if sentence := policy["sections"][role].get("mean_sentence_words"):
+        measured = analyze_writing({role: [row["text"] for row in rendered]})
+        mean_words = measured["sections"][role]["metrics"]["mean_sentence_words"]
+        if not sentence[0] <= mean_words <= sentence[1]:
+            raise ValueError(f"Observed {mean_words} mean words per sentence; expected {sentence[0]}–{sentence[1]}")
     return rendered
 
 
@@ -182,8 +190,7 @@ def _manuscript(ledger, sources, material):
                                    **{key: ledger[key] for key in ("authors", "keywords", "declarations") if key in ledger}})
 
 
-def generate_manuscript(ledger, config, output, *, endpoint, model, seed=42, asset_root=None):
-    """Generate all body sections, preserve repairs, and withhold incomplete drafts."""
+def _build(ledger, config, output, *, endpoint, model, seed, asset_root, revision=None):
     endpoint = _endpoint(endpoint)
     valid_id(model)
     if type(seed) is not int or not 0 <= seed <= 2**31 - 1:
@@ -212,7 +219,18 @@ def generate_manuscript(ledger, config, output, *, endpoint, model, seed=42, ass
     material = {}
     failures = {}
     transport_failure = None
+    if revision:
+        origin, retained, feedback_by_role, receipt = revision
+        material.update(retained)
+        for role in retained:
+            for file in origin.glob(f"{role}-[0-9][0-9].json"):
+                copyfile(file, root / file.name)
+        write(root / "revision.json", receipt)
+    else:
+        feedback_by_role = {}
     for role, claims in planned.items():
+        if role in material:
+            continue
         if transport_failure:
             failures[role] = "Not attempted after model endpoint failure"
             continue
@@ -220,6 +238,19 @@ def generate_manuscript(ledger, config, output, *, endpoint, model, seed=42, ass
         schema = _response_schema(len(_claim_groups(role, claims, policy)))
         for attempt in range(policy["repair_budget"] + 1):
             prompt = _prompt(role, claims, policy, feedback, ledger["title"])
+            if role in feedback_by_role:
+                if receipt["kind"] == "semantic-revision":
+                    reasons = [issue["reason"] for issue in feedback_by_role[role]]
+                    prompt += ("\nReview constraints for this revision:\n" + json.dumps(reasons, ensure_ascii=False)
+                               + "\nWrite a new passage limited to the design, what is compared, how a reader should "
+                               "interpret the measured criterion, and what follows within the declared scope. "
+                               "Do not infer a cause from the contrast or claim physical validity, accuracy elsewhere, "
+                               "or effects beyond the recorded conditions. If useful, state why the relevant claim is untested.")
+                else:
+                    prompt += ("\nRepair the previous withheld section: " + feedback_by_role[role])
+                    if role == "abstract" and policy["preset"] == "compact":
+                        prompt += ("\nWrite exactly one short motivating sentence in the sole prose string. "
+                                   "The authoring system will add the methodology, results and scope separately.")
             try:
                 raw, runtime = _request(endpoint, model, prompt, (seed + attempt) % 2**31, schema)
             except (ValueError, OSError, KeyError, IndexError, TypeError) as error:
@@ -231,7 +262,13 @@ def generate_manuscript(ledger, config, output, *, endpoint, model, seed=42, ass
             try:
                 if runtime["finish_reason"] == "length":
                     raise ValueError("Finish the section before the token limit")
-                material[role] = _materialize(raw, role, claims, sources, policy)
+                checked = _materialize(raw, role, claims, sources, policy)
+                if revision and receipt["kind"] == "semantic-revision" and role in feedback_by_role:
+                    rejected = [issue["excerpt"] for issue in feedback_by_role[role]]
+                    if any(text.casefold() in _generated_prose(block, claims).casefold()
+                           for text in rejected for block in checked):
+                        raise ValueError("Revision reproduced a rejected passage. Reframe the explanation.")
+                material[role] = checked
             except ValueError as error:
                 feedback = str(error)
             else:
@@ -255,6 +292,67 @@ def generate_manuscript(ledger, config, output, *, endpoint, model, seed=42, ass
     }
     write(root / "writing-manifest.json", receipt)
     return receipt
+
+
+def generate_manuscript(ledger, config, output, *, endpoint, model, seed=42, asset_root=None):
+    """Generate all body sections, preserve repairs, and withhold incomplete drafts."""
+    return _build(ledger, config, output, endpoint=endpoint, model=model, seed=seed, asset_root=asset_root)
+
+
+def _generated_prose(block, claims):
+    suffix = " " + " ".join(claims[key]["statement"] for key in block["claims"])
+    return block["text"].removesuffix(suffix)
+
+
+def revise_manuscript(draft, review, output, *, endpoint, model, seed=None):
+    """Regenerate materially flagged sections using source-bound independent review notes."""
+    origin = Path(draft).resolve(strict=True)
+    prior = verify_manuscript_generation(origin)
+    if prior["status"] != "READY_FOR_SCIENTIFIC_REVIEW":
+        raise ValueError("Only a complete generated manuscript can undergo scoped revision")
+    validate("writing-review", review)
+    ledger = read(origin / "ledger.json")
+    claims = {item["id"]: item for item in ledger["claims"]}
+    by_role = {}
+    for issue in review["issues"]:
+        role = issue["section"]
+        if role not in review["sections"] or not any(
+                issue["excerpt"] in _generated_prose(block, claims) for block in prior["sections"][role]):
+            raise ValueError(f"{role}: review excerpt could not be located in the inspected generated prose")
+        if issue["severity"] == "material":
+            by_role.setdefault(role, []).append({"excerpt": issue["excerpt"], "reason": issue["reason"]})
+    if not by_role:
+        raise ValueError("No material issues documented for revision")
+    retained = {role: section for role, section in prior["sections"].items() if role not in by_role}
+    receipt = {"schema_version": 1, "kind": "semantic-revision",
+               "verbatim_rejection_gate": True,
+               "source_manuscript_sha256": digest(origin / "manuscript.json"),
+               "source_manifest_sha256": digest(origin / "writing-manifest.json"), "review": review,
+               "changed_roles": sorted(by_role), "retained_roles": {role: _hash(section) for role, section in retained.items()}}
+    return _build(ledger, read(origin / "policy.json"), output, endpoint=endpoint, model=model,
+                  seed=prior["seed"] if seed is None else seed, asset_root=origin,
+                  revision=(origin, retained, by_role, receipt))
+
+
+def resume_manuscript(draft, output, *, endpoint, model, seed=None, config=None):
+    """Resume a verified partial bundle without regenerating accepted sections."""
+    origin = Path(draft).resolve(strict=True)
+    prior = verify_manuscript_generation(origin)
+    if prior["status"] != "WITHHELD":
+        raise ValueError("Resume requires a withheld manuscript generation")
+    config = config if config is not None else read(origin / "policy.json")
+    proposed = resolve_writing_policy(config)
+    retained = prior["sections"]
+    if proposed["citation_granularity"] != prior["policy"]["citation_granularity"] or any(
+            proposed["sections"][role] != prior["policy"]["sections"][role] for role in retained):
+        raise ValueError("Resume cannot change attribution or the controls of already accepted sections")
+    receipt = {"schema_version": 1, "kind": "resume",
+               "source_manifest_sha256": digest(origin / "writing-manifest.json"),
+               "changed_roles": sorted(prior["failures"]),
+               "retained_roles": {role: _hash(section) for role, section in retained.items()}}
+    return _build(read(origin / "ledger.json"), config, output, endpoint=endpoint,
+                  model=model, seed=prior["seed"] if seed is None else seed, asset_root=origin,
+                  revision=(origin, retained, prior["failures"], receipt))
 
 
 def verify_manuscript_generation(output):
@@ -284,6 +382,18 @@ def verify_manuscript_generation(output):
     expected_status = "READY_FOR_SCIENTIFIC_REVIEW" if len(material) == len(ROLES) else "WITHHELD"
     if manifest["status"] != expected_status or manifest["checks"]["source_entailment"] != "requires_review":
         raise ValueError("Manuscript review status does not match the evidence gates")
+    if "revision.json" in files:
+        receipt = read(root / "revision.json")
+        if any(role not in material or _hash(material[role]) != expected
+               for role, expected in receipt["retained_roles"].items()):
+            raise ValueError("A retained section changed during scoped revision")
+        if receipt.get("verbatim_rejection_gate") is True:
+            for issue in receipt["review"]["issues"]:
+                role = issue["section"]
+                if issue["severity"] == "material" and any(
+                        issue["excerpt"].casefold() in _generated_prose(block, planned[role]).casefold()
+                        for block in material.get(role, [])):
+                    raise ValueError("Revised generated prose retained a rejected excerpt")
     if len(material) == len(ROLES):
         if _manuscript(ledger, sources, material) != read(root / "manuscript.json"):
             raise ValueError("Manuscript does not match its checked scientific anchors")

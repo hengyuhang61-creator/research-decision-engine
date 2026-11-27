@@ -23,6 +23,9 @@ def resolve_writing_policy(config):
         lower, upper = settings["additional_words"]
         if lower > upper:
             raise ValueError(f"{role}: minimum additional words exceeds maximum")
+        sentence = settings.get("mean_sentence_words")
+        if sentence and sentence[0] > sentence[1]:
+            raise ValueError(f"{role}: minimum mean sentence length exceeds maximum")
         sections[role] = settings
     return {
         "schema_version": 1,
@@ -32,3 +35,21 @@ def resolve_writing_policy(config):
         "scope": "evidence_bound",
         "sections": sections,
     }
+
+
+def align_writing_policy(config, reference, role, *, discipline=None, article_type=None, venue=None):
+    """Use the exact cohort's measured percentiles as an optional sentence-length target."""
+    from .writing_calibration import lookup_writing_reference
+    resolve_writing_policy(config)
+    if role not in ROLES:
+        raise ValueError("Choose a generated manuscript section")
+    observation = lookup_writing_reference(reference, role, discipline=discipline, article_type=article_type,
+                                           venue=venue, metric="mean_sentence_words")
+    if observation["status"] != "descriptive":
+        return {"status": "ABSTAINED", "reference": observation}
+    quantiles = observation["measurement"]["train_quantiles"]
+    settings = config.get("sections", {})
+    adjusted = config | {"sections": settings | {role: settings.get(role, {}) | {
+        "mean_sentence_words": [quantiles["p10"], quantiles["p90"]]}}}
+    resolve_writing_policy(adjusted)
+    return {"status": "ALIGNED", "reference": observation, "configuration": adjusted}

@@ -56,9 +56,7 @@
     "section": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "additional_words"
-      ],
+      "minProperties": 1,
       "properties": {
         "additional_words": {
           "type": "array",
@@ -67,6 +65,12 @@
             "minimum": 5,
             "maximum": 250
           },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "mean_sentence_words": {
+          "type": "array",
+          "items": {"type": "number", "minimum": 1, "maximum": 200},
           "minItems": 2,
           "maxItems": 2
         }

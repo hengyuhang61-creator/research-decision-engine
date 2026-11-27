@@ -233,6 +233,12 @@ def create_server(workspace, registry=None):
         """Query a public, deduplicated Atlas 2 reference cohort."""
         from .paper_atlas import atlas_reference
         return atlas_reference(location(index), feature, discipline=discipline, work_type=work_type, material=material)
+
+    @server.tool()
+    def paper_depth_evidence(index: str, key: str, profile: str | None = None, review: str | None = None) -> dict:
+        """Extract source-located observations and abstentions from a public Atlas record."""
+        from .paper_depth import analyze_paper
+        return analyze_paper(location(index), key, profile=profile, review=location(review) if review else None)
     @server.tool()
     def journal_profiles(profile: str | None = None) -> list[dict] | dict:
         """Inspect source-linked publication profiles and supported output formats."""
@@ -269,6 +275,13 @@ def create_server(workspace, registry=None):
         """Read writing controls or expand the measurable targets for a selected preset."""
         from .writing_standards import resolve_writing_policy, writing_catalog
         return writing_catalog() if config is None else resolve_writing_policy(config)
+
+    @server.tool()
+    def writing_reference(reference: str, section: str, metric: str | None = None,
+                          discipline: str | None = None, venue: str | None = None) -> dict:
+        """Read a writing metric for an exact public reference cohort."""
+        from .writing_calibration import lookup_writing_reference
+        return lookup_writing_reference(location(reference), section, metric=metric, discipline=discipline, venue=venue)
 
     @server.tool()
     def assess_numerical_evidence(configuration: dict, study: str, branches: list[str] | None = None,
