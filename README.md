@@ -1,13 +1,18 @@
 # Research Decision Engine
 
+## Research Paper Atlas
+
+The Atlas acquires actual full texts, profiles paper structure and language, and reports discipline- and format-specific reference distributions. It connects provenance to native RDE decisions and complete editable papers. See the [Atlas guide](docs/paper-atlas.md), [public reference explorer](https://hengyuhang61-creator.github.io/research-decision-engine/#atlas) and [full-paper experiments](examples/stage3-papers).
+
+
 RDE turns research decisions into executable scientific studies. A researcher or AI defines a question, the evidence needed and the decisions to vary. RDE discovers eligible methods and software, freezes the inputs, runs branches, and keeps the native files and quantitative findings together.
 
 ## Install and run
 
-Install from the [Founding Release](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v0.3.0).
+Install from the [Research Paper Atlas release](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v0.4.0).
 
 ```sh
-uv tool install "research-decision-engine[mcp] @ https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v0.3.0/research_decision_engine-0.3.0-py3-none-any.whl"
+uv tool install "research-decision-engine[atlas,mcp] @ https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v0.4.0/research_decision_engine-0.4.0-py3-none-any.whl"
 rde install-skill .agents/skills
 rde doctor
 ```

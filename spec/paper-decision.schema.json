@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RDE paper decision profile",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "mode": {
+      "enum": [
+        "human",
+        "agent",
+        "hybrid",
+        "multi_agent",
+        "fixed"
+      ]
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "software": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "capability": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "requirements": {
+      "type": "object"
+    },
+    "inputs": {
+      "type": "object"
+    },
+    "fixed": {
+      "type": "object"
+    },
+    "decisions": {
+      "type": "object"
+    },
+    "design": {
+      "type": "object"
+    },
+    "controls": {
+      "type": "object",
+      "properties": {
+        "numerical_precision": {
+          "enum": [
+            "coarse",
+            "reference",
+            "refined"
+          ]
+        },
+        "configuration_budget_percent": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "formula_density_percentile": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "mean_sentence_words": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "exploration": {
+          "enum": [
+            "bounded",
+            "balanced",
+            "broad"
+          ]
+        },
+        "criticality": {
+          "enum": [
+            "routine",
+            "independent",
+            "adversarial-review"
+          ]
+        },
+        "innovation": {
+          "enum": [
+            "established",
+            "alternate",
+            "hypothesis"
+          ]
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "text_pt": {
+          "type": "number",
+          "minimum": 8,
+          "maximum": 13
+        },
+        "digits": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 10
+        },
+        "width_mm": {
+          "type": "number",
+          "minimum": 50,
+          "maximum": 172
+        },
+        "height_mm": {
+          "type": "number",
+          "minimum": 35,
+          "maximum": 120
+        },
+        "font_pt": {
+          "type": "number",
+          "minimum": 6,
+          "maximum": 14
+        },
+        "line_pt": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 3
+        },
+        "grid": {
+          "type": "boolean"
+        },
+        "x_scale": {
+          "enum": [
+            "linear",
+            "log"
+          ]
+        },
+        "y_scale": {
+          "enum": [
+            "linear",
+            "log"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "question",
+    "goal",
+    "mode"
+  ],
+  "additionalProperties": false
+}

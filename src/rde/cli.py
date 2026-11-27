@@ -23,7 +23,10 @@ def _parser():
     parser = argparse.ArgumentParser(prog="rde", description="Run and replay scientific decisions")
     parser.add_argument("--registry", type=Path, help="Local trusted adapter and method registry")
     commands = parser.add_subparsers(dest="command", required=True)
+    from .paper_cli import configure as configure_atlas
+
     commands.add_parser("doctor", help="Inspect local scientific tool availability")
+    configure_atlas(commands)
     discover = commands.add_parser("discover", help="Match available capabilities to typed requirements")
     for key in ("operation", "domain", "method", "software", "question"):
         discover.add_argument("--" + key)
@@ -155,6 +158,9 @@ def main(argv=None):
         command = args.command
         if command == "install-skill":
             data = _install_skill(args.skills_directory)
+        elif command == "atlas":
+            from .paper_cli import execute as execute_atlas
+            data = execute_atlas(args)
         elif command == "verify":
             data = _summary(verify(args.study)) | {"integrity": "verified"}
         elif command == "literature":

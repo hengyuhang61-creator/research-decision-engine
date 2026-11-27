@@ -2024,13 +2024,17 @@ wheels = [
 
 [[package]]
 name = "research-decision-engine"
-version = "0.3.0"
+version = "0.4.0"
 source = { editable = "." }
 dependencies = [
     { name = "jsonschema" },
 ]
 
 [package.optional-dependencies]
+atlas = [
+    { name = "httpx" },
+    { name = "pypdf" },
+]
 engineering = [
     { name = "build123d" },
     { name = "meshio" },
@@ -2052,16 +2056,18 @@ science = [
 [package.metadata]
 requires-dist = [
     { name = "build123d", marker = "extra == 'engineering'", specifier = "==0.13.0" },
+    { name = "httpx", marker = "extra == 'atlas'", specifier = ">=0.27,<1" },
     { name = "jsonschema", specifier = ">=4.23,<5" },
     { name = "matplotlib", marker = "extra == 'science'", specifier = ">=3.9,<4" },
     { name = "mcp", marker = "extra == 'mcp'", specifier = ">=1.12,<2" },
     { name = "meshio", marker = "extra == 'engineering'", specifier = "==5.3.5" },
+    { name = "pypdf", marker = "extra == 'atlas'", specifier = ">=5,<8" },
     { name = "pypdf", marker = "extra == 'knowledge'", specifier = ">=5,<8" },
     { name = "scikit-fem", marker = "extra == 'engineering'", specifier = "==12.0.2" },
     { name = "scipy", marker = "extra == 'science'", specifier = ">=1.13,<2" },
     { name = "sympy", marker = "extra == 'science'", specifier = ">=1.14,<2" },
 ]
-provides-extras = ["engineering", "knowledge", "mcp", "science"]
+provides-extras = ["atlas", "engineering", "knowledge", "mcp", "science"]
 
 [[package]]
 name = "rich"

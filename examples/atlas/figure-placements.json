@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "unit": "mm",
+  "placements": [
+    {
+      "url": "https://doi.org/10.1371/journal.pone.0254620.g003",
+      "locator": "PDF viewer p. 12, Figure 3",
+      "width_mm": 84.4
+    },
+    {
+      "url": "https://doi.org/10.1371/journal.pone.0254620.g008",
+      "locator": "PDF viewer p. 16, Figure 8",
+      "width_mm": 127.1
+    },
+    {
+      "url": "https://doi.org/10.1371/journal.pone.0292991.g002",
+      "locator": "PDF viewer p. 5, Figure 2",
+      "width_mm": 148.3
+    },
+    {
+      "url": "https://arxiv.org/pdf/1706.03762v7",
+      "locator": "PDF viewer p. 3, Figure 1",
+      "width_mm": 77.2
+    }
+  ]
+}

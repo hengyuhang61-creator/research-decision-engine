@@ -10,7 +10,6 @@ from hashlib import sha256
 from pathlib import Path
 from xml.etree import ElementTree
 
-from . import paper_figure
 from .io import inventory, read, write
 from .registry import executable
 
@@ -167,6 +166,7 @@ def _output_check(root, document):
 
 def render_paper(manuscript, output, *, typst=None):
     """Render a typed manuscript. Observations must come from verified scientific artifacts."""
+
     from . import paper_figure
 
     _check_document(manuscript)

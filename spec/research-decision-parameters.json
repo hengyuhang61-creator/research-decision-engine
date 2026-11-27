@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "parameters": {
+    "word_count": {
+      "class": "measured",
+      "status": "DESCRIPTIVE",
+      "unit": "words",
+      "metric": "word_count",
+      "meaning": "Lexical tokens in extracted body. Compare within parser format and discipline."
+    },
+    "formula_density_percentile": {
+      "class": "relative",
+      "status": "DESCRIPTIVE",
+      "unit": "percentile",
+      "metric": "formula_density",
+      "meaning": "Empirical tie-midrank among structured JATS papers in the selected stratum. It is neither formula validity nor a production requirement."
+    },
+    "mean_sentence_words": {
+      "class": "measured",
+      "status": "PROXY_REFERENCE",
+      "unit": "words per sentence",
+      "metric": "mean_sentence_words",
+      "meaning": "Sentence boundary heuristics can split abbreviations and PDF lines. Planning target only."
+    },
+    "configuration_budget_percent": {
+      "class": "execution",
+      "status": "EXECUTION_VERIFIED",
+      "unit": "percent of candidate configurations",
+      "range": [
+        1,
+        100
+      ],
+      "target": "design.budget_percent",
+      "meaning": "Schedule ceil(candidate configurations × percent / 100), before repetitions. No fixed guarantee of wall time."
+    },
+    "numerical_precision": {
+      "class": "aggregate",
+      "status": "CASE_BOUND",
+      "unit": "named native configuration",
+      "meaning": "Native grid resolution or temporal step-count preset. Does not prescribe model-form error, measurement uncertainty, residual thresholds, or publication digits.",
+      "by_method": {
+        "lid-cavity-re100": {
+          "coarse": {
+            "mesh_nodes": 17
+          },
+          "reference": {
+            "mesh_nodes": 33
+          },
+          "refined": {
+            "mesh_nodes": 65
+          }
+        },
+        "cantilever-tip-deflection": {
+          "coarse": {
+            "axial_cells": 16
+          },
+          "reference": {
+            "axial_cells": 32
+          },
+          "refined": {
+            "axial_cells": 64
+          }
+        },
+        "lorenz-fixed-step": {
+          "coarse": {
+            "steps": 120
+          },
+          "reference": {
+            "steps": 240
+          },
+          "refined": {
+            "steps": 480
+          }
+        }
+      }
+    },
+    "method": {
+      "class": "discrete",
+      "status": "EXECUTION_VERIFIED",
+      "unit": "method ID",
+      "target": "RDS method",
+      "meaning": "Resolve a live eligible scientific capability or declare a registered method explicitly."
+    },
+    "exploration": {
+      "class": "behavior",
+      "status": "EXPERIMENTAL",
+      "unit": "named intent",
+      "meaning": "Exploration intent for external agent study. No automatic inference from paper text or override of native decisions."
+    },
+    "criticality": {
+      "class": "behavior",
+      "status": "EXPERIMENTAL",
+      "unit": "named intent",
+      "meaning": "Evidence-challenge intent for external agent study. No quantitative mapping yet."
+    },
+    "innovation": {
+      "class": "behavior",
+      "status": "EXPERIMENTAL",
+      "unit": "named intent",
+      "meaning": "Method novelty intent. No quantitative mapping yet."
+    },
+    "columns": {
+      "class": "discrete",
+      "status": "OUTPUT_VERIFIED",
+      "unit": "columns",
+      "range": [
+        1,
+        2
+      ],
+      "target": "Typst layout.columns",
+      "meaning": "One or two document columns."
+    },
+    "text_pt": {
+      "class": "execution",
+      "status": "OUTPUT_VERIFIED",
+      "unit": "pt",
+      "range": [
+        8,
+        13
+      ],
+      "target": "Typst layout.text_pt",
+      "meaning": "Typeset body-text size."
+    },
+    "digits": {
+      "class": "execution",
+      "status": "OUTPUT_VERIFIED",
+      "unit": "significant digits",
+      "range": [
+        2,
+        10
+      ],
+      "target": "Typst layout.digits",
+      "meaning": "Numeric formatting in the comparison table. Raw scientific observations are retained at recorded precision."
+    },
+    "width_mm": {
+      "class": "execution",
+      "status": "OUTPUT_VERIFIED",
+      "unit": "mm",
+      "range": [
+        50,
+        172
+      ],
+      "target": "Matplotlib figure.width_mm",
+      "meaning": "Native figure width, limited to 172 mm for one column and 80.5 mm for two columns."
+    },
+    "height_mm": {
+      "class": "execution",
+      "status": "OUTPUT_VERIFIED",
+      "unit": "mm",
+      "range": [
+        35,
+        120
+      ],
+      "target": "Matplotlib figure.height_mm",
+      "meaning": "Native figure height."
+    },
+    "font_pt": {
+      "class": "execution",
+      "status": "OUTPUT_VERIFIED",
+      "unit": "pt",
+      "range": [
+        6,
+        14
+      ],
+      "target": "Matplotlib figure.font_pt",
+      "meaning": "Native figure type size. General corpus benchmark unavailable."
+    },
+    "line_pt": {
+      "class": "execution",
+      "status": "OUTPUT_VERIFIED",
+      "unit": "pt",
+      "range": [
+        0.5,
+        3
+      ],
+      "target": "Matplotlib figure.line_pt",
+      "meaning": "Scientific figure stroke width. General corpus benchmark unavailable."
+    },
+    "grid": {
+      "class": "discrete",
+      "status": "OUTPUT_VERIFIED",
+      "unit": "boolean",
+      "target": "Matplotlib figure.grid",
+      "meaning": "Display plot grid."
+    },
+    "x_scale": {
+      "class": "discrete",
+      "status": "OUTPUT_VERIFIED",
+      "unit": "linear or log",
+      "target": "Matplotlib figure.x_scale",
+      "meaning": "Horizontal axis transformation; log requires positive data."
+    },
+    "y_scale": {
+      "class": "discrete",
+      "status": "OUTPUT_VERIFIED",
+      "unit": "linear or log",
+      "target": "Matplotlib figure.y_scale",
+      "meaning": "Vertical axis transformation; log requires positive data."
+    }
+  }
+}

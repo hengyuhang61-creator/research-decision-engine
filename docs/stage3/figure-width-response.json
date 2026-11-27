@@ -1,0 +1,56 @@
+{
+  "method": "p25 and p50 across measured placements, linear interpolation with inclusive endpoints",
+  "results": [
+    {
+      "csv_sha256": "3ffe64f4682eeb82a06ee0dde203a0fdafe67ee7a71e0ccf4c241b6866e39ac9",
+      "id": "low",
+      "pdf_sha256": "d40785b41ae9f555655cf10ae366f004e275c7f78b85ea6278079cc52848c773",
+      "science_sha256": "f6613fe28218f6bb0dec70003ff3e0d096b458f55c1311597fea1b8a9515621e",
+      "svg_mm": 82.5999999,
+      "target_mm": 82.6,
+      "width_error_mm": -9.999999406318238e-08,
+      "pdf_page": 2,
+      "pdf_canvas_mm": 82.60000771416557,
+      "pdf_canvas_error_mm": 7.714165576544474e-06
+    },
+    {
+      "csv_sha256": "3ffe64f4682eeb82a06ee0dde203a0fdafe67ee7a71e0ccf4c241b6866e39ac9",
+      "id": "middle",
+      "pdf_sha256": "c39b387379feeffe9086e76276aba5899eccfd1d21797be4a7fff569616a5879",
+      "science_sha256": "f6613fe28218f6bb0dec70003ff3e0d096b458f55c1311597fea1b8a9515621e",
+      "svg_mm": 105.75000016666667,
+      "target_mm": 105.75,
+      "width_error_mm": 1.6666666624587378e-07,
+      "pdf_page": 2,
+      "pdf_canvas_mm": 105.75001046922472,
+      "pdf_canvas_error_mm": 1.0469224719145132e-05
+    }
+  ],
+  "scope": "Four placements in three papers, with two placements from one paper. This is a paired response experiment.",
+  "source": {
+    "placements": [
+      {
+        "locator": "PDF viewer p. 12, Figure 3",
+        "url": "https://doi.org/10.1371/journal.pone.0254620.g003",
+        "width_mm": 84.4
+      },
+      {
+        "locator": "PDF viewer p. 16, Figure 8",
+        "url": "https://doi.org/10.1371/journal.pone.0254620.g008",
+        "width_mm": 127.1
+      },
+      {
+        "locator": "PDF viewer p. 5, Figure 2",
+        "url": "https://doi.org/10.1371/journal.pone.0292991.g002",
+        "width_mm": 148.3
+      },
+      {
+        "locator": "PDF viewer p. 3, Figure 1",
+        "url": "https://arxiv.org/pdf/1706.03762v7",
+        "width_mm": 77.2
+      }
+    ],
+    "schema_version": 1,
+    "unit": "mm"
+  }
+}

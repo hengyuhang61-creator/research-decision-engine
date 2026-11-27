@@ -176,6 +176,42 @@ def create_server(workspace, registry=None):
         """Replay the same decisions, data and adapter bytes in a new directory."""
         return _summary(replay(location(study), location(output), Registry(registry)))
 
+
+    @server.tool()
+    def atlas_status(corpus: str) -> dict:
+        """Read corpus counts and resumable acquisition status from the local workspace."""
+        from .paper_corpus import corpus_status
+        return corpus_status(location(corpus))
+
+    @server.tool()
+    def atlas_paper_evidence(corpus: str, key: str, output: str) -> dict:
+        """Prepare local, hash-verified source passages for check_paper_method."""
+        from .paper_corpus import corpus_paper
+        target = location(output)
+        if target.exists():
+            raise ValueError("Choose a new paper evidence path")
+        result = corpus_paper(location(corpus), key)
+        write(target, result)
+        return {"paper": target.relative_to(root).as_posix(),
+                "sections": len(result["sections"]), "sha256": result["full_text"]["sha256"]}
+
+    @server.tool()
+    def atlas_parameters(config: dict | None = None, infer_method: bool = False) -> dict:
+        """Return the decision registry or map a configuration to RDS and publication settings."""
+        from .paper_decision import map_decisions, parameter_registry
+        if config is None:
+            return parameter_registry()
+        config = config | {"inputs": {key: item | {"path": str(location(item["path"]).resolve(strict=True))}
+                                     for key, item in config.get("inputs", {}).items()}}
+        return map_decisions(config, Registry(registry) if infer_method else None)
+
+    @server.tool()
+    def atlas_verify_paper(output: str) -> dict:
+        """Reopen and verify a local full paper and its artifact inventory."""
+        from .paper_output import verify_paper
+        return verify_paper(location(output))
+
+
     return server
 
 

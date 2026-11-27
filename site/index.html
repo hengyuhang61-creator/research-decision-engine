@@ -7,12 +7,13 @@
   <title>Research Decision Engine</title>
   <link href="site.css" rel="stylesheet">
   <script defer src="lab.js"></script>
+  <script defer src="atlas.js"></script>
 </head>
 <body>
   <header>
     <a class="mark" href="#home" aria-label="Research Decision Engine home">RDE</a>
     <nav aria-label="Primary">
-      <a href="#research">Research</a><a href="#lab">Decision lab</a><a href="#evolution">Evolution</a><a href="#start">Install</a>
+      <a href="#research">Research</a><a href="#atlas">Paper Atlas</a><a href="#lab">Decision lab</a><a href="#evolution">Evolution</a><a href="#start">Install</a>
     </nav>
   </header>
   <main id="home">
@@ -37,6 +38,69 @@
         <article class="evidence"><div class="body"><h3>From a public paper to a Skill</h3><p>Retrieve a public article, check a method mapping against cited pages, run the candidate with an approved adapter, and qualify it after an independent replay.</p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/knowledge">Run the paper-derived example ↗</a><h3>Open evidence</h3><p>Download native fields, calculations, workflow receipts, and the editable report source.</p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v0.2.0">Workflow release and data ↗</a></div></article>
       </div>
     </section>
+
+    <section id="atlas">
+      <h2>Research Paper Atlas</h2>
+      <p>Explore full-text evidence by discipline, document format and metric. The reference sample and an identifier-hash holdout are tracked separately.</p>
+      <div class="atlas-counts" aria-label="Corpus coverage">
+        <div><strong id="atlas-papers">–</strong><span>Parsed full texts</span></div>
+        <div><strong id="atlas-domains">–</strong><span>Sampled disciplines</span></div>
+        <div><strong id="atlas-holdout">–</strong><span>Held-out papers</span></div>
+        <div><strong id="atlas-formulas">–</strong><span>Editable JATS formula elements</span></div>
+      </div>
+      <div class="atlas-grid">
+        <div class="control atlas-controls">
+          <label>Discipline<select id="atlas-domain" disabled></select></label>
+          <label>Source format<select id="atlas-format" disabled></select></label>
+          <label>Paper feature<select id="atlas-metric" disabled></select></label>
+          <p id="atlas-sample" aria-live="polite">Loading the measured reference…</p>
+        </div>
+        <article class="control">
+          <h3 id="atlas-feature">Reference distribution</h3>
+          <div id="atlas-quantiles" class="atlas-quantiles" aria-live="polite"></div>
+          <div id="atlas-evidence"></div>
+        </article>
+      </div>
+      <p>These are descriptive samples of accessible full texts. PDF candidates and JATS observations have different coverage. A higher percentile expresses relative frequency or density in a selected group.</p>
+      <div class="links"><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/paper-atlas.md">Sampling, methods and caveats ↗</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v0.4.0">Full manifest and statistics ↗</a></div>
+      <h3 class="atlas-subheading">Research controls</h3>
+      <form id="atlas-config" class="control">
+        <label>Research question<input name="question" required maxlength="1000" value="How does mesh refinement change the numerical center-velocity discrepancy in the Re=100 lid-driven cavity?"></label>
+        <label>Research goal<input name="goal" required maxlength="1000" value="Measure numerical discrepancy and computational work under frozen conditions."></label>
+        <div class="atlas-fields">
+          <label>Research mode<select name="mode"><option value="hybrid">Hybrid</option><option value="human">Human</option><option value="agent">Agent</option><option value="fixed">Fixed</option></select></label>
+          <label>Executable method<select name="method" id="atlas-method">
+            <option value="lid-cavity-re100">SU2 · Lid-driven cavity</option>
+            <option value="cantilever-tip-deflection">scikit-fem · Cantilever FEA</option>
+            <option value="lorenz-fixed-step">Simulink · Lorenz integration</option>
+          </select></label>
+          <label>Numerical precision<select name="preset"><option>coarse</option><option selected>reference</option><option>refined</option></select></label>
+          <label>Configuration budget (%)<input name="budget" type="number" min="1" max="100" required value="100"></label>
+        </div>
+        <output id="atlas-mapping" aria-live="polite"></output>
+        <details>
+          <summary>Manuscript and figure controls</summary>
+          <div class="atlas-fields">
+            <label>Document columns<select name="columns"><option>1</option><option>2</option></select></label>
+            <label>Body type size (pt)<input name="text_pt" type="number" min="8" max="13" step=".1" required value="10"></label>
+            <label>Table significant digits<input name="digits" type="number" min="2" max="10" required value="5"></label>
+            <label>Plot width (mm)<input name="width_mm" type="number" min="50" max="172" step=".1" required value="125"></label>
+            <label>Plot height (mm)<input name="height_mm" type="number" min="35" max="120" required value="65"></label>
+            <label>Plot line width (pt)<input name="line_pt" type="number" min=".5" max="3" step=".1" required value="1.2"></label>
+          </div>
+        </details>
+        <details>
+          <summary>Parameter dictionary and evidence status</summary>
+          <dl id="atlas-parameters"></dl>
+        </details>
+        <div class="links"><button class="primary" type="submit">Download configuration JSON</button><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/paper-atlas.md#decision-configurations">Run it with RDE ↗</a></div>
+      </form>
+      <h3 class="atlas-subheading">Full-paper experiments</h3>
+      <p>Native studies and presentation controls are evaluated separately. Each manuscript bundle carries editable source, a complete PDF, a vector figure, its numeric data and an integrity manifest.</p>
+      <div id="atlas-studies" class="atlas-studies"></div>
+      <p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/stage3-papers">Protocol, measured responses and replay ↗</a></p>
+    </section>
+
     <section id="lab">
       <h2>Decision lab</h2>
       <p class="muted">Five pseudo-time CFL levels measured twice on the same Re = 100 cavity mesh with SU2 8.6.0.</p>

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "strata": [
+    {
+      "id": "civil-airfoil-ntrs",
+      "discipline": "aerospace-propulsion",
+      "provider": "ntrs",
+      "years": [
+        1950,
+        2024
+      ],
+      "query": "laminar flow airfoil wind tunnel"
+    },
+    {
+      "id": "energy-europe-pmc",
+      "discipline": "built-environment",
+      "provider": "europe-pmc",
+      "years": [
+        2016,
+        2024
+      ],
+      "query": "TITLE_ABS:\"building energy\""
+    }
+  ]
+}

@@ -262,3 +262,32 @@ def policy_hint(registry, method, context):
         return None
     return {"revision": active["revision"], "capability": scope["capability"],
             "decisions": {decision: candidate["selected"]}}
+
+
+def atlas_review(calibration):
+    """Record condition-matched findings for review without changing an active policy."""
+    if calibration.get("schema_version") != "1.0":
+        raise ValueError("Expected atlas calibration version 1.0")
+    signals = []
+    selected = ("formula_density", "figure_count", "table_count", "word_count", "mean_sentence_words")
+    for stratum, group in sorted(calibration["groups"].items()):
+        if not stratum.startswith("discipline/") or "/format/" not in stratum:
+            continue
+        for name in selected:
+            metric = group["metrics"].get(name, {})
+            for stream in ("observed", "proxy"):
+                ref = metric.get("distribution" if stream == "observed" else "proxy_distribution")
+                test = metric.get("holdout", {}).get(stream)
+                if not ref or not test or ref["n"] < 30 or test["n"] < 10:
+                    continue
+                percentile = test["median_percentile_in_reference"]
+                signals.append({
+                    "stratum": stratum, "metric": name, "measurement": stream,
+                    "reference_n": ref["n"], "holdout_n": test["n"],
+                    "holdout_median_percentile": percentile,
+                    "status": "CHECK_SOURCE_OR_EXTRACTOR" if percentile < 25 or percentile > 75 else "CENTRAL_HOLDOUT",
+                    "reference_examples": ref["examples"],
+                })
+    return {"schema_version": 1, "status": "REVIEW_REQUIRED", "calibration_sha256": _hash(calibration),
+            "signals": signals,
+            "scope": "Paper observations suggest research candidates. Run separate policy evaluations on native research outcomes before changing behavior."}

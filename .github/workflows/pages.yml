@@ -12,7 +12,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p _site/assets
-          cp site/* _site/
+          cp site/index.html site/*.css site/*.js _site/
+          cp docs/stage3/atlas-summary.json docs/stage3/*-response.svg _site/assets/
           cp docs/stage2/cfl-response.png docs/stage2/cfl-study-data.json _site/assets/
           cp docs/cases/cantilever/drawing.svg _site/assets/
       - uses: actions/upload-pages-artifact@v3

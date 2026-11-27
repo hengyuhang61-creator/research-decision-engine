@@ -235,7 +235,10 @@ def _jats(path):
         for item in front.findall("./contrib-group/contrib[@contrib-type='author']/name")
     ]
     license_node = front.find("./permissions/license") if front is not None else None
+    journal = root.find("./front/journal-meta")
     paper_updates = {
+        "venue": _text(journal.find(".//journal-title")) if journal is not None else None,
+        "publisher": _text(journal.find("./publisher/publisher-name")) if journal is not None else None,
         "language": root.get("{http://www.w3.org/XML/1998/namespace}lang"),
         "type": root.get("article-type"), "doi": doi,
         "title": _text(front.find("./title-group/article-title")) if front is not None else None,

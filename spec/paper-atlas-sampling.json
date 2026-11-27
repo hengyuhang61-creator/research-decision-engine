@@ -1,0 +1,747 @@
+{
+  "version": 1,
+  "description": "English open full texts, 17 query strata, three publication epochs for PMC with arXiv and PLOS comparison arms. Topic queries are proxies. Discovery is provider-ranked, with no claim of global random sampling.",
+  "strata": [
+    {
+      "id": "aerospace-propulsion-pmc-1",
+      "discipline": "aerospace-propulsion",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2015
+      ],
+      "query": "\"wind tunnel\"[Title] OR \"airfoil\"[Title] OR \"aircraft propulsion\"[Title] OR \"glider\"[Title] OR \"turbofan\"[Title]"
+    },
+    {
+      "id": "aerospace-propulsion-pmc-2",
+      "discipline": "aerospace-propulsion",
+      "provider": "pmc",
+      "years": [
+        2016,
+        2020
+      ],
+      "query": "\"wind tunnel\"[Title] OR \"airfoil\"[Title] OR \"aircraft propulsion\"[Title] OR \"glider\"[Title] OR \"turbofan\"[Title]"
+    },
+    {
+      "id": "aerospace-propulsion-pmc-3",
+      "discipline": "aerospace-propulsion",
+      "provider": "pmc",
+      "years": [
+        2021,
+        2024
+      ],
+      "query": "\"wind tunnel\"[Title] OR \"airfoil\"[Title] OR \"aircraft propulsion\"[Title] OR \"glider\"[Title] OR \"turbofan\"[Title]"
+    },
+    {
+      "id": "fluid-dynamics-pmc-1",
+      "discipline": "fluid-dynamics",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2015
+      ],
+      "query": "\"computational fluid dynamics\"[Title] OR \"fluid flow\"[Title] OR \"turbulence\"[Title] OR \"boundary layer\"[Title]"
+    },
+    {
+      "id": "fluid-dynamics-pmc-2",
+      "discipline": "fluid-dynamics",
+      "provider": "pmc",
+      "years": [
+        2016,
+        2020
+      ],
+      "query": "\"computational fluid dynamics\"[Title] OR \"fluid flow\"[Title] OR \"turbulence\"[Title] OR \"boundary layer\"[Title]"
+    },
+    {
+      "id": "fluid-dynamics-pmc-3",
+      "discipline": "fluid-dynamics",
+      "provider": "pmc",
+      "years": [
+        2021,
+        2024
+      ],
+      "query": "\"computational fluid dynamics\"[Title] OR \"fluid flow\"[Title] OR \"turbulence\"[Title] OR \"boundary layer\"[Title]"
+    },
+    {
+      "id": "mechanical-cad-pmc-1",
+      "discipline": "mechanical-cad",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2015
+      ],
+      "query": "\"computer aided design\"[Title] OR \"additive manufacturing\"[Title] OR \"robot kinematics\"[Title] OR \"mechanical design\"[Title]"
+    },
+    {
+      "id": "mechanical-cad-pmc-2",
+      "discipline": "mechanical-cad",
+      "provider": "pmc",
+      "years": [
+        2016,
+        2020
+      ],
+      "query": "\"computer aided design\"[Title] OR \"additive manufacturing\"[Title] OR \"robot kinematics\"[Title] OR \"mechanical design\"[Title]"
+    },
+    {
+      "id": "mechanical-cad-pmc-3",
+      "discipline": "mechanical-cad",
+      "provider": "pmc",
+      "years": [
+        2021,
+        2024
+      ],
+      "query": "\"computer aided design\"[Title] OR \"additive manufacturing\"[Title] OR \"robot kinematics\"[Title] OR \"mechanical design\"[Title]"
+    },
+    {
+      "id": "structural-mechanics-pmc-1",
+      "discipline": "structural-mechanics",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2015
+      ],
+      "query": "\"finite element analysis\"[Title] OR \"beam bending\"[Title] OR \"structural mechanics\"[Title] OR \"structural reliability\"[Title]"
+    },
+    {
+      "id": "structural-mechanics-pmc-2",
+      "discipline": "structural-mechanics",
+      "provider": "pmc",
+      "years": [
+        2016,
+        2020
+      ],
+      "query": "\"finite element analysis\"[Title] OR \"beam bending\"[Title] OR \"structural mechanics\"[Title] OR \"structural reliability\"[Title]"
+    },
+    {
+      "id": "structural-mechanics-pmc-3",
+      "discipline": "structural-mechanics",
+      "provider": "pmc",
+      "years": [
+        2021,
+        2024
+      ],
+      "query": "\"finite element analysis\"[Title] OR \"beam bending\"[Title] OR \"structural mechanics\"[Title] OR \"structural reliability\"[Title]"
+    },
+    {
+      "id": "built-environment-pmc-1",
+      "discipline": "built-environment",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2015
+      ],
+      "query": "\"building information modeling\"[Title] OR \"building energy\"[Title] OR \"indoor thermal comfort\"[Title] OR \"building ventilation\"[Title]"
+    },
+    {
+      "id": "built-environment-pmc-2",
+      "discipline": "built-environment",
+      "provider": "pmc",
+      "years": [
+        2016,
+        2020
+      ],
+      "query": "\"building information modeling\"[Title] OR \"building energy\"[Title] OR \"indoor thermal comfort\"[Title] OR \"building ventilation\"[Title]"
+    },
+    {
+      "id": "built-environment-pmc-3",
+      "discipline": "built-environment",
+      "provider": "pmc",
+      "years": [
+        2021,
+        2024
+      ],
+      "query": "\"building information modeling\"[Title] OR \"building energy\"[Title] OR \"indoor thermal comfort\"[Title] OR \"building ventilation\"[Title]"
+    },
+    {
+      "id": "control-systems-pmc-1",
+      "discipline": "control-systems",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2015
+      ],
+      "query": "\"model predictive control\"[Title] OR \"optimal control\"[Title] OR \"system identification\"[Title] OR \"state estimation\"[Title]"
+    },
+    {
+      "id": "control-systems-pmc-2",
+      "discipline": "control-systems",
+      "provider": "pmc",
+      "years": [
+        2016,
+        2020
+      ],
+      "query": "\"model predictive control\"[Title] OR \"optimal control\"[Title] OR \"system identification\"[Title] OR \"state estimation\"[Title]"
+    },
+    {
+      "id": "control-systems-pmc-3",
+      "discipline": "control-systems",
+      "provider": "pmc",
+      "years": [
+        2021,
+        2024
+      ],
+      "query": "\"model predictive control\"[Title] OR \"optimal control\"[Title] OR \"system identification\"[Title] OR \"state estimation\"[Title]"
+    },
+    {
+      "id": "mathematics-pmc-1",
+      "discipline": "mathematics",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2015
+      ],
+      "query": "\"numerical analysis\"[Title] OR \"inverse problems\"[Title] OR \"graph theory\"[Title] OR \"convex optimization\"[Title]"
+    },
+    {
+      "id": "mathematics-pmc-2",
+      "discipline": "mathematics",
+      "provider": "pmc",
+      "years": [
+        2016,
+        2020
+      ],
+      "query": "\"numerical analysis\"[Title] OR \"inverse problems\"[Title] OR \"graph theory\"[Title] OR \"convex optimization\"[Title]"
+    },
+    {
+      "id": "mathematics-pmc-3",
+      "discipline": "mathematics",
+      "provider": "pmc",
+      "years": [
+        2021,
+        2024
+      ],
+      "query": "\"numerical analysis\"[Title] OR \"inverse problems\"[Title] OR \"graph theory\"[Title] OR \"convex optimization\"[Title]"
+    },
+    {
+      "id": "physics-pmc-1",
+      "discipline": "physics",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2015
+      ],
+      "query": "\"quantum optics\"[Title] OR \"condensed matter\"[Title] OR \"soft matter\"[Title] OR \"gravitational lensing\"[Title]"
+    },
+    {
+      "id": "physics-pmc-2",
+      "discipline": "physics",
+      "provider": "pmc",
+      "years": [
+        2016,
+        2020
+      ],
+      "query": "\"quantum optics\"[Title] OR \"condensed matter\"[Title] OR \"soft matter\"[Title] OR \"gravitational lensing\"[Title]"
+    },
+    {
+      "id": "physics-pmc-3",
+      "discipline": "physics",
+      "provider": "pmc",
+      "years": [
+        2021,
+        2024
+      ],
+      "query": "\"quantum optics\"[Title] OR \"condensed matter\"[Title] OR \"soft matter\"[Title] OR \"gravitational lensing\"[Title]"
+    },
+    {
+      "id": "materials-pmc-1",
+      "discipline": "materials",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2015
+      ],
+      "query": "\"mechanical properties\"[Title] OR \"fatigue behavior\"[Title] OR \"polymer composites\"[Title] OR \"materials characterization\"[Title]"
+    },
+    {
+      "id": "materials-pmc-2",
+      "discipline": "materials",
+      "provider": "pmc",
+      "years": [
+        2016,
+        2020
+      ],
+      "query": "\"mechanical properties\"[Title] OR \"fatigue behavior\"[Title] OR \"polymer composites\"[Title] OR \"materials characterization\"[Title]"
+    },
+    {
+      "id": "materials-pmc-3",
+      "discipline": "materials",
+      "provider": "pmc",
+      "years": [
+        2021,
+        2024
+      ],
+      "query": "\"mechanical properties\"[Title] OR \"fatigue behavior\"[Title] OR \"polymer composites\"[Title] OR \"materials characterization\"[Title]"
+    },
+    {
+      "id": "chemistry-pmc-1",
+      "discipline": "chemistry",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2015
+      ],
+      "query": "\"electrochemistry\"[Title] OR \"spectroscopy\"[Title] OR \"aqueous solution\"[Title] OR \"molecular dynamics\"[Title]"
+    },
+    {
+      "id": "chemistry-pmc-2",
+      "discipline": "chemistry",
+      "provider": "pmc",
+      "years": [
+        2016,
+        2020
+      ],
+      "query": "\"electrochemistry\"[Title] OR \"spectroscopy\"[Title] OR \"aqueous solution\"[Title] OR \"molecular dynamics\"[Title]"
+    },
+    {
+      "id": "chemistry-pmc-3",
+      "discipline": "chemistry",
+      "provider": "pmc",
+      "years": [
+        2021,
+        2024
+      ],
+      "query": "\"electrochemistry\"[Title] OR \"spectroscopy\"[Title] OR \"aqueous solution\"[Title] OR \"molecular dynamics\"[Title]"
+    },
+    {
+      "id": "computer-science-ai-pmc-1",
+      "discipline": "computer-science-ai",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2015
+      ],
+      "query": "\"machine learning\"[Title] OR \"computer vision\"[Title] OR \"natural language processing\"[Title] OR \"neural network\"[Title]"
+    },
+    {
+      "id": "computer-science-ai-pmc-2",
+      "discipline": "computer-science-ai",
+      "provider": "pmc",
+      "years": [
+        2016,
+        2020
+      ],
+      "query": "\"machine learning\"[Title] OR \"computer vision\"[Title] OR \"natural language processing\"[Title] OR \"neural network\"[Title]"
+    },
+    {
+      "id": "computer-science-ai-pmc-3",
+      "discipline": "computer-science-ai",
+      "provider": "pmc",
+      "years": [
+        2021,
+        2024
+      ],
+      "query": "\"machine learning\"[Title] OR \"computer vision\"[Title] OR \"natural language processing\"[Title] OR \"neural network\"[Title]"
+    },
+    {
+      "id": "electrical-engineering-pmc-1",
+      "discipline": "electrical-engineering",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2015
+      ],
+      "query": "\"power systems\"[Title] OR \"electric motor\"[Title] OR \"power converter\"[Title] OR \"electrical impedance\"[Title]"
+    },
+    {
+      "id": "electrical-engineering-pmc-2",
+      "discipline": "electrical-engineering",
+      "provider": "pmc",
+      "years": [
+        2016,
+        2020
+      ],
+      "query": "\"power systems\"[Title] OR \"electric motor\"[Title] OR \"power converter\"[Title] OR \"electrical impedance\"[Title]"
+    },
+    {
+      "id": "electrical-engineering-pmc-3",
+      "discipline": "electrical-engineering",
+      "provider": "pmc",
+      "years": [
+        2021,
+        2024
+      ],
+      "query": "\"power systems\"[Title] OR \"electric motor\"[Title] OR \"power converter\"[Title] OR \"electrical impedance\"[Title]"
+    },
+    {
+      "id": "life-science-pmc-1",
+      "discipline": "life-science",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2015
+      ],
+      "query": "\"plant growth\"[Title] OR \"forest ecology\"[Title] OR \"pollinator diversity\"[Title] OR \"plant phenology\"[Title]"
+    },
+    {
+      "id": "life-science-pmc-2",
+      "discipline": "life-science",
+      "provider": "pmc",
+      "years": [
+        2016,
+        2020
+      ],
+      "query": "\"plant growth\"[Title] OR \"forest ecology\"[Title] OR \"pollinator diversity\"[Title] OR \"plant phenology\"[Title]"
+    },
+    {
+      "id": "life-science-pmc-3",
+      "discipline": "life-science",
+      "provider": "pmc",
+      "years": [
+        2021,
+        2024
+      ],
+      "query": "\"plant growth\"[Title] OR \"forest ecology\"[Title] OR \"pollinator diversity\"[Title] OR \"plant phenology\"[Title]"
+    },
+    {
+      "id": "medicine-pmc-1",
+      "discipline": "medicine",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2015
+      ],
+      "query": "\"physical activity\"[Title] OR \"rehabilitation\"[Title] OR \"hypertension\"[Title] OR \"osteoarthritis\"[Title]"
+    },
+    {
+      "id": "medicine-pmc-2",
+      "discipline": "medicine",
+      "provider": "pmc",
+      "years": [
+        2016,
+        2020
+      ],
+      "query": "\"physical activity\"[Title] OR \"rehabilitation\"[Title] OR \"hypertension\"[Title] OR \"osteoarthritis\"[Title]"
+    },
+    {
+      "id": "medicine-pmc-3",
+      "discipline": "medicine",
+      "provider": "pmc",
+      "years": [
+        2021,
+        2024
+      ],
+      "query": "\"physical activity\"[Title] OR \"rehabilitation\"[Title] OR \"hypertension\"[Title] OR \"osteoarthritis\"[Title]"
+    },
+    {
+      "id": "earth-environment-pmc-1",
+      "discipline": "earth-environment",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2015
+      ],
+      "query": "\"soil moisture\"[Title] OR \"water quality\"[Title] OR \"climate variability\"[Title] OR \"land cover\"[Title]"
+    },
+    {
+      "id": "earth-environment-pmc-2",
+      "discipline": "earth-environment",
+      "provider": "pmc",
+      "years": [
+        2016,
+        2020
+      ],
+      "query": "\"soil moisture\"[Title] OR \"water quality\"[Title] OR \"climate variability\"[Title] OR \"land cover\"[Title]"
+    },
+    {
+      "id": "earth-environment-pmc-3",
+      "discipline": "earth-environment",
+      "provider": "pmc",
+      "years": [
+        2021,
+        2024
+      ],
+      "query": "\"soil moisture\"[Title] OR \"water quality\"[Title] OR \"climate variability\"[Title] OR \"land cover\"[Title]"
+    },
+    {
+      "id": "economics-statistics-pmc-1",
+      "discipline": "economics-statistics",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2015
+      ],
+      "query": "\"economic growth\"[Title] OR \"causal inference\"[Title] OR \"time series\"[Title] OR \"income inequality\"[Title]"
+    },
+    {
+      "id": "economics-statistics-pmc-2",
+      "discipline": "economics-statistics",
+      "provider": "pmc",
+      "years": [
+        2016,
+        2020
+      ],
+      "query": "\"economic growth\"[Title] OR \"causal inference\"[Title] OR \"time series\"[Title] OR \"income inequality\"[Title]"
+    },
+    {
+      "id": "economics-statistics-pmc-3",
+      "discipline": "economics-statistics",
+      "provider": "pmc",
+      "years": [
+        2021,
+        2024
+      ],
+      "query": "\"economic growth\"[Title] OR \"causal inference\"[Title] OR \"time series\"[Title] OR \"income inequality\"[Title]"
+    },
+    {
+      "id": "social-science-pmc-1",
+      "discipline": "social-science",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2015
+      ],
+      "query": "\"social support\"[Title] OR \"higher education\"[Title] OR \"social trust\"[Title] OR \"workplace well-being\"[Title]"
+    },
+    {
+      "id": "social-science-pmc-2",
+      "discipline": "social-science",
+      "provider": "pmc",
+      "years": [
+        2016,
+        2020
+      ],
+      "query": "\"social support\"[Title] OR \"higher education\"[Title] OR \"social trust\"[Title] OR \"workplace well-being\"[Title]"
+    },
+    {
+      "id": "social-science-pmc-3",
+      "discipline": "social-science",
+      "provider": "pmc",
+      "years": [
+        2021,
+        2024
+      ],
+      "query": "\"social support\"[Title] OR \"higher education\"[Title] OR \"social trust\"[Title] OR \"workplace well-being\"[Title]"
+    },
+    {
+      "id": "aerospace-propulsion-arxiv",
+      "discipline": "aerospace-propulsion",
+      "provider": "arxiv",
+      "years": [
+        2018,
+        2024
+      ],
+      "query": "cat:physics.flu-dyn AND (ti:airfoil OR ti:wing)",
+      "weight": ".20"
+    },
+    {
+      "id": "fluid-dynamics-arxiv",
+      "discipline": "fluid-dynamics",
+      "provider": "arxiv",
+      "years": [
+        2018,
+        2024
+      ],
+      "query": "cat:physics.flu-dyn",
+      "weight": ".20"
+    },
+    {
+      "id": "mechanical-cad-arxiv",
+      "discipline": "mechanical-cad",
+      "provider": "arxiv",
+      "years": [
+        2018,
+        2024
+      ],
+      "query": "cat:cs.RO AND (ti:kinematics OR ti:manipulator)",
+      "weight": ".20"
+    },
+    {
+      "id": "structural-mechanics-arxiv",
+      "discipline": "structural-mechanics",
+      "provider": "arxiv",
+      "years": [
+        2018,
+        2024
+      ],
+      "query": "cat:math.NA AND (ti:elasticity OR ti:beam)",
+      "weight": ".20"
+    },
+    {
+      "id": "built-environment-arxiv",
+      "discipline": "built-environment",
+      "provider": "arxiv",
+      "years": [
+        2018,
+        2024
+      ],
+      "query": "cat:eess.SY AND (ti:building OR ti:hvac)",
+      "weight": ".20"
+    },
+    {
+      "id": "control-systems-arxiv",
+      "discipline": "control-systems",
+      "provider": "arxiv",
+      "years": [
+        2018,
+        2024
+      ],
+      "query": "cat:eess.SY AND ti:control",
+      "weight": ".20"
+    },
+    {
+      "id": "mathematics-arxiv",
+      "discipline": "mathematics",
+      "provider": "arxiv",
+      "years": [
+        2018,
+        2024
+      ],
+      "query": "cat:math.OC OR cat:math.NA OR cat:math.CO",
+      "weight": ".20"
+    },
+    {
+      "id": "physics-arxiv",
+      "discipline": "physics",
+      "provider": "arxiv",
+      "years": [
+        2018,
+        2024
+      ],
+      "query": "cat:quant-ph OR cat:cond-mat.soft",
+      "weight": ".20"
+    },
+    {
+      "id": "materials-arxiv",
+      "discipline": "materials",
+      "provider": "arxiv",
+      "years": [
+        2018,
+        2024
+      ],
+      "query": "cat:cond-mat.mtrl-sci",
+      "weight": ".20"
+    },
+    {
+      "id": "chemistry-arxiv",
+      "discipline": "chemistry",
+      "provider": "arxiv",
+      "years": [
+        2018,
+        2024
+      ],
+      "query": "cat:physics.chem-ph",
+      "weight": ".20"
+    },
+    {
+      "id": "computer-science-ai-arxiv",
+      "discipline": "computer-science-ai",
+      "provider": "arxiv",
+      "years": [
+        2018,
+        2024
+      ],
+      "query": "cat:cs.LG OR cat:cs.CV",
+      "weight": ".20"
+    },
+    {
+      "id": "electrical-engineering-arxiv",
+      "discipline": "electrical-engineering",
+      "provider": "arxiv",
+      "years": [
+        2018,
+        2024
+      ],
+      "query": "cat:eess.SP AND (ti:circuit OR ti:power OR ti:signal)",
+      "weight": ".20"
+    },
+    {
+      "id": "economics-statistics-arxiv",
+      "discipline": "economics-statistics",
+      "provider": "arxiv",
+      "years": [
+        2018,
+        2024
+      ],
+      "query": "cat:econ.EM OR cat:stat.AP",
+      "weight": ".20"
+    },
+    {
+      "id": "earth-environment-arxiv",
+      "discipline": "earth-environment",
+      "provider": "arxiv",
+      "years": [
+        2018,
+        2024
+      ],
+      "query": "cat:physics.geo-ph",
+      "weight": ".20"
+    },
+    {
+      "id": "built-environment-plos",
+      "discipline": "built-environment",
+      "provider": "plos",
+      "years": [
+        2012,
+        2024
+      ],
+      "query": "title:\"building information modeling\" OR title:\"building energy\" OR title:\"indoor thermal comfort\" OR title:\"building ventilation\"",
+      "weight": ".40"
+    },
+    {
+      "id": "earth-environment-plos",
+      "discipline": "earth-environment",
+      "provider": "plos",
+      "years": [
+        2012,
+        2024
+      ],
+      "query": "title:\"soil moisture\" OR title:\"water quality\" OR title:\"climate variability\" OR title:\"land cover\"",
+      "weight": ".40"
+    },
+    {
+      "id": "economics-statistics-plos",
+      "discipline": "economics-statistics",
+      "provider": "plos",
+      "years": [
+        2012,
+        2024
+      ],
+      "query": "title:\"economic growth\" OR title:\"causal inference\" OR title:\"time series\" OR title:\"income inequality\"",
+      "weight": ".40"
+    },
+    {
+      "id": "social-science-plos",
+      "discipline": "social-science",
+      "provider": "plos",
+      "years": [
+        2012,
+        2024
+      ],
+      "query": "title:\"social support\" OR title:\"higher education\" OR title:\"social trust\" OR title:\"workplace well-being\"",
+      "weight": ".40"
+    },
+    {
+      "id": "life-science-plos",
+      "discipline": "life-science",
+      "provider": "plos",
+      "years": [
+        2012,
+        2024
+      ],
+      "query": "title:\"plant growth\" OR title:\"forest ecology\" OR title:\"pollinator diversity\" OR title:\"plant phenology\"",
+      "weight": ".40"
+    },
+    {
+      "id": "medicine-plos",
+      "discipline": "medicine",
+      "provider": "plos",
+      "years": [
+        2012,
+        2024
+      ],
+      "query": "title:\"physical activity\" OR title:\"rehabilitation\" OR title:\"hypertension\" OR title:\"osteoarthritis\"",
+      "weight": ".40"
+    },
+    {
+      "id": "structural-mechanics-plos",
+      "discipline": "structural-mechanics",
+      "provider": "plos",
+      "years": [
+        2012,
+        2024
+      ],
+      "query": "title:\"finite element analysis\" OR title:\"beam bending\" OR title:\"structural mechanics\" OR title:\"structural reliability\"",
+      "weight": ".40"
+    }
+  ]
+}

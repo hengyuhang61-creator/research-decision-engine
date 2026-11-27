@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "description": "Targeted augmentation of thinner subject groups using alternative title phrases",
+  "strata": [
+    {
+      "id": "built-environment-augment",
+      "discipline": "built-environment",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2024
+      ],
+      "query": "\"thermal performance\"[Title] OR \"building envelope\"[Title] OR \"daylight simulation\"[Title] OR \"thermal insulation\"[Title]"
+    },
+    {
+      "id": "physics-augment",
+      "discipline": "physics",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2024
+      ],
+      "query": "\"phase transition\"[Title] OR \"optical tweezers\"[Title] OR \"Raman scattering\"[Title]"
+    },
+    {
+      "id": "aerospace-propulsion-augment",
+      "discipline": "aerospace-propulsion",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2024
+      ],
+      "query": "\"aircraft noise\"[Title] OR \"aerodynamic performance\"[Title] OR \"low-speed wind tunnel\"[Title]"
+    },
+    {
+      "id": "mechanical-cad-augment",
+      "discipline": "mechanical-cad",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2024
+      ],
+      "query": "\"topology optimization\"[Title] OR \"lattice structures\"[Title] OR \"robotic manipulator\"[Title]"
+    },
+    {
+      "id": "electrical-engineering-augment",
+      "discipline": "electrical-engineering",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2024
+      ],
+      "query": "\"photovoltaic system\"[Title] OR \"power quality\"[Title] OR \"electric machine\"[Title]"
+    },
+    {
+      "id": "fluid-dynamics-augment",
+      "discipline": "fluid-dynamics",
+      "provider": "pmc",
+      "years": [
+        2005,
+        2024
+      ],
+      "query": "\"laminar flow\"[Title] OR \"flow visualization\"[Title] OR \"vortex shedding\"[Title]"
+    }
+  ]
+}

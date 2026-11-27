@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "atlas-cavity",
+  "question": "How does uniform mesh refinement affect Re=100 cavity center-velocity discrepancy?",
+  "goal": "Measure numeric discrepancy and work against the frozen Ghia centerline comparison",
+  "mode": "human",
+  "method": "lid-cavity-re100",
+  "decisions": {
+    "cfl": 11.5,
+    "formulation": "density-based"
+  },
+  "controls": {
+    "numerical_precision": "refined",
+    "configuration_budget_percent": 100,
+    "columns": 2,
+    "text_pt": 9.5,
+    "digits": 5,
+    "width_mm": 78,
+    "height_mm": 65,
+    "line_pt": 1.2,
+    "font_pt": 9,
+    "grid": true
+  }
+}

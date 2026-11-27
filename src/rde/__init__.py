@@ -5,5 +5,9 @@ from .specification import compile_plan
 from .routes import find_routes
 from .workflow import run_workflow, verify_workflow
 
+from .paper_corpus import acquire_corpus, profile_corpus, export_corpus
+from .paper_decision import map_decisions
+
 __all__ = ["Registry", "compile_plan", "run", "verify", "compare", "replay", "handoff", "collect", "learn",
-           "find_routes", "run_workflow", "verify_workflow"]
+           "find_routes", "run_workflow", "verify_workflow",
+           "acquire_corpus", "profile_corpus", "export_corpus", "map_decisions"]
