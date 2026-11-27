@@ -16,7 +16,7 @@ from .paper_corpus import _database, _doi, _json, _title
 from .paper_sources import SENSITIVE_TITLES
 
 LAYERS = ("statistical", "professional", "layout", "deep", "inventory")
-PUBLIC_SOURCES = {"pmc-oa-aws", "arxiv", "plos", "openalex", "ntrs", "joss", "gmd"}
+PUBLIC_SOURCES = {"pmc-oa-aws", "arxiv", "plos", "openalex", "ntrs", "joss", "gmd", "hess"}
 _UNKNOWN = {None, "", "UNKNOWN"}
 _FILE = "atlas2.sqlite"
 _SCHEMA = """

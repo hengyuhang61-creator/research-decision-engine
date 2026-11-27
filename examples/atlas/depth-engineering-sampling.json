@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "strata": [
+    {"id":"hess-groundwater-benchmark","discipline":"hydrology","provider":"hess","years":[2016,2025],"query":"groundwater numerical benchmark aquifer flow"},
+    {"id":"hess-flood-model","discipline":"hydrology","provider":"hess","years":[2016,2025],"query":"flood hydrodynamic model calibration floodplain uncertainty"},
+    {"id":"hess-urban-hydrology","discipline":"hydrology","provider":"hess","years":[2016,2025],"query":"urban runoff stormwater drainage modelling validation"},
+    {"id":"hess-observational-discharge","discipline":"hydrology","provider":"hess","years":[2016,2025],"query":"streamflow rating curve observational uncertainty discharge"},
+    {"id":"hess-catchment-validation","discipline":"hydrology","provider":"hess","years":[2016,2025],"query":"out of catchment cross basin rainfall runoff benchmark model validation"}
+  ]
+}

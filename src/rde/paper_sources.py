@@ -16,18 +16,20 @@ PMC = "pmc-oa-opendata.s3.amazonaws.com"
 CROSSREF_PDF_JOURNALS = {
     "joss": ("2475-9066", "10.21105/joss.", "joss.theoj.org", "Journal of Open Source Software", "research-software-paper"),
     "gmd": ("1991-9603", "10.5194/gmd-", "gmd.copernicus.org", "Geoscientific Model Development", "journal-article"),
+    "hess": ("1607-7938", "10.5194/hess-", "hess.copernicus.org", "Hydrology and Earth System Sciences", "journal-article"),
 }
 HOSTS = {
     PMC, "www.ebi.ac.uk", "eutils.ncbi.nlm.nih.gov", "api.openalex.org", "api.crossref.org",
     "export.arxiv.org", "arxiv.org", "api.plos.org", "journals.plos.org",
     "ntrs.nasa.gov", "api.unpaywall.org", "content.openalex.org",
     "corpus-prod.f505aadad1e46610c8f8563037eb3c4b.r2.cloudflarestorage.com",
-    "joss.theoj.org", "gmd.copernicus.org",
+    "joss.theoj.org", "gmd.copernicus.org", "hess.copernicus.org",
 }
 USER_AGENT = "ResearchDecisionEngine/0.4 (scholarly corpus; https://github.com/hengyuhang61-creator/research-decision-engine)"
 GAPS = {"eutils.ncbi.nlm.nih.gov": 0.41, "export.arxiv.org": 3.2, "arxiv.org": 1.1,
         "www.ebi.ac.uk": 0.5, "api.plos.org": 0.6, "journals.plos.org": 0.7,
-        "api.crossref.org": 1.1, "ntrs.nasa.gov": 0.8, "joss.theoj.org": 0.6, "gmd.copernicus.org": 0.6}
+        "api.crossref.org": 1.1, "ntrs.nasa.gov": 0.8, "joss.theoj.org": 0.6, "gmd.copernicus.org": 0.6,
+        "hess.copernicus.org": 0.6}
 SENSITIVE_TITLES = re.compile(
     r"\b(virolog\w*|virus(?:es)?|viral|pathogen\w*|bioweapon\w*|weapon\w*|warhead\w*|hiv|sars|covid|influenza|ebola|"
     r"explosive\w*|gain.of.function|aerosoli[sz]\w*|phage\w*|fentanyl\w*)\b", re.I)
