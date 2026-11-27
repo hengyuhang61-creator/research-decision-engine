@@ -5,6 +5,9 @@
     {"id":"hess-flood-model","discipline":"hydrology","provider":"hess","years":[2016,2025],"query":"flood hydrodynamic model calibration floodplain uncertainty"},
     {"id":"hess-urban-hydrology","discipline":"hydrology","provider":"hess","years":[2016,2025],"query":"urban runoff stormwater drainage modelling validation"},
     {"id":"hess-observational-discharge","discipline":"hydrology","provider":"hess","years":[2016,2025],"query":"streamflow rating curve observational uncertainty discharge"},
-    {"id":"hess-catchment-validation","discipline":"hydrology","provider":"hess","years":[2016,2025],"query":"out of catchment cross basin rainfall runoff benchmark model validation"}
+    {"id":"hess-catchment-validation","discipline":"hydrology","provider":"hess","years":[2016,2025],"query":"out of catchment cross basin rainfall runoff benchmark model validation"},
+    {"id":"nist-thermal-metrology","discipline":"materials","provider":"nist","years":[2005,2025],"query":"thermal conductivity reference material heat transfer measurement"},
+    {"id":"nist-concrete-metrology","discipline":"structural-engineering","provider":"nist","years":[2005,2025],"query":"concrete shrinkage elastic modulus laboratory measurement reference"},
+    {"id":"nist-applied-uncertainty","discipline":"statistics","provider":"nist","years":[2005,2025],"query":"uncertainty measurement reference materials regression measurement reproducibility"}
   ]
 }

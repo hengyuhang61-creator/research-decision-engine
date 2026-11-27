@@ -12,7 +12,7 @@ from .io import digest, read
 from .paper_atlas import _open
 from .paper_profile import SECTION_KINDS, _heading, _jats
 
-VERSION = "1.0"
+VERSION = "1.1"
 _PAGE_LIMIT = 60
 _PER_SLOT = 18
 _FIGURE = re.compile(r"(?im)^\s*(?:Figure|Fig\.)\s*([a-z]?\d+[a-z]?)\s*[:.\-–—]\s*(\S.{10,})$")
@@ -35,11 +35,13 @@ _COMMON = {
 }
 _RULES = {
     "cfd": {
-        "grid_refinement": ("method", r"\b(?:grid|mesh) refinement(?: study)?\b", None, None),
+        "grid_refinement": ("method", r"\b(?:(?:grid|mesh) refinement(?: study)?|refinement \(edge splitting\))", None, None),
         "asymptotic_regime": ("mathematics", r"\basymptotic range of convergence\b", None, None),
         "submitted_data_sets": ("setting", r"\b(?P<number>\d{1,4}) data sets? (?:were|was) submitted\b", None, "datasets"),
         "turbulence_model": ("setting", r"\bSpalart[-– ]Allmaras (?:one[- ]equation )?turbulence model\b", "Spalart–Allmaras", None),
-        "reference_mach": ("setting", r"\breference Mach number(?:\s+M\s*ref)?\s*(?:of|=|is)\s*(?P<number>\d+(?:\.\d+)?)\b", None, "dimensionless"),
+        "reference_mach": ("setting", r"\b(?:reference|free[- ]?stream) Mach number(?:\s+M\s*ref)?\s*(?:of|=|is)\s*(?P<number>\d+(?:\.\d+)?)\b", None, "dimensionless"),
+        "grid_cells": ("setting", r"(?<![\d.,])\b(?P<number>\d{1,12}(?:,\d{3})*)(?:\s+(?:grid|mesh))?\s+cells\b", None, "cells"),
+        "grid_cells_million": ("setting", r"\b(?P<number>\d+(?:\.\d+)?)\s+million (?:grid |mesh )?cells\b", None, "million cells"),
         "independent_codes": ("method", r"\b(?:several|multiple|\d+) independent codes\b", None, None),
         "residual_tolerance": ("setting", r"\bresidual tolerance\s*(?:of|=|is)\s*(?P<number>\d+(?:\.\d+)?(?:e[-+]?\d+)?)\b", None, "reported residual units"),
     },
@@ -48,6 +50,7 @@ _RULES = {
         "basis_functions": ("mathematics", r"\bbasis functions\b", None, None),
         "quadrature": ("method", r"\bquadrature points\b", None, None),
         "named_quadrature": ("setting", r"\bCellQuadrature\([^)]{1,80}\)", None, None),
+        "basis_degree": ("setting", r"\b(?:polynomial degree\s*(?:of|=|is)?\s*(?P<number>\d{1,2})\b|degree[- ](?P<degree>\d{1,2})\s+polynomials?\b)", None, "degree"),
         "adaptive_refinement": ("method", r"\badaptive mesh refinement\b", None, None),
         "symbolic_backend": ("setting", r"\b(?:using|with) SymPy\b", "SymPy", None),
         "poisson_demo": ("method", r"\bPoisson (?:or Stokes )?(?:problem|equation)\b", None, None),
@@ -55,25 +58,29 @@ _RULES = {
     "statistics": {
         "segmented_estimation": ("method", r"\b(?:described|derived|proposed) by Muggeo\b|\bsegmented regression\b", None, None),
         "davies_test": ("method", r"\bDavies (?:hypothesis )?test\b", None, None),
-        "confidence_interval": ("method", r"\bconfidence intervals? (?:for|of)\b", None, None),
-        "confidence_level": ("setting", r"\b(?P<number>\d{1,2}(?:\.\d+)?)\s*%\s+confidence interval\b", None, "percent"),
+        "confidence_interval": ("method", r"\bconfidence intervals?\b", None, None),
+        "confidence_level": ("setting", r"\b(?P<number>\d{1,2}(?:\.\d+)?)\s*%\s+(?:confidence intervals?|CIs?)\b", None, "percent"),
+        "bootstrap_samples": ("setting", r"\b(?P<number>\d{1,7}(?:,\d{3})*)\s+bootstrap (?:resamples|replicates|samples)\b", None, "bootstrap samples"),
+        "sample_size": ("setting", r"\bsample size\s*(?:of|=|is|was)\s*(?P<number>\d{1,12}(?:,\d{3})*)\b(?![.,]\d)", None, "observational units"),
         "breakpoints_demo": ("setting", r"\bdata (?:was|were) generated with (?P<number>\d{1,3}) breakpoints\b", None, "breakpoints"),
         "gaussian_mixture": ("mathematics", r"\bGaussian mixture model\b", None, None),
         "expectation_maximization": ("method", r"\bexpectation[- ]maximi[zs]ation\b", None, None),
     },
     "numerical": {
         "fourier_basis": ("mathematics", r"\bFourier basis\b", None, None),
-        "chebyshev_basis": ("mathematics", r"\bChebyshev (?:polynomials?|basis)\b", None, None),
+        "chebyshev_basis": ("mathematics", r"\b(?:Chebyshev (?:polynomials?|basis)|spectral Chebyshev)\b", None, None),
         "bayesian_filtering": ("method", r"\bbased on Bayesian filtering(?: and smoothing)?\b", None, None),
         "order_of_accuracy": ("mathematics", r"\b(?P<number>\d{1,2})(?:st|nd|rd|th)[- ]order accurate\b", None, "order"),
-        "explicit_tolerance": ("setting", r"\b(?:absolute|relative) tolerance\s*(?:of|=|is)\s*(?P<number>\d+(?:\.\d+)?(?:e[-+]?\d+)?)\b", None, "reported solver tolerance"),
+        "explicit_tolerance": ("setting", r"\b(?:absolute|relative)(?: error)? tolerance\s*(?:of|=|is)\s*(?P<number>\d+(?:\.\d+)?(?:e[-+]?\d+)?)\b", None, "reported solver tolerance"),
     },
     "hydrology": {
         "observed_discharge": ("method", r"\bcompar(?:e|ed|ing) (?:with|to|against) observed discharges?\b", None, None),
-        "nse_metric": ("mathematics", r"\bNash[–-]Sutcliffe efficiency\b", None, None),
-        "kge_metric": ("mathematics", r"\bKling[–-]Gupta efficiency\b", None, None),
+        "nse_metric": ("mathematics", r"\bNash\s*[–-]\s*Sutcliffe efficiency\b", None, None),
+        "kge_metric": ("mathematics", r"\bKling\s*[–-]\s*Gupta efficiency\b", None, None),
         "study_catchment": ("setting", r"\b(?:application|case study)\s+in\s+(?:the\s+)?(?P<label>[a-z0-9][a-z0-9 -]{0,24}?)\s+(?:basin|catchment)\b", None, "basin"),
-        "nse_score": ("setting", r"\befficiency\s*\(NSE\)\s*(?:of|=|was)\s*(?P<number>-?(?:0|1)(?:\.\d+)?)\b", None, "dimensionless"),
+        "nse_score": ("setting", r"\b(?:efficiency\s*\(NSE\)|NSE)\s*(?:of|=|was)\s*(?P<number>[-−]?\d+(?:\.\d+)?)\b", None, "dimensionless"),
+        "kge_score": ("setting", r"\b(?:efficiency\s*\(KGE\)|KGE)\s*(?:of|=|was)\s*(?P<number>[-−]?\d+(?:\.\d+)?)\b", None, "dimensionless"),
+        "simulation_step": ("setting", r"\btime step\s*(?:of|=|is|was)\s*(?P<number>\d+(?:\.\d+)?)\s*(?P<unit>hours?|minutes?|seconds?|days?)\b", None, None),
         "bootstrap": ("method", r"\bbootstrapping\b", None, None),
     },
 }
@@ -194,8 +201,9 @@ def _citation(locator, text, start=None, end=None):
 def _value(match, constant):
     if constant is not None:
         return constant
-    number = match.groupdict().get("number")
+    number = match.groupdict().get("number") or match.groupdict().get("degree")
     if number is not None:
+        number = number.replace(",", "").replace("−", "-")
         if number.isdecimal():
             return int(number)
         value = float(number)
@@ -221,7 +229,8 @@ def _extract(units, figures, equations, profile):
             for match in pattern.finditer(text):
                 value = _value(match, constant)
                 if value is not None:
-                    record(slot, facet, value, unit, _citation(locator, text, *match.span()),
+                    record(slot, facet, value, match.groupdict().get("unit") or unit,
+                           _citation(locator, text, *match.span()),
                            source_role=role)
                 if len(observations[slot]) >= _PER_SLOT:
                     break

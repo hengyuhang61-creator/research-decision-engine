@@ -11,6 +11,8 @@ from xml.etree import ElementTree as ET
 from .knowledge import _ATOM, _arxiv_record
 
 PMC = "pmc-oa-opendata.s3.amazonaws.com"
+NIST_PDF_HOST = "nvlpubs.nist.gov"
+_NIST_REPORT_DOI = re.compile(r"10\.6028/nist\.(?:tn|ir|sp|gcr|ams|hb)\.[a-z0-9.-]+\Z", re.I)
 # Each journal has a fixed DOI family, publisher host and article type. A
 # Crossref license for some other version never authorizes this PDF.
 CROSSREF_PDF_JOURNALS = {
@@ -23,13 +25,13 @@ HOSTS = {
     "export.arxiv.org", "arxiv.org", "api.plos.org", "journals.plos.org",
     "ntrs.nasa.gov", "api.unpaywall.org", "content.openalex.org",
     "corpus-prod.f505aadad1e46610c8f8563037eb3c4b.r2.cloudflarestorage.com",
-    "joss.theoj.org", "gmd.copernicus.org", "hess.copernicus.org",
+    "joss.theoj.org", "gmd.copernicus.org", "hess.copernicus.org", "doi.org", NIST_PDF_HOST,
 }
 USER_AGENT = "ResearchDecisionEngine/0.4 (scholarly corpus; https://github.com/hengyuhang61-creator/research-decision-engine)"
 GAPS = {"eutils.ncbi.nlm.nih.gov": 0.41, "export.arxiv.org": 3.2, "arxiv.org": 1.1,
         "www.ebi.ac.uk": 0.5, "api.plos.org": 0.6, "journals.plos.org": 0.7,
         "api.crossref.org": 1.1, "ntrs.nasa.gov": 0.8, "joss.theoj.org": 0.6, "gmd.copernicus.org": 0.6,
-        "hess.copernicus.org": 0.6}
+        "hess.copernicus.org": 0.6, "doi.org": 0.6, NIST_PDF_HOST: 0.8}
 SENSITIVE_TITLES = re.compile(
     r"\b(virolog\w*|virus(?:es)?|viral|pathogen\w*|bioweapon\w*|weapon\w*|warhead\w*|hiv|sars|covid|influenza|ebola|"
     r"explosive\w*|gain.of.function|aerosoli[sz]\w*|phage\w*|fentanyl\w*)\b", re.I)
@@ -46,11 +48,17 @@ class PublicSources:
         self.last = dict.fromkeys(GAPS, 0.0)
 
     def fetch(self, url, *, params=None, limit=24 * 1024 * 1024, missing=False, required_host=None):
-        for _ in range(5):
+        for attempt in range(5):
             target = urlsplit(url)
             host = target.hostname
+            approved_redirect_entry = (attempt == 0 and host == "doi.org" and required_host == NIST_PDF_HOST
+                                       and _NIST_REPORT_DOI.fullmatch(target.path.lstrip("/")))
             if (target.scheme != "https" or host not in HOSTS or target.port not in (443, None)
-                    or target.username or target.password or (required_host and host != required_host)):
+                    or target.username or target.password or (required_host and host != required_host
+                                                               and not approved_redirect_entry)
+                    or (host == "doi.org" and not approved_redirect_entry)
+                    or (host == NIST_PDF_HOST and (required_host != NIST_PDF_HOST
+                         or not target.path.startswith("/nistpubs/") or not target.path.lower().endswith(".pdf")))):
                 raise ValueError(f"Unsupported scholarly endpoint: {host}")
             if host in GAPS:
                 with self.locks[host]:
@@ -64,6 +72,8 @@ class PublicSources:
                     url = str(response.url.join(response.headers["location"]))
                     params = None
                     continue
+                if approved_redirect_entry:
+                    raise ValueError("NIST DOI did not redirect to an official PDF")
                 if missing and response.status_code == 404:
                     return None
                 if response.status_code != 200:
@@ -167,6 +177,30 @@ class PublicSources:
                                 "rights_statement": (r.get("copyright") or {}).get("determinationType")})
             detail = {"provider_hits": value.get("stats", {}).get("total"),
                       "year_basis": "reported publication date where available"}
+        elif source == "nist":
+            raw = self.fetch("https://api.crossref.org/prefixes/10.6028/works", params={
+                "query.bibliographic": query, "rows": min(limit * 3, 1000),
+                "filter": f"from-pub-date:{start}-01-01,until-pub-date:{end}-12-31,type:report",
+                "select": "DOI,title,author,published,type",
+            })
+            value = json.loads(raw)["message"]
+            records = []
+            for row in value["items"]:
+                doi = row.get("DOI", "")
+                title = next(iter(row.get("title", [])), "")
+                date = row.get("published", {}).get("date-parts", [[]])[0]
+                if (not _NIST_REPORT_DOI.fullmatch(doi) or not title or not date
+                        or not start <= date[0] <= end or _NTRS_OUT_OF_SCOPE.search(title)):
+                    continue
+                records.append({"id": doi, "doi": doi, "title": title, "year": date[0], "language": "en",
+                                "format": "pdf", "type": "technical-report", "journal": "NIST Publications",
+                                "license": "UNKNOWN", "content_version": "institutional-report",
+                                "rights_statement": "official-public-access-redistribution-unverified",
+                                "metadata_url": "https://api.crossref.org/works/" + doi})
+                if len(records) == limit:
+                    break
+            detail = {"provider_hits": value["total-results"], "license_basis":
+                      "public NIST PDF linked by DOI; redistribution remains unverified"}
         elif source in CROSSREF_PDF_JOURNALS:
             issn, prefix, host, journal, kind = CROSSREF_PDF_JOURNALS[source]
             raw = self.fetch(f"https://api.crossref.org/journals/{issn}/works", params={
@@ -262,6 +296,12 @@ class PublicSources:
                 raise ValueError("NASA record does not identify a public PDF attachment")
             download = "https://ntrs.nasa.gov" + link
             declared_md5 = None
+        elif source == "nist":
+            if not _NIST_REPORT_DOI.fullmatch(identifier):
+                raise ValueError("NIST requires an approved technical report DOI")
+            download = "https://doi.org/" + identifier
+            record.update(url=download, source=source, distribution="PUBLIC")
+            declared_md5 = None
         elif source in CROSSREF_PDF_JOURNALS:
             _, prefix, host, _, _ = CROSSREF_PDF_JOURNALS[source]
             download = str(record.get("public_download") or "")
@@ -278,7 +318,8 @@ class PublicSources:
 
     def fulltext(self, record, declared_md5):
         journal = CROSSREF_PDF_JOURNALS.get(record["provider"])
-        raw = self.fetch(record["download_url"], required_host=journal[2] if journal else None)
+        required_host = NIST_PDF_HOST if record["provider"] == "nist" else journal[2] if journal else None
+        raw = self.fetch(record["download_url"], required_host=required_host)
         if declared_md5 and md5(raw, usedforsecurity=False).hexdigest() != declared_md5:
             raise ValueError("Published PMC MD5 does not match downloaded bytes")
         return raw
