@@ -109,6 +109,7 @@ def configure(commands):
     publication = commands.add_parser("publication", help="Inspect journal profiles and render evidence-bound manuscripts")
     actions = publication.add_subparsers(dest="action", required=True)
     actions.add_parser("profiles").add_argument("profile", nargs="?")
+    actions.add_parser("practice").add_argument("profile", nargs="?")
     manuscript = actions.add_parser("render")
     manuscript.add_argument("manuscript", type=Path)
     manuscript.add_argument("output", type=Path)
@@ -132,11 +133,14 @@ def configure(commands):
     figure.add_argument("specification", type=Path)
     figure.add_argument("data", type=Path)
     figure.add_argument("output", type=Path)
+    figure.add_argument("--backend", choices=("matplotlib", "matlab"), default="matplotlib")
     equation = actions.add_parser("equation")
     equation.add_argument("specification", type=Path)
     equation.add_argument("output", type=Path)
     actions.add_parser("verify-figure").add_argument("output", type=Path)
     actions.add_parser("verify-equation").add_argument("output", type=Path)
+    actions.add_parser("collect-matlab-figure").add_argument("output", type=Path)
+    actions.add_parser("verify-matlab-figure").add_argument("output", type=Path)
 
 
 def execute(args):
@@ -224,6 +228,9 @@ def execute(args):
 
     if args.command == "publication":
         from .publication import journal_profile, list_journals, publish_manuscript, verify_publication
+        if args.action == "practice":
+            from .venue_practice import venue_practice
+            return venue_practice(args.profile) or {"status": "not_measured", "profile": args.profile}
         if args.action == "profiles":
             return journal_profile(args.profile) if args.profile else list_journals()
         if args.action == "verify":
@@ -254,10 +261,17 @@ def execute(args):
                 raise ValueError("Choose a new analysis output path")
             write(args.output, report)
         return report
+    if args.action in {"collect-matlab-figure", "verify-matlab-figure"}:
+        from .figure_matlab import collect_matlab_figure, verify_matlab_figure
+        return (collect_matlab_figure if args.action == "collect-matlab-figure" else verify_matlab_figure)(args.output)
     if args.action in {"figure", "verify-figure"}:
         from .figure_atlas import render_figure, verify_figure
         if args.action == "verify-figure":
             return verify_figure(args.output)
+        if args.backend == "matlab":
+            from .figure_matlab import prepare_matlab_figure
+            target = prepare_matlab_figure(read(args.specification), read(args.data), args.output)
+            return {"status": "prepared", "native_entry": "rde_render_figure", "directory": str(target)}
         return render_figure(read(args.specification), read(args.data), args.output)
     from .math_objects import render_equation, verify_equation
     if args.action == "verify-equation":

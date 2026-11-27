@@ -9,12 +9,13 @@
   <script defer src="lab.js"></script>
   <script defer src="atlas.js"></script>
   <script defer src="standards.js"></script>
+  <script defer src="writing-results.js"></script>
 </head>
 <body>
   <header>
     <a class="mark" href="#home" aria-label="Research Decision Engine home">RDE</a>
     <nav aria-label="Primary">
-      <a href="#research">Research</a><a href="#standards">Standards</a><a href="#atlas">Paper Atlas</a><a href="#publication">Publication</a><a href="#start">Install</a>
+      <a href="#research">Research</a><a href="#standards">Standards</a><a href="#atlas">Paper Atlas</a><a href="#writing-results">Writing</a><a href="#publication">Publication</a><a href="#start">Install</a>
     </nav>
   </header>
   <main id="home">
@@ -137,6 +138,26 @@
       <p>Native studies and presentation controls are evaluated separately. Each manuscript bundle carries editable source, a complete PDF, a vector figure, its numeric data and an integrity manifest.</p>
       <div id="atlas-studies" class="atlas-studies"></div>
       <p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/stage3-papers">Protocol, measured responses and replay ↗</a></p>
+    </section>
+
+    <section id="writing-results">
+      <h2>Evidence-driven writing</h2>
+      <p id="writing-reference-summary" aria-live="polite"></p>
+      <p id="writing-generation-summary"></p>
+      <div class="response-table">
+        <table>
+          <caption>Frozen-evidence manuscript experiment</caption>
+          <thead><tr><th scope="col">Writing level</th><th scope="col">Initial complete drafts</th><th scope="col">Complete manuscript words</th></tr></thead>
+          <tbody id="writing-response"></tbody>
+        </table>
+      </div>
+      <p id="writing-review-summary"></p>
+      <p id="writing-depth-summary"></p>
+      <div class="links">
+        <a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/evidence-writing.md">Writing workflow and measurements ↗</a>
+        <a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/paper-depth.md">Depth checks and failure modes ↗</a>
+        <a href="https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.1.0">Download evidence ↗</a>
+      </div>
     </section>
 
     <section id="publication">

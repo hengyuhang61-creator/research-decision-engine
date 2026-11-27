@@ -305,8 +305,15 @@ def create_server(workspace, registry=None):
         return {key: report[key] for key in ("status", "study_sha256", "ledger_sha256", "failures")}
 
     @server.tool()
-    def render_scientific_figure(specification: dict, data: dict, output: str) -> dict:
+    def render_scientific_figure(specification: dict, data: dict, output: str,
+                                 backend: str = "matplotlib") -> dict:
         """Generate a native-tool scientific figure with data binding and readback."""
+        if backend == "matlab":
+            from .figure_matlab import prepare_matlab_figure
+            prepare_matlab_figure(specification, data, location(output))
+            return {"status": "prepared", "native_entry": "rde_render_figure", "directory": output}
+        if backend != "matplotlib":
+            raise ValueError("Choose matplotlib or matlab")
         from .figure_atlas import render_figure
         return render_figure(specification, data, location(output))
 

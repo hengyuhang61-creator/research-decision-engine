@@ -51,3 +51,8 @@ pre{background:#101820;border:1px solid var(--line);color:var(--text);padding:1.
 .standard-figure{margin:1rem 0 0;max-width:720px}
 .standard-figure img{width:100%;height:auto;display:block}
 .standard-figure figcaption{margin-top:.5rem;color:var(--muted)}
+.response-table{overflow:auto}
+.response-table table{border-collapse:collapse;width:100%;max-width:740px}
+.response-table caption{text-align:left;font-weight:700;padding:.6rem 0}
+.response-table th,.response-table td{border-bottom:1px solid var(--line);text-align:left;padding:.6rem .8rem}
+.response-table th{background:var(--panel)}

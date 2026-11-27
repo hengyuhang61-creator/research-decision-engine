@@ -12,7 +12,8 @@ def configure(commands):
     pull.add_argument("corpus", type=Path)
     pull.add_argument("--sampling", type=Path)
     pull.add_argument("--per-stratum", type=int, default=12)
-    pull.add_argument("--provider", action="append", choices=("pmc", "europe-pmc", "plos", "arxiv", "openalex", "ntrs", "joss", "gmd"))
+    pull.add_argument("--provider", action="append",
+                      choices=("pmc", "europe-pmc", "plos", "arxiv", "openalex", "ntrs", "joss", "gmd", "hess", "nist"))
     pull.add_argument("--known-corpus", action="append", default=[], type=Path)
     pull.add_argument("--workers", type=int, default=12)
     pull.add_argument("--reserve-gib", type=int, default=30)

@@ -1,0 +1,37 @@
+{
+  "depth_note": "The Paper Atlas has 10,634 parsed public works. On 14 new, unseen papers, the frozen rules recovered 25 of 39 expected observations and correctly abstained 11 of 12 times.",
+  "generation": [
+    {
+      "expected": 4,
+      "finished": 0,
+      "level": "Compact",
+      "words": "353–475 after targeted resume"
+    },
+    {
+      "expected": 4,
+      "finished": 4,
+      "level": "Standard",
+      "words": "541–576"
+    },
+    {
+      "expected": 4,
+      "finished": 4,
+      "level": "Audit",
+      "words": "824–872"
+    }
+  ],
+  "generation_note": "Two frozen studies, two paired seeds and three writing levels. The initial model completed eight of twelve drafts. All four withheld drafts missed the compact abstract budget.",
+  "reference": {
+    "disciplines": 17,
+    "holdout": 2061,
+    "venues": 27,
+    "works": 10521
+  },
+  "resumed_compact_drafts": {
+    "heat-214-compact": 393,
+    "heat-889-compact": 353,
+    "longley-214-compact": 461,
+    "longley-889-compact": 475
+  },
+  "review_note": "Scoped review found eight initial substantive issues in three drafts. Successive targeted revisions resolved the reviewed issues, including one introduced during repair. This measures the reviewed passages only."
+}

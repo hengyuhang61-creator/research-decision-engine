@@ -4,20 +4,23 @@ RDE turns research decisions into executable scientific studies. A researcher or
 
 ## Research standards and publication
 
+RDE 1.1 adds generated evidence-bound manuscripts, scoped scientific review and revision, cohort-scale writing measurements, source-located paper analysis, and a second native Figure Spec backend. See the [evidence writing workflow](docs/evidence-writing.md), [paper depth workflow](docs/paper-depth.md), [measured venue practice](docs/venue-practice.md) and [MATLAB Figure Spec handoff](docs/figure-matlab.md).
+
 - Explore [research standards](docs/research-standards.md), [the four-layer Paper Atlas](docs/atlas2.md), and the [public control panel](https://hengyuhang61-creator.github.io/research-decision-engine/#standards).
 - Run the [NIST Longley benchmark](examples/v1-longley) to compare numerical decisions and reproduce an evidence-gated fallback. Render the same study with distinct prose and publication profiles. The [publication guide](docs/publication.md) describes the Manuscript Specification and editable output formats.
 - Use the [Writing, Figure and Mathematics examples](examples/expression) to measure author-selected section variants, render data-bound scientific figures, and produce editable equations and scientific evidence. The open heat-conduction verification uses SciPy and SymPy.
 
 ## Install and run
 
-Install from [RDE 1.0.0](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.0.0).
+Install from [RDE 1.1.0](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.1.0).
 
 ```sh
-uv tool install "research-decision-engine[atlas,mcp,science] @ https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v1.0.0/research_decision_engine-1.0.0-py3-none-any.whl"
+uv tool install "research-decision-engine[atlas,mcp,science] @ https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v1.1.0/research_decision_engine-1.1.0-py3-none-any.whl"
 rde install-skill .agents/skills
 rde doctor
 rde standards statistics.arithmetic
 rde publication profiles
+rde writing standards
 ```
 
 Provide your agent with the research question. The installed [Agent Skill](skills/research-decision-engine/SKILL.md) explains how to read public sources, match an eligible capability and bind the evidence. In clients using a different skills directory, pass its actual path to `install-skill`.

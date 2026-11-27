@@ -61,6 +61,12 @@
               "material",
               "editorial"
             ]
+          },
+          "prohibited_fragments": {
+            "type": "array",
+            "maxItems": 12,
+            "uniqueItems": true,
+            "items": {"type": "string", "minLength": 5, "maxLength": 160, "pattern": "\\S"}
           }
         }
       }

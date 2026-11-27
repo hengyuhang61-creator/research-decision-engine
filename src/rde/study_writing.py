@@ -264,7 +264,7 @@ def _build(ledger, config, output, *, endpoint, model, seed, asset_root, revisio
                     raise ValueError("Finish the section before the token limit")
                 checked = _materialize(raw, role, claims, sources, policy)
                 if revision and receipt["kind"] == "semantic-revision" and role in feedback_by_role:
-                    rejected = [issue["excerpt"] for issue in feedback_by_role[role]]
+                    rejected = [piece for issue in feedback_by_role[role] for piece in _prohibited(issue)]
                     if any(text.casefold() in _generated_prose(block, claims).casefold()
                            for text in rejected for block in checked):
                         raise ValueError("Revision reproduced a rejected passage. Reframe the explanation.")
@@ -304,6 +304,10 @@ def _generated_prose(block, claims):
     return block["text"].removesuffix(suffix)
 
 
+def _prohibited(issue):
+    return [issue["excerpt"], *issue.get("prohibited_fragments", [])]
+
+
 def revise_manuscript(draft, review, output, *, endpoint, model, seed=None):
     """Regenerate materially flagged sections using source-bound independent review notes."""
     origin = Path(draft).resolve(strict=True)
@@ -320,7 +324,7 @@ def revise_manuscript(draft, review, output, *, endpoint, model, seed=None):
                 issue["excerpt"] in _generated_prose(block, claims) for block in prior["sections"][role]):
             raise ValueError(f"{role}: review excerpt could not be located in the inspected generated prose")
         if issue["severity"] == "material":
-            by_role.setdefault(role, []).append({"excerpt": issue["excerpt"], "reason": issue["reason"]})
+            by_role.setdefault(role, []).append(issue)
     if not by_role:
         raise ValueError("No material issues documented for revision")
     retained = {role: section for role, section in prior["sections"].items() if role not in by_role}
@@ -391,8 +395,8 @@ def verify_manuscript_generation(output):
             for issue in receipt["review"]["issues"]:
                 role = issue["section"]
                 if issue["severity"] == "material" and any(
-                        issue["excerpt"].casefold() in _generated_prose(block, planned[role]).casefold()
-                        for block in material.get(role, [])):
+                        forbidden.casefold() in _generated_prose(block, planned[role]).casefold()
+                        for forbidden in _prohibited(issue) for block in material.get(role, [])):
                     raise ValueError("Revised generated prose retained a rejected excerpt")
     if len(material) == len(ROLES):
         if _manuscript(ledger, sources, material) != read(root / "manuscript.json"):
