@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "nist-longley-linear",
+  "title": "Numerical conditioning in the NIST Longley linear regression benchmark",
+  "question": "How do scaling, arithmetic and solver choices affect agreement with certified coefficients on the same ill-conditioned observations?",
+  "sources": [
+    {
+      "id": "nist-longley",
+      "kind": "data",
+      "url": "https://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat",
+      "locator": "Certified regression statistics, ANOVA residual sum of squares and all 16 observations"
+    },
+    {
+      "id": "scipy-linear",
+      "kind": "manual",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lstsq.html",
+      "locator": "LAPACK drivers and returned numerical rank"
+    }
+  ],
+  "requirements": [
+    "Official NIST Longley ASCII source in a frozen input named data",
+    "SciPy with LAPACK"
+  ],
+  "missing": [],
+  "capability": "scipy-linear-benchmark",
+  "decisions": {
+    "solver": {
+      "type": "string",
+      "choices": [
+        "svd",
+        "qr",
+        "normal"
+      ],
+      "default": "svd",
+      "meaning": "GELSD, GELSY, or the Gram-matrix equations with a positive-definite solve."
+    },
+    "arithmetic": {
+      "type": "string",
+      "choices": [
+        "float32",
+        "float64"
+      ],
+      "default": "float64",
+      "meaning": "Precision of design, response, and solver result."
+    },
+    "scaling": {
+      "type": "boolean",
+      "default": true,
+      "meaning": "Center/scale each predictor and transform coefficients back to original units."
+    },
+    "tolerance": {
+      "type": "number",
+      "min": 1e-12,
+      "max": 0.01,
+      "default": 0.000001,
+      "meaning": "Maximum relative error for each original-unit coefficient and the residual sum of squares."
+    }
+  },
+  "verification": {
+    "metrics": [
+      "certified_match",
+      "design_condition",
+      "rank",
+      "max_coefficient_relative_error",
+      "sse",
+      "sse_relative_error",
+      "certified_sse"
+    ],
+    "bounds": {
+      "certified_match": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    "replay_atol": 1e-10,
+    "replay_rtol": 0.000001
+  },
+  "status": "candidate"
+}

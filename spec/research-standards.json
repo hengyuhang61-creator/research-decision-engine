@@ -1,0 +1,974 @@
+{
+  "schema_version": 2,
+  "parameters": {
+    "strategy.objective-weight": {
+      "name": {
+        "en": "Objective weight",
+        "zh": "目标权重"
+      },
+      "type": "number",
+      "unit": "relative weight",
+      "status": "IMPLEMENTED",
+      "mapping": "RDS objectives[].weight",
+      "scope": [
+        "general"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0",
+          "locator": "Executable research protocol and Paper Atlas evidence"
+        }
+      ],
+      "observation": "Inspect ranking and metric directions",
+      "readback": "Inspect ranking and metric directions",
+      "default": 1,
+      "range": [
+        0,
+        null
+      ],
+      "limitations": [
+        "Weights act only within the chosen study objectives."
+      ]
+    },
+    "question.research-question": {
+      "name": {
+        "en": "Research question",
+        "zh": "研究问题"
+      },
+      "type": "text",
+      "unit": "text",
+      "status": "REQUIRED",
+      "mapping": "RDS question",
+      "scope": [
+        "general"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0",
+          "locator": "Executable research protocol and Paper Atlas evidence"
+        }
+      ],
+      "observation": "Read frozen study question",
+      "readback": "Read frozen study question",
+      "default": null,
+      "range": null,
+      "limitations": [
+        "Presence of a question gives no claim about scientific significance."
+      ]
+    },
+    "hypothesis.falsifier": {
+      "name": {
+        "en": "Falsifier",
+        "zh": "证伪条件"
+      },
+      "type": "text",
+      "unit": "text",
+      "status": "DESCRIPTIVE",
+      "mapping": null,
+      "scope": [
+        "general"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0",
+          "locator": "Executable research protocol and Paper Atlas evidence"
+        }
+      ],
+      "observation": "Inspect the predeclared disconfirming outcome",
+      "readback": "Inspect the predeclared disconfirming outcome",
+      "default": null,
+      "range": null,
+      "limitations": [
+        "Scientific adequacy requires review."
+      ]
+    },
+    "method.executable": {
+      "name": {
+        "en": "Executable method",
+        "zh": "可执行方法"
+      },
+      "type": "category",
+      "unit": "method ID",
+      "status": "IMPLEMENTED",
+      "mapping": "RDS method",
+      "scope": [
+        "general"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0",
+          "locator": "Executable research protocol and Paper Atlas evidence"
+        }
+      ],
+      "observation": "Read the frozen method and adapter",
+      "readback": "Read the frozen method and adapter",
+      "default": null,
+      "range": null,
+      "limitations": [
+        "Text relevance gives no scientific qualification."
+      ]
+    },
+    "behavior.evidence-challenge": {
+      "name": {
+        "en": "Evidence challenge",
+        "zh": "证据质询"
+      },
+      "type": "category",
+      "unit": "named behavior",
+      "status": "EXPERIMENTAL",
+      "mapping": null,
+      "scope": [
+        "general"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0",
+          "locator": "Executable research protocol and Paper Atlas evidence"
+        }
+      ],
+      "observation": "Measure abstention on incomplete or conflicting evidence",
+      "readback": "Measure abstention on incomplete or conflicting evidence",
+      "default": null,
+      "range": [
+        "routine",
+        "independent"
+      ],
+      "limitations": [
+        "No general behavior probability is established."
+      ]
+    },
+    "experiment.repetitions": {
+      "name": {
+        "en": "Repeat count",
+        "zh": "重复次数"
+      },
+      "type": "integer",
+      "unit": "runs per configuration",
+      "status": "IMPLEMENTED",
+      "mapping": "RDS design.repetitions",
+      "scope": [
+        "general"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0",
+          "locator": "Executable research protocol and Paper Atlas evidence"
+        }
+      ],
+      "observation": "Count recorded repeats",
+      "readback": "Count recorded repeats",
+      "default": 1,
+      "range": [
+        1,
+        20
+      ],
+      "limitations": [
+        "Repeated instances can use the same observations."
+      ]
+    },
+    "numeric.cavity-grid": {
+      "name": {
+        "en": "Cavity grid",
+        "zh": "方腔节点数"
+      },
+      "unit": "nodes per side",
+      "native": {
+        "method": "lid-cavity-re100",
+        "setting": "mesh_nodes"
+      },
+      "metrics": [
+        "mesh_nodes",
+        "cells",
+        "ghia_center_abs_l2"
+      ],
+      "mapping": "RDS decisions.mesh_nodes",
+      "status": "EXECUTABLE",
+      "limitations": [
+        "Uniform bundled cavity mesh."
+      ]
+    },
+    "numeric.cavity-cfl": {
+      "name": {
+        "en": "Pseudo-time CFL",
+        "zh": "伪时间 CFL"
+      },
+      "unit": "dimensionless",
+      "native": {
+        "method": "lid-cavity-re100",
+        "setting": "cfl"
+      },
+      "metrics": [
+        "iterations",
+        "log10_rms_u",
+        "log10_rms_v"
+      ],
+      "mapping": "RDS decisions.cfl",
+      "status": "EXECUTABLE",
+      "limitations": [
+        "Convergence effects are formulation-specific."
+      ]
+    },
+    "numeric.cavity-iterations": {
+      "name": {
+        "en": "Cavity iteration limit",
+        "zh": "方腔迭代上限"
+      },
+      "unit": "iterations",
+      "native": {
+        "method": "lid-cavity-re100",
+        "setting": "max_iterations"
+      },
+      "metrics": [
+        "iterations"
+      ],
+      "mapping": "RDS decisions.max_iterations",
+      "status": "EXECUTABLE",
+      "limitations": [
+        "An iteration limit is an allocation."
+      ]
+    },
+    "physics.cavity-formulation": {
+      "name": {
+        "en": "Solver formulation",
+        "zh": "求解器格式"
+      },
+      "unit": "formulation ID",
+      "native": {
+        "method": "lid-cavity-re100",
+        "setting": "formulation"
+      },
+      "metrics": [
+        "iterations",
+        "ghia_center_abs_l2"
+      ],
+      "mapping": "RDS decisions.formulation",
+      "status": "EXECUTABLE",
+      "limitations": [
+        "Frozen cavity flow conditions."
+      ]
+    },
+    "physics.beam-load": {
+      "name": {
+        "en": "Beam load",
+        "zh": "梁载荷"
+      },
+      "unit": "N",
+      "native": {
+        "method": "cantilever-tip-deflection",
+        "setting": "force_n"
+      },
+      "metrics": [
+        "tip_deflection_mm",
+        "vertical_force_rel_imbalance"
+      ],
+      "mapping": "RDS decisions.force_n",
+      "status": "EXECUTABLE",
+      "limitations": [
+        "Linear elasticity and bundled traction."
+      ]
+    },
+    "physics.beam-modulus": {
+      "name": {
+        "en": "Young's modulus",
+        "zh": "杨氏模量"
+      },
+      "unit": "GPa",
+      "native": {
+        "method": "cantilever-tip-deflection",
+        "setting": "young_gpa"
+      },
+      "metrics": [
+        "tip_deflection_mm"
+      ],
+      "mapping": "RDS decisions.young_gpa",
+      "status": "EXECUTABLE",
+      "limitations": [
+        "Linear elastic model."
+      ]
+    },
+    "physics.beam-poisson": {
+      "name": {
+        "en": "Poisson ratio",
+        "zh": "泊松比"
+      },
+      "unit": "dimensionless",
+      "native": {
+        "method": "cantilever-tip-deflection",
+        "setting": "poisson"
+      },
+      "metrics": [
+        "tip_deflection_mm",
+        "free_l2_rel_residual"
+      ],
+      "mapping": "RDS decisions.poisson",
+      "status": "EXECUTABLE",
+      "limitations": [
+        "Isotropic material."
+      ]
+    },
+    "geometry.beam-length": {
+      "name": {
+        "en": "Solid length",
+        "zh": "实体长度"
+      },
+      "unit": "mm",
+      "native": {
+        "method": "parametric-cantilever-step",
+        "setting": "length_mm"
+      },
+      "metrics": [
+        "length_mm",
+        "volume_mm3"
+      ],
+      "mapping": "RDS decisions.length_mm",
+      "status": "EXECUTABLE",
+      "limitations": [
+        "Rectangular solid."
+      ]
+    },
+    "geometry.beam-width": {
+      "name": {
+        "en": "Solid width",
+        "zh": "实体宽度"
+      },
+      "unit": "mm",
+      "native": {
+        "method": "parametric-cantilever-step",
+        "setting": "width_mm"
+      },
+      "metrics": [
+        "width_mm",
+        "volume_mm3"
+      ],
+      "mapping": "RDS decisions.width_mm",
+      "status": "EXECUTABLE",
+      "limitations": [
+        "Rectangular solid."
+      ]
+    },
+    "geometry.beam-height": {
+      "name": {
+        "en": "Solid height",
+        "zh": "实体高度"
+      },
+      "unit": "mm",
+      "native": {
+        "method": "parametric-cantilever-step",
+        "setting": "height_mm"
+      },
+      "metrics": [
+        "height_mm",
+        "volume_mm3"
+      ],
+      "mapping": "RDS decisions.height_mm",
+      "status": "EXECUTABLE",
+      "limitations": [
+        "Rectangular solid."
+      ]
+    },
+    "numeric.beam-mesh": {
+      "name": {
+        "en": "Beam axial cells",
+        "zh": "梁轴向单元数"
+      },
+      "unit": "elements",
+      "native": {
+        "method": "cantilever-tip-deflection",
+        "setting": "axial_cells"
+      },
+      "metrics": [
+        "hex_elements",
+        "tip_deflection_mm"
+      ],
+      "mapping": "RDS decisions.axial_cells",
+      "status": "EXECUTABLE",
+      "limitations": [
+        "Bundled hexahedral mesh."
+      ]
+    },
+    "numeric.integrator": {
+      "name": {
+        "en": "Time integrator",
+        "zh": "时间积分格式"
+      },
+      "unit": "algorithm",
+      "native": {
+        "method": "lorenz-fixed-step",
+        "setting": "solver"
+      },
+      "metrics": [
+        "endpoint_error_l2",
+        "nominal_rhs_evaluations"
+      ],
+      "mapping": "RDS decisions.solver",
+      "status": "EXECUTABLE",
+      "limitations": [
+        "Fixed-step Lorenz adapter requires licensed MATLAB with Simulink."
+      ]
+    },
+    "numeric.integrator-steps": {
+      "name": {
+        "en": "Time steps",
+        "zh": "时间步数"
+      },
+      "unit": "steps",
+      "native": {
+        "method": "lorenz-fixed-step",
+        "setting": "steps"
+      },
+      "metrics": [
+        "steps",
+        "endpoint_error_l2"
+      ],
+      "mapping": "RDS decisions.steps",
+      "status": "EXECUTABLE",
+      "limitations": [
+        "Frozen integration horizon."
+      ]
+    },
+    "statistics.linear-solver": {
+      "name": {
+        "en": "Linear solver",
+        "zh": "线性回归求解器"
+      },
+      "unit": "algorithm",
+      "native": {
+        "method": "nist-longley-linear",
+        "setting": "solver"
+      },
+      "metrics": [
+        "rank",
+        "max_coefficient_relative_error"
+      ],
+      "mapping": "RDS decisions.solver",
+      "status": "EXECUTABLE",
+      "limitations": [
+        "Longley certified benchmark."
+      ]
+    },
+    "statistics.arithmetic": {
+      "name": {
+        "en": "Solver arithmetic",
+        "zh": "求解器算术精度"
+      },
+      "unit": "floating-point dtype",
+      "native": {
+        "method": "nist-longley-linear",
+        "setting": "arithmetic"
+      },
+      "metrics": [
+        "rank",
+        "max_coefficient_relative_error"
+      ],
+      "mapping": "RDS decisions.arithmetic",
+      "status": "EXECUTABLE",
+      "limitations": [
+        "Solver operands and result use the selected type. Original-unit postprocessing uses double precision."
+      ]
+    },
+    "statistics.scaling": {
+      "name": {
+        "en": "Predictor scaling",
+        "zh": "预测量标准化"
+      },
+      "unit": "boolean",
+      "native": {
+        "method": "nist-longley-linear",
+        "setting": "scaling"
+      },
+      "metrics": [
+        "design_condition",
+        "max_coefficient_relative_error"
+      ],
+      "mapping": "RDS decisions.scaling",
+      "status": "EXECUTABLE",
+      "limitations": [
+        "Centers and scales predictors with inverse transformation."
+      ]
+    },
+    "validation.coefficient-gate": {
+      "name": {
+        "en": "Certified fit tolerance",
+        "zh": "认证拟合容差"
+      },
+      "unit": "relative error",
+      "native": {
+        "method": "nist-longley-linear",
+        "setting": "tolerance"
+      },
+      "metrics": [
+        "certified_match",
+        "max_coefficient_relative_error",
+        "sse_relative_error"
+      ],
+      "mapping": "RDS decisions.tolerance",
+      "status": "EXECUTABLE",
+      "limitations": [
+        "Scope limited to Longley."
+      ]
+    },
+    "statistics.nonlinear-driver": {
+      "name": {
+        "en": "Nonlinear strategy",
+        "zh": "非线性求解策略"
+      },
+      "unit": "algorithm and scaling",
+      "native": {
+        "method": "nist-strd-fit",
+        "setting": "strategy"
+      },
+      "metrics": [
+        "residual_calls",
+        "certified_match"
+      ],
+      "mapping": "RDS decisions.strategy",
+      "status": "EXECUTABLE",
+      "limitations": [
+        "NIST supplied model equations and fits."
+      ]
+    },
+    "resource.residual-budget": {
+      "name": {
+        "en": "Residual evaluation budget",
+        "zh": "残差调用预算"
+      },
+      "unit": "evaluations",
+      "native": {
+        "method": "nist-strd-fit",
+        "setting": "budget"
+      },
+      "metrics": [
+        "residual_calls",
+        "certified_match"
+      ],
+      "mapping": "RDS decisions.budget",
+      "status": "EXECUTABLE",
+      "limitations": [
+        "Counts finite difference calls."
+      ]
+    },
+    "validation.precision-profile": {
+      "name": {
+        "en": "Numerical precision profile",
+        "zh": "数值精度预设"
+      },
+      "type": "category",
+      "unit": "method-specific bundle",
+      "status": "CASE_BOUND",
+      "mapping": "RDS decisions",
+      "scope": [
+        "nist-longley-linear",
+        "lid-cavity-re100",
+        "cantilever-tip-deflection",
+        "lorenz-fixed-step"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0",
+          "locator": "Executable research protocol and Paper Atlas evidence"
+        }
+      ],
+      "observation": "Read the expanded native parameters",
+      "readback": "Read the expanded native parameters",
+      "default": null,
+      "range": [
+        "quick",
+        "reference"
+      ],
+      "limitations": [
+        "Preset gives no model-form or physical uncertainty rating."
+      ],
+      "conflicts": [
+        "User locks and explicit experiment axes"
+      ],
+      "variants": {
+        "nist-longley-linear": {
+          "quick": {
+            "solver": "qr",
+            "arithmetic": "float32",
+            "scaling": true
+          },
+          "reference": {
+            "solver": "svd",
+            "arithmetic": "float64",
+            "scaling": true
+          }
+        },
+        "lid-cavity-re100": {
+          "quick": {
+            "mesh_nodes": 17
+          },
+          "reference": {
+            "mesh_nodes": 65
+          }
+        },
+        "cantilever-tip-deflection": {
+          "quick": {
+            "axial_cells": 16
+          },
+          "reference": {
+            "axial_cells": 64
+          }
+        },
+        "lorenz-fixed-step": {
+          "quick": {
+            "steps": 120
+          },
+          "reference": {
+            "steps": 480
+          }
+        }
+      }
+    },
+    "mathematics.variable-units": {
+      "name": {
+        "en": "Equation variable units",
+        "zh": "公式变量单位"
+      },
+      "type": "dimension vector",
+      "unit": "SI base dimensions",
+      "status": "MAPPED",
+      "mapping": "Typed equation specification",
+      "scope": [
+        "mathematical models"
+      ],
+      "sources": [
+        {
+          "url": "https://www.w3.org/TR/mathml-core/",
+          "locator": "MathML Core markup"
+        }
+      ],
+      "observation": "Check symbolic dimension consistency",
+      "readback": "Check symbolic dimension consistency",
+      "default": null,
+      "range": null,
+      "limitations": [
+        "Matching dimensions alone does not qualify a model."
+      ]
+    },
+    "mathematics.formula-density": {
+      "name": {
+        "en": "Formula density percentile",
+        "zh": "公式密度百分位"
+      },
+      "type": "percentile",
+      "unit": "selected cohort percentile",
+      "status": "DESCRIPTIVE",
+      "mapping": null,
+      "scope": [
+        "JATS"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0",
+          "locator": "Executable research protocol and Paper Atlas evidence"
+        }
+      ],
+      "observation": "Tie-aware percentile of nodes per thousand words",
+      "readback": "Tie-aware percentile of nodes per thousand words",
+      "default": null,
+      "range": [
+        0,
+        100
+      ],
+      "limitations": [
+        "Depends on encoding and cohort."
+      ]
+    },
+    "writing.method-function": {
+      "name": {
+        "en": "Method reporting function",
+        "zh": "方法写作功能"
+      },
+      "type": "category",
+      "unit": "rhetorical move",
+      "status": "PROXY_REFERENCE",
+      "mapping": "Writing Atlas",
+      "scope": [
+        "methods"
+      ],
+      "sources": [
+        {
+          "url": "https://www.phrasebank.manchester.ac.uk/describing-methods/",
+          "locator": "Methods reporting functions"
+        }
+      ],
+      "observation": "Read move annotations, marker matches and evidence links",
+      "readback": "Read move annotations, marker matches and evidence links",
+      "default": null,
+      "range": null,
+      "limitations": [
+        "Lexical matches provide a proxy for rhetorical roles."
+      ]
+    },
+    "writing.sentence-length": {
+      "name": {
+        "en": "Mean sentence length",
+        "zh": "平均句长"
+      },
+      "type": "number",
+      "unit": "words per sentence",
+      "status": "PROXY_REFERENCE",
+      "mapping": null,
+      "scope": [
+        "English prose"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0",
+          "locator": "Executable research protocol and Paper Atlas evidence"
+        }
+      ],
+      "observation": "Estimate sentence boundaries and count tokens",
+      "readback": "Estimate sentence boundaries and count tokens",
+      "default": null,
+      "range": [
+        1,
+        null
+      ],
+      "limitations": [
+        "Abbreviations and equations can mask boundaries."
+      ]
+    },
+    "figure.physical-width": {
+      "name": {
+        "en": "Figure width",
+        "zh": "图幅宽度"
+      },
+      "type": "number",
+      "unit": "mm",
+      "status": "OUTPUT_VERIFIED",
+      "mapping": "Figure specification",
+      "scope": [
+        "vector figures"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0",
+          "locator": "Executable research protocol and Paper Atlas evidence"
+        }
+      ],
+      "observation": "Read SVG dimensions and PDF page box",
+      "readback": "Read SVG dimensions and PDF page box",
+      "default": 125,
+      "range": [
+        50,
+        172
+      ],
+      "limitations": [
+        "Publisher page layout may impose narrower widths."
+      ]
+    },
+    "figure.axis-scale": {
+      "name": {
+        "en": "Axis scale",
+        "zh": "坐标刻度"
+      },
+      "type": "category",
+      "unit": "axis transform",
+      "status": "OUTPUT_VERIFIED",
+      "mapping": "Figure specification",
+      "scope": [
+        "Cartesian figures"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0",
+          "locator": "Executable research protocol and Paper Atlas evidence"
+        }
+      ],
+      "observation": "Read native axis transformation and tick labels",
+      "readback": "Read native axis transformation and tick labels",
+      "default": "linear",
+      "range": [
+        "linear",
+        "log"
+      ],
+      "limitations": [
+        "A log axis needs positive data."
+      ]
+    },
+    "layout.columns": {
+      "name": {
+        "en": "Page column count",
+        "zh": "栏数"
+      },
+      "type": "integer",
+      "unit": "columns",
+      "status": "OUTPUT_VERIFIED",
+      "mapping": "Publication profile",
+      "scope": [
+        "general"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0",
+          "locator": "Executable research protocol and Paper Atlas evidence"
+        }
+      ],
+      "observation": "Read rendered layout and source",
+      "readback": "Read rendered layout and source",
+      "default": 1,
+      "range": [
+        1,
+        2
+      ],
+      "limitations": [
+        "Available configurations depend on the profile."
+      ]
+    },
+    "artifact.source-binding": {
+      "name": {
+        "en": "Artifact source binding",
+        "zh": "制品来源绑定"
+      },
+      "type": "digest",
+      "unit": "SHA-256",
+      "status": "IMPLEMENTED",
+      "mapping": "Study manifest",
+      "scope": [
+        "general"
+      ],
+      "sources": [
+        {
+          "url": "https://doi.org/10.1038/sdata.2016.18",
+          "locator": "FAIR principles F1–F4, R1.2 and R1.3"
+        }
+      ],
+      "observation": "Verify recorded artifact hashes",
+      "readback": "Verify recorded artifact hashes",
+      "default": null,
+      "range": null,
+      "limitations": [
+        "Integrity and scientific validity are separately established."
+      ]
+    },
+    "tool.software": {
+      "name": {
+        "en": "Software selection",
+        "zh": "软件选择"
+      },
+      "type": "category",
+      "unit": "software ID",
+      "status": "IMPLEMENTED",
+      "mapping": "RDS software or capability",
+      "scope": [
+        "general"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0",
+          "locator": "Executable research protocol and Paper Atlas evidence"
+        }
+      ],
+      "observation": "Inspect live and recorded capability",
+      "readback": "Inspect live and recorded capability",
+      "default": null,
+      "range": null,
+      "limitations": [
+        "Availability depends on the host."
+      ]
+    },
+    "resource.configuration-budget": {
+      "name": {
+        "en": "Configuration share",
+        "zh": "配置预算比例"
+      },
+      "type": "budget fraction",
+      "unit": "percent of configurations",
+      "status": "EXECUTION_VERIFIED",
+      "mapping": "RDS design.budget_percent",
+      "scope": [
+        "general"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0",
+          "locator": "Executable research protocol and Paper Atlas evidence"
+        }
+      ],
+      "observation": "Read candidate and executed branch counts",
+      "readback": "Read candidate and executed branch counts",
+      "default": 100,
+      "range": [
+        1,
+        100
+      ],
+      "limitations": [
+        "Wall time is measured separately."
+      ]
+    },
+    "discipline.workflow-domain": {
+      "name": {
+        "en": "Workflow discipline",
+        "zh": "学科"
+      },
+      "type": "category",
+      "unit": "domain ID",
+      "status": "IMPLEMENTED",
+      "mapping": "RDS requirements.domain",
+      "scope": [
+        "general"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/hengyuhang61-creator/research-decision-engine/tree/v0.4.0",
+          "locator": "Executable research protocol and Paper Atlas evidence"
+        }
+      ],
+      "observation": "Filter available execution capabilities",
+      "readback": "Filter available execution capabilities",
+      "default": null,
+      "range": null,
+      "limitations": [
+        "A workflow can span domains."
+      ]
+    }
+  },
+  "observations": [
+    {
+      "parameter": "validation.coefficient-gate",
+      "source": {
+        "url": "https://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat",
+        "locator": "Certified coefficients, ANOVA and observations"
+      },
+      "value": 836424.055505915,
+      "unit": "squared response units",
+      "context": "Longley residual SSE, 16 cases, seven coefficients and nine residual degrees of freedom",
+      "role": "certified_sse"
+    },
+    {
+      "parameter": "statistics.linear-solver",
+      "source": {
+        "url": "https://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat",
+        "locator": "Certified coefficients, ANOVA and observations"
+      },
+      "value": 16,
+      "unit": "observations",
+      "context": "Longley observed benchmark",
+      "role": "sample_size"
+    },
+    {
+      "parameter": "numeric.cavity-grid",
+      "source": {
+        "url": "https://doi.org/10.1016/0021-9991(82)90058-4",
+        "locator": "Tables I and II, Re=100 column"
+      },
+      "value": 129,
+      "unit": "nodes per side",
+      "context": "Driven-cavity fine-grid tabulation",
+      "role": "reference_resolution"
+    },
+    {
+      "parameter": "numeric.integrator-steps",
+      "source": {
+        "url": "https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%3E2.0.CO;2",
+        "locator": "Section 7 and Table 1"
+      },
+      "value": 0.01,
+      "unit": "dimensionless time per step",
+      "context": "Lorenz Table 1 integration",
+      "role": "reference_step_size"
+    }
+  ]
+}

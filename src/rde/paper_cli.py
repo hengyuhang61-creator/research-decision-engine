@@ -48,6 +48,7 @@ def configure(commands):
     mapping.add_argument("config", type=Path)
     mapping.add_argument("output", type=Path)
     mapping.add_argument("--infer-method", action="store_true")
+    mapping.add_argument("--study-out", type=Path, help="Also write the runnable RDS as a separate JSON file")
     render = actions.add_parser("render", help="Render a checked editable manuscript and PDF")
     render.add_argument("manuscript", type=Path)
     render.add_argument("output", type=Path)
@@ -113,6 +114,12 @@ def execute(args):
         config["inputs"] = {key: value | {"path": str((args.config.parent / value["path"]).resolve(strict=True))}
                             for key, value in config.get("inputs", {}).items()}
         result = map_decisions(config, Registry(args.registry) if args.infer_method else None)
+        if args.study_out:
+            if args.study_out.resolve() == args.output.resolve() or args.study_out.exists():
+                raise ValueError("Choose a distinct new study output path")
+            if not result["task"].get("method"):
+                raise ValueError("Provide a method or --infer-method before writing a runnable study")
+            write(args.study_out, result["task"])
         summary = {"method": result["task"].get("method"), "runnable_study": bool(result["task"].get("method"))}
     elif action == "review":
         from .evolution import atlas_review

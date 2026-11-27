@@ -8,24 +8,25 @@
   <link href="site.css" rel="stylesheet">
   <script defer src="lab.js"></script>
   <script defer src="atlas.js"></script>
+  <script defer src="standards.js"></script>
 </head>
 <body>
   <header>
     <a class="mark" href="#home" aria-label="Research Decision Engine home">RDE</a>
     <nav aria-label="Primary">
-      <a href="#research">Research</a><a href="#atlas">Paper Atlas</a><a href="#lab">Decision lab</a><a href="#evolution">Evolution</a><a href="#start">Install</a>
+      <a href="#research">Research</a><a href="#standards">Standards</a><a href="#atlas">Paper Atlas</a><a href="#publication">Publication</a><a href="#start">Install</a>
     </nav>
   </header>
   <main id="home">
     <section class="hero">
       <div>
         <h1>Research Decision Engine</h1>
-        <p>Build a scientific workflow, run it with native tools, and measure what changes when you change a decision.</p>
+        <p>Turn research decisions into executable studies, measured comparisons, and editable manuscripts.</p>
         <div class="links"><a class="primary" href="#start">Install RDE</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine">Browse source ↗</a></div>
       </div>
       <div class="hero-results">
-        <div><strong>1.50%</strong><span>Finest-mesh beam deflection discrepancy</span></div>
-        <div><strong>54.1%</strong><span>Fewer SU2 iterations across tested CFL levels</span></div>
+        <div><strong>6 of 6</strong><span>Double-precision Longley configurations met the certified fit gate</span></div>
+        <div><strong>12</strong><span>Matched-input configurations across solver, arithmetic, and scaling</span></div>
       </div>
     </section>
     <section id="research">
@@ -39,8 +40,43 @@
       </div>
     </section>
 
+    <section id="standards">
+      <h2>Research decision standards</h2>
+      <div class="atlas-grid">
+        <article class="control">
+          <label for="standard-parameter">Parameter</label>
+          <select id="standard-parameter" aria-controls="standard-detail"></select>
+          <div id="standard-detail"></div>
+        </article>
+        <form class="control">
+          <h3>Longley benchmark</h3>
+          <p>The browser previews measured configurations. The downloaded JSON runs through the CLI, SDK or MCP.</p>
+          <fieldset disabled>
+            <div class="atlas-fields">
+              <label>Solver<select name="solver"><option value="svd">SVD</option><option value="qr">Pivoted QR</option><option value="normal">Normal equations</option></select></label>
+              <label>Arithmetic<select name="arithmetic"><option value="float64">Float64</option><option value="float32">Float32</option></select></label>
+              <label>Publication profile<select name="profile"></select></label>
+              <label>Writing variant<select name="variant"><option value="full">Full</option><option value="concise">Concise</option></select></label>
+            </div>
+            <label class="standard-check"><input type="checkbox" name="scaling" checked> Center and scale predictors</label>
+            <output id="standard-run" aria-live="polite"></output>
+            <p id="standard-comparison"></p>
+            <div class="links">
+              <button type="submit" class="primary">Download JSON</button>
+              <button type="button" id="standard-save">Save for comparison</button>
+              <button type="button" id="standard-copy">Copy JSON</button>
+            </div>
+            <label>Import saved configuration<input type="file" id="standard-import" accept=".json,application/json"></label>
+          </fieldset>
+          <p id="standard-status" role="status"></p>
+          <a id="standard-source-data" href="https://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat">NIST input data ↗</a>
+        </form>
+      </div>
+    </section>
+
     <section id="atlas">
       <h2>Research Paper Atlas</h2>
+      <p id="atlas-expansion"></p>
       <p>Explore full-text evidence by discipline, document format and metric. The reference sample and an identifier-hash holdout are tracked separately.</p>
       <div class="atlas-counts" aria-label="Corpus coverage">
         <div><strong id="atlas-papers">–</strong><span>Parsed full texts</span></div>
@@ -99,6 +135,24 @@
       <p>Native studies and presentation controls are evaluated separately. Each manuscript bundle carries editable source, a complete PDF, a vector figure, its numeric data and an integrity manifest.</p>
       <div id="atlas-studies" class="atlas-studies"></div>
       <p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/stage3-papers">Protocol, measured responses and replay ↗</a></p>
+    </section>
+
+    <section id="publication">
+      <h2>Publication and native artifacts</h2>
+      <div class="research">
+        <article>
+          <img src="assets/longley-response.svg" loading="lazy" alt="Log-scale comparison of conditional design matrices and original-unit coefficient error across Longley configurations">
+          <div class="body"><h3>One dataset, different numerical claims</h3><p>Solver, arithmetic and scaling choices changed rank and original-unit coefficient accuracy. A frozen quantitative gate triggered fallback from single-precision QR to scaled double-precision SVD.</p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/v1-longley">Native replay and certified data ↗</a></div>
+        </article>
+        <article class="evidence"><div class="body"><h3>Compare the manuscripts</h3><p>Two publication profiles use the same scientific evidence with different prose and page layouts. The alternate numerical decision changes the underlying results.</p>
+          <ul>
+            <li><a href="assets/longley-report.pdf">Technical report · full prose</a></li>
+            <li><a href="assets/longley-conference.pdf">Compact conference draft · concise prose</a></li>
+            <li><a href="assets/longley-quick.pdf">Single-precision comparison · same report profile</a></li>
+          </ul>
+          <a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/publication.md">Journal profiles and editable formats ↗</a>
+        </div></article>
+      </div>
     </section>
 
     <section id="lab">

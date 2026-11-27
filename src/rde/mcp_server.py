@@ -211,6 +211,65 @@ def create_server(workspace, registry=None):
         from .paper_output import verify_paper
         return verify_paper(location(output))
 
+    @server.tool()
+    def research_standards(parameter: str | None = None, study: str | None = None) -> dict:
+        """Inspect typed standards, source observations and optional verified run measurements."""
+        from .research_standards import parameter_catalog, standard_observations
+        catalog = parameter_catalog()
+        if parameter or study:
+            return {"parameter": catalog["parameters"].get(parameter),
+                    **standard_observations(parameter, location(study) if study else None)}
+        return catalog
+
+    @server.tool()
+    def paper_atlas_summary(index: str) -> dict:
+        """Summarize a four-layer atlas in this workspace without returning private documents."""
+        from .paper_atlas import atlas_summary
+        return atlas_summary(location(index))
+
+    @server.tool()
+    def journal_profiles(profile: str | None = None) -> list[dict] | dict:
+        """Inspect source-linked publication profiles and supported output formats."""
+        from .publication import journal_profile, list_journals
+        return journal_profile(profile) if profile else list_journals()
+
+    @server.tool()
+    def publish_study_manuscript(manuscript: str, output: str, profile: str = "research-report",
+                                 formats: list[str] | None = None) -> dict:
+        """Publish a structured manuscript. Its assets must stay under the manuscript directory."""
+        from .publication import publish_manuscript
+        document = location(manuscript)
+        return publish_manuscript(read(document), location(output), asset_root=document.parent,
+                                  profile=profile, formats=formats)
+
+    @server.tool()
+    def verify_study_publication(output: str) -> dict:
+        """Verify scientific content and publication artifact hashes."""
+        from .publication import verify_publication
+        return verify_publication(location(output))
+
+    @server.tool()
+    def measure_writing(sections: dict, policy: dict | None = None, discipline: str = "unspecified",
+                        article_type: str = "unspecified", venue: str = "unspecified") -> dict:
+        """Measure writing by section, or choose evidence-bound prose under a declared policy."""
+        from .writing_atlas import analyze_writing, control_writing
+        context = {"discipline": discipline, "article_type": article_type, "venue": venue}
+        if policy is None:
+            return analyze_writing(sections, **context)
+        return control_writing(sections, policy, **context)
+
+    @server.tool()
+    def render_scientific_figure(specification: dict, data: dict, output: str) -> dict:
+        """Generate a native-tool scientific figure with data binding and readback."""
+        from .figure_atlas import render_figure
+        return render_figure(specification, data, location(output))
+
+    @server.tool()
+    def render_mathematical_object(specification: dict, output: str) -> dict:
+        """Generate editable equation formats and report dimensional and symbolic checks."""
+        from .math_objects import render_equation
+        return render_equation(specification, location(output))
+
 
     return server
 

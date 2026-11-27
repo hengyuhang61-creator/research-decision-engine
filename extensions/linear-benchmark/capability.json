@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "scipy-linear-benchmark",
+  "description": "Recompute NIST Longley certified regression with LAPACK QR, SVD or normal equations in selected arithmetic.",
+  "domain": "statistics",
+  "operations": [
+    "linear-least-squares",
+    "certified-regression-benchmark"
+  ],
+  "methods": [
+    "nist-longley-linear"
+  ],
+  "input_types": [
+    "nist-strd-longley-data"
+  ],
+  "output_types": [
+    "csv",
+    "json"
+  ],
+  "software": [
+    "SciPy"
+  ],
+  "requires": {
+    "executables": [],
+    "python_modules": [
+      "numpy",
+      "scipy"
+    ]
+  },
+  "command": "adapter.py",
+  "evidence": [
+    "Original-unit coefficients and SSE are checked against separately published NIST certified results."
+  ],
+  "limits": [
+    "Supports the NIST Longley benchmark and single or double solver arithmetic. Results do not establish out-of-sample prediction."
+  ],
+  "alternatives": [
+    "Use an independently computed QR/SVD or arbitrary-precision reference."
+  ],
+  "recovery": [
+    "Re-run with centered/scaled predictors and a stable double precision solver when certified comparison fails."
+  ],
+  "cost": 0.05,
+  "quality": 0.9,
+  "reproducibility": 0.9
+}

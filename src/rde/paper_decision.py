@@ -6,7 +6,8 @@ from .io import SCHEMAS, read, validate
 
 
 def parameter_registry():
-    return read(SCHEMAS / "research-decision-parameters.json")
+    from .research_standards import parameter_catalog
+    return read(SCHEMAS / "research-decision-parameters.json") | {"ontology": parameter_catalog()}
 
 
 def map_decisions(config, registry=None):
@@ -40,11 +41,15 @@ def map_decisions(config, registry=None):
             raise ValueError("Precision preset conflicts with a fixed decision")
     if "configuration_budget_percent" in settings:
         task["design"] = task.get("design", {}) | {"budget_percent": settings["configuration_budget_percent"]}
+    from .research_standards import apply_native_standards
+    task, mappings = apply_native_standards(task, config.get("standards", {}))
     validate("rds", task)
     layout_keys = ("columns", "text_pt", "digits")
     figure_keys = ("width_mm", "height_mm", "font_pt", "line_pt", "grid", "x_scale", "y_scale")
     return {
         "schema_version": 1, "goal": config["goal"], "task": task,
+        **({"standard_mappings": mappings} if mappings else {}),
+        **({"publication": config["publication"]} if "publication" in config else {}),
         "paper": {"layout": {k: settings[k] for k in layout_keys if k in settings},
                   "figure": {k: settings[k] for k in figure_keys if k in settings}},
         "reference_targets": {key: settings[key] for key in ("formula_density_percentile", "mean_sentence_words")

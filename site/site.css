@@ -35,3 +35,14 @@ pre{background:#101820;border:1px solid var(--line);color:var(--text);padding:1.
 @media(max-width:690px){.atlas-grid,.atlas-studies{grid-template-columns:1fr}.atlas-counts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){.atlas-fields{grid-template-columns:1fr}.atlas-quantiles strong{font-size:.82rem}}
 .atlas-studies img{display:block;width:100%;height:auto;margin:.65rem 0;border-radius:.25rem;background:white}
+#standards .control{margin:0}
+#standard-detail dl{display:grid;grid-template-columns:max-content 1fr;gap:.35rem .9rem;font-size:.92rem}
+#standard-detail dd{margin:0;color:var(--muted);overflow-wrap:anywhere}
+#standard-detail dt{font-weight:650}
+#standards fieldset{border:0;padding:0;margin:0;min-width:0}
+#standards fieldset>label{margin-top:1rem}
+#standards .standard-check{display:flex;align-items:center;gap:.55rem}
+#standards button:not(.primary){color:var(--text);border:1px solid var(--line);background:var(--panel);padding:.5rem .65rem;border-radius:.25rem;cursor:pointer}
+#standard-run{display:block;min-height:2.4em;padding:.35em 0;color:var(--accent)}
+#publication img{background:#fff;object-fit:contain}
+@media(max-width:560px){#standard-detail dl{display:block}#standard-detail dd{margin-bottom:.6rem}}

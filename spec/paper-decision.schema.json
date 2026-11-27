@@ -64,6 +64,21 @@
     "design": {
       "type": "object"
     },
+    "standards": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z][a-z0-9._-]{0,79}$"},
+      "additionalProperties": {"type": ["string", "number", "boolean"]},
+      "maxProperties": 60
+    },
+    "publication": {
+      "type": "object",
+      "properties": {
+        "profile": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"},
+        "writing_variant": {"enum": ["concise", "full"]}
+      },
+      "required": ["profile"],
+      "additionalProperties": false
+    },
     "controls": {
       "type": "object",
       "properties": {

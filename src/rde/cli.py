@@ -24,9 +24,11 @@ def _parser():
     parser.add_argument("--registry", type=Path, help="Local trusted adapter and method registry")
     commands = parser.add_subparsers(dest="command", required=True)
     from .paper_cli import configure as configure_atlas
+    from .cli_v1 import configure as configure_v1
 
     commands.add_parser("doctor", help="Inspect local scientific tool availability")
     configure_atlas(commands)
+    configure_v1(commands)
     discover = commands.add_parser("discover", help="Match available capabilities to typed requirements")
     for key in ("operation", "domain", "method", "software", "question"):
         discover.add_argument("--" + key)
@@ -161,6 +163,9 @@ def main(argv=None):
         elif command == "atlas":
             from .paper_cli import execute as execute_atlas
             data = execute_atlas(args)
+        elif command in {"standards", "atlas2", "publication", "expression"}:
+            from .cli_v1 import execute as execute_v1
+            data = execute_v1(args)
         elif command == "verify":
             data = _summary(verify(args.study)) | {"integrity": "verified"}
         elif command == "literature":
