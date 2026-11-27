@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "scipy-nist-strd",
+  "description": "Fit NIST StRD nonlinear regression reference datasets with SciPy least squares and compare certified parameters under a fixed residual evaluation budget.",
+  "domain": "statistics",
+  "operations": ["nonlinear-least-squares", "certified-regression-benchmark"],
+  "methods": ["nist-strd-fit"],
+  "input_types": ["nist-strd-nonlinear-data"],
+  "output_types": ["csv", "json"],
+  "software": ["SciPy"],
+  "requires": {"executables": [], "python_modules": ["numpy", "scipy"]},
+  "command": "adapter.py",
+  "evidence": ["Observed numerical fits can be compared with NIST certified parameters and residual sums of squares."],
+  "limits": ["Supports the specified model equations and versions of the NIST datasets in the evaluation ledger."],
+  "alternatives": ["SciPy least_squares can be called directly for additional model functions."],
+  "recovery": ["Retain a failed quantitative check and compare tested algorithm and scaling choices under the same cap."],
+  "cost": 0.15,
+  "quality": 0.85,
+  "reproducibility": 0.9
+}

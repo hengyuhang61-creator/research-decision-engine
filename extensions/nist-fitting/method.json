@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "nist-strd-fit",
+  "title": "Budgeted fits to NIST StRD nonlinear regressions",
+  "question": "Can a given least-squares solver and scaling match the certified fit under a predeclared evaluation budget?",
+  "sources": [
+    {"id": "nist-strd-nonlinear", "kind": "data", "url": "https://www.itl.nist.gov/div898/strd/nls/nls_main.shtml", "locator": "Reference datasets, model equations, starting values, and certified results in each ASCII file"},
+    {"id": "scipy-least-squares", "kind": "manual", "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html", "locator": "Solver methods, scaling, and evaluation count notes"}
+  ],
+  "requirements": ["NIST StRD public data input named data", "SciPy nonlinear least squares"],
+  "missing": [],
+  "capability": "scipy-nist-strd",
+  "decisions": {
+    "start": {"type": "integer", "choices": [1, 2], "default": 1, "meaning": "NIST published start index"},
+    "budget": {"type": "integer", "min": 10, "max": 10000, "default": 200, "meaning": "Total residual vector evaluations including finite-difference Jacobian calls"},
+    "strategy": {"type": "string", "choices": ["trf-unit", "trf-jac", "lm-unit", "lm-jac", "dogbox-unit"], "default": "trf-unit", "meaning": "SciPy driver and scale policy"}
+  },
+  "verification": {
+    "metrics": ["residual_calls", "certified_match", "sse", "certified_sse", "sse_delta", "max_parameter_relative_error"],
+    "bounds": {"certified_match": {"min": 1, "max": 1}},
+    "replay_atol": 1e-9,
+    "replay_rtol": 1e-6
+  },
+  "status": "candidate"
+}
