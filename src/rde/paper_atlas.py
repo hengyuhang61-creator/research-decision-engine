@@ -291,8 +291,29 @@ def _factory(conn, folder, library, by_code, seen_pdfs):
             conn.execute("INSERT INTO receipts VALUES ('unlinked_factory_analysis', ?, ?)",
                          (str(analysis), _json({"paper_id": owner, "reported_material": source.get("material_level")})))
         _record_note(conn, key, analysis, "factory-analysis", item)
+    for name in ("citation-index.json", "discovery-citation-index.json"):
+        if not (root / name).is_file():
+            continue
+        index = inside(root, name)
+        groups = {}
+        for citation in read(index):
+            groups.setdefault(citation.get("citing_paper_id"), []).append(citation)
+        linked = 0
+        for owner, citations in groups.items():
+            if owner in keys:
+                _record_note(conn, keys[owner], index, "factory-citations", citations)
+                linked += len(citations)
+        conn.execute("INSERT INTO receipts VALUES ('factory_citation_index', ?, ?)",
+                     (str(index), _json({"sha256": digest(index), "linked_rows": linked,
+                                         "total_rows": sum(map(len, groups.values()))})))
+    if (root / "pdf-sources.json").is_file():
+        index = inside(root, "pdf-sources.json")
+        for pdf in read(index):
+            for row in conn.execute("SELECT key FROM items WHERE visibility='private' AND sha256=?",
+                                    (pdf["pdf_sha256"],)):
+                _record_note(conn, row["key"], index, f"factory-pdf-index:{pdf['version_id']}", pdf)
     for name in ("screened.bib", "evidence.csv", "matrix.md", "artifacts.json", "runs.json",
-                 "citation-index.json", "pdf-sources.json", "analysis_modes.json", "source-integrity.json"):
+                 "pdf-sources.json", "analysis_modes.json", "source-integrity.json"):
         if (root / name).is_file():
             path = inside(root, name)
             conn.execute("INSERT INTO receipts VALUES ('factory_export', ?, ?)",
