@@ -2,6 +2,18 @@
 
 RDE turns research decisions into executable scientific studies. A researcher or AI defines a question, the evidence needed and the decisions to vary. RDE discovers eligible methods and software, freezes the inputs, runs branches, and keeps the native files and quantitative findings together.
 
+## Plan an academic task
+
+RDE 1.2 adds a model-independent academic task protocol. A short request resolves to one of thirteen task types, scoped standards, a conditional research path and the evidence required at each stage. Hosts can contribute newly discovered MCP and Agent Skills metadata and execute their reviewed tools through native interfaces.
+
+```sh
+rde academic plan examples/academic/course-task.json
+rde academic plan examples/academic/longley-task.json
+rde academic atlas --type systematic_review
+```
+
+See the [academic protocol and capability inventory](docs/academic/README.md), [worked examples](examples/academic) and [public decision panel](https://hengyuhang61-creator.github.io/research-decision-engine/#academic). Use `plan_academic_task` over MCP and `resolve_academic_task` in the Python SDK. The [evidence writing guide](docs/evidence-writing.md) documents optional inline claim placement.
+
 ## Research standards and publication
 
 RDE 1.1 adds generated evidence-bound manuscripts, scoped scientific review and revision, cohort-scale writing measurements, source-located paper analysis, and a second native Figure Spec backend. See the [evidence writing workflow](docs/evidence-writing.md), [paper depth workflow](docs/paper-depth.md), [measured venue practice](docs/venue-practice.md) and [MATLAB Figure Spec handoff](docs/figure-matlab.md).
@@ -12,10 +24,10 @@ RDE 1.1 adds generated evidence-bound manuscripts, scoped scientific review and 
 
 ## Install and run
 
-Install from [RDE 1.1.0](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.1.0).
+Install from [RDE 1.2.0](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.2.0).
 
 ```sh
-uv tool install "research-decision-engine[atlas,mcp,science] @ https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v1.1.0/research_decision_engine-1.1.0-py3-none-any.whl"
+uv tool install "research-decision-engine[atlas,mcp,science] @ https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v1.2.0/research_decision_engine-1.2.0-py3-none-any.whl"
 rde install-skill .agents/skills
 rde doctor
 rde standards statistics.arithmetic

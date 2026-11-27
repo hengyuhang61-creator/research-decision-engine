@@ -324,6 +324,33 @@ def create_server(workspace, registry=None):
         return render_equation(specification, location(output))
 
 
+    @server.tool()
+    def academic_standards(task_type: str | None = None) -> dict:
+        """Read scoped institutional requirements, observed practice, rubrics and verified methods."""
+        from .academic import academic_standards as academic_catalog
+
+        atlas = academic_catalog()
+        if task_type:
+            atlas["records"] = [row for row in atlas["records"] if task_type in row["scope"]["task_types"]]
+        return atlas
+
+    @server.tool()
+    def plan_academic_task(task: dict, inventory: dict | None = None, evidence: str | None = None,
+                           artifact_root: str | None = None, atlas: str | None = None) -> dict:
+        """Resolve academic task types, official defaults, external options and evidence gaps.
+
+        Pass an academic-task object and optionally the host's MCP tools/list or Agent Skills
+        metadata in a capability inventory. Evidence paths are workspace-relative.
+        """
+        from .academic import resolve_academic_task
+
+        return resolve_academic_task(
+            task, registry=Registry(registry), inventory=inventory,
+            atlas=read(location(atlas)) if atlas else None,
+            ledger=read(location(evidence)) if evidence else None,
+            root=location(artifact_root) if artifact_root else root,
+        )
+
     return server
 
 

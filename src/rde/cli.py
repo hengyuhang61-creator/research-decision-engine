@@ -113,6 +113,9 @@ def _parser():
     export.add_argument("output", type=Path)
     install_skill = commands.add_parser("install-skill", help="Install the Agent Skill into a skills directory")
     install_skill.add_argument("skills_directory", type=Path)
+    from .academic_cli import add_commands as add_academic_commands
+
+    add_academic_commands(commands)
     return parser
 
 
@@ -160,6 +163,10 @@ def main(argv=None):
         command = args.command
         if command == "install-skill":
             data = _install_skill(args.skills_directory)
+        elif command == "academic":
+            from .academic_cli import execute as execute_academic
+
+            data = execute_academic(args)
         elif command == "atlas":
             from .paper_cli import execute as execute_atlas
             data = execute_atlas(args)

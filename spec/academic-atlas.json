@@ -1,0 +1,818 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "id": "mit-ocw-11-013j-spring-2025-final-paper",
+      "kind": "requirement",
+      "title": "MIT 11.013J American Urban History final paper",
+      "url": "https://ocw.mit.edu/courses/11-013j-american-urban-history-spring-2025/pages/final-paper/",
+      "locator": "Proposal; Final Paper; Format and Style",
+      "scope": {
+        "task_types": [
+          "course_paper"
+        ],
+        "institution": "MIT",
+        "course": "11.013J Spring 2025"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One undergraduate term-paper assignment in Spring 2025."
+      },
+      "method": "Direct extraction of assignment targets, format, and proposal-stage source minimum.",
+      "limitations": [
+        "Archived offering. The target applies to the final body, while the source counts apply to the proposal."
+      ],
+      "defaults": [
+        {
+          "parameter": "target_body_pages",
+          "value": {
+            "min": 8,
+            "max": 10
+          },
+          "meaning": "Approximate final-paper body pages. Excludes bibliography and images.",
+          "adjustment": "The assignment explicitly allows flexibility in length and 2 to 3 sections if appropriate."
+        },
+        {
+          "parameter": "proposal_pages",
+          "value": 1,
+          "meaning": "Length of the topic proposal.",
+          "adjustment": "One page under the published assignment; update if the instructor issues revised instructions."
+        },
+        {
+          "parameter": "proposal_source_minimum",
+          "value": {
+            "primary": 2,
+            "secondary": 2
+          },
+          "meaning": "Minimum number of identifiable and obtainable sources in the proposal by source type.",
+          "adjustment": "Additional sources are allowed. The guide provides no universal final-reference minimum."
+        },
+        {
+          "parameter": "submission_format",
+          "value": "pdf",
+          "meaning": "Specified file format for the final electronic paper.",
+          "adjustment": "Use the current assignment's submission format if revised."
+        }
+      ]
+    },
+    {
+      "id": "mit-ocw-11-013j-spring-2025-syllabus",
+      "kind": "rubric",
+      "title": "MIT 11.013J American Urban History syllabus and grade allocation",
+      "url": "https://ocw.mit.edu/courses/11-013j-american-urban-history-spring-2025/pages/syllabus/",
+      "locator": "Course description; Written work; Grading",
+      "scope": {
+        "task_types": [
+          "course_paper"
+        ],
+        "institution": "MIT",
+        "course": "11.013J Spring 2025"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One archived undergraduate syllabus."
+      },
+      "method": "Read course expectations and grading component descriptions from the syllabus.",
+      "limitations": [
+        "Course component grading shares are distinct from a grading instrument for the paper."
+      ],
+      "defaults": []
+    },
+    {
+      "id": "mit-ocw-21a-461-fall-2021-final-paper",
+      "kind": "requirement",
+      "title": "MIT 21A.461 What Is Capitalism? final paper",
+      "url": "https://ocw.mit.edu/courses/21a-461-what-is-capitalism-fall-2021/pages/syllabus/",
+      "locator": "Grading Policy; Activities; Academic Integrity",
+      "scope": {
+        "task_types": [
+          "course_paper"
+        ],
+        "institution": "MIT",
+        "course": "21A.461 Fall 2021"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One undergraduate anthropology course offering."
+      },
+      "method": "Direct extraction of the syllabus length and final-paper weight.",
+      "limitations": [
+        "The syllabus does not state what counts toward the ten pages or give a strict range."
+      ],
+      "defaults": [
+        {
+          "parameter": "target_paper_pages",
+          "value": 10,
+          "meaning": "Syllabus-listed final-paper length; page inclusions unspecified.",
+          "adjustment": "Confirm page inclusions and any revised requirement with the course offering."
+        },
+        {
+          "parameter": "course_grade_weight_percent",
+          "value": 40,
+          "meaning": "Share of the course grade allocated to the final paper.",
+          "adjustment": "Fixed for this syllabus. This weight does not grade the prose."
+        }
+      ]
+    },
+    {
+      "id": "mit-ocw-sts-462-spring-2006-final-paper",
+      "kind": "requirement",
+      "title": "MIT STS.462 Social and Political Implications of Technology final paper",
+      "url": "https://ocw.mit.edu/courses/sts-462-social-and-political-implications-of-technology-spring-2006/pages/assignments/",
+      "locator": "Final Paper",
+      "scope": {
+        "task_types": [
+          "course_paper"
+        ],
+        "institution": "MIT",
+        "course": "STS.462 Spring 2006"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One course offering in social studies of technology."
+      },
+      "method": "Extracted from the instructor's Final Paper assignment.",
+      "limitations": [
+        "Archived requirement. Counts for references and other front or back matter are unspecified."
+      ],
+      "defaults": [
+        {
+          "parameter": "target_paper_pages",
+          "value": {
+            "min": 10,
+            "max": 12
+          },
+          "meaning": "Published final-paper length interval; inclusions unspecified.",
+          "adjustment": "Use the instructor's current term brief for any exception."
+        }
+      ]
+    },
+    {
+      "id": "mit-ocw-course-paper-length-reference",
+      "kind": "observation",
+      "title": "Three archived MIT final-paper length targets",
+      "url": "https://ocw.mit.edu/courses/11-013j-american-urban-history-spring-2025/pages/final-paper/",
+      "locator": "Linked U.S. humanities/social-science offerings in the three related requirement records",
+      "scope": {
+        "task_types": [
+          "course_paper",
+          "literature_review"
+        ],
+        "institution": "MIT"
+      },
+      "sample": {
+        "n": 3,
+        "description": "Convenience sample of three archived MIT offerings from 2006, 2021 and 2025. Course records are mit-ocw-sts-462-spring-2006-final-paper, mit-ocw-21a-461-fall-2021-final-paper and mit-ocw-11-013j-spring-2025-final-paper."
+      },
+      "method": "Read the page targets directly and summarize their endpoints. Targets are approximately 8–10, 10, and 10–12 pages. The combined endpoints are 8 and 12; the three interval midpoints are 9, 10, and 11.",
+      "limitations": [
+        "Single institution and convenience sample. Page inclusions and strictness differ. These are targets rather than measurements of student papers. Course-specific requirements take precedence."
+      ],
+      "defaults": []
+    },
+    {
+      "id": "mit-ocw-11-013j-student-papers",
+      "kind": "observation",
+      "title": "Two American Urban History student paper examples",
+      "url": "https://ocw.mit.edu/courses/11-013j-american-urban-history-spring-2025/pages/final-paper/",
+      "locator": "Sample Student Final Papers and linked PDF page counts",
+      "scope": {
+        "task_types": [
+          "course_paper"
+        ],
+        "institution": "MIT",
+        "course": "11.013J Spring 2025"
+      },
+      "sample": {
+        "n": 2,
+        "description": "Two instructor-curated student papers published through OCW."
+      },
+      "method": "Read the linked PDFs and counted all physical pages, including non-body material. The two PDF totals are 11 and 12 pages.",
+      "limitations": [
+        "Counts include everything in the PDFs, unlike the 8 to 10 body-page target. The two examples do not establish grading or a reference distribution."
+      ],
+      "defaults": []
+    },
+    {
+      "id": "mit-ocw-3-014-lab-report-week-3",
+      "kind": "requirement",
+      "title": "MIT 3.014 Materials Laboratory Week 3 technical report format",
+      "url": "https://ocw.mit.edu/courses/3-014-materials-laboratory-fall-2006/72c7b97ed67c7f9126f936575978d03f_techrep_format.pdf",
+      "locator": "Page 1, report length, format and section descriptions",
+      "scope": {
+        "task_types": [
+          "lab_report"
+        ],
+        "institution": "MIT",
+        "course": "3.014 Fall 2006 Week 3"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One published course laboratory report guide."
+      },
+      "method": "Read the official course PDF and record its length, evidence expectations, and document structure.",
+      "limitations": [
+        "Specific to Week 3 and archived. A dedicated theory section is conditional. Conclusions can be combined with discussion."
+      ],
+      "defaults": [
+        {
+          "parameter": "target_report_pages",
+          "value": {
+            "min": 10,
+            "max": 20
+          },
+          "meaning": "Suggested full report length, including figures.",
+          "adjustment": "Check current guidance before using a different interval."
+        },
+        {
+          "parameter": "abstract_max_words",
+          "value": 149,
+          "meaning": "The assignment specifies fewer than 150 words, in one paragraph.",
+          "adjustment": "Apply to this report only. The current assignment can supersede this limit."
+        },
+        {
+          "parameter": "methods_evidence",
+          "value": [
+            "instrument_make_and_model",
+            "materials_and_quantities",
+            "instrument_parameters",
+            "chronological_procedure"
+          ],
+          "meaning": "Methods detail expected to permit duplication of the experiment.",
+          "adjustment": "Include items applicable to the actual experiment and document gaps."
+        }
+      ]
+    },
+    {
+      "id": "mit-ocw-3-014-lab-report-rubric",
+      "kind": "rubric",
+      "title": "MIT 3.014 Materials Laboratory Week 3 technical report grading sheet",
+      "url": "https://ocw.mit.edu/courses/3-014-materials-laboratory-fall-2006/898088c4b612b3355632d4708d28f071_techrep_grading.pdf",
+      "locator": "Page 1, technical report evaluation",
+      "scope": {
+        "task_types": [
+          "lab_report"
+        ],
+        "institution": "MIT",
+        "course": "3.014 Fall 2006 Week 3"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One published assignment grading sheet."
+      },
+      "method": "Transcribed the category weights and concrete assessment dimensions. Out of 100, content is 70, organization 20 and style 10. Content includes theory, methods, results, and discussion. Style includes writing quality, grammar and spelling.",
+      "limitations": [
+        "The weights are local to a single course assignment. The sheet has no behaviorally anchored scoring scale for writing quality."
+      ],
+      "defaults": []
+    },
+    {
+      "id": "mit-ocw-16-622-design-project",
+      "kind": "requirement",
+      "title": "MIT 16.622 Experimental Projects II course design reports",
+      "url": "https://ocw.mit.edu/courses/16-622-experimental-projects-ii-fall-2003/pages/projects/",
+      "locator": "Overview of the reporting requirements and linked team work",
+      "scope": {
+        "task_types": [
+          "course_design"
+        ],
+        "institution": "MIT",
+        "course": "16.622 Fall 2003"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One historical undergraduate aerospace course project sequence."
+      },
+      "method": "Read prescribed progression from prior design proposal to experiment, oral updates and final report.",
+      "limitations": [
+        "An experimental-design course example. Never use the lab sequence as a requirement for unrelated non-experimental courses."
+      ],
+      "defaults": [
+        {
+          "parameter": "required_deliverables",
+          "value": [
+            "prior_design_proposal",
+            "midterm_oral_report",
+            "final_oral_report",
+            "final_report"
+          ],
+          "meaning": "Instructor-listed design and communication deliverables across the course sequence.",
+          "adjustment": "Use current instructor milestones for the live edition."
+        }
+      ]
+    },
+    {
+      "id": "mit-ocw-16-622-course-project-examples",
+      "kind": "observation",
+      "title": "Public aerospace experimental-project reports from MIT 16.622",
+      "url": "https://ocw.mit.edu/courses/16-622-experimental-projects-ii-fall-2003/pages/projects/",
+      "locator": "Student project examples and linked design proposal / final report artifacts",
+      "scope": {
+        "task_types": [
+          "course_design",
+          "undergraduate_design"
+        ],
+        "institution": "MIT",
+        "course": "16.622 Fall 2003"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One public instructor-curated collection pairing project proposals with delivered reports."
+      },
+      "method": "Verified project listing and linked artifact types. A single project may be traced from proposed design to a final report.",
+      "limitations": [
+        "The collection provides examples of deliverables without measured scores or completeness checks for all files."
+      ],
+      "defaults": []
+    },
+    {
+      "id": "purdue-epics-senior-design",
+      "kind": "requirement",
+      "title": "Purdue EPICS Senior Design progression and deliverables",
+      "url": "https://engineering.purdue.edu/EPICS/purdue/senior-design",
+      "locator": "Senior Design Verification Process; Expectations and Weekly Deadlines",
+      "scope": {
+        "task_types": [
+          "undergraduate_design"
+        ],
+        "institution": "Purdue University",
+        "course": "EPICS Senior Design"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One senior design program handbook page."
+      },
+      "method": "Extracted explicit design review and final product demonstration requirements.",
+      "limitations": [
+        "Program-specific. Discipline and team still determine the applicable technical standards and evidence."
+      ],
+      "defaults": [
+        {
+          "parameter": "required_reviews",
+          "value": [
+            "midsemester_design_review",
+            "final_design_review",
+            "final_product_demonstration"
+          ],
+          "meaning": "Required design review participation and final product demonstration.",
+          "adjustment": "Follow the program's current documentation and approved project scope."
+        }
+      ]
+    },
+    {
+      "id": "purdue-epics-senior-design-rubric",
+      "kind": "rubric",
+      "title": "Purdue EPICS Senior Design outcome threshold",
+      "url": "https://engineering.purdue.edu/EPICS/purdue/senior-design",
+      "locator": "Resources; Senior Design Outcomes Rubric; Grade expectations",
+      "scope": {
+        "task_types": [
+          "undergraduate_design"
+        ],
+        "institution": "Purdue University",
+        "course": "EPICS Senior Design"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One published program outcomes threshold."
+      },
+      "method": "Read the requirement that every outcome must achieve at least the adequate/acceptable rating to pass. The page identifies requirements, analysis, alternatives, constraint checks and tradeoffs as observable parts of engineering design.",
+      "limitations": [
+        "The guide points to the detailed rubric. The threshold is program-specific and is not a universal design-depth scale."
+      ],
+      "defaults": []
+    },
+    {
+      "id": "mit-thesis-specifications",
+      "kind": "requirement",
+      "title": "MIT Libraries Specifications for Thesis Preparation",
+      "url": "https://libraries.mit.edu/distinctive-collections/thesis-specs/",
+      "locator": "Submitting your thesis document; Formatting Specifications; Sections of your thesis; Creating a PDF/A-1",
+      "scope": {
+        "task_types": [
+          "undergraduate_thesis",
+          "masters_thesis",
+          "doctoral_thesis"
+        ],
+        "institution": "MIT"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One central institutional thesis guide and its official title-page examples."
+      },
+      "method": "Read the live institutional guide. Apply general file and front matter conventions by degree, then check departmental additions.",
+      "limitations": [
+        "Degree departments may add requirements. The 500-word abstract guidance is general, and the live guide provides multiple title-page examples."
+      ],
+      "defaults": [
+        {
+          "parameter": "submission_format",
+          "value": "pdf/a-1",
+          "meaning": "Archive format for the submitted thesis, either PDF/A-1a or PDF/A-1b.",
+          "adjustment": "Use a standards validator and follow the current department submission instructions."
+        },
+        {
+          "parameter": "abstract_target_max_words",
+          "value": 500,
+          "meaning": "General recommended upper length for a single-spaced thesis abstract.",
+          "adjustment": "Use departmental exceptions where authoritative."
+        },
+        {
+          "parameter": "required_front_matter",
+          "value": [
+            "title_page",
+            "abstract_page"
+          ],
+          "meaning": "Required preliminary pages, following the degree-specific example.",
+          "adjustment": "A signature page is department-specific; tables and figures trigger their respective lists."
+        }
+      ]
+    },
+    {
+      "id": "mit-dmse-course-3-thesis",
+      "kind": "requirement",
+      "title": "MIT DMSE undergraduate Course 3 thesis program, 2025–2026",
+      "url": "https://dmse.mit.edu/wp-content/uploads/2025/09/Course-3-Thesis-Program-Academic-Year-2025-2026.pdf",
+      "locator": "Overview; Thesis Format; timeline and award notes",
+      "scope": {
+        "task_types": [
+          "undergraduate_thesis"
+        ],
+        "institution": "MIT",
+        "discipline": "Materials Science and Engineering",
+        "course": "3.THU 2025–2026"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One MIT departmental degree-program specification."
+      },
+      "method": "Read the published PDF. Distinguish the thesis route from the separately permitted internship program.",
+      "limitations": [
+        "An undergraduate option for one department and academic year. The report is supervised and paired with a presentation."
+      ],
+      "defaults": [
+        {
+          "parameter": "abstract_target_pages",
+          "value": 1,
+          "meaning": "Departmental thesis-format instruction for a one-page abstract.",
+          "adjustment": "Follow the current department version and institution-wide formatting rules."
+        },
+        {
+          "parameter": "required_deliverables",
+          "value": [
+            "written_thesis",
+            "public_findings_presentation"
+          ],
+          "meaning": "Departmental thesis route output requirements.",
+          "adjustment": "Approval, submission timing, and presentation arrangements stay under departmental rules."
+        }
+      ]
+    },
+    {
+      "id": "mit-dmse-2025-outstanding-senior-thesis",
+      "kind": "observation",
+      "title": "MIT DMSE 2025 Outstanding Senior Thesis award example",
+      "url": "https://dmse.mit.edu/news/dmse-honors-class-of-2025s-creativity-service-and-achievement/",
+      "locator": "Outstanding Senior Thesis Award; MIT News corroborating research profile at https://news.mit.edu/2025/magnetic-pull-toward-materials-maria-aguilar-0522",
+      "scope": {
+        "task_types": [
+          "undergraduate_thesis"
+        ],
+        "institution": "MIT",
+        "discipline": "Materials Science and Engineering"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One officially recognized undergraduate thesis by Maria Aguiar."
+      },
+      "method": "Cross-check the author named in the official award announcement against the institutional news account giving the title, Effects of Annealing on Atomic Ordering and Magnetic Anisotropy in Iron Garnet Thin Films.",
+      "limitations": [
+        "The award and research focus are verified. Full-text structure, length, and grade are unavailable from these sources."
+      ],
+      "defaults": []
+    },
+    {
+      "id": "cambridge-masters-research-degree-criteria",
+      "kind": "rubric",
+      "title": "University of Cambridge master's research degree assessment criteria",
+      "url": "https://www.cambridgestudents.cam.ac.uk/files/requirements_for_research_degrees.pdf",
+      "locator": "PDF pp. 1–2, Master of Science/Master of Letters; Master of Philosophy by thesis and oral; Assessment",
+      "scope": {
+        "task_types": [
+          "masters_thesis"
+        ],
+        "institution": "University of Cambridge"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One university research-degree examiner criteria document with distinct MSc/MLitt and MPhil categories."
+      },
+      "method": "Extracted qualitative expectations: useful contribution, critical engagement with methods and literature, and evidence of appropriate research techniques.",
+      "limitations": [
+        "MPhil and MSc/MLitt research scope and duration differ. This is a criteria document, without numerical weights, and applies to specified research degrees rather than all taught master's programs."
+      ],
+      "defaults": []
+    },
+    {
+      "id": "cambridge-doctoral-research-degree-criteria",
+      "kind": "rubric",
+      "title": "University of Cambridge doctoral research degree assessment criteria",
+      "url": "https://www.cambridgestudents.cam.ac.uk/files/requirements_for_research_degrees.pdf",
+      "locator": "PDF pp. 1–3, Doctorate and Assessment",
+      "scope": {
+        "task_types": [
+          "doctoral_thesis"
+        ],
+        "institution": "University of Cambridge"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One university research-degree examiner criteria document."
+      },
+      "method": "Extracted qualitative criteria covering the significance of contribution, quality that merits publication, understanding of research methods, and assessed clarity.",
+      "limitations": [
+        "Publication quality and actual publication are distinct. The relevant degree committee sets any word limit."
+      ],
+      "defaults": []
+    },
+    {
+      "id": "plos-one-research-article-guidelines",
+      "kind": "requirement",
+      "title": "PLOS One research article submission guidelines",
+      "url": "https://journals.plos.org/plosone/s/submission-guidelines",
+      "locator": "Style and Format; Manuscript Organization; Abstract; Materials and Methods; Results, Discussion, Conclusions",
+      "scope": {
+        "task_types": [
+          "journal_research_article"
+        ],
+        "venue": "PLOS ONE"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One official journal submission guide, focused on the general research article."
+      },
+      "method": "Direct extraction of explicit manuscript requirements and allowed structure.",
+      "limitations": [
+        "Check the journal's study-type addenda. The general guide sets neither a body word limit nor a figure count cap. Submission and editorial validation have independent criteria."
+      ],
+      "defaults": [
+        {
+          "parameter": "abstract_max_words",
+          "value": 300,
+          "meaning": "Journal maximum abstract length.",
+          "adjustment": "Use any stricter instruction explicitly attached to the selected study or article type."
+        },
+        {
+          "parameter": "citation_style",
+          "value": "Vancouver",
+          "meaning": "Journal's numbered reference convention.",
+          "adjustment": "Keep the journal's available formatting rules and vetted CSL aligned."
+        },
+        {
+          "parameter": "manuscript_main_sections",
+          "value": [
+            "Abstract",
+            "Introduction",
+            "Materials and Methods",
+            "Results",
+            "Discussion",
+            "Conclusions",
+            "References"
+          ],
+          "meaning": "Named core manuscript sections used to structure the draft.",
+          "adjustment": "The guide allows combining Results with Discussion or Discussion with Conclusions. Add declarations and other required front and back matter as applicable."
+        }
+      ]
+    },
+    {
+      "id": "plos-one-computational-reproducibility-example",
+      "kind": "observation",
+      "title": "Published PLOS One computational reproducibility study",
+      "url": "https://doi.org/10.1371/journal.pone.0251194",
+      "locator": "Abstract; Data Availability; Methods and Results; linked correction (10.1371/journal.pone.0269047)",
+      "scope": {
+        "task_types": [
+          "journal_research_article",
+          "replication_study"
+        ],
+        "venue": "PLOS ONE"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One peer-reviewed research article by Seibold et al. and its linked correction."
+      },
+      "method": "Observed an explicit question, inclusion by data access and author consent, 11 target papers, per-paper reports, and code and results linked from the Data Availability statement.",
+      "limitations": [
+        "The 11-paper sample was selected using stated access and consent criteria. The observation is about reporting practice, with neither an independent replication of its results nor a universal reproducibility estimate."
+      ],
+      "defaults": []
+    },
+    {
+      "id": "ieee-icra-2025-final-paper",
+      "kind": "requirement",
+      "title": "2025 IEEE ICRA contributed-paper final submission instructions",
+      "url": "https://ewh.ieee.org/soc/ras/conf/fullysponsored/icra/ICRA2025/2025.ieee-icra.org/contribute/final-paper-submission-instructions/index.html",
+      "locator": "Final paper submission formatting; page limit FAQ",
+      "scope": {
+        "task_types": [
+          "conference_paper"
+        ],
+        "venue": "IEEE ICRA 2025"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One archived annual conference and one submission stage."
+      },
+      "method": "Read the official technical-content page cap and the separately counted bibliography.",
+      "limitations": [
+        "Applies to final contributed papers for the 2025 edition. Other IEEE conferences and stages have different rules."
+      ],
+      "defaults": [
+        {
+          "parameter": "technical_content_max_pages",
+          "value": 6,
+          "meaning": "Maximum pages of technical content excluding references; figures, tables and acknowledgments count.",
+          "adjustment": "The references occupy extra pages without a limit under these instructions. Recheck for another year or paper category."
+        }
+      ]
+    },
+    {
+      "id": "prisma-2020-reporting-guideline",
+      "kind": "requirement",
+      "title": "PRISMA 2020 systematic review reporting guideline",
+      "url": "https://www.prisma-statement.org/prisma-2020-statement",
+      "locator": "Statement; checklist and flow diagram links",
+      "scope": {
+        "task_types": [
+          "systematic_review"
+        ]
+      },
+      "sample": {
+        "n": 1,
+        "description": "One reporting guideline, updated in 2020 and published in 2021."
+      },
+      "method": "Read the official statement and its links to the checklist and flow templates.",
+      "limitations": [
+        "Use when adopted by the task or venue. The reporting checklist alone does not establish good review conduct, low risk of bias, or eligibility for a narrative review."
+      ],
+      "defaults": [
+        {
+          "parameter": "reporting_guideline",
+          "value": "PRISMA 2020",
+          "meaning": "Use the 27-item reporting checklist and an appropriate study-selection flow diagram.",
+          "adjustment": "Use the extension required by the venue or the review subtype, and document non-applicable items."
+        }
+      ]
+    },
+    {
+      "id": "nasa-sti-technical-publication",
+      "kind": "requirement",
+      "title": "NASA NPR 2200.2E technical publication category",
+      "url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_2200_002E_&page_name=Chapter4",
+      "locator": "Section 4.2.2(a–b), Technical Publication and Technical Memorandum",
+      "scope": {
+        "task_types": [
+          "engineering_report"
+        ],
+        "institution": "NASA",
+        "venue": "NASA STI Report Series"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One NASA Procedural Requirements directive."
+      },
+      "method": "Extracted the definitions and selection boundaries between completed research or a significant research phase and preliminary or specialized findings.",
+      "limitations": [
+        "NASA-specific process. The directive points authors to center personnel and the STI Handbook for layout variations."
+      ],
+      "defaults": [
+        {
+          "parameter": "technical_report_category",
+          "value": "Technical Publication",
+          "meaning": "Appropriate NASA series for an available completed research result, significant research phase, or durable technical data compilation.",
+          "adjustment": "Reclassify when deliverables instead fit the official TM, CR, CP, SP or TT definitions."
+        }
+      ]
+    },
+    {
+      "id": "nasa-technical-publication-cfd-sensitivity-example",
+      "kind": "observation",
+      "title": "NASA Technical Publication 20230003697 CFD input sensitivity report",
+      "url": "https://ntrs.nasa.gov/citations/20230003697",
+      "locator": "NTRS metadata, abstract, report number and public PDF link",
+      "scope": {
+        "task_types": [
+          "engineering_report"
+        ],
+        "institution": "NASA"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One published Technical Publication on CFD input sensitivities."
+      },
+      "method": "Verified the NTRS type and read its abstract. It studies quantified sensitivity of aerodynamic outputs to selected solver inputs.",
+      "limitations": [
+        "A single engineering reporting example. Method and evidence requirements depend on the specific task and release channel."
+      ],
+      "defaults": []
+    },
+    {
+      "id": "mit-ocw-21h-927j-narrative-literature-review",
+      "kind": "requirement",
+      "title": "MIT 21H.927J historical literature review option",
+      "url": "https://ocw.mit.edu/courses/21h-927j-the-economic-history-of-work-and-family-spring-2005/pages/assignments/",
+      "locator": "Research Paper, allowed forms and examples",
+      "scope": {
+        "task_types": [
+          "literature_review"
+        ],
+        "institution": "MIT",
+        "course": "21H.927J Spring 2005"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One historical social-science course assignment with an explicit review essay route."
+      },
+      "method": "Extracted the course's permitted in-depth review of historical or social science scholarship as an alternative to an empirical research paper.",
+      "limitations": [
+        "Review-essay guidance for a named historical course. The page does not specify a systematic review, meta-analysis or original experiment as requirements for this route."
+      ],
+      "defaults": [
+        {
+          "parameter": "review_type",
+          "value": "narrative_literature_review",
+          "meaning": "A synthesis and critical analysis of historical or social science scholarship.",
+          "adjustment": "Apply only to the chosen review-essay option. Additional evaluation follows the actual assignment."
+        }
+      ]
+    },
+    {
+      "id": "acm-sigsim-pads-2026-artifact-evaluation",
+      "kind": "requirement",
+      "title": "ACM SIGSIM PADS 2026 artifact evaluation and computational reproducibility",
+      "url": "https://sigsim.acm.org/conf/pads/2026/blog/artifact-evaluation/",
+      "locator": "Results Reproduced; Artifact Evaluation and Reproducibility Reports",
+      "scope": {
+        "task_types": [
+          "replication_study",
+          "conference_paper"
+        ],
+        "venue": "ACM SIGSIM PADS 2026"
+      },
+      "sample": {
+        "n": 1,
+        "description": "One conference artifact evaluation and computational reproducibility track."
+      },
+      "method": "Read the official optional artifact evaluation process and its documentation requirements for an original reference and a report of reproduced results.",
+      "limitations": [
+        "This optional track only applies after paper acceptance for that edition. Artifact availability, artifact evaluation, and results reproduction are distinct."
+      ],
+      "defaults": []
+    },
+    {
+      "id": "rde-pandoc-citeproc-html-mathml-verified",
+      "kind": "verified_method",
+      "title": "Pandoc Citeproc and MathML render of an existing Chwirut1 scholarly QMD",
+      "url": "https://pandoc.org/MANUAL.html#citation-rendering",
+      "locator": "Citeproc and Math rendering. Local 2026-11-27 execution receipt: quarto-evidence/pandoc-readback.json (input SHA-256 963076e8af2c4fa051df57be9a9d8f375050d612287c5f3be314a120834d29b5).",
+      "scope": {
+        "task_types": [
+          "journal_research_article",
+          "conference_paper",
+          "engineering_report"
+        ]
+      },
+      "sample": {
+        "n": 1,
+        "description": "One existing public-evidence scholarly manuscript using the NIST Chwirut1 dataset, with relative local assets and CSL references."
+      },
+      "method": "Copied the existing QMD, CSL, bibliography and figure assets. Ran Pandoc 3.10 with Markdown input, standalone HTML5 output, citeproc and MathML. Read back title, one formatted reference and citation, two MathML expressions and one figure. This run used the Pandoc binary distributed with Quarto.",
+      "limitations": [
+        "Covers a QMD whose content uses Pandoc-compatible Markdown. Quarto-specific filters and notebook execution require a separate run. Quarto's regular render in the tested Windows process could not initialize its default user cache."
+      ],
+      "defaults": []
+    },
+    {
+      "id": "rde-nist-longley-linear-fit-verified",
+      "kind": "verified_method",
+      "title": "Previously qualified RDE numerical reproduction of the NIST Longley certified fit",
+      "url": "https://github.com/hengyuhang61-creator/research-decision-engine/blob/61758c7d825152273fce32497006052f6295d4c3/docs/v1/README.md",
+      "locator": "V1 research evidence and the reference dataset at https://www.itl.nist.gov/div898/strd/lls/data/Longley.shtml",
+      "scope": {
+        "task_types": [
+          "replication_study"
+        ],
+        "discipline": "Numerical regression"
+      },
+      "sample": {
+        "n": 16,
+        "description": "The 16 fixed observations and seven coefficient parameters in the NIST Longley linear least-squares certification case."
+      },
+      "method": "Reuse the previously released SciPy linear benchmark and its independent qualification receipt: scaled double-precision SVD, certification tolerance 1e-6, verified coefficient, rank and SSE metrics. The dataset and previous independent replay are identified by hashes in the method receipt.",
+      "limitations": [
+        "Qualification covers this numerical method and fixed benchmark configuration. It does not establish performance on other datasets or physical model validity."
+      ],
+      "defaults": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "mit-urban-history",
+  "request": "Prepare the course paper for MIT 11.013J Spring 2025 about the evidence needed to test historical interpretations of residential redlining.",
+  "context": {
+    "institution": "MIT",
+    "course": "11.013J Spring 2025",
+    "discipline": "urban history",
+    "language": "English",
+    "research_question": "What do historical redlining maps record, and which comparisons would be needed to explain neighborhood outcomes?"
+  }
+}

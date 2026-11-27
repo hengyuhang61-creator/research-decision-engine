@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "longley-journal-demo",
+  "request": "Prepare a journal research article methods-and-results demonstration from the NIST Longley certified regression dataset.",
+  "context": {
+    "venue": "PLOS ONE",
+    "article_type": "Research Article",
+    "discipline": "numerical statistics",
+    "language": "English",
+    "research_question": "Do scaled SciPy SVD and native MATLAB mldivide reproduce the certified Longley coefficients and residual sum of squares?"
+  },
+  "available_inputs": [
+    {
+      "id": "longley",
+      "kind": "dataset",
+      "description": "NIST Statistical Reference Datasets, Longley, 16 observations and certified fit statistics."
+    }
+  ],
+  "deliverables": [
+    "markdown",
+    "html"
+  ],
+  "capability_requirements": {
+    "analysis": {
+      "operation": "linear-least-squares",
+      "method": "nist-longley-linear"
+    }
+  }
+}

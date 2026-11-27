@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rde:academic-task:1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "request"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{0,79}$"
+    },
+    "request": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "task_type": {
+      "enum": [
+        "course_paper",
+        "course_design",
+        "lab_report",
+        "undergraduate_thesis",
+        "undergraduate_design",
+        "masters_thesis",
+        "doctoral_thesis",
+        "journal_research_article",
+        "conference_paper",
+        "literature_review",
+        "systematic_review",
+        "replication_study",
+        "engineering_report"
+      ]
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "institution": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "school": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "course": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "article_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "discipline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "education_level": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "research_question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "conditions": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      }
+    },
+    "study_approach": {
+      "enum": [
+        "documentary",
+        "systematic",
+        "theoretical",
+        "data",
+        "experiment",
+        "simulation",
+        "engineering_design",
+        "replication"
+      ]
+    },
+    "tier": {
+      "enum": [
+        "compact",
+        "standard",
+        "audit"
+      ]
+    },
+    "available_inputs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "description"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]{0,79}$"
+          },
+          "kind": {
+            "enum": [
+              "paper",
+              "dataset",
+              "experiment_records",
+              "model",
+              "software",
+              "brief",
+              "other"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        }
+      }
+    },
+    "deliverables": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "markdown",
+          "docx",
+          "pdf",
+          "html",
+          "quarto",
+          "slides",
+          "native_assets",
+          "engineering_artifact",
+          "data",
+          "code",
+          "figure"
+        ]
+      }
+    },
+    "preferred_capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      }
+    },
+    "standard_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9._-]{0,79}$"
+      }
+    },
+    "overrides": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9._-]{0,79}$"
+      },
+      "minProperties": 1
+    },
+    "capability_requirements": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "theory",
+          "literature",
+          "references",
+          "model",
+          "simulation",
+          "analysis",
+          "figure",
+          "validation",
+          "derivation",
+          "layout"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": false,
+        "properties": {
+          "operation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "domain": {
+            "type": "string",
+            "minLength": 1
+          },
+          "software": {
+            "type": "string",
+            "minLength": 1
+          },
+          "input_types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "output_types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

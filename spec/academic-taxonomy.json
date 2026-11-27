@@ -1,0 +1,145 @@
+{
+  "course_paper": {
+    "label": "Course paper",
+    "aliases": [
+      "course paper",
+      "term paper",
+      "课程论文",
+      "学期论文"
+    ],
+    "path": "documentary"
+  },
+  "course_design": {
+    "label": "Course design project",
+    "aliases": [
+      "course design",
+      "course project",
+      "课程设计",
+      "课程项目"
+    ],
+    "path": "design"
+  },
+  "lab_report": {
+    "label": "Laboratory report",
+    "aliases": [
+      "lab report",
+      "laboratory report",
+      "实验报告",
+      "实验课报告"
+    ],
+    "path": "experiment"
+  },
+  "undergraduate_thesis": {
+    "label": "Undergraduate thesis",
+    "aliases": [
+      "undergraduate thesis",
+      "bachelor's thesis",
+      "bachelor thesis",
+      "本科毕业论文",
+      "本科论文"
+    ],
+    "path": "research"
+  },
+  "undergraduate_design": {
+    "label": "Undergraduate capstone design",
+    "aliases": [
+      "undergraduate design",
+      "capstone design",
+      "本科毕业设计",
+      "毕业设计",
+      "capstone project"
+    ],
+    "path": "design"
+  },
+  "masters_thesis": {
+    "label": "Master's thesis",
+    "aliases": [
+      "master's thesis",
+      "masters thesis",
+      "master thesis",
+      "硕士学位论文",
+      "硕士论文"
+    ],
+    "path": "research"
+  },
+  "doctoral_thesis": {
+    "label": "Doctoral dissertation",
+    "aliases": [
+      "doctoral thesis",
+      "phd thesis",
+      "doctoral dissertation",
+      "phd dissertation",
+      "博士学位论文",
+      "博士论文"
+    ],
+    "path": "research"
+  },
+  "journal_research_article": {
+    "label": "Journal article",
+    "aliases": [
+      "journal article",
+      "journal paper",
+      "journal manuscript",
+      "journal research article",
+      "期刊论文",
+      "期刊研究论文",
+      "期刊研究稿",
+      "期刊研究文章",
+      "投稿期刊"
+    ],
+    "path": "research"
+  },
+  "conference_paper": {
+    "label": "Conference paper",
+    "aliases": [
+      "conference paper",
+      "conference manuscript",
+      "会议论文",
+      "会议稿"
+    ],
+    "path": "research"
+  },
+  "literature_review": {
+    "label": "Literature review",
+    "aliases": [
+      "literature review",
+      "narrative review",
+      "文献综述",
+      "课程综述"
+    ],
+    "path": "documentary"
+  },
+  "systematic_review": {
+    "label": "Systematic review",
+    "aliases": [
+      "systematic review",
+      "系统综述",
+      "系统性综述"
+    ],
+    "path": "systematic"
+  },
+  "replication_study": {
+    "label": "Research replication",
+    "aliases": [
+      "replication study",
+      "reproduction study",
+      "reproduce a paper",
+      "replicate a paper",
+      "科研复现",
+      "论文复现",
+      "复现论文"
+    ],
+    "path": "replication"
+  },
+  "engineering_report": {
+    "label": "Engineering technical report",
+    "aliases": [
+      "engineering report",
+      "technical report",
+      "工程技术报告",
+      "工程报告",
+      "技术报告"
+    ],
+    "path": "design"
+  }
+}
