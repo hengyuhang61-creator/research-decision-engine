@@ -1,0 +1,740 @@
+{
+  "versions": {
+    "pypdf": "7.2.0",
+    "pdfplumber": "0.11.11",
+    "pymupdf": "1.28.2",
+    "docling": "2.154.0",
+    "mineru_flash": "4.2.3"
+  },
+  "samples": {
+    "groundwater-design": {
+      "source_id": "10.1371/journal.pone.0254620",
+      "reference_jats": {
+        "labels": [
+          "fig 1",
+          "fig 10",
+          "fig 11",
+          "fig 12",
+          "fig 13",
+          "fig 14",
+          "fig 15",
+          "fig 16",
+          "fig 17",
+          "fig 18",
+          "fig 19",
+          "fig 2",
+          "fig 20",
+          "fig 3",
+          "fig 4",
+          "fig 5",
+          "fig 6",
+          "fig 7",
+          "fig 8",
+          "fig 9",
+          "table 1",
+          "table 2",
+          "table 3"
+        ],
+        "numbered_display_equations": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "formula_nodes": {
+          "disp-formula": 11,
+          "disp-formula_mathml": 11,
+          "inline-formula": 12,
+          "inline-formula_mathml": 12
+        },
+        "sections": 13
+      },
+      "pdf_sha256": "3403de9615c72ef094755364dd0d4489a4d02b8c58f0e8d54e23c75066754c3c",
+      "jats_sha256": "0f879a926a1ebbcee3c91b262f57fe2620eedd0f5209bb5c98863d1a67b1788d",
+      "results": {
+        "pypdf": {
+          "wall_seconds": [
+            0.945,
+            0.5288,
+            0.52784
+          ],
+          "median_wall_seconds": 0.5288,
+          "pages": 27,
+          "pages_with_text": 27,
+          "words": 11263,
+          "replacement_characters": 27,
+          "caption_labels": 23,
+          "equation_label_candidates": 1,
+          "caption_agreement": {
+            "matched": 23,
+            "reference": 23,
+            "missed": [],
+            "unmatched": []
+          },
+          "equation_label_agreement": {
+            "matched": 0,
+            "reference": 5,
+            "missed": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "unmatched": [
+              "764"
+            ]
+          }
+        },
+        "pdfplumber": {
+          "wall_seconds": [
+            2.82151,
+            2.63466,
+            2.55213
+          ],
+          "median_wall_seconds": 2.63466,
+          "pages": 27,
+          "pages_with_text": 27,
+          "words": 3119,
+          "replacement_characters": 27,
+          "caption_labels": 0,
+          "equation_label_candidates": 1,
+          "caption_agreement": {
+            "matched": 0,
+            "reference": 23,
+            "missed": [
+              "fig 1",
+              "fig 10",
+              "fig 11",
+              "fig 12",
+              "fig 13",
+              "fig 14",
+              "fig 15",
+              "fig 16",
+              "fig 17",
+              "fig 18",
+              "fig 19",
+              "fig 2",
+              "fig 20",
+              "fig 3",
+              "fig 4",
+              "fig 5",
+              "fig 6",
+              "fig 7",
+              "fig 8",
+              "fig 9",
+              "table 1",
+              "table 2",
+              "table 3"
+            ],
+            "unmatched": []
+          },
+          "equation_label_agreement": {
+            "matched": 0,
+            "reference": 5,
+            "missed": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "unmatched": [
+              "764"
+            ]
+          }
+        },
+        "pymupdf": {
+          "wall_seconds": [
+            1.05312,
+            0.52956,
+            0.53851
+          ],
+          "median_wall_seconds": 0.53851,
+          "pages": 27,
+          "pages_with_text": 27,
+          "words": 11265,
+          "replacement_characters": 0,
+          "caption_labels": 23,
+          "equation_label_candidates": 1,
+          "pages_with_images": 14,
+          "pages_with_vector_paths": 27,
+          "caption_agreement": {
+            "matched": 23,
+            "reference": 23,
+            "missed": [],
+            "unmatched": []
+          },
+          "equation_label_agreement": {
+            "matched": 0,
+            "reference": 5,
+            "missed": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "unmatched": [
+              "764"
+            ]
+          }
+        },
+        "docling": {
+          "wall_seconds": [
+            43.48323
+          ],
+          "median_wall_seconds": 43.48323,
+          "pages": 27,
+          "pages_with_text": 27,
+          "words": 10367,
+          "replacement_characters": 6,
+          "caption_labels": 23,
+          "equation_label_candidates": 1,
+          "item_labels": {
+            "picture": 23,
+            "text": 116,
+            "section_header": 16,
+            "formula": 12,
+            "table": 3,
+            "caption": 23,
+            "list_item": 54
+          },
+          "status": "success",
+          "caption_agreement": {
+            "matched": 23,
+            "reference": 23,
+            "missed": [],
+            "unmatched": []
+          },
+          "equation_label_agreement": {
+            "matched": 0,
+            "reference": 5,
+            "missed": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "unmatched": [
+              "764"
+            ]
+          },
+          "includes_initial_model_load": true
+        },
+        "mineru_flash": {
+          "wall_seconds": [
+            10.63882
+          ],
+          "includes_process_start": true,
+          "pages": 27,
+          "schema_version": "2.0",
+          "block_types": {
+            "text": 166,
+            "doc_title": 1,
+            "image": 21,
+            "paragraph_title": 27,
+            "footer": 27,
+            "page_number": 27,
+            "header": 56,
+            "equation": 9,
+            "table": 3,
+            "page_footnote": 9
+          },
+          "caption_types": {
+            "table_caption": 3,
+            "image_caption": 20
+          },
+          "caption_labels": 23,
+          "equation_label_candidates": 1,
+          "caption_agreement": {
+            "matched": 23,
+            "reference": 23,
+            "missed": [],
+            "unmatched": []
+          },
+          "equation_label_agreement": {
+            "matched": 0,
+            "reference": 5,
+            "missed": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "unmatched": [
+              "764"
+            ]
+          }
+        }
+      }
+    },
+    "groundwater-mekong": {
+      "source_id": "10.1371/journal.pone.0292991",
+      "reference_jats": {
+        "labels": [
+          "fig 1",
+          "fig 2",
+          "fig 3",
+          "fig 4",
+          "fig 5",
+          "fig 6",
+          "fig 7",
+          "fig 8",
+          "table 1",
+          "table 2"
+        ],
+        "numbered_display_equations": [],
+        "formula_nodes": {},
+        "sections": 16
+      },
+      "pdf_sha256": "9880a886b4fc937abade3e14d82203611074698e329b676da0a95db1eaafd231",
+      "jats_sha256": "2c816ab9ad81dabf2e38bc7d541eeaf17945eaf1bc606c1b2d6c68011117a310",
+      "results": {
+        "pypdf": {
+          "wall_seconds": [
+            0.46297,
+            0.46503,
+            0.45451
+          ],
+          "median_wall_seconds": 0.46297,
+          "pages": 23,
+          "pages_with_text": 23,
+          "words": 10421,
+          "replacement_characters": 0,
+          "caption_labels": 10,
+          "equation_label_candidates": 1,
+          "caption_agreement": {
+            "matched": 10,
+            "reference": 10,
+            "missed": [],
+            "unmatched": []
+          },
+          "equation_label_agreement": {
+            "matched": 0,
+            "reference": 0,
+            "missed": [],
+            "unmatched": [
+              "2020"
+            ]
+          }
+        },
+        "pdfplumber": {
+          "wall_seconds": [
+            2.49159,
+            2.27939,
+            2.56921
+          ],
+          "median_wall_seconds": 2.49159,
+          "pages": 23,
+          "pages_with_text": 23,
+          "words": 2854,
+          "replacement_characters": 0,
+          "caption_labels": 0,
+          "equation_label_candidates": 1,
+          "caption_agreement": {
+            "matched": 0,
+            "reference": 10,
+            "missed": [
+              "fig 1",
+              "fig 2",
+              "fig 3",
+              "fig 4",
+              "fig 5",
+              "fig 6",
+              "fig 7",
+              "fig 8",
+              "table 1",
+              "table 2"
+            ],
+            "unmatched": []
+          },
+          "equation_label_agreement": {
+            "matched": 0,
+            "reference": 0,
+            "missed": [],
+            "unmatched": [
+              "2020"
+            ]
+          }
+        },
+        "pymupdf": {
+          "wall_seconds": [
+            0.50394,
+            0.49931,
+            0.50071
+          ],
+          "median_wall_seconds": 0.50071,
+          "pages": 23,
+          "pages_with_text": 23,
+          "words": 10428,
+          "replacement_characters": 0,
+          "caption_labels": 10,
+          "equation_label_candidates": 1,
+          "pages_with_images": 9,
+          "pages_with_vector_paths": 23,
+          "caption_agreement": {
+            "matched": 10,
+            "reference": 10,
+            "missed": [],
+            "unmatched": []
+          },
+          "equation_label_agreement": {
+            "matched": 0,
+            "reference": 0,
+            "missed": [],
+            "unmatched": [
+              "2020"
+            ]
+          }
+        },
+        "docling": {
+          "wall_seconds": [
+            22.04055
+          ],
+          "median_wall_seconds": 22.04055,
+          "pages": 23,
+          "pages_with_text": 23,
+          "words": 9741,
+          "replacement_characters": 0,
+          "caption_labels": 10,
+          "equation_label_candidates": 0,
+          "item_labels": {
+            "picture": 11,
+            "text": 79,
+            "section_header": 17,
+            "footnote": 1,
+            "caption": 10,
+            "table": 2,
+            "list_item": 84
+          },
+          "status": "success",
+          "caption_agreement": {
+            "matched": 10,
+            "reference": 10,
+            "missed": [],
+            "unmatched": []
+          },
+          "equation_label_agreement": {
+            "matched": 0,
+            "reference": 0,
+            "missed": [],
+            "unmatched": []
+          },
+          "includes_initial_model_load": false
+        },
+        "mineru_flash": {
+          "wall_seconds": [
+            5.62878
+          ],
+          "includes_process_start": true,
+          "pages": 23,
+          "schema_version": "2.0",
+          "block_types": {
+            "doc_title": 1,
+            "text": 173,
+            "image": 9,
+            "paragraph_title": 23,
+            "footer": 23,
+            "page_number": 23,
+            "header": 51,
+            "table": 2,
+            "page_footnote": 1
+          },
+          "caption_types": {
+            "image_caption": 8,
+            "table_caption": 2
+          },
+          "caption_labels": 10,
+          "equation_label_candidates": 0,
+          "caption_agreement": {
+            "matched": 10,
+            "reference": 10,
+            "missed": [],
+            "unmatched": []
+          },
+          "equation_label_agreement": {
+            "matched": 0,
+            "reference": 0,
+            "missed": [],
+            "unmatched": []
+          }
+        }
+      }
+    },
+    "sci-computing": {
+      "source_id": "10.1371/journal.pbio.1001745",
+      "reference_jats": {
+        "labels": [],
+        "numbered_display_equations": [],
+        "formula_nodes": {
+          "disp-formula": 3
+        },
+        "sections": 12
+      },
+      "pdf_sha256": "8e85cf1b7bc9738f152e16709105b8951cecbe8621b55933d17ecdf63f75ea47",
+      "jats_sha256": "c6320f13fc4aecf1a59c2ec3a04a8205324a15a6eac24c4218ded1a1cb67479d",
+      "results": {
+        "pypdf": {
+          "wall_seconds": [
+            0.47259,
+            0.26548,
+            0.25909
+          ],
+          "median_wall_seconds": 0.26548,
+          "pages": 7,
+          "pages_with_text": 7,
+          "words": 6546,
+          "replacement_characters": 0,
+          "caption_labels": 0,
+          "equation_label_candidates": 3,
+          "caption_agreement": {
+            "matched": 0,
+            "reference": 0,
+            "missed": [],
+            "unmatched": []
+          },
+          "equation_label_agreement": {
+            "matched": 0,
+            "reference": 0,
+            "missed": [],
+            "unmatched": [
+              "2006",
+              "2008",
+              "2013"
+            ]
+          }
+        },
+        "pdfplumber": {
+          "wall_seconds": [
+            1.24739,
+            1.30835,
+            1.32045
+          ],
+          "median_wall_seconds": 1.30835,
+          "pages": 7,
+          "pages_with_text": 7,
+          "words": 4532,
+          "replacement_characters": 0,
+          "caption_labels": 0,
+          "equation_label_candidates": 0,
+          "caption_agreement": {
+            "matched": 0,
+            "reference": 0,
+            "missed": [],
+            "unmatched": []
+          },
+          "equation_label_agreement": {
+            "matched": 0,
+            "reference": 0,
+            "missed": [],
+            "unmatched": []
+          }
+        },
+        "pymupdf": {
+          "wall_seconds": [
+            0.31684,
+            0.31122,
+            0.31552
+          ],
+          "median_wall_seconds": 0.31552,
+          "pages": 7,
+          "pages_with_text": 7,
+          "words": 6517,
+          "replacement_characters": 0,
+          "caption_labels": 0,
+          "equation_label_candidates": 0,
+          "pages_with_images": 0,
+          "pages_with_vector_paths": 3,
+          "caption_agreement": {
+            "matched": 0,
+            "reference": 0,
+            "missed": [],
+            "unmatched": []
+          },
+          "equation_label_agreement": {
+            "matched": 0,
+            "reference": 0,
+            "missed": [],
+            "unmatched": []
+          }
+        },
+        "docling": {
+          "wall_seconds": [
+            7.13178
+          ],
+          "median_wall_seconds": 7.13178,
+          "pages": 7,
+          "pages_with_text": 7,
+          "words": 6433,
+          "replacement_characters": 0,
+          "caption_labels": 0,
+          "equation_label_candidates": 0,
+          "item_labels": {
+            "section_header": 17,
+            "text": 66,
+            "list_item": 108,
+            "picture": 1
+          },
+          "status": "success",
+          "caption_agreement": {
+            "matched": 0,
+            "reference": 0,
+            "missed": [],
+            "unmatched": []
+          },
+          "equation_label_agreement": {
+            "matched": 0,
+            "reference": 0,
+            "missed": [],
+            "unmatched": []
+          },
+          "includes_initial_model_load": false
+        },
+        "mineru_flash": {
+          "wall_seconds": [
+            3.35295
+          ],
+          "includes_process_start": true,
+          "pages": 7,
+          "schema_version": "2.0",
+          "block_types": {
+            "text": 161,
+            "doc_title": 1,
+            "paragraph_title": 35,
+            "page_footnote": 9,
+            "footer": 14,
+            "page_number": 7
+          },
+          "caption_types": {},
+          "caption_labels": 0,
+          "equation_label_candidates": 0,
+          "caption_agreement": {
+            "matched": 0,
+            "reference": 0,
+            "missed": [],
+            "unmatched": []
+          },
+          "equation_label_agreement": {
+            "matched": 0,
+            "reference": 0,
+            "missed": [],
+            "unmatched": []
+          }
+        }
+      }
+    },
+    "transformer": {
+      "source_id": "arXiv:1706.03762",
+      "reference_jats": null,
+      "pdf_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "jats_sha256": null,
+      "results": {
+        "pypdf": {
+          "wall_seconds": [
+            0.6153,
+            0.93114,
+            0.94679
+          ],
+          "median_wall_seconds": 0.93114,
+          "pages": 15,
+          "pages_with_text": 15,
+          "words": 5557,
+          "replacement_characters": 0,
+          "caption_labels": 9,
+          "equation_label_candidates": 3
+        },
+        "pdfplumber": {
+          "wall_seconds": [
+            2.23029,
+            2.40237,
+            2.28899
+          ],
+          "median_wall_seconds": 2.28899,
+          "pages": 15,
+          "pages_with_text": 15,
+          "words": 2137,
+          "replacement_characters": 0,
+          "caption_labels": 2,
+          "equation_label_candidates": 3
+        },
+        "pymupdf": {
+          "wall_seconds": [
+            0.43844,
+            0.4425,
+            0.44025
+          ],
+          "median_wall_seconds": 0.44025,
+          "pages": 15,
+          "pages_with_text": 15,
+          "words": 5525,
+          "replacement_characters": 0,
+          "caption_labels": 9,
+          "equation_label_candidates": 3,
+          "pages_with_images": 2,
+          "pages_with_vector_paths": 10
+        },
+        "docling": {
+          "wall_seconds": [
+            17.03855
+          ],
+          "median_wall_seconds": 17.03855,
+          "pages": 15,
+          "pages_with_text": 15,
+          "words": 5056,
+          "replacement_characters": 0,
+          "caption_labels": 9,
+          "equation_label_candidates": 0,
+          "item_labels": {
+            "text": 68,
+            "section_header": 27,
+            "footnote": 5,
+            "picture": 6,
+            "caption": 9,
+            "formula": 6,
+            "list_item": 43,
+            "table": 4
+          },
+          "status": "success",
+          "includes_initial_model_load": false
+        },
+        "mineru_flash": {
+          "wall_seconds": [
+            5.8146
+          ],
+          "includes_process_start": true,
+          "pages": 15,
+          "schema_version": "2.0",
+          "block_types": {
+            "text": 121,
+            "doc_title": 1,
+            "paragraph_title": 27,
+            "aside_text": 1,
+            "page_number": 14,
+            "image": 5,
+            "equation": 7,
+            "page_footnote": 2,
+            "table": 4
+          },
+          "caption_types": {
+            "image_caption": 5,
+            "table_caption": 5
+          },
+          "caption_labels": 9,
+          "equation_label_candidates": 0
+        }
+      }
+    }
+  },
+  "runtime": {
+    "platform": "Windows",
+    "python": "3.12.14",
+    "docling_layout_model": "docling-project/docling-layout-heron/8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+    "docling_tables_model": "docling-project/docling-models/fc0f2d45e2218ea24bce5045f58a389aed16dc23",
+    "mineru_tier": "flash",
+    "mineru_docvortex": "0.6.26"
+  }
+}

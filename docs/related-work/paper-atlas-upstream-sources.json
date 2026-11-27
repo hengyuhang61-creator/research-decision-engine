@@ -1,0 +1,740 @@
+[
+  {
+    "project": "GROBID",
+    "path": "LICENSE",
+    "commit": "04a6fd6df1a2f3a2724f2302d0b1a3ba67625c21",
+    "url": "https://github.com/grobidOrg/grobid/blob/04a6fd6df1a2f3a2724f2302d0b1a3ba67625c21/LICENSE",
+    "status": 200,
+    "sha256": "83559ecf8fcf9685ee83488ade2d84b89d0607659109e00f3f6bb5ad7937be99",
+    "lines": 203
+  },
+  {
+    "project": "GROBID",
+    "path": "grobid-core/src/main/java/org/grobid/core/engines/FullTextParser.java",
+    "commit": "04a6fd6df1a2f3a2724f2302d0b1a3ba67625c21",
+    "url": "https://github.com/grobidOrg/grobid/blob/04a6fd6df1a2f3a2724f2302d0b1a3ba67625c21/grobid-core/src/main/java/org/grobid/core/engines/FullTextParser.java",
+    "status": 200,
+    "sha256": "a033af49c6a3d1ed9221951b1cbe4649666dcc38550857a2d1a865eb1cb29c1a",
+    "lines": 3672
+  },
+  {
+    "project": "GROBID",
+    "path": "grobid-core/src/main/java/org/grobid/core/document/TEIFormatter.java",
+    "commit": "04a6fd6df1a2f3a2724f2302d0b1a3ba67625c21",
+    "url": "https://github.com/grobidOrg/grobid/blob/04a6fd6df1a2f3a2724f2302d0b1a3ba67625c21/grobid-core/src/main/java/org/grobid/core/document/TEIFormatter.java",
+    "status": 200,
+    "sha256": "6da93f8a47e47056740dc3aa46cb80c03bda61e7aa5ce57da55bc8c175515bce",
+    "lines": 2875
+  },
+  {
+    "project": "GROBID",
+    "path": "grobid-service/src/main/java/org/grobid/service/GrobidRestService.java",
+    "commit": "04a6fd6df1a2f3a2724f2302d0b1a3ba67625c21",
+    "url": "https://github.com/grobidOrg/grobid/blob/04a6fd6df1a2f3a2724f2302d0b1a3ba67625c21/grobid-service/src/main/java/org/grobid/service/GrobidRestService.java",
+    "status": 200,
+    "sha256": "7a66753d48f4d961c7ff55adfb8639b9d3764b0567fc7b830e1e7e5183dcca00",
+    "lines": 1058
+  },
+  {
+    "project": "GROBID",
+    "path": "grobid-core/src/test/kotlin/org/grobid/core/engines/FullTextParserTest.kt",
+    "commit": "04a6fd6df1a2f3a2724f2302d0b1a3ba67625c21",
+    "url": "https://github.com/grobidOrg/grobid/blob/04a6fd6df1a2f3a2724f2302d0b1a3ba67625c21/grobid-core/src/test/kotlin/org/grobid/core/engines/FullTextParserTest.kt",
+    "status": 200,
+    "sha256": "e44da5e01a3bea7da7bbf15db90f73b2ac9e8d2d50f3e83dd7fff141d538f383",
+    "lines": 672
+  },
+  {
+    "project": "Docling",
+    "path": "LICENSE",
+    "commit": "40e490c8d93ef51e4f270feb02c3bb14851f0405",
+    "url": "https://github.com/docling-project/docling/blob/40e490c8d93ef51e4f270feb02c3bb14851f0405/LICENSE",
+    "status": 200,
+    "sha256": "edb765d1e3e60d0c7a7d5fba5f2bb2c3c29f7465cecb5c22cf1185c884954e4c",
+    "lines": 21
+  },
+  {
+    "project": "Docling",
+    "path": "docling/document_converter.py",
+    "commit": "40e490c8d93ef51e4f270feb02c3bb14851f0405",
+    "url": "https://github.com/docling-project/docling/blob/40e490c8d93ef51e4f270feb02c3bb14851f0405/docling/document_converter.py",
+    "status": 200,
+    "sha256": "7a954ce600389d47784c738c6e576b15b25837c64ed4ab18b454f15f4f268782",
+    "lines": 1165
+  },
+  {
+    "project": "Docling",
+    "path": "docling/pipeline/standard_pdf_pipeline.py",
+    "commit": "40e490c8d93ef51e4f270feb02c3bb14851f0405",
+    "url": "https://github.com/docling-project/docling/blob/40e490c8d93ef51e4f270feb02c3bb14851f0405/docling/pipeline/standard_pdf_pipeline.py",
+    "status": 200,
+    "sha256": "665679f523c2a111e224c22527261661e276bf1580e6950e0f4c00545ca246c7",
+    "lines": 1347
+  },
+  {
+    "project": "Docling",
+    "path": "docling/models/stages/reading_order/readingorder_model.py",
+    "commit": "40e490c8d93ef51e4f270feb02c3bb14851f0405",
+    "url": "https://github.com/docling-project/docling/blob/40e490c8d93ef51e4f270feb02c3bb14851f0405/docling/models/stages/reading_order/readingorder_model.py",
+    "status": 200,
+    "sha256": "a9c86a5d3aff48e6397f50e9b80e7a5b7c6a5ec2a814ab8be8d09443ff6edff2",
+    "lines": 1245
+  },
+  {
+    "project": "Docling",
+    "path": "tests/test_e2e_conversion.py",
+    "commit": "40e490c8d93ef51e4f270feb02c3bb14851f0405",
+    "url": "https://github.com/docling-project/docling/blob/40e490c8d93ef51e4f270feb02c3bb14851f0405/tests/test_e2e_conversion.py",
+    "status": 200,
+    "sha256": "b44e7ff56fa04bfb1319aa9897d23f5b710f91572bc9891fb264056d16db7a7d",
+    "lines": 131
+  },
+  {
+    "project": "DoclingParse",
+    "path": "LICENSE",
+    "commit": "1db2a5f281d40f70968effda183005982d3da67e",
+    "url": "https://github.com/docling-project/docling-parse/blob/1db2a5f281d40f70968effda183005982d3da67e/LICENSE",
+    "status": 200,
+    "sha256": "002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1",
+    "lines": 21
+  },
+  {
+    "project": "DoclingParse",
+    "path": "docling_parse/pdf_parser.py",
+    "commit": "1db2a5f281d40f70968effda183005982d3da67e",
+    "url": "https://github.com/docling-project/docling-parse/blob/1db2a5f281d40f70968effda183005982d3da67e/docling_parse/pdf_parser.py",
+    "status": 200,
+    "sha256": "7ad62e12052f3342e5fb04a6b92f585ea440e17db81073f358f60ed7f99d36ff",
+    "lines": 2085
+  },
+  {
+    "project": "MinerU",
+    "path": "LICENSE.md",
+    "commit": "097de7f63f54722c9b805ee1c9a14a0c5b02e078",
+    "url": "https://github.com/opendatalab/MinerU/blob/097de7f63f54722c9b805ee1c9a14a0c5b02e078/LICENSE.md",
+    "status": 200,
+    "sha256": "2d9aeb5d15159329a20dd804f251c64860ba954fbd26ec02f802220e6d71cf5c",
+    "lines": 57
+  },
+  {
+    "project": "MinerU",
+    "path": "pyproject.toml",
+    "commit": "097de7f63f54722c9b805ee1c9a14a0c5b02e078",
+    "url": "https://github.com/opendatalab/MinerU/blob/097de7f63f54722c9b805ee1c9a14a0c5b02e078/pyproject.toml",
+    "status": 200,
+    "sha256": "ebbe49e0c21cbcce74b9ce0d1a933dbdf091e811243990280a9a39f417086c70",
+    "lines": 196
+  },
+  {
+    "project": "MinerU",
+    "path": "mineru/backend/postprocess/legacy_middle_json.py",
+    "commit": "097de7f63f54722c9b805ee1c9a14a0c5b02e078",
+    "url": "https://github.com/opendatalab/MinerU/blob/097de7f63f54722c9b805ee1c9a14a0c5b02e078/mineru/backend/postprocess/legacy_middle_json.py",
+    "status": 200,
+    "sha256": "48c806e20d4a166e1a6c9d585c7a414e67ac4a1e952dac7f1dce544b808480ae",
+    "lines": 130
+  },
+  {
+    "project": "MinerU",
+    "path": "mineru/doclib/core/middle_json.py",
+    "commit": "097de7f63f54722c9b805ee1c9a14a0c5b02e078",
+    "url": "https://github.com/opendatalab/MinerU/blob/097de7f63f54722c9b805ee1c9a14a0c5b02e078/mineru/doclib/core/middle_json.py",
+    "status": 200,
+    "sha256": "d5b06dba6c20dadbb23fc0e610db7493deabc2496a91270f020e1a78f5facb49",
+    "lines": 18
+  },
+  {
+    "project": "MinerU",
+    "path": "tests/ci/test_checks.py",
+    "commit": "097de7f63f54722c9b805ee1c9a14a0c5b02e078",
+    "url": "https://github.com/opendatalab/MinerU/blob/097de7f63f54722c9b805ee1c9a14a0c5b02e078/tests/ci/test_checks.py",
+    "status": 200,
+    "sha256": "50deab8bfbbb43c1846c1bb4ad2d3ac39951f488555fafa843212073ccbe4359",
+    "lines": 276
+  },
+  {
+    "project": "OmniDocBench",
+    "path": "LICENSE",
+    "commit": "baf13e5a009cb3bc7400ab7891b6a05d7fd330b7",
+    "url": "https://github.com/opendatalab/OmniDocBench/blob/baf13e5a009cb3bc7400ab7891b6a05d7fd330b7/LICENSE",
+    "status": 200,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "lines": 201
+  },
+  {
+    "project": "OmniDocBench",
+    "path": "README.md",
+    "commit": "baf13e5a009cb3bc7400ab7891b6a05d7fd330b7",
+    "url": "https://github.com/opendatalab/OmniDocBench/blob/baf13e5a009cb3bc7400ab7891b6a05d7fd330b7/README.md",
+    "status": 200,
+    "sha256": "24ba405c74d7cd380f44fc674d3df1361e8dff1cd3eca6b155cdb5457d44186b",
+    "lines": 2518
+  },
+  {
+    "project": "OmniDocBench",
+    "path": "src/core/pipeline_eval.py",
+    "commit": "baf13e5a009cb3bc7400ab7891b6a05d7fd330b7",
+    "url": "https://github.com/opendatalab/OmniDocBench/blob/baf13e5a009cb3bc7400ab7891b6a05d7fd330b7/src/core/pipeline_eval.py",
+    "status": 200,
+    "sha256": "623406c80d2d99a1cbdecf5539a3031fe4fa8919e51a6b0eae67c6bdd8a6a376",
+    "lines": 147
+  },
+  {
+    "project": "OmniDocBench",
+    "path": "src/metrics/table_metric.py",
+    "commit": "baf13e5a009cb3bc7400ab7891b6a05d7fd330b7",
+    "url": "https://github.com/opendatalab/OmniDocBench/blob/baf13e5a009cb3bc7400ab7891b6a05d7fd330b7/src/metrics/table_metric.py",
+    "status": 200,
+    "sha256": "5694f070d87ffb0a919b326ec293abb70fd9eae00b3a1dc00983dd4e8b20216e",
+    "lines": 163
+  },
+  {
+    "project": "OmniDocBench",
+    "path": "metrics/cdm/README.md",
+    "commit": "baf13e5a009cb3bc7400ab7891b6a05d7fd330b7",
+    "url": "https://github.com/opendatalab/OmniDocBench/blob/baf13e5a009cb3bc7400ab7891b6a05d7fd330b7/metrics/cdm/README.md",
+    "status": 200,
+    "sha256": "a84003a009245289dc3226fb2ffee0a8af15f532091336467dcbbc1615971de3",
+    "lines": 147
+  },
+  {
+    "project": "PyMuPDF",
+    "path": "README.md",
+    "commit": "a4a46087494ff45254419861945facaf4f4f4826",
+    "url": "https://github.com/pymupdf/PyMuPDF/blob/a4a46087494ff45254419861945facaf4f4f4826/README.md",
+    "status": 200,
+    "sha256": "f4d741069b79acb9a54ca8098ad73ce8309c91d762ddf23fa70f8a596baddda1",
+    "lines": 804
+  },
+  {
+    "project": "PyMuPDF",
+    "path": "tests/test_textextract.py",
+    "commit": "a4a46087494ff45254419861945facaf4f4f4826",
+    "url": "https://github.com/pymupdf/PyMuPDF/blob/a4a46087494ff45254419861945facaf4f4f4826/tests/test_textextract.py",
+    "status": 200,
+    "sha256": "03a87834d4f89be1f48d82d121818076a0147f79278de84c29379634ef06b706",
+    "lines": 1035
+  },
+  {
+    "project": "PyMuPDF",
+    "path": "tests/test_drawings.py",
+    "commit": "a4a46087494ff45254419861945facaf4f4f4826",
+    "url": "https://github.com/pymupdf/PyMuPDF/blob/a4a46087494ff45254419861945facaf4f4f4826/tests/test_drawings.py",
+    "status": 200,
+    "sha256": "b0b50f044a3edc51d0e5ce09ec035e64aa42236ff42afd076ded50eff3d67145",
+    "lines": 300
+  },
+  {
+    "project": "pypdf",
+    "path": "LICENSE",
+    "commit": "deba32f9303c66d5de69375bd40fc1e036e4659f",
+    "url": "https://github.com/py-pdf/pypdf/blob/deba32f9303c66d5de69375bd40fc1e036e4659f/LICENSE",
+    "status": 200,
+    "sha256": "a97ac230e5f33ef10a5367a850eb01f91f1a0b064e34742c7794d2294557f524",
+    "lines": 29
+  },
+  {
+    "project": "pypdf",
+    "path": "pypdf/_text_extraction/_text_extractor.py",
+    "commit": "deba32f9303c66d5de69375bd40fc1e036e4659f",
+    "url": "https://github.com/py-pdf/pypdf/blob/deba32f9303c66d5de69375bd40fc1e036e4659f/pypdf/_text_extraction/_text_extractor.py",
+    "status": 200,
+    "sha256": "8b29679183597d2935d3853eddde04b41f8b7f8915eba4ffa1aa94bb0a8a5c6e",
+    "lines": 451
+  },
+  {
+    "project": "pypdf",
+    "path": "tests/test_text_extraction.py",
+    "commit": "deba32f9303c66d5de69375bd40fc1e036e4659f",
+    "url": "https://github.com/py-pdf/pypdf/blob/deba32f9303c66d5de69375bd40fc1e036e4659f/tests/test_text_extraction.py",
+    "status": 200,
+    "sha256": "a08b73aff0ba43bf2300aeae3d75e9ed9b1e884e03ff2d41891d25ab2632cd44",
+    "lines": 1924
+  },
+  {
+    "project": "pdfplumber",
+    "path": "LICENSE.txt",
+    "commit": "af4c1b149d736e876197c345a6b0378d17b3d189",
+    "url": "https://github.com/jsvine/pdfplumber/blob/af4c1b149d736e876197c345a6b0378d17b3d189/LICENSE.txt",
+    "status": 200,
+    "sha256": "0d48994da4d1321e395b5e64a724ed4dec63fb96b88ac5b88fc014771e690821",
+    "lines": 21
+  },
+  {
+    "project": "pdfplumber",
+    "path": "pdfplumber/table.py",
+    "commit": "af4c1b149d736e876197c345a6b0378d17b3d189",
+    "url": "https://github.com/jsvine/pdfplumber/blob/af4c1b149d736e876197c345a6b0378d17b3d189/pdfplumber/table.py",
+    "status": 200,
+    "sha256": "d3557440585e7147b5f37cead8b55d960f4d864f61bc9bf203903000d87d0eff",
+    "lines": 707
+  },
+  {
+    "project": "pdfplumber",
+    "path": "tests/test_table.py",
+    "commit": "af4c1b149d736e876197c345a6b0378d17b3d189",
+    "url": "https://github.com/jsvine/pdfplumber/blob/af4c1b149d736e876197c345a6b0378d17b3d189/tests/test_table.py",
+    "status": 200,
+    "sha256": "46fb81fb55c04c04fcda0e826f16dff6513713e487f56b340d2e4bca5aea6965",
+    "lines": 252
+  },
+  {
+    "project": "PDFFigures2",
+    "path": "LICENSE.txt",
+    "commit": "3d7ad46753d4a315cccd1c2bcab398380e88c534",
+    "url": "https://github.com/allenai/pdffigures2/blob/3d7ad46753d4a315cccd1c2bcab398380e88c534/LICENSE.txt",
+    "status": 200,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "lines": 202
+  },
+  {
+    "project": "PDFFigures2",
+    "path": "src/main/scala/org/allenai/pdffigures2/FigureExtractor.scala",
+    "commit": "3d7ad46753d4a315cccd1c2bcab398380e88c534",
+    "url": "https://github.com/allenai/pdffigures2/blob/3d7ad46753d4a315cccd1c2bcab398380e88c534/src/main/scala/org/allenai/pdffigures2/FigureExtractor.scala",
+    "status": 200,
+    "sha256": "82246e43b3696e9d8b05ceebaa0f392107f86d5aefa392029c957028fab22b91",
+    "lines": 299
+  },
+  {
+    "project": "PDFFigures2",
+    "path": "src/main/scala/org/allenai/pdffigures2/CaptionDetector.scala",
+    "commit": "3d7ad46753d4a315cccd1c2bcab398380e88c534",
+    "url": "https://github.com/allenai/pdffigures2/blob/3d7ad46753d4a315cccd1c2bcab398380e88c534/src/main/scala/org/allenai/pdffigures2/CaptionDetector.scala",
+    "status": 200,
+    "sha256": "06e9782245d68fdfa1e37739e12bdcb47850adc61a15ecc1183a4943caa0e9c1",
+    "lines": 278
+  },
+  {
+    "project": "PDFFigures2",
+    "path": "src/test/scala/org/allenai/pdffigures2/TestExtractionFilters.scala",
+    "commit": "3d7ad46753d4a315cccd1c2bcab398380e88c534",
+    "url": "https://github.com/allenai/pdffigures2/blob/3d7ad46753d4a315cccd1c2bcab398380e88c534/src/test/scala/org/allenai/pdffigures2/TestExtractionFilters.scala",
+    "status": 200,
+    "sha256": "7244848b33f683ccc982ea37677146e8dfdd28cb1f45eea4f891e415210cb089",
+    "lines": 77
+  },
+  {
+    "project": "PDFFigures2",
+    "path": "evaluation/datasets/README.md",
+    "commit": "3d7ad46753d4a315cccd1c2bcab398380e88c534",
+    "url": "https://github.com/allenai/pdffigures2/blob/3d7ad46753d4a315cccd1c2bcab398380e88c534/evaluation/datasets/README.md",
+    "status": 200,
+    "sha256": "41438a4e5424f589371e593a8cf4cf552c67442d5c58942fa84e2211bc722e94",
+    "lines": 43
+  },
+  {
+    "project": "S2ORC",
+    "path": "README.md",
+    "commit": "ac522b5282520d330c433ee6908a4a08f4c33950",
+    "url": "https://github.com/allenai/s2orc/blob/ac522b5282520d330c433ee6908a4a08f4c33950/README.md",
+    "status": 200,
+    "sha256": "780f35bbc3de278eae853cc0da2957e17bf6968383694f5c7e6a3bf862b89ffb",
+    "lines": 152
+  },
+  {
+    "project": "OpenAlex",
+    "path": "api-reference/licenses.mdx",
+    "commit": "39b02fb0aac6ce6eda187390b4b35ae328b04d5a",
+    "url": "https://github.com/ourresearch/docs/blob/39b02fb0aac6ce6eda187390b4b35ae328b04d5a/api-reference/licenses.mdx",
+    "status": 200,
+    "sha256": "d316ece34f18c6f36d67042d4f8f1843e2a07e16431546caf386840116a30214",
+    "lines": 27
+  },
+  {
+    "project": "OpenAlex",
+    "path": "download/full-text-pdfs.mdx",
+    "commit": "39b02fb0aac6ce6eda187390b4b35ae328b04d5a",
+    "url": "https://github.com/ourresearch/docs/blob/39b02fb0aac6ce6eda187390b4b35ae328b04d5a/download/full-text-pdfs.mdx",
+    "status": 200,
+    "sha256": "5a96313b3886fb070f7eb044fd8ae74030f04c2bd72233161bdfd0a421377d00",
+    "lines": 223
+  },
+  {
+    "project": "OpenAlex",
+    "path": "download/snapshot-format.mdx",
+    "commit": "39b02fb0aac6ce6eda187390b4b35ae328b04d5a",
+    "url": "https://github.com/ourresearch/docs/blob/39b02fb0aac6ce6eda187390b4b35ae328b04d5a/download/snapshot-format.mdx",
+    "status": 200,
+    "sha256": "63d7f52dd9fde130fb31f094b6ffd6ac9913070c51132716ccf4cd3cbb559fcc",
+    "lines": 184
+  },
+  {
+    "project": "Unpaywall",
+    "path": "LICENSE",
+    "commit": "93e1c4cd4bf19c07fb5e6b3dcbb9c48f48d26e66",
+    "url": "https://github.com/ourresearch/oadoi/blob/93e1c4cd4bf19c07fb5e6b3dcbb9c48f48d26e66/LICENSE",
+    "status": 200,
+    "sha256": "6f1472c95b46d8162035c7177e6678494c9c25aa5067ddbe9271e3f67188aea6",
+    "lines": 22
+  },
+  {
+    "project": "Unpaywall",
+    "path": "snapshot.py",
+    "commit": "93e1c4cd4bf19c07fb5e6b3dcbb9c48f48d26e66",
+    "url": "https://github.com/ourresearch/oadoi/blob/93e1c4cd4bf19c07fb5e6b3dcbb9c48f48d26e66/snapshot.py",
+    "status": 200,
+    "sha256": "237e10bde27ad326ff0790d2e479f3740eb3d0ac13db10484ea4d081e406127d",
+    "lines": 33
+  },
+  {
+    "project": "Unpaywall",
+    "path": "open_location.py",
+    "commit": "93e1c4cd4bf19c07fb5e6b3dcbb9c48f48d26e66",
+    "url": "https://github.com/ourresearch/oadoi/blob/93e1c4cd4bf19c07fb5e6b3dcbb9c48f48d26e66/open_location.py",
+    "status": 200,
+    "sha256": "3136bdef5338e593dbdb2f705808be811967c0e5c46dbffc846df9add065575f",
+    "lines": 332
+  },
+  {
+    "project": "Unpaywall",
+    "path": "README.md",
+    "commit": "93e1c4cd4bf19c07fb5e6b3dcbb9c48f48d26e66",
+    "url": "https://github.com/ourresearch/oadoi/blob/93e1c4cd4bf19c07fb5e6b3dcbb9c48f48d26e66/README.md",
+    "status": 200,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lines": 0
+  },
+  {
+    "project": "SciSpacy",
+    "path": "LICENSE",
+    "commit": "eacccd4ef3e7ef13d4aa35700e718bd4318ded17",
+    "url": "https://github.com/allenai/scispacy/blob/eacccd4ef3e7ef13d4aa35700e718bd4318ded17/LICENSE",
+    "status": 200,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "lines": 201
+  },
+  {
+    "project": "SciSpacy",
+    "path": "configs/base_ner.cfg",
+    "commit": "eacccd4ef3e7ef13d4aa35700e718bd4318ded17",
+    "url": "https://github.com/allenai/scispacy/blob/eacccd4ef3e7ef13d4aa35700e718bd4318ded17/configs/base_ner.cfg",
+    "status": 200,
+    "sha256": "d8758144c6cef2702ab39203b57be55979047329552edad030f050139409b9b0",
+    "lines": 149
+  },
+  {
+    "project": "SciSpacy",
+    "path": "tests/test_abbreviation_detection.py",
+    "commit": "eacccd4ef3e7ef13d4aa35700e718bd4318ded17",
+    "url": "https://github.com/allenai/scispacy/blob/eacccd4ef3e7ef13d4aa35700e718bd4318ded17/tests/test_abbreviation_detection.py",
+    "status": 200,
+    "sha256": "49e28a93b95c7e85cfad3ed1ea3745cb76f27f3ad5a00ca43abd074b17df7c8e",
+    "lines": 204
+  },
+  {
+    "project": "SciBERT",
+    "path": "LICENSE.txt",
+    "commit": "06793f77d7278898159ed50da30d173cdc8fdea9",
+    "url": "https://github.com/allenai/scibert/blob/06793f77d7278898159ed50da30d173cdc8fdea9/LICENSE.txt",
+    "status": 200,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "lines": 201
+  },
+  {
+    "project": "SciBERT",
+    "path": "README.md",
+    "commit": "06793f77d7278898159ed50da30d173cdc8fdea9",
+    "url": "https://github.com/allenai/scibert/blob/06793f77d7278898159ed50da30d173cdc8fdea9/README.md",
+    "status": 200,
+    "sha256": "2b8b1346fcc4bdd10ab38e502144384d6cc9305ee0c2fd4b3b21c0bf9f4845da",
+    "lines": 140
+  },
+  {
+    "project": "SciBERT",
+    "path": "scibert/dataset_readers/classification_dataset_reader.py",
+    "commit": "06793f77d7278898159ed50da30d173cdc8fdea9",
+    "url": "https://github.com/allenai/scibert/blob/06793f77d7278898159ed50da30d173cdc8fdea9/scibert/dataset_readers/classification_dataset_reader.py",
+    "status": 200,
+    "sha256": "d905af06c92185dc4e7604c7d7155be7e32c76c1bb1f0aaf397ee184ea907f42",
+    "lines": 60
+  },
+  {
+    "project": "SciCite",
+    "path": "LICENSE",
+    "commit": "b33a8cd0df5743c9d483b1d0fdce8ec62bc8f135",
+    "url": "https://github.com/allenai/scicite/blob/b33a8cd0df5743c9d483b1d0fdce8ec62bc8f135/LICENSE",
+    "status": 200,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "lines": 201
+  },
+  {
+    "project": "SciCite",
+    "path": "README.md",
+    "commit": "b33a8cd0df5743c9d483b1d0fdce8ec62bc8f135",
+    "url": "https://github.com/allenai/scicite/blob/b33a8cd0df5743c9d483b1d0fdce8ec62bc8f135/README.md",
+    "status": 200,
+    "sha256": "7cde2b65e52822e01371a162ef34effbaec94a2f9d29c74e497e355518cca5bd",
+    "lines": 118
+  },
+  {
+    "project": "SciCite",
+    "path": "scicite/dataset_readers/citation_data_reader_scicite.py",
+    "commit": "b33a8cd0df5743c9d483b1d0fdce8ec62bc8f135",
+    "url": "https://github.com/allenai/scicite/blob/b33a8cd0df5743c9d483b1d0fdce8ec62bc8f135/scicite/dataset_readers/citation_data_reader_scicite.py",
+    "status": 200,
+    "sha256": "e75382e61b2d3f951343fa70bfed174e97c17fe0a76a54f3708d05e2f682093c",
+    "lines": 167
+  },
+  {
+    "project": "SciCite",
+    "path": "tests/dataset_readers/test_dataset_reader_main.py",
+    "commit": "b33a8cd0df5743c9d483b1d0fdce8ec62bc8f135",
+    "url": "https://github.com/allenai/scicite/blob/b33a8cd0df5743c9d483b1d0fdce8ec62bc8f135/tests/dataset_readers/test_dataset_reader_main.py",
+    "status": 200,
+    "sha256": "4d57d4668e288ab3f1875d591c9ca97bbd4ac3ae22c51a99001cc6b4224ffb4f",
+    "lines": 69
+  },
+  {
+    "project": "SciCap",
+    "path": "README.md",
+    "commit": "b447a3bfb291df5b7ffef416a1cee2569e4a35c2",
+    "url": "https://github.com/tingyaohsu/SciCap/blob/b447a3bfb291df5b7ffef416a1cee2569e4a35c2/README.md",
+    "status": 200,
+    "sha256": "351f40629111ad95ec265120298ee75ce036d27851a4bd0da51f21b975ae9bf3",
+    "lines": 160
+  },
+  {
+    "project": "ChartQA",
+    "path": "LICENSE",
+    "commit": "044eabfc306abfe9340c5741f0093aefc5973d06",
+    "url": "https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/LICENSE",
+    "status": 200,
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "lines": 674
+  },
+  {
+    "project": "ChartQA",
+    "path": "README.md",
+    "commit": "044eabfc306abfe9340c5741f0093aefc5973d06",
+    "url": "https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/README.md",
+    "status": 200,
+    "sha256": "8379d8c2e3f7cde9e6c0b9c6183caafdf6b0cf268d9c0ad209f3b38c45f0023b",
+    "lines": 121
+  },
+  {
+    "project": "ChartQA",
+    "path": "Data Extraction/evaluate_data_extraction.py",
+    "commit": "044eabfc306abfe9340c5741f0093aefc5973d06",
+    "url": "https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/Data%20Extraction/evaluate_data_extraction.py",
+    "status": 200,
+    "sha256": "778d2fa8c5a3824501c0e4e05f35252ca4e1e77e8b60d60bc5cc6fb2fdfca94d",
+    "lines": 66
+  },
+  {
+    "project": "PlotQA",
+    "path": "LICENSE",
+    "commit": "e0f5c34acbe92753f70798aafda99184e3e0cd8c",
+    "url": "https://github.com/NiteshMethani/PlotQA/blob/e0f5c34acbe92753f70798aafda99184e3e0cd8c/LICENSE",
+    "status": 200,
+    "sha256": "a9709c9eb62b807525e8a5778cb97a37e3746bf6d062e8e6fb6d8fd2c0ec2305",
+    "lines": 21
+  },
+  {
+    "project": "PlotQA",
+    "path": "PlotQA_Dataset.md",
+    "commit": "e0f5c34acbe92753f70798aafda99184e3e0cd8c",
+    "url": "https://github.com/NiteshMethani/PlotQA/blob/e0f5c34acbe92753f70798aafda99184e3e0cd8c/PlotQA_Dataset.md",
+    "status": 200,
+    "sha256": "c6eceb9a0bac897ef244ef6fc49fe53965c000283e03ca4766f95a576bd3f12b",
+    "lines": 73
+  },
+  {
+    "project": "PlotQA",
+    "path": "PlotQA_Pipeline.md",
+    "commit": "e0f5c34acbe92753f70798aafda99184e3e0cd8c",
+    "url": "https://github.com/NiteshMethani/PlotQA/blob/e0f5c34acbe92753f70798aafda99184e3e0cd8c/PlotQA_Pipeline.md",
+    "status": 200,
+    "sha256": "05550be2e165770b2b88d08a433a81680b6a4907c74090aa5f0fe87eafd6fbbe",
+    "lines": 64
+  },
+  {
+    "project": "LaTeXML",
+    "path": "LICENSE",
+    "commit": "0db6f47ea859391f9099e6e25e7405afad8467bf",
+    "url": "https://github.com/brucemiller/LaTeXML/blob/0db6f47ea859391f9099e6e25e7405afad8467bf/LICENSE",
+    "status": 200,
+    "sha256": "f856925cca60fce156b93545442dc874de55ac40edeeb3a1005521abb13c44b3",
+    "lines": 51
+  },
+  {
+    "project": "LaTeXML",
+    "path": "bin/latexmlmath",
+    "commit": "0db6f47ea859391f9099e6e25e7405afad8467bf",
+    "url": "https://github.com/brucemiller/LaTeXML/blob/0db6f47ea859391f9099e6e25e7405afad8467bf/bin/latexmlmath",
+    "status": 200,
+    "sha256": "3876fd3f5437112fabde63f24af172cde3a84438cf281b3f775c5052899643e7",
+    "lines": 540
+  },
+  {
+    "project": "LaTeXML",
+    "path": "lib/LaTeXML/Post/MathML/Content.pm",
+    "commit": "0db6f47ea859391f9099e6e25e7405afad8467bf",
+    "url": "https://github.com/brucemiller/LaTeXML/blob/0db6f47ea859391f9099e6e25e7405afad8467bf/lib/LaTeXML/Post/MathML/Content.pm",
+    "status": 200,
+    "sha256": "12747f5ea5d1408c378506d41f36182b0cada2bd1b9b2e03a7c5941b4d865c83",
+    "lines": 31
+  },
+  {
+    "project": "LaTeXML",
+    "path": "t/40_math.t",
+    "commit": "0db6f47ea859391f9099e6e25e7405afad8467bf",
+    "url": "https://github.com/brucemiller/LaTeXML/blob/0db6f47ea859391f9099e6e25e7405afad8467bf/t/40_math.t",
+    "status": 200,
+    "sha256": "192c826038a09cbd9357f2ac4ab07025c72806dd044716950e339140a68216c0",
+    "lines": 8
+  },
+  {
+    "project": "Marker",
+    "path": "LICENSE",
+    "commit": "b578dc88412984b7531bd4a5b4886eb2d2c58da1",
+    "url": "https://github.com/datalab-to/marker/blob/b578dc88412984b7531bd4a5b4886eb2d2c58da1/LICENSE",
+    "status": 200,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "lines": 202
+  },
+  {
+    "project": "Marker",
+    "path": "MODEL_LICENSE",
+    "commit": "b578dc88412984b7531bd4a5b4886eb2d2c58da1",
+    "url": "https://github.com/datalab-to/marker/blob/b578dc88412984b7531bd4a5b4886eb2d2c58da1/MODEL_LICENSE",
+    "status": 200,
+    "sha256": "636dfb8eb19efc5835ed6efb878f8b694a93f028c715d2547d831e2a55440276",
+    "lines": 59
+  },
+  {
+    "project": "Marker",
+    "path": "marker/converters/pdf.py",
+    "commit": "b578dc88412984b7531bd4a5b4886eb2d2c58da1",
+    "url": "https://github.com/datalab-to/marker/blob/b578dc88412984b7531bd4a5b4886eb2d2c58da1/marker/converters/pdf.py",
+    "status": 200,
+    "sha256": "0b7cd87bec728fb3b55549caadb98a333584ab86a497ea95611a03b513ba158e",
+    "lines": 227
+  },
+  {
+    "project": "Marker",
+    "path": "tests/converters/test_pdf_converter.py",
+    "commit": "b578dc88412984b7531bd4a5b4886eb2d2c58da1",
+    "url": "https://github.com/datalab-to/marker/blob/b578dc88412984b7531bd4a5b4886eb2d2c58da1/tests/converters/test_pdf_converter.py",
+    "status": 200,
+    "sha256": "4707cd3ee135460211c648f423a1aae85634b2c5e4f8f95f011f25634da11f91",
+    "lines": 103
+  },
+  {
+    "project": "GROBIDSetup",
+    "path": "doc/Install-Grobid.md",
+    "commit": "04a6fd6df1a2f3a2724f2302d0b1a3ba67625c21",
+    "url": "https://github.com/grobidOrg/grobid/blob/04a6fd6df1a2f3a2724f2302d0b1a3ba67625c21/doc/Install-Grobid.md",
+    "status": 200,
+    "sha256": "358f154009723eaf6747b8ba7df14b8a0955158e4839b96d1bb9f85fbe331576",
+    "lines": 114
+  },
+  {
+    "project": "PaperBench",
+    "path": "project/paperbench/README.md",
+    "commit": "b78dab1da774a6456b1ed9c48c9ff194ee3ff36d",
+    "url": "https://github.com/openai/frontier-evals/blob/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/project/paperbench/README.md",
+    "status": 200,
+    "sha256": "b50041ce9329b4a5a779c7114b8c21f6eab93cae91d309f5924f6ebe06f470cb",
+    "lines": 352
+  },
+  {
+    "project": "PaperBench",
+    "path": "project/paperbench/data/papers/pinn/rubric.json",
+    "commit": "b78dab1da774a6456b1ed9c48c9ff194ee3ff36d",
+    "url": "https://github.com/openai/frontier-evals/blob/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/project/paperbench/data/papers/pinn/rubric.json",
+    "status": 200,
+    "sha256": "aa5a270d76778bdc7cce1503ff5ed525aeefe3a9c30a44f65b767bfb2ac6262b",
+    "lines": 20996
+  },
+  {
+    "project": "PaperBench",
+    "path": ".github/workflows/paperbench_tests.yml",
+    "commit": "b78dab1da774a6456b1ed9c48c9ff194ee3ff36d",
+    "url": "https://github.com/openai/frontier-evals/blob/b78dab1da774a6456b1ed9c48c9ff194ee3ff36d/.github/workflows/paperbench_tests.yml",
+    "status": 200,
+    "sha256": "974b598561516a67f01da981ad3c80e195a9cc55bc7d8b21e783d42f520fbe0c",
+    "lines": 67
+  },
+  {
+    "project": "ScienceAgentBench",
+    "path": "LICENSE",
+    "commit": "cc87b58cddf3954673c8ed29ac0d5a4a081b5d00",
+    "url": "https://github.com/OSU-NLP-Group/ScienceAgentBench/blob/cc87b58cddf3954673c8ed29ac0d5a4a081b5d00/LICENSE",
+    "status": 200,
+    "sha256": "93b43d692b033b76129504448695bfe76ef22d18b11e51352bfab4b5622e5aaa",
+    "lines": 21
+  },
+  {
+    "project": "ScienceAgentBench",
+    "path": "evaluation/harness/grading.py",
+    "commit": "cc87b58cddf3954673c8ed29ac0d5a4a081b5d00",
+    "url": "https://github.com/OSU-NLP-Group/ScienceAgentBench/blob/cc87b58cddf3954673c8ed29ac0d5a4a081b5d00/evaluation/harness/grading.py",
+    "status": 200,
+    "sha256": "5304f28f57072f056a3ffc3828f84d8fbb3a00eb0630ba57f63f676c8af0f0a1",
+    "lines": 264
+  },
+  {
+    "project": "ScienceAgentBench",
+    "path": "evaluation/harness/test_spec.py",
+    "commit": "cc87b58cddf3954673c8ed29ac0d5a4a081b5d00",
+    "url": "https://github.com/OSU-NLP-Group/ScienceAgentBench/blob/cc87b58cddf3954673c8ed29ac0d5a4a081b5d00/evaluation/harness/test_spec.py",
+    "status": 200,
+    "sha256": "d73889e6f566bc833b157638562d889238b39f23b5f126b35675d1b4d221ca8a",
+    "lines": 211
+  },
+  {
+    "project": "EmpiricalStandards",
+    "path": "LICENSE",
+    "commit": "a207141a8c909f3e92056b3d86ddde5ac7828d28",
+    "url": "https://github.com/acmsigsoft/EmpiricalStandards/blob/a207141a8c909f3e92056b3d86ddde5ac7828d28/LICENSE",
+    "status": 200,
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "lines": 121
+  },
+  {
+    "project": "EmpiricalStandards",
+    "path": "docs/standards/DataScience.md",
+    "commit": "a207141a8c909f3e92056b3d86ddde5ac7828d28",
+    "url": "https://github.com/acmsigsoft/EmpiricalStandards/blob/a207141a8c909f3e92056b3d86ddde5ac7828d28/docs/standards/DataScience.md",
+    "status": 200,
+    "sha256": "8acade7a6d04df384823887a184ddc8f0c44b35717795a259780e32f94d43693",
+    "lines": 137
+  },
+  {
+    "project": "EmpiricalStandards",
+    "path": "docs/standards/EngineeringResearch.md",
+    "commit": "a207141a8c909f3e92056b3d86ddde5ac7828d28",
+    "url": "https://github.com/acmsigsoft/EmpiricalStandards/blob/a207141a8c909f3e92056b3d86ddde5ac7828d28/docs/standards/EngineeringResearch.md",
+    "status": 200,
+    "sha256": "6c8f200c266eeef4c6daf6407eec8b15beed599f6ca82871d006d50b20478e14",
+    "lines": 178
+  },
+  {
+    "project": "PlotDigitizer",
+    "path": "LICENSE",
+    "commit": "3a3ecb11606945d0701c8a488777e6861be70056",
+    "url": "https://github.com/automeris-io/WebPlotDigitizer/blob/3a3ecb11606945d0701c8a488777e6861be70056/LICENSE",
+    "status": 200,
+    "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "lines": 661
+  },
+  {
+    "project": "PlotDigitizer",
+    "path": "javascript/core/axes/xy.js",
+    "commit": "3a3ecb11606945d0701c8a488777e6861be70056",
+    "url": "https://github.com/automeris-io/WebPlotDigitizer/blob/3a3ecb11606945d0701c8a488777e6861be70056/javascript/core/axes/xy.js",
+    "status": 200,
+    "sha256": "7bda6c34d40c3e6c5748e82f105fda1caaba67462ea2c548604f4185912fbf33",
+    "lines": 316
+  },
+  {
+    "project": "PlotDigitizer",
+    "path": "tests/xy_axes_tests.js",
+    "commit": "3a3ecb11606945d0701c8a488777e6861be70056",
+    "url": "https://github.com/automeris-io/WebPlotDigitizer/blob/3a3ecb11606945d0701c8a488777e6861be70056/tests/xy_axes_tests.js",
+    "status": 200,
+    "sha256": "02de922cdf4babccc93512f8a6523cca86f2a1a97777ed2a11ac2dfbe051a6ad",
+    "lines": 171
+  }
+]
