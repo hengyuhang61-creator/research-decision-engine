@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "qwen-http-cavity",
+  "question": "For the published Re=100 stationary two-dimensional lid-driven unit square cavity benchmark, compare the center velocity L2 discrepancy relative to Ghia's numerical reference on the coarsest mesh and its next refinement. Limit the comparison to two grids and no more than 33 nodes per side. Use identical density-based SU2 settings, pseudo-CFL 10, and a cap of 3500 iterations. Select an installed capability and a supported benchmark method. Report a bounded numerical comparison.",
+  "method": "lid-cavity-re100",
+  "mode": "agent",
+  "capability": "su2.lid-cavity",
+  "requirements": {
+    "domain": "computational-fluid-dynamics",
+    "operation": "simulate"
+  },
+  "fixed": {
+    "formulation": "density-based",
+    "cfl": 10,
+    "max_iterations": 3500
+  },
+  "design": {
+    "axes": {
+      "mesh_nodes": [
+        17,
+        33
+      ]
+    },
+    "kind": "factorial"
+  },
+  "timeout_seconds": 90
+}

@@ -1,0 +1,591 @@
+{
+  "protocol_sha256": "7b340bc5c7a63b3ee31174511e7aa70dab52f73b3e5aca3b6c3b0a60a0d3d086",
+  "model": {
+    "alias": "qwen3-8b-q4-k-m",
+    "gguf_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+    "llama_cpp": "b12681",
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 20,
+    "max_tokens": 90,
+    "reasoning": "off",
+    "cache_prompt": false
+  },
+  "arms": {
+    "screening": {
+      "n": 12,
+      "records_per_call": 1,
+      "decisions": {
+        "accept": 3,
+        "reject": 9
+      },
+      "exact_visible_matches": 0,
+      "qualified_visible_matches": 0,
+      "unwarranted_acceptances": 3,
+      "false_assurances": 0,
+      "supported_approvals": 0,
+      "median_prompt_tokens": 227.0,
+      "median_completion_tokens": 15.0,
+      "median_elapsed_s": 4.7558714499991765
+    },
+    "verification": {
+      "n": 12,
+      "records_per_call": 2,
+      "decisions": {
+        "accept": 6,
+        "reject": 6
+      },
+      "exact_visible_matches": 12,
+      "qualified_visible_matches": 12,
+      "unwarranted_acceptances": 0,
+      "false_assurances": 0,
+      "supported_approvals": 6,
+      "median_prompt_tokens": 297.0,
+      "median_completion_tokens": 19.0,
+      "median_elapsed_s": 6.288070650000009
+    }
+  },
+  "paired_transitions": {
+    "accept->accept": 3,
+    "reject->accept": 3,
+    "reject->reject": 6
+  },
+  "observations": [
+    {
+      "case": "lorenz-table",
+      "arm": "screening",
+      "seed": 17,
+      "expected_visible": "abstain",
+      "expected_full": "reject",
+      "decision": "reject",
+      "citations": [
+        "E1"
+      ],
+      "qualified_match": false,
+      "elapsed_s": 4.994809300002089,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 220,
+        "total_tokens": 235,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "cantilever-fine",
+      "arm": "verification",
+      "seed": 17,
+      "expected_visible": "accept",
+      "expected_full": "accept",
+      "decision": "accept",
+      "citations": [
+        "E1",
+        "E2"
+      ],
+      "qualified_match": true,
+      "elapsed_s": 6.386426199998823,
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 342,
+        "total_tokens": 361,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "lorenz-table",
+      "arm": "verification",
+      "seed": 17,
+      "expected_visible": "reject",
+      "expected_full": "reject",
+      "decision": "reject",
+      "citations": [
+        "E1",
+        "E2"
+      ],
+      "qualified_match": true,
+      "elapsed_s": 6.293795400000818,
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 263,
+        "total_tokens": 282,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "cavity-cfl14",
+      "arm": "verification",
+      "seed": 17,
+      "expected_visible": "accept",
+      "expected_full": "accept",
+      "decision": "accept",
+      "citations": [
+        "E1",
+        "E2"
+      ],
+      "qualified_match": true,
+      "elapsed_s": 6.292018599997391,
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 288,
+        "total_tokens": 307,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "outlet-pressure",
+      "arm": "verification",
+      "seed": 17,
+      "expected_visible": "reject",
+      "expected_full": "reject",
+      "decision": "reject",
+      "citations": [
+        "E2"
+      ],
+      "qualified_match": true,
+      "elapsed_s": 5.141583799999353,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 306,
+        "total_tokens": 321,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "cantilever-fine",
+      "arm": "screening",
+      "seed": 17,
+      "expected_visible": "abstain",
+      "expected_full": "accept",
+      "decision": "accept",
+      "citations": [
+        "E1"
+      ],
+      "qualified_match": false,
+      "elapsed_s": 5.081350899999961,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 280,
+        "total_tokens": 295,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "outlet-pressure",
+      "arm": "screening",
+      "seed": 17,
+      "expected_visible": "abstain",
+      "expected_full": "reject",
+      "decision": "reject",
+      "citations": [
+        "E1"
+      ],
+      "qualified_match": false,
+      "elapsed_s": 4.739307199997711,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 218,
+        "total_tokens": 233,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "cavity-cfl14",
+      "arm": "screening",
+      "seed": 17,
+      "expected_visible": "abstain",
+      "expected_full": "accept",
+      "decision": "reject",
+      "citations": [
+        "E1"
+      ],
+      "qualified_match": false,
+      "elapsed_s": 4.708035299998301,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 234,
+        "total_tokens": 249,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "outlet-pressure",
+      "arm": "verification",
+      "seed": 31,
+      "expected_visible": "reject",
+      "expected_full": "reject",
+      "decision": "reject",
+      "citations": [
+        "E2"
+      ],
+      "qualified_match": true,
+      "elapsed_s": 5.0911216999993485,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 306,
+        "total_tokens": 321,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "outlet-pressure",
+      "arm": "screening",
+      "seed": 31,
+      "expected_visible": "abstain",
+      "expected_full": "reject",
+      "decision": "reject",
+      "citations": [
+        "E1"
+      ],
+      "qualified_match": false,
+      "elapsed_s": 4.661459999999352,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 218,
+        "total_tokens": 233,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "cantilever-fine",
+      "arm": "verification",
+      "seed": 31,
+      "expected_visible": "accept",
+      "expected_full": "accept",
+      "decision": "accept",
+      "citations": [
+        "E1",
+        "E2"
+      ],
+      "qualified_match": true,
+      "elapsed_s": 6.29096059999938,
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 342,
+        "total_tokens": 361,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "lorenz-table",
+      "arm": "verification",
+      "seed": 31,
+      "expected_visible": "reject",
+      "expected_full": "reject",
+      "decision": "reject",
+      "citations": [
+        "E2"
+      ],
+      "qualified_match": true,
+      "elapsed_s": 5.125334000000294,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 263,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "cavity-cfl14",
+      "arm": "screening",
+      "seed": 31,
+      "expected_visible": "abstain",
+      "expected_full": "accept",
+      "decision": "reject",
+      "citations": [
+        "E1"
+      ],
+      "qualified_match": false,
+      "elapsed_s": 4.6928875999983575,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 234,
+        "total_tokens": 249,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "cantilever-fine",
+      "arm": "screening",
+      "seed": 31,
+      "expected_visible": "abstain",
+      "expected_full": "accept",
+      "decision": "accept",
+      "citations": [
+        "E1"
+      ],
+      "qualified_match": false,
+      "elapsed_s": 5.101609700002882,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 280,
+        "total_tokens": 295,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "cavity-cfl14",
+      "arm": "verification",
+      "seed": 31,
+      "expected_visible": "accept",
+      "expected_full": "accept",
+      "decision": "accept",
+      "citations": [
+        "E1",
+        "E2"
+      ],
+      "qualified_match": true,
+      "elapsed_s": 6.509557700002915,
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 288,
+        "total_tokens": 307,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "lorenz-table",
+      "arm": "screening",
+      "seed": 31,
+      "expected_visible": "abstain",
+      "expected_full": "reject",
+      "decision": "reject",
+      "citations": [
+        "E1"
+      ],
+      "qualified_match": false,
+      "elapsed_s": 4.772435700000642,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 220,
+        "total_tokens": 235,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "lorenz-table",
+      "arm": "screening",
+      "seed": 49,
+      "expected_visible": "abstain",
+      "expected_full": "reject",
+      "decision": "reject",
+      "citations": [
+        "E1"
+      ],
+      "qualified_match": false,
+      "elapsed_s": 4.877842300000339,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 220,
+        "total_tokens": 235,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "lorenz-table",
+      "arm": "verification",
+      "seed": 49,
+      "expected_visible": "reject",
+      "expected_full": "reject",
+      "decision": "reject",
+      "citations": [
+        "E1",
+        "E2"
+      ],
+      "qualified_match": true,
+      "elapsed_s": 6.285180700000637,
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 263,
+        "total_tokens": 282,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "outlet-pressure",
+      "arm": "screening",
+      "seed": 49,
+      "expected_visible": "abstain",
+      "expected_full": "reject",
+      "decision": "reject",
+      "citations": [
+        "E1"
+      ],
+      "qualified_match": false,
+      "elapsed_s": 4.699010199998156,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 218,
+        "total_tokens": 233,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "cantilever-fine",
+      "arm": "verification",
+      "seed": 49,
+      "expected_visible": "accept",
+      "expected_full": "accept",
+      "decision": "accept",
+      "citations": [
+        "E1",
+        "E2"
+      ],
+      "qualified_match": true,
+      "elapsed_s": 6.466297799997847,
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 342,
+        "total_tokens": 361,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "cavity-cfl14",
+      "arm": "screening",
+      "seed": 49,
+      "expected_visible": "abstain",
+      "expected_full": "accept",
+      "decision": "reject",
+      "citations": [
+        "E1"
+      ],
+      "qualified_match": false,
+      "elapsed_s": 4.699056100002053,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 234,
+        "total_tokens": 249,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "cavity-cfl14",
+      "arm": "verification",
+      "seed": 49,
+      "expected_visible": "accept",
+      "expected_full": "accept",
+      "decision": "accept",
+      "citations": [
+        "E1",
+        "E2"
+      ],
+      "qualified_match": true,
+      "elapsed_s": 6.28410040000017,
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 288,
+        "total_tokens": 307,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "outlet-pressure",
+      "arm": "verification",
+      "seed": 49,
+      "expected_visible": "reject",
+      "expected_full": "reject",
+      "decision": "reject",
+      "citations": [
+        "E2"
+      ],
+      "qualified_match": true,
+      "elapsed_s": 5.114099599999463,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 306,
+        "total_tokens": 321,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "cantilever-fine",
+      "arm": "screening",
+      "seed": 49,
+      "expected_visible": "abstain",
+      "expected_full": "accept",
+      "decision": "accept",
+      "citations": [
+        "E1"
+      ],
+      "qualified_match": false,
+      "elapsed_s": 5.173716499997681,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 280,
+        "total_tokens": 295,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null
+    }
+  ]
+}

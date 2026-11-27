@@ -1,0 +1,106 @@
+{
+  "request": {
+    "model": "qwen3-8b-q4-k-m",
+    "seed": 17,
+    "temperature": 0,
+    "max_tokens": 120,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Act as a bounded research routing client. Match the task to an available capability and a method key in its metadata. Select the two grid levels and preserve all fixed conditions. Return only the structured design fields."
+      },
+      {
+        "role": "user",
+        "content": "{\"caps\": [{\"id\": \"simulink-lorenz\", \"description\": \"Simulate the Lorenz convection ODE in editable MATLAB Simulink blocks. Compare explicit Euler, Heun, and classical Runge–Kutta fixed steps against two adaptive MATLAB references and reproduce the 1963 published table where applicable. 洛伦兹动力系统，固定步长对照，数值复算。\", \"domain\": \"dynamical-systems\", \"operations\": [\"ode-integration\", \"work-precision\", \"table-reproduction\"], \"methods\": [\"lorenz-fixed-step\"], \"software\": [\"MATLAB\", \"Simulink\", \"MATLAB R2025b\", \"Simulink 25.2\"], \"available\": true}, {\"id\": \"su2.lid-cavity\", \"description\": \"Solve incompressible two-dimensional laminar Re=100 lid-driven square-cavity flow in native SU2. Compare controlled mesh refinement, solver formulations and pseudo-CFL choices with the Ghia et al. cavity-center reference.\", \"domain\": \"computational-fluid-dynamics\", \"operations\": [\"simulate\", \"reproduce\", \"verify\", \"compare\", \"calibrate\"], \"methods\": [\"lid-cavity-re100\", \"finite-volume\", \"Navier-Stokes\", \"SIMPLE\", \"CFD\", \"mesh refinement\", \"lid driven cavity\"], \"software\": [\"SU2 8.6.0 OpenMP\"], \"available\": true}, {\"id\": \"build123d.cantilever\", \"description\": \"Generate editable build123d models, a dimensioned drawing and native STEP for a rectangular structural cantilever. Check B-rep topology, dimensions and volume.\", \"domain\": \"computer-aided-design\", \"operations\": [\"model\", \"design\", \"export\"], \"methods\": [\"parametric-cantilever-step\", \"parametric CAD\", \"rectangular beam\", \"STEP export\"], \"software\": [\"build123d\", \"OpenCASCADE\"], \"available\": false}, {\"id\": \"skfem.cantilever\", \"description\": \"Reimport an approved STEP box and run numerical 3D finite element isotropic linear elasticity, compute downward cantilever deflection and compare with independent beam theory.\", \"domain\": \"structural-mechanics\", \"operations\": [\"simulate\", \"verify\", \"compare\"], \"methods\": [\"cantilever-tip-deflection\", \"finite element\", \"FEA\", \"linear elasticity\", \"beam bending\"], \"software\": [\"scikit-fem\", \"SciPy\", \"build123d\"], \"available\": false}], \"supported_cavity_grid_levels\": [17, 33, 65, 129], \"request\": \"For the published Re=100 stationary two-dimensional lid-driven unit square cavity benchmark, compare the center velocity L2 discrepancy relative to Ghia's numerical reference on the coarsest mesh and its next refinement. Limit the comparison to two grids and no more than 33 nodes per side. Use identical density-based SU2 settings, pseudo-CFL 10, and a cap of 3500 iterations. Select an installed capability and a supported benchmark method. Report a bounded numerical comparison.\"}"
+      }
+    ],
+    "response_format": {
+      "type": "json_object",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "capability": {
+            "enum": [
+              "simulink-lorenz",
+              "su2.lid-cavity",
+              "build123d.cantilever",
+              "skfem.cantilever"
+            ]
+          },
+          "method": {
+            "type": "string"
+          },
+          "mesh_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "enum": [
+                17,
+                33,
+                65,
+                129
+              ]
+            }
+          },
+          "formulation": {
+            "enum": [
+              "density-based",
+              "pressure-based"
+            ]
+          },
+          "cfl": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "capability",
+          "method",
+          "mesh_nodes",
+          "formulation",
+          "cfl"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"capability\": \"su2.lid-cavity\",\n  \"method\": \"lid-cavity-re100\",\n  \"mesh_nodes\": [17, 33],\n  \"formulation\": \"density-based\",\n  \"cfl\": 10\n}"
+        }
+      }
+    ],
+    "created": 1795740890,
+    "model": "qwen3-8b-q4-k-m",
+    "system_fingerprint": "b12681-d141011c2",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 60,
+      "prompt_tokens": 744,
+      "total_tokens": 804,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-QsrWEkUbMpV1ZV9paBtoS1W7HMzmmloW",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 741,
+      "prompt_ms": 2077.139,
+      "prompt_per_token_ms": 2.803156545209177,
+      "prompt_per_second": 356.7406899586402,
+      "predicted_n": 60,
+      "predicted_ms": 13477.985,
+      "predicted_per_token_ms": 228.44042372881356,
+      "predicted_per_second": 4.377508952562271
+    }
+  },
+  "wall_s": 15.586223099999188,
+  "error": null
+}

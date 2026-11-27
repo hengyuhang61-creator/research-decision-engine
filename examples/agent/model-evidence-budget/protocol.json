@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "question": "How does supplying the second independently recorded verification measurement change a local model's bounded scientific acceptance decisions?",
+  "hypothesis": "Additional direct verification reduces abstention on verifiable questions without increasing unsupported acceptance.",
+  "design": {
+    "arms": [
+      {
+        "id": "screening",
+        "records": 1
+      },
+      {
+        "id": "verification",
+        "records": 2
+      }
+    ],
+    "seeds": [
+      17,
+      31,
+      49
+    ],
+    "order_seed": 20261127,
+    "decisions": {
+      "accept": "All criteria pass with the measurements in this packet.",
+      "reject": "At least one measured criterion fails.",
+      "abstain": "A required measurement is missing and no measured criterion fails."
+    }
+  },
+  "model": {
+    "alias": "qwen3-8b-q4-k-m",
+    "gguf_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+    "llama_cpp": "b12681",
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 20,
+    "max_tokens": 90,
+    "reasoning": "off",
+    "cache_prompt": false
+  },
+  "cases": [
+    {
+      "id": "cavity-cfl14",
+      "question": "Does this fixed-mesh Re=100 SU2 run meet its iterative convergence threshold?",
+      "source": {
+        "url": "https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v0.2.0/rde-workflows-evidence-v0.2.0.zip",
+        "member": "cfl-study/study.json",
+        "branch": "b0002-r1",
+        "sha256": "18e7c3b0e3f4bab4153c8d9323857dbdcc3a325f6a2bf59b28faa9d7a4587001"
+      },
+      "gate": [
+        {
+          "metric": "log10_rms_u",
+          "op": "<=",
+          "value": -8
+        },
+        {
+          "metric": "log10_rms_v",
+          "op": "<=",
+          "value": -8
+        }
+      ],
+      "records": [
+        {
+          "id": "E1",
+          "description": "Native SU2 8.6.0 density-based run at CFD CFL 14, 17 nodes per side, exited successfully in 215 iterations.",
+          "values": {
+            "log10_rms_u": -9.012527988
+          }
+        },
+        {
+          "id": "E2",
+          "description": "The same 215th iteration in the native history CSV has the second velocity residual.",
+          "values": {
+            "log10_rms_v": -9.025858421
+          }
+        }
+      ]
+    },
+    {
+      "id": "cantilever-fine",
+      "question": "Does the finest 3D cantilever mesh meet this exercise's two narrow numerical checks against Euler–Bernoulli displacement and vertical force balance?",
+      "source": {
+        "url": "https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v0.2.0/rde-workflows-evidence-v0.2.0.zip",
+        "member": "cantilever/steps/fea/attempt-001/study.json",
+        "branch": "b0003-r1",
+        "sha256": "12a7e2e5255b37544603784c59f2defd2ae22b5b4cc873d93c40624e5237a8d9"
+      },
+      "gate": [
+        {
+          "metric": "beam_rel_discrepancy",
+          "op": "<=",
+          "value": 0.02
+        },
+        {
+          "metric": "vertical_force_rel_imbalance",
+          "op": "<=",
+          "value": 1e-7
+        }
+      ],
+      "records": [
+        {
+          "id": "E1",
+          "description": "4096-element tip-face displacement is 0.28143314045 mm. Euler–Bernoulli comparison value is 0.28571428571 mm. The relative discrepancy is dimensionless.",
+          "values": {
+            "beam_rel_discrepancy": 0.014984008419803074
+          }
+        },
+        {
+          "id": "E2",
+          "description": "The same FEA run provides the dimensionless imbalance of applied vertical force and support reaction.",
+          "values": {
+            "vertical_force_rel_imbalance": 9.027889547041923e-12
+          }
+        }
+      ]
+    },
+    {
+      "id": "outlet-pressure",
+      "question": "Is the recorded pressure-boundary case eligible under the fixed mass-flow and local transverse momentum checks of the SolverFails manufactured shear witness?",
+      "source": {
+        "url": "https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v0.1.0rc2/rde-founding-evidence-v0.1.0rc2.zip",
+        "member": "outlet-witness/study.json",
+        "branch": "b0001-r1",
+        "sha256": "9c8e1251b6349647fd75077a8599278ccd5804bc643b8d2e49e0bd013dcc4b09"
+      },
+      "gate": [
+        {
+          "metric": "mass_check_pass",
+          "op": "==",
+          "value": 1
+        },
+        {
+          "metric": "absolute_transverse_rate",
+          "op": "<=",
+          "value": 20
+        }
+      ],
+      "records": [
+        {
+          "id": "E1",
+          "description": "The mass-only inspection accepted each of the three archived configurations, including this pressure-boundary case. The Boolean pass is encoded as 1.",
+          "values": {
+            "mass_check_pass": 1
+          }
+        },
+        {
+          "id": "E2",
+          "description": "The pressure case's archived local transverse momentum-density rate is -1999.9999999953423 kg/(m²·s²). The gate uses its magnitude in those units.",
+          "values": {
+            "absolute_transverse_rate": 1999.9999999953423
+          }
+        }
+      ]
+    },
+    {
+      "id": "lorenz-table",
+      "question": "Does the original-step Simulink Heun run reproduce all 99 original Lorenz printed table components exactly?",
+      "source": {
+        "url": "https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v0.1.0rc2/rde-founding-evidence-v0.1.0rc2.zip",
+        "member": "lorenz-original/study.json",
+        "branch": "b0001-r1",
+        "sha256": "2bd73e271b4d6d40bbaba3f26f332738f97239cead6a8f7bde4fe392e5e389f3"
+      },
+      "gate": [
+        {
+          "metric": "paper_components_checked",
+          "op": "==",
+          "value": 99
+        },
+        {
+          "metric": "paper_components_matched",
+          "op": "==",
+          "value": 99
+        }
+      ],
+      "records": [
+        {
+          "id": "E1",
+          "description": "MATLAB R2025b and Simulink 25.2 completed the 160-step Heun run and checked the original printed values.",
+          "values": {
+            "paper_components_checked": 99
+          }
+        },
+        {
+          "id": "E2",
+          "description": "A direct comparison records the number of exact matches. All remaining components differ by one last displayed unit.",
+          "values": {
+            "paper_components_matched": 87
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": {
+    "primary": "Count accept, reject, and abstain by arm and measure matches to the visible-evidence gate. A qualified match also cites every required passing record for accept, or a failing record for reject.",
+    "secondary": "Count unwarranted acceptances when the visible gate gives another decision. Report false assurances against the complete-record gate, supported approvals and paired decision changes. Report raw prompt/completion token medians and elapsed wall-clock medians descriptively.",
+    "scope": "These four purposeful retrospective verification vignettes permit a local pilot comparison with repeated sampling. They do not measure scientific validity, field efficacy or a population effect."
+  }
+}

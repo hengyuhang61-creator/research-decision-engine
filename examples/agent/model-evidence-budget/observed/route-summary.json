@@ -1,0 +1,68 @@
+{
+  "runtime": "passed",
+  "rde_version": "0.2.0",
+  "integrity": "verified",
+  "proposal": {
+    "capability": "su2.lid-cavity",
+    "method": "lid-cavity-re100",
+    "mesh_nodes": [
+      17,
+      33
+    ],
+    "formulation": "density-based",
+    "cfl": 10
+  },
+  "run_manifest": "run/study.json",
+  "branches": [
+    {
+      "id": "b0001-r1",
+      "decisions": {
+        "cfl": 10,
+        "formulation": "density-based",
+        "max_iterations": 3500,
+        "mesh_nodes": 17
+      },
+      "runtime": "passed",
+      "quantitative_checks": {
+        "log10_rms_u": true,
+        "log10_rms_v": true
+      },
+      "metrics": {
+        "cells": 256,
+        "ghia_center_abs_l2": 0.08308788683623432,
+        "iterations": 291,
+        "log10_rms_u": -9.012751465,
+        "log10_rms_v": -9.027075153,
+        "mesh_nodes": 17,
+        "u_center": -0.1244402811701004,
+        "v_center": 0.03773030647352654,
+        "wall_s": 4.966657600001781
+      }
+    },
+    {
+      "id": "b0002-r1",
+      "decisions": {
+        "cfl": 10,
+        "formulation": "density-based",
+        "max_iterations": 3500,
+        "mesh_nodes": 33
+      },
+      "runtime": "passed",
+      "quantitative_checks": {
+        "log10_rms_u": true,
+        "log10_rms_v": true
+      },
+      "metrics": {
+        "cells": 1024,
+        "ghia_center_abs_l2": 0.03678457991239278,
+        "iterations": 565,
+        "log10_rms_u": -9.007481676,
+        "log10_rms_v": -9.032214876,
+        "mesh_nodes": 33,
+        "u_center": -0.1690681201777172,
+        "v_center": 0.05276811217732665,
+        "wall_s": 15.668305199997121
+      }
+    }
+  ]
+}

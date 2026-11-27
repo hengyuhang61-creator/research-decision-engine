@@ -1,0 +1,24 @@
+{
+  "build": "b12681",
+  "source_commit": "d141011c2",
+  "backend_build": "Windows x86_64 Vulkan",
+  "loaded_modules": [
+    "llama-server.exe",
+    "llama-server-impl.dll",
+    "ggml-vulkan.dll",
+    "vulkan-1.dll"
+  ],
+  "model_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+  "server_launcher_sha256": "c221a842f44562d305d76d0668a6e5e7592cf9274fcb34d81e8bb06be7ee536c",
+  "server_implementation_sha256": "0a0d9306df586e0097dc9a9564b5b83a4ae81457208487872bc71ff950ab6910",
+  "vulkan_backend_sha256": "57381a8aef53980424b24e0cd815b7cf37e5ac9c946243f6602a3058d7d8f7fb",
+  "context": 4096,
+  "requested_gpu_layers": 99,
+  "reasoning": "off",
+  "alias": "qwen3-8b-q4-k-m",
+  "bound_to": "127.0.0.1:48751",
+  "stopped_after_checks": true,
+  "post_stop_health_curl_exit": 7,
+  "rde_route_wheel_sha256": "f955094c57f77b973426fc1749a5a8bb1bb8689c9d91c1c3336b72b8059f98ba",
+  "route_manifest_sha256": "11a4424ec3dbd47a6f8dd811a720056d7bc2a74b23dbd38c8759859bc0a1e5d1"
+}
