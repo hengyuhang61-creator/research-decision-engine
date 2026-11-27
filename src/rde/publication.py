@@ -271,8 +271,13 @@ def _command(arguments, root, *, data=None, seconds=90):
     return result
 
 
-def _variables(profile, backend, *, has_tables):
+def _variables(profile, backend, *, has_tables, native_latex=False):
     d = profile["layout"]
+    if backend == "latex" and native_latex:
+        native = profile["native_latex"]
+        options = native["one_column_options"] if has_tables else native["options"]
+        return [f'--variable=documentclass:{native["class"]}',
+                *[f"--variable=classoption:{option}" for option in options]]
     if backend == "typst":
         values = {"papersize": d["paper"], "columns": d["columns"],
                   "fontsize": f'{d["font_pt"]}pt', "page-numbering": "1"}
@@ -349,18 +354,21 @@ def _observed(root, formats, *, pdf_readback):
 
 def publish_manuscript(manuscript, output, *, profile="research-report", formats=None,
                        asset_root=None, pandoc=None, typst=None, csl=None, latex_template=None,
-                       reference_docx=None):
+                       reference_docx=None, native_latex=False):
     """Render the same evidence-bound manuscript under a chosen output profile.
 
-    Custom CSL and LaTeX template paths designate trusted, user-supplied files.
+    Custom CSL, LaTeX template and DOCX reference paths designate trusted user files.
     An output directory is created only after all selected formats return successfully.
     """
     validate("manuscript", manuscript)
     selected = journal_profile(profile)
     profile_checks = _profile_readback(manuscript, selected)
-    chosen = list(dict.fromkeys(selected["default_formats"] if formats is None else formats))
+    requested = selected["default_formats"] if formats is None else formats
+    chosen = [requested] if isinstance(requested, str) else list(dict.fromkeys(requested))
     if not chosen or set(chosen) - _FORMATS.keys():
         raise ValueError(f"Choose publication formats from: {', '.join(_FORMATS)}")
+    if native_latex and ("latex" not in chosen or latex_template or "native_latex" not in selected):
+        raise ValueError("Native LaTeX requires a supported profile, latex output and no custom template")
     target = Path(output).resolve()
     if target.exists():
         raise FileExistsError(f"Publication output already exists: {target}")
@@ -408,16 +416,15 @@ def publish_manuscript(manuscript, output, *, profile="research-report", formats
         diagnostics = {}
         for kind in chosen:
             backend, filename = _FORMATS[kind]
-            if kind == "pdf" and "typst" in outputs:
-                continue
-            if kind == "typst" and "pdf" in outputs:
-                outputs[kind] = filename
+            if backend == "typst" and (root / "paper.typ").is_file():
+                if kind == "typst":
+                    outputs[kind] = filename
                 continue
             arguments = [pandoc, "--from=json", f"--to={backend}", "--standalone"]
             if backend != "markdown" and manuscript.get("references"):
                 arguments.append("--citeproc")
             if backend in {"typst", "latex"}:
-                arguments.extend(_variables(selected, backend, has_tables=has_tables))
+                arguments.extend(_variables(selected, backend, has_tables=has_tables, native_latex=native_latex))
             if backend == "latex" and latex_template:
                 arguments.append("--template=publication.latex")
             if backend == "latex" and selected["layout"]["number_sections"]:
@@ -431,9 +438,23 @@ def publish_manuscript(manuscript, output, *, profile="research-report", formats
             variant = _figure_variants(document, kind, root, typst)
             result = _command([*arguments, "--output", "paper.typ" if kind == "pdf" else filename], root,
                               data=json.dumps(variant, ensure_ascii=False, allow_nan=False))
+            if kind == "latex" and native_latex and selected["native_latex"].get("abstract_before_title"):
+                path = root / filename
+                source_tex = path.read_text(encoding="utf-8")
+                # REVTeX needs front matter inside the document and the abstract before \maketitle.
+                # The generic caption package conflicts with REVTeX's table definitions.
+                source_tex = re.sub(r"^\\(?:usepackage\{caption\}|captionsetup\[table\]\{[^\n]+\})\n",
+                                    "", source_tex, flags=re.MULTILINE)
+                header, body = source_tex.split("\n\\begin{document}\n", 1)
+                prefix, front_matter = header.split("\n\\title{", 1)
+                source_tex = prefix + "\n\\begin{document}\n\\title{" + front_matter + "\n" + body
+                position = source_tex.index("\n\\maketitle\n")
+                after_abstract = source_tex.index("\\end{abstract}\n", position) + len("\\end{abstract}\n")
+                path.write_text(source_tex[:position] + source_tex[position:after_abstract].replace(
+                    "\n\\maketitle\n", "\n", 1) + "\\maketitle\n" + source_tex[after_abstract:], encoding="utf-8")
             notes = []
             if kind == "latex" and has_tables and selected["layout"]["columns"] == 2:
-                notes.append("Generic LaTeX source uses a single column for breakable tables. Typst retains two columns.")
+                notes.append("LaTeX source uses a single column for breakable tables. Typst retains two columns.")
             if result.stderr.strip():
                 notes.append(result.stderr.strip())
             if notes:
@@ -464,6 +485,10 @@ def publish_manuscript(manuscript, output, *, profile="research-report", formats
             "profile_readback": profile_checks, "observed": observed, "diagnostics": diagnostics,
             "files": inventory(root),
         }
+        if native_latex:
+            receipt["native_latex"] = {"class": selected["native_latex"]["class"],
+                                       "options": selected["native_latex"][
+                                           "one_column_options" if has_tables else "options"]}
         write(root / "publication-manifest.json", receipt)
         root.rename(target)
     return receipt
@@ -489,4 +514,10 @@ def verify_publication(output):
     if any(_FORMATS[kind][1] != name or name not in receipt["files"]
            for kind, name in receipt["outputs"].items()):
         raise ValueError("Publication format is absent or inconsistent")
+    if native := receipt.get("native_latex"):
+        source = (root / "paper.tex").read_text(encoding="utf-8")
+        definition = re.search(r"\\documentclass\[(.*?)\]\{([^}]+)\}", source, flags=re.DOTALL)
+        if definition is None or {"class": definition[2], "options": [
+                token.strip() for token in definition[1].split(",") if token.strip()]} != native:
+            raise ValueError("Reopened native TeX class differs from its receipt")
     return receipt

@@ -143,7 +143,13 @@
     "unmapped": [
       "Abstract equations, references, and footnotes, official template and page limits are outside the automated checks. The 75-word Technical Notes and Correspondence limit belongs to a different article type."
     ],
-    "csl": "ieee.csl"
+    "csl": "ieee.csl",
+    "native_latex": {
+      "class": "IEEEtran",
+      "options": ["journal"],
+      "one_column_options": ["journal", "onecolumn"],
+      "source_url": "https://ctan.org/pkg/ieeetran"
+    }
   },
   {
     "id": "acm-hypertext-full",
@@ -198,7 +204,14 @@
     "unmapped": [
       "APS recommends REVTeX. Editorial article taxonomy and class-specific styling require review."
     ],
-    "csl": "american-physical-society-et-al.csl"
+    "csl": "american-physical-society-et-al.csl",
+    "native_latex": {
+      "class": "revtex4-2",
+      "options": ["aps", "pre", "reprint"],
+      "one_column_options": ["aps", "pre", "preprint"],
+      "abstract_before_title": true,
+      "source_url": "https://journals.aps.org/revtex"
+    }
   },
   {
     "id": "asme-jfe-research",
@@ -391,7 +404,14 @@
       "mode": "local-import"
     },
     "observed_practice": {
-      "status": "unmeasured"
+      "status": "bounded-measurement",
+      "method": "Physical width of placed figure bounding box on publisher PDF page.",
+      "papers": 2,
+      "figures": 3,
+      "measured_width_mm": [84.4, 127.1, 148.3],
+      "median_width_mm": 127.1,
+      "source_url": "https://github.com/hengyuhang61-creator/research-decision-engine/blob/v0.4.0/docs/stage3/figure-width-response.json",
+      "scope": "Three placements in two groundwater articles. Independent of author-guide rules and draft defaults."
     },
     "unmapped": [
       "The profile accepts separate or shared discussion/conclusion sections through manuscript content. Initial files, citations embedded in the abstract, ethics declarations, figures, and supporting-information filenames require independent review."
