@@ -1,0 +1,1419 @@
+{
+  "bundle_file": "rde-stage3-papers.zip",
+  "bundle_sha256": "9c2929bc8c85b9a8ec7fa142f5f7b75aabfd7185af374fa6c3f06c620a6dcaf3",
+  "count": 16,
+  "families": [
+    {
+      "family": "cfd",
+      "presentation_response": {
+        "different_display_table": true,
+        "different_pdf": true,
+        "different_svg": true,
+        "different_text": true,
+        "same_csv": true,
+        "same_science": true
+      },
+      "runs": [
+        {
+          "figure_profile": {
+            "caption": "Observed response across the three measured configurations. The point for the featured 17 nodes configuration is shown in orange.",
+            "font_pt": 9,
+            "grid": true,
+            "height_mm": 60,
+            "line_pt": 1.65,
+            "named_x": false,
+            "series": [
+              {
+                "key": "ghia_center_abs_l2",
+                "label": "SU2 vs Ghia"
+              }
+            ],
+            "width_mm": 126,
+            "x": "cells",
+            "x_label": "Quadrilateral cells",
+            "x_scale": "log",
+            "y_label": "Center discrepancy, e",
+            "y_scale": "log"
+          },
+          "format": {
+            "observations": 3,
+            "pdf_pages": 2,
+            "pdf_text_words": 730,
+            "svg_size": [
+              "357.165354pt",
+              "170.07874pt"
+            ]
+          },
+          "id": "cfd-1",
+          "measurements_sha256": "36800722ecf2ae24cb5168202be0e8ff0deab4e9467607de7b1c7333442372f4",
+          "observation": {
+            "branch": "b0001-r1",
+            "checks": {
+              "log10_rms_u": true,
+              "log10_rms_v": true
+            },
+            "decisions": {
+              "cfl": 11.5,
+              "formulation": "density-based",
+              "max_iterations": 10000,
+              "mesh_nodes": 17
+            },
+            "excluded": [
+              {
+                "decisions": {
+                  "cfl": 11.5,
+                  "formulation": "density-based",
+                  "max_iterations": 10000,
+                  "mesh_nodes": 129
+                },
+                "diagnosis": {
+                  "status": "NATIVE_TIMEOUT",
+                  "timeout_s": 480
+                },
+                "id": "b0003-r1",
+                "quantitative_checks": null,
+                "runtime": "failed",
+                "study_sha256": "7fc74e6428b5fe4c4ee84439d6040ec4c25d433615d02ab95cb05f7bdf38e402"
+              }
+            ],
+            "label": "17 nodes",
+            "metrics": {
+              "cells": 256,
+              "ghia_center_abs_l2": 0.08308788865294753,
+              "iterations": 256,
+              "log10_rms_u": -9.006504464,
+              "log10_rms_v": -9.020461921,
+              "mesh_nodes": 17,
+              "u_center": -0.124440278813244,
+              "v_center": 0.03773030890247536,
+              "wall_s": 0.5262803000005079
+            },
+            "native_checks": [
+              "RDE inventory",
+              "independent exact-center CSV",
+              "Ghia reference"
+            ],
+            "software": [
+              {
+                "name": "SU2",
+                "sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+                "version": "8.6.0"
+              }
+            ],
+            "study": "coarse-recovery",
+            "study_sha256": "ed7b33ab123aa34b2c864acb8568a4d4073d79c7320857cce766378b54486f46"
+          },
+          "pdf_sha256": "35b0684d22329d60c938d19d93ebeb72964e7b44c227291b7c0c57054b52d112",
+          "profile": {
+            "columns": 1,
+            "digits": 6,
+            "experimental_evidence": "controlled presentation comparison; corpus percentile not inferred",
+            "text_pt": 10.75
+          },
+          "title": "Center-velocity verification of the lid-driven cavity on a 17 × 17 mesh"
+        },
+        {
+          "figure_profile": {
+            "caption": "Observed response across the three measured configurations. The point for the featured 33 nodes configuration is shown in orange.",
+            "font_pt": 9,
+            "grid": true,
+            "height_mm": 60,
+            "line_pt": 1.65,
+            "named_x": false,
+            "series": [
+              {
+                "key": "ghia_center_abs_l2",
+                "label": "SU2 vs Ghia"
+              }
+            ],
+            "width_mm": 126,
+            "x": "cells",
+            "x_label": "Quadrilateral cells",
+            "x_scale": "log",
+            "y_label": "Center discrepancy, e",
+            "y_scale": "log"
+          },
+          "format": {
+            "observations": 3,
+            "pdf_pages": 2,
+            "pdf_text_words": 730,
+            "svg_size": [
+              "357.165354pt",
+              "170.07874pt"
+            ]
+          },
+          "id": "cfd-2",
+          "measurements_sha256": "36800722ecf2ae24cb5168202be0e8ff0deab4e9467607de7b1c7333442372f4",
+          "observation": {
+            "branch": "b0001-r1",
+            "checks": {
+              "log10_rms_u": true,
+              "log10_rms_v": true
+            },
+            "decisions": {
+              "cfl": 11.5,
+              "formulation": "density-based",
+              "max_iterations": 10000,
+              "mesh_nodes": 33
+            },
+            "label": "33 nodes",
+            "metrics": {
+              "cells": 1024,
+              "ghia_center_abs_l2": 0.03678458733488479,
+              "iterations": 493,
+              "log10_rms_u": -9.001850434,
+              "log10_rms_v": -9.026537468,
+              "mesh_nodes": 33,
+              "u_center": -0.1690681125573132,
+              "v_center": 0.05276811610236456,
+              "wall_s": 3.2495018999979948
+            },
+            "native_checks": [
+              "RDE inventory",
+              "independent exact-center CSV",
+              "Ghia reference"
+            ],
+            "software": [
+              {
+                "name": "SU2",
+                "sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+                "version": "8.6.0"
+              }
+            ],
+            "study": "refinement",
+            "study_sha256": "7fc74e6428b5fe4c4ee84439d6040ec4c25d433615d02ab95cb05f7bdf38e402"
+          },
+          "pdf_sha256": "ffdc087e2083496d23c85a2eed7430c82abb5bdf796321d4cd286be161a4edbf",
+          "profile": {
+            "columns": 1,
+            "digits": 6,
+            "experimental_evidence": "controlled presentation comparison; corpus percentile not inferred",
+            "text_pt": 10.75
+          },
+          "title": "Center-velocity verification of the lid-driven cavity on a 33 × 33 mesh"
+        },
+        {
+          "figure_profile": {
+            "caption": "Observed response across the three measured configurations. The point for the featured 65 nodes configuration is shown in orange.",
+            "font_pt": 9,
+            "grid": true,
+            "height_mm": 60,
+            "line_pt": 1.65,
+            "named_x": false,
+            "series": [
+              {
+                "key": "ghia_center_abs_l2",
+                "label": "SU2 vs Ghia"
+              }
+            ],
+            "width_mm": 126,
+            "x": "cells",
+            "x_label": "Quadrilateral cells",
+            "x_scale": "log",
+            "y_label": "Center discrepancy, e",
+            "y_scale": "log"
+          },
+          "format": {
+            "observations": 3,
+            "pdf_pages": 2,
+            "pdf_text_words": 730,
+            "svg_size": [
+              "357.165354pt",
+              "170.07874pt"
+            ]
+          },
+          "id": "cfd-3",
+          "measurements_sha256": "36800722ecf2ae24cb5168202be0e8ff0deab4e9467607de7b1c7333442372f4",
+          "observation": {
+            "branch": "b0002-r1",
+            "checks": {
+              "log10_rms_u": true,
+              "log10_rms_v": true
+            },
+            "decisions": {
+              "cfl": 11.5,
+              "formulation": "density-based",
+              "max_iterations": 10000,
+              "mesh_nodes": 65
+            },
+            "label": "65 nodes",
+            "metrics": {
+              "cells": 4096,
+              "ghia_center_abs_l2": 0.01540354660681295,
+              "iterations": 1426,
+              "log10_rms_u": -9.054263662,
+              "log10_rms_v": -9.157600177,
+              "mesh_nodes": 65,
+              "u_center": -0.1904534793661658,
+              "v_center": 0.05574271446772849,
+              "wall_s": 21.19222009999794
+            },
+            "native_checks": [
+              "RDE inventory",
+              "independent exact-center CSV",
+              "Ghia reference"
+            ],
+            "software": [
+              {
+                "name": "SU2",
+                "sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+                "version": "8.6.0"
+              }
+            ],
+            "study": "refinement",
+            "study_sha256": "7fc74e6428b5fe4c4ee84439d6040ec4c25d433615d02ab95cb05f7bdf38e402"
+          },
+          "pdf_sha256": "dd13de8bdd0c5829b8608a041ed96dbc6d99b40f5361f3441112ad8fd3f76887",
+          "profile": {
+            "columns": 1,
+            "digits": 6,
+            "experimental_evidence": "controlled presentation comparison; corpus percentile not inferred",
+            "text_pt": 10.75
+          },
+          "title": "Center-velocity verification of the lid-driven cavity on a 65 × 65 mesh"
+        },
+        {
+          "figure_profile": {
+            "caption": "Observed response across the three measured configurations. The point for the featured 33 nodes configuration is shown in orange.",
+            "font_pt": 7.5,
+            "grid": false,
+            "height_mm": 53,
+            "line_pt": 1.05,
+            "named_x": false,
+            "series": [
+              {
+                "key": "ghia_center_abs_l2",
+                "label": "SU2 vs Ghia"
+              }
+            ],
+            "width_mm": 75,
+            "x": "cells",
+            "x_label": "Quadrilateral cells",
+            "x_scale": "log",
+            "y_label": "Center discrepancy, e",
+            "y_scale": "log"
+          },
+          "format": {
+            "observations": 3,
+            "pdf_pages": 2,
+            "pdf_text_words": 792,
+            "svg_size": [
+              "212.598425pt",
+              "150.23622pt"
+            ]
+          },
+          "id": "cfd-2-compact",
+          "measurements_sha256": "36800722ecf2ae24cb5168202be0e8ff0deab4e9467607de7b1c7333442372f4",
+          "observation": {
+            "branch": "b0001-r1",
+            "checks": {
+              "log10_rms_u": true,
+              "log10_rms_v": true
+            },
+            "decisions": {
+              "cfl": 11.5,
+              "formulation": "density-based",
+              "max_iterations": 10000,
+              "mesh_nodes": 33
+            },
+            "label": "33 nodes",
+            "metrics": {
+              "cells": 1024,
+              "ghia_center_abs_l2": 0.03678458733488479,
+              "iterations": 493,
+              "log10_rms_u": -9.001850434,
+              "log10_rms_v": -9.026537468,
+              "mesh_nodes": 33,
+              "u_center": -0.1690681125573132,
+              "v_center": 0.05276811610236456,
+              "wall_s": 3.2495018999979948
+            },
+            "native_checks": [
+              "RDE inventory",
+              "independent exact-center CSV",
+              "Ghia reference"
+            ],
+            "software": [
+              {
+                "name": "SU2",
+                "sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+                "version": "8.6.0"
+              }
+            ],
+            "study": "refinement",
+            "study_sha256": "7fc74e6428b5fe4c4ee84439d6040ec4c25d433615d02ab95cb05f7bdf38e402"
+          },
+          "pdf_sha256": "e54c270dc7fea34cd412286234b70e6b60c0c96347a94e494316ebdff592721b",
+          "profile": {
+            "columns": 2,
+            "digits": 4,
+            "experimental_evidence": "controlled presentation comparison; corpus percentile not inferred",
+            "text_pt": 9.6
+          },
+          "title": "Center-velocity verification of the lid-driven cavity on a 33 × 33 mesh"
+        }
+      ]
+    },
+    {
+      "family": "cad",
+      "presentation_response": {
+        "different_display_table": true,
+        "different_pdf": true,
+        "different_svg": true,
+        "different_text": true,
+        "same_csv": true,
+        "same_science": true
+      },
+      "runs": [
+        {
+          "figure_profile": {
+            "caption": "Observed response across the three measured configurations. The point for the featured 16 mm configuration is shown in orange.",
+            "font_pt": 9,
+            "grid": true,
+            "height_mm": 60,
+            "line_pt": 1.65,
+            "named_x": false,
+            "series": [
+              {
+                "key": "tip_deflection_mm",
+                "label": "3D FE"
+              },
+              {
+                "key": "symbolic_reference_mm",
+                "label": "Euler–Bernoulli"
+              }
+            ],
+            "width_mm": 126,
+            "x": "width_mm",
+            "x_label": "Width (mm)",
+            "x_scale": "linear",
+            "y_label": "Downward tip displacement (mm)",
+            "y_scale": "linear"
+          },
+          "format": {
+            "observations": 3,
+            "pdf_pages": 2,
+            "pdf_text_words": 695,
+            "svg_size": [
+              "357.165354pt",
+              "170.07874pt"
+            ]
+          },
+          "id": "cad-1",
+          "measurements_sha256": "9b5e127a7407859d96c31f7598dd36446eae709e84cc3e27487b276729d362c3",
+          "observation": {
+            "analytical": "width-16/steps/symbolic-check/attempt-001",
+            "branch": "b0001-r1",
+            "checks": {
+              "clamp_moment_rel_imbalance": true,
+              "free_l2_rel_residual": true,
+              "tip_deflection_mm": true,
+              "vertical_force_rel_imbalance": true
+            },
+            "decisions": {
+              "axial_cells": 64,
+              "force_n": 100,
+              "poisson": 0.28,
+              "young_gpa": 70
+            },
+            "geometry": "width-16/steps/cad/attempt-001",
+            "label": "16 mm",
+            "metrics": {
+              "beam_rel_discrepancy": 0.010206063195557169,
+              "beam_theory_mm": 0.35714285714285715,
+              "beam_with_shear_mm": 0.3598857142857143,
+              "clamp_moment_rel_imbalance": 3.728128916691276e-12,
+              "degrees_of_freedom": 15795.0,
+              "free_l2_rel_residual": 1.9529339472578123e-10,
+              "hex_elements": 4096.0,
+              "symbolic_reference_mm": 0.35714285714285715,
+              "tip_center_z_mm": 0.3534857711514095,
+              "tip_deflection_mm": 0.3534978345730153,
+              "vertical_force_rel_imbalance": 2.9123370381967106e-12,
+              "volume_cm3": 63.99999999999999,
+              "width_mm": 16
+            },
+            "native_checks": [
+              "workflow inventory and typed binding",
+              "independent reference formula",
+              "clamped nodal-displacement CSV"
+            ],
+            "software": [
+              {
+                "name": "scikit-fem",
+                "version": "12.0.2"
+              },
+              {
+                "name": "SciPy",
+                "version": "1.18.1"
+              },
+              {
+                "name": "build123d",
+                "version": "0.13.0"
+              }
+            ],
+            "study": "width-16/steps/fea/attempt-001",
+            "study_sha256": "83c7d852dc1af1bbdb4fbfd71c424499be7794c37641431f8909dbb1a968fbec",
+            "workflow": "width-16"
+          },
+          "pdf_sha256": "711391f58637b1e06afa5f150c95f63ff58b047d791eb0f5d55702e3af7f920f",
+          "profile": {
+            "columns": 1,
+            "digits": 6,
+            "experimental_evidence": "controlled presentation comparison; corpus percentile not inferred",
+            "text_pt": 10.75
+          },
+          "title": "Tip compliance of a rectangular cantilever with a 16 mm section width"
+        },
+        {
+          "figure_profile": {
+            "caption": "Observed response across the three measured configurations. The point for the featured 20 mm configuration is shown in orange.",
+            "font_pt": 9,
+            "grid": true,
+            "height_mm": 60,
+            "line_pt": 1.65,
+            "named_x": false,
+            "series": [
+              {
+                "key": "tip_deflection_mm",
+                "label": "3D FE"
+              },
+              {
+                "key": "symbolic_reference_mm",
+                "label": "Euler–Bernoulli"
+              }
+            ],
+            "width_mm": 126,
+            "x": "width_mm",
+            "x_label": "Width (mm)",
+            "x_scale": "linear",
+            "y_label": "Downward tip displacement (mm)",
+            "y_scale": "linear"
+          },
+          "format": {
+            "observations": 3,
+            "pdf_pages": 2,
+            "pdf_text_words": 695,
+            "svg_size": [
+              "357.165354pt",
+              "170.07874pt"
+            ]
+          },
+          "id": "cad-2",
+          "measurements_sha256": "9b5e127a7407859d96c31f7598dd36446eae709e84cc3e27487b276729d362c3",
+          "observation": {
+            "analytical": "width-20/steps/symbolic-check/attempt-001",
+            "branch": "b0001-r1",
+            "checks": {
+              "clamp_moment_rel_imbalance": true,
+              "free_l2_rel_residual": true,
+              "tip_deflection_mm": true,
+              "vertical_force_rel_imbalance": true
+            },
+            "decisions": {
+              "axial_cells": 64,
+              "force_n": 100,
+              "poisson": 0.28,
+              "young_gpa": 70
+            },
+            "geometry": "width-20/steps/cad/attempt-001",
+            "label": "20 mm",
+            "metrics": {
+              "beam_rel_discrepancy": 0.011211811703507713,
+              "beam_theory_mm": 0.28571428571428575,
+              "beam_with_shear_mm": 0.28790857142857146,
+              "clamp_moment_rel_imbalance": 8.527401007540902e-12,
+              "degrees_of_freedom": 15795.0,
+              "free_l2_rel_residual": 1.703950559438353e-10,
+              "hex_elements": 4096.0,
+              "symbolic_reference_mm": 0.2857142857142857,
+              "tip_center_z_mm": 0.2825032363712255,
+              "tip_deflection_mm": 0.282510910941855,
+              "vertical_force_rel_imbalance": 9.127143485443412e-12,
+              "volume_cm3": 79.99999999999999,
+              "width_mm": 20
+            },
+            "native_checks": [
+              "workflow inventory and typed binding",
+              "independent reference formula",
+              "clamped nodal-displacement CSV"
+            ],
+            "software": [
+              {
+                "name": "scikit-fem",
+                "version": "12.0.2"
+              },
+              {
+                "name": "SciPy",
+                "version": "1.18.1"
+              },
+              {
+                "name": "build123d",
+                "version": "0.13.0"
+              }
+            ],
+            "study": "width-20/steps/fea/attempt-001",
+            "study_sha256": "23c5190b23712b93b6e194da365fdce6455c76b9af6afd3d2d8391e0340ca02f",
+            "workflow": "width-20"
+          },
+          "pdf_sha256": "1c998951bb25d7f154d6e5f2a0704d244eed51d834a36d64fa60ce7b3df723a4",
+          "profile": {
+            "columns": 1,
+            "digits": 6,
+            "experimental_evidence": "controlled presentation comparison; corpus percentile not inferred",
+            "text_pt": 10.75
+          },
+          "title": "Tip compliance of a rectangular cantilever with a 20 mm section width"
+        },
+        {
+          "figure_profile": {
+            "caption": "Observed response across the three measured configurations. The point for the featured 24 mm configuration is shown in orange.",
+            "font_pt": 9,
+            "grid": true,
+            "height_mm": 60,
+            "line_pt": 1.65,
+            "named_x": false,
+            "series": [
+              {
+                "key": "tip_deflection_mm",
+                "label": "3D FE"
+              },
+              {
+                "key": "symbolic_reference_mm",
+                "label": "Euler–Bernoulli"
+              }
+            ],
+            "width_mm": 126,
+            "x": "width_mm",
+            "x_label": "Width (mm)",
+            "x_scale": "linear",
+            "y_label": "Downward tip displacement (mm)",
+            "y_scale": "linear"
+          },
+          "format": {
+            "observations": 3,
+            "pdf_pages": 2,
+            "pdf_text_words": 695,
+            "svg_size": [
+              "357.165354pt",
+              "170.07874pt"
+            ]
+          },
+          "id": "cad-3",
+          "measurements_sha256": "9b5e127a7407859d96c31f7598dd36446eae709e84cc3e27487b276729d362c3",
+          "observation": {
+            "analytical": "width-24/steps/symbolic-check/attempt-001",
+            "branch": "b0001-r1",
+            "checks": {
+              "clamp_moment_rel_imbalance": true,
+              "free_l2_rel_residual": true,
+              "tip_deflection_mm": true,
+              "vertical_force_rel_imbalance": true
+            },
+            "decisions": {
+              "axial_cells": 64,
+              "force_n": 100,
+              "poisson": 0.28,
+              "young_gpa": 70
+            },
+            "geometry": "width-24/steps/cad/attempt-001",
+            "label": "24 mm",
+            "metrics": {
+              "beam_rel_discrepancy": 0.012320392248147183,
+              "beam_theory_mm": 0.23809523809523817,
+              "beam_with_shear_mm": 0.2399238095238096,
+              "clamp_moment_rel_imbalance": 8.29558643999917e-12,
+              "degrees_of_freedom": 15795.0,
+              "free_l2_rel_residual": 1.4884899217309653e-10,
+              "hex_elements": 4096.0,
+              "symbolic_reference_mm": 0.23809523809523808,
+              "tip_center_z_mm": 0.23515769074579768,
+              "tip_deflection_mm": 0.23516181136948883,
+              "vertical_force_rel_imbalance": 8.669509554692922e-12,
+              "volume_cm3": 96.0,
+              "width_mm": 24
+            },
+            "native_checks": [
+              "workflow inventory and typed binding",
+              "independent reference formula",
+              "clamped nodal-displacement CSV"
+            ],
+            "software": [
+              {
+                "name": "scikit-fem",
+                "version": "12.0.2"
+              },
+              {
+                "name": "SciPy",
+                "version": "1.18.1"
+              },
+              {
+                "name": "build123d",
+                "version": "0.13.0"
+              }
+            ],
+            "study": "width-24/steps/fea/attempt-001",
+            "study_sha256": "437bc481cb8ffe481391d8710be73e562d2fa4ed2bf7637a451680df4c9ec17d",
+            "workflow": "width-24"
+          },
+          "pdf_sha256": "a0ff50e9fbc6d5feb4a6c5ce03c993baad8077e12218f6738f57f9f9e03cb1e0",
+          "profile": {
+            "columns": 1,
+            "digits": 6,
+            "experimental_evidence": "controlled presentation comparison; corpus percentile not inferred",
+            "text_pt": 10.75
+          },
+          "title": "Tip compliance of a rectangular cantilever with a 24 mm section width"
+        },
+        {
+          "figure_profile": {
+            "caption": "Observed response across the three measured configurations. The point for the featured 20 mm configuration is shown in orange.",
+            "font_pt": 7.5,
+            "grid": false,
+            "height_mm": 53,
+            "line_pt": 1.05,
+            "named_x": false,
+            "series": [
+              {
+                "key": "tip_deflection_mm",
+                "label": "3D FE"
+              },
+              {
+                "key": "symbolic_reference_mm",
+                "label": "Euler–Bernoulli"
+              }
+            ],
+            "width_mm": 75,
+            "x": "width_mm",
+            "x_label": "Width (mm)",
+            "x_scale": "linear",
+            "y_label": "Downward tip displacement (mm)",
+            "y_scale": "linear"
+          },
+          "format": {
+            "observations": 3,
+            "pdf_pages": 2,
+            "pdf_text_words": 755,
+            "svg_size": [
+              "212.598425pt",
+              "150.23622pt"
+            ]
+          },
+          "id": "cad-2-compact",
+          "measurements_sha256": "9b5e127a7407859d96c31f7598dd36446eae709e84cc3e27487b276729d362c3",
+          "observation": {
+            "analytical": "width-20/steps/symbolic-check/attempt-001",
+            "branch": "b0001-r1",
+            "checks": {
+              "clamp_moment_rel_imbalance": true,
+              "free_l2_rel_residual": true,
+              "tip_deflection_mm": true,
+              "vertical_force_rel_imbalance": true
+            },
+            "decisions": {
+              "axial_cells": 64,
+              "force_n": 100,
+              "poisson": 0.28,
+              "young_gpa": 70
+            },
+            "geometry": "width-20/steps/cad/attempt-001",
+            "label": "20 mm",
+            "metrics": {
+              "beam_rel_discrepancy": 0.011211811703507713,
+              "beam_theory_mm": 0.28571428571428575,
+              "beam_with_shear_mm": 0.28790857142857146,
+              "clamp_moment_rel_imbalance": 8.527401007540902e-12,
+              "degrees_of_freedom": 15795.0,
+              "free_l2_rel_residual": 1.703950559438353e-10,
+              "hex_elements": 4096.0,
+              "symbolic_reference_mm": 0.2857142857142857,
+              "tip_center_z_mm": 0.2825032363712255,
+              "tip_deflection_mm": 0.282510910941855,
+              "vertical_force_rel_imbalance": 9.127143485443412e-12,
+              "volume_cm3": 79.99999999999999,
+              "width_mm": 20
+            },
+            "native_checks": [
+              "workflow inventory and typed binding",
+              "independent reference formula",
+              "clamped nodal-displacement CSV"
+            ],
+            "software": [
+              {
+                "name": "scikit-fem",
+                "version": "12.0.2"
+              },
+              {
+                "name": "SciPy",
+                "version": "1.18.1"
+              },
+              {
+                "name": "build123d",
+                "version": "0.13.0"
+              }
+            ],
+            "study": "width-20/steps/fea/attempt-001",
+            "study_sha256": "23c5190b23712b93b6e194da365fdce6455c76b9af6afd3d2d8391e0340ca02f",
+            "workflow": "width-20"
+          },
+          "pdf_sha256": "06f22fe627afac458b7e07e19206b2b4285e4eb8ed0438604d5265616332008d",
+          "profile": {
+            "columns": 2,
+            "digits": 4,
+            "experimental_evidence": "controlled presentation comparison; corpus percentile not inferred",
+            "text_pt": 9.6
+          },
+          "title": "Tip compliance of a rectangular cantilever with a 20 mm section width"
+        }
+      ]
+    },
+    {
+      "family": "control",
+      "presentation_response": {
+        "different_display_table": true,
+        "different_pdf": true,
+        "different_svg": true,
+        "different_text": true,
+        "same_csv": true,
+        "same_science": true
+      },
+      "runs": [
+        {
+          "figure_profile": {
+            "caption": "Observed response across the three measured configurations. The point for the featured Euler configuration is shown in orange.",
+            "font_pt": 9,
+            "grid": true,
+            "height_mm": 60,
+            "line_pt": 1.65,
+            "named_x": true,
+            "series": [
+              {
+                "key": "endpoint_error_l2",
+                "label": "Simulink vs adaptive reference"
+              }
+            ],
+            "width_mm": 126,
+            "x": "order",
+            "x_label": "Fixed-step integrator",
+            "x_scale": "linear",
+            "y_label": "Endpoint state error (L2)",
+            "y_scale": "log"
+          },
+          "format": {
+            "observations": 3,
+            "pdf_pages": 2,
+            "pdf_text_words": 610,
+            "svg_size": [
+              "357.165354pt",
+              "170.07874pt"
+            ]
+          },
+          "id": "control-1",
+          "measurements_sha256": "f6613fe28218f6bb0dec70003ff3e0d096b458f55c1311597fea1b8a9515621e",
+          "observation": {
+            "branch": "b0001-r1",
+            "checks": {
+              "endpoint_error_l2": true,
+              "max_error_l2": true,
+              "reference_spread_l2": true
+            },
+            "decisions": {
+              "solver": "ode1",
+              "steps": 480
+            },
+            "label": "Euler",
+            "metrics": {
+              "endpoint_error_l2": 3.190052584609371,
+              "max_error_l2": 3.190052584609371,
+              "nominal_rhs_evaluations": 480,
+              "reference_spread_l2": 7.944673977330509e-11,
+              "step_model": 0.0033333333333333335,
+              "steps": 480
+            },
+            "native_checks": [
+              "RDE inventory",
+              "trajectory CSV",
+              "independent SciPy DOP853 reference"
+            ],
+            "software": [
+              {
+                "name": "MATLAB",
+                "version": "25.2.0.2998904 (R2025b)"
+              },
+              {
+                "name": "Simulink",
+                "version": "25.2"
+              }
+            ],
+            "study": "ode1-direct",
+            "study_sha256": "4aaa6b55e87ee1173e0f5fe3b1e12e93aa9153275d659008e2844694dcd2c762"
+          },
+          "pdf_sha256": "f5038407cce320dd19f28951f05122edc7beb4da22a4209f49a304dd5613d7b2",
+          "profile": {
+            "columns": 1,
+            "digits": 6,
+            "experimental_evidence": "controlled presentation comparison; corpus percentile not inferred",
+            "text_pt": 10.75
+          },
+          "title": "Euler integration of the Lorenz equations under a matched stage budget"
+        },
+        {
+          "figure_profile": {
+            "caption": "Observed response across the three measured configurations. The point for the featured Heun configuration is shown in orange.",
+            "font_pt": 9,
+            "grid": true,
+            "height_mm": 60,
+            "line_pt": 1.65,
+            "named_x": true,
+            "series": [
+              {
+                "key": "endpoint_error_l2",
+                "label": "Simulink vs adaptive reference"
+              }
+            ],
+            "width_mm": 126,
+            "x": "order",
+            "x_label": "Fixed-step integrator",
+            "x_scale": "linear",
+            "y_label": "Endpoint state error (L2)",
+            "y_scale": "log"
+          },
+          "format": {
+            "observations": 3,
+            "pdf_pages": 2,
+            "pdf_text_words": 610,
+            "svg_size": [
+              "357.165354pt",
+              "170.07874pt"
+            ]
+          },
+          "id": "control-2",
+          "measurements_sha256": "f6613fe28218f6bb0dec70003ff3e0d096b458f55c1311597fea1b8a9515621e",
+          "observation": {
+            "branch": "b0001-r1",
+            "checks": {
+              "endpoint_error_l2": true,
+              "max_error_l2": true,
+              "reference_spread_l2": true
+            },
+            "decisions": {
+              "solver": "ode2",
+              "steps": 240
+            },
+            "label": "Heun",
+            "metrics": {
+              "endpoint_error_l2": 0.019131526067576985,
+              "max_error_l2": 0.08872210771993065,
+              "nominal_rhs_evaluations": 480,
+              "reference_spread_l2": 7.566098858082897e-11,
+              "step_model": 0.006666666666666667,
+              "steps": 240
+            },
+            "native_checks": [
+              "RDE inventory",
+              "trajectory CSV",
+              "independent SciPy DOP853 reference"
+            ],
+            "software": [
+              {
+                "name": "MATLAB",
+                "version": "25.2.0.2998904 (R2025b)"
+              },
+              {
+                "name": "Simulink",
+                "version": "25.2"
+              }
+            ],
+            "study": "ode2-direct",
+            "study_sha256": "d3bf66fbbf318e297ab463ec468042b23b12b5bb6e809f289c1d035c04475285"
+          },
+          "pdf_sha256": "2a54d851e6071388ed4e2f83d13a83cfb55d812d5eeb7f3b63076f5e0dae27a5",
+          "profile": {
+            "columns": 1,
+            "digits": 6,
+            "experimental_evidence": "controlled presentation comparison; corpus percentile not inferred",
+            "text_pt": 10.75
+          },
+          "title": "Heun integration of the Lorenz equations under a matched stage budget"
+        },
+        {
+          "figure_profile": {
+            "caption": "Observed response across the three measured configurations. The point for the featured RK4 configuration is shown in orange.",
+            "font_pt": 9,
+            "grid": true,
+            "height_mm": 60,
+            "line_pt": 1.65,
+            "named_x": true,
+            "series": [
+              {
+                "key": "endpoint_error_l2",
+                "label": "Simulink vs adaptive reference"
+              }
+            ],
+            "width_mm": 126,
+            "x": "order",
+            "x_label": "Fixed-step integrator",
+            "x_scale": "linear",
+            "y_label": "Endpoint state error (L2)",
+            "y_scale": "log"
+          },
+          "format": {
+            "observations": 3,
+            "pdf_pages": 2,
+            "pdf_text_words": 610,
+            "svg_size": [
+              "357.165354pt",
+              "170.07874pt"
+            ]
+          },
+          "id": "control-3",
+          "measurements_sha256": "f6613fe28218f6bb0dec70003ff3e0d096b458f55c1311597fea1b8a9515621e",
+          "observation": {
+            "branch": "b0001-r1",
+            "checks": {
+              "endpoint_error_l2": true,
+              "max_error_l2": true,
+              "reference_spread_l2": true
+            },
+            "decisions": {
+              "solver": "ode4",
+              "steps": 120
+            },
+            "label": "RK4",
+            "metrics": {
+              "endpoint_error_l2": 0.0004412362638945256,
+              "max_error_l2": 0.0028415920223353115,
+              "nominal_rhs_evaluations": 480,
+              "reference_spread_l2": 7.566098858082897e-11,
+              "step_model": 0.013333333333333334,
+              "steps": 120
+            },
+            "native_checks": [
+              "RDE inventory",
+              "trajectory CSV",
+              "independent SciPy DOP853 reference"
+            ],
+            "software": [
+              {
+                "name": "MATLAB",
+                "version": "25.2.0.2998904 (R2025b)"
+              },
+              {
+                "name": "Simulink",
+                "version": "25.2"
+              }
+            ],
+            "study": "ode4-direct",
+            "study_sha256": "aa9c391a53e198a29895e270c167530ed3a8a49ca53dc886d73d24f05bf61c3d"
+          },
+          "pdf_sha256": "4bd38106c560eecb1f5ba42e61b1f7522074c0e1eca53737f5086e959b23c70a",
+          "profile": {
+            "columns": 1,
+            "digits": 6,
+            "experimental_evidence": "controlled presentation comparison; corpus percentile not inferred",
+            "text_pt": 10.75
+          },
+          "title": "RK4 integration of the Lorenz equations under a matched stage budget"
+        },
+        {
+          "figure_profile": {
+            "caption": "Observed response across the three measured configurations. The point for the featured Heun configuration is shown in orange.",
+            "font_pt": 7.5,
+            "grid": false,
+            "height_mm": 53,
+            "line_pt": 1.05,
+            "named_x": true,
+            "series": [
+              {
+                "key": "endpoint_error_l2",
+                "label": "Simulink vs adaptive reference"
+              }
+            ],
+            "width_mm": 75,
+            "x": "order",
+            "x_label": "Fixed-step integrator",
+            "x_scale": "linear",
+            "y_label": "Endpoint state error (L2)",
+            "y_scale": "log"
+          },
+          "format": {
+            "observations": 3,
+            "pdf_pages": 2,
+            "pdf_text_words": 669,
+            "svg_size": [
+              "212.598425pt",
+              "150.23622pt"
+            ]
+          },
+          "id": "control-2-compact",
+          "measurements_sha256": "f6613fe28218f6bb0dec70003ff3e0d096b458f55c1311597fea1b8a9515621e",
+          "observation": {
+            "branch": "b0001-r1",
+            "checks": {
+              "endpoint_error_l2": true,
+              "max_error_l2": true,
+              "reference_spread_l2": true
+            },
+            "decisions": {
+              "solver": "ode2",
+              "steps": 240
+            },
+            "label": "Heun",
+            "metrics": {
+              "endpoint_error_l2": 0.019131526067576985,
+              "max_error_l2": 0.08872210771993065,
+              "nominal_rhs_evaluations": 480,
+              "reference_spread_l2": 7.566098858082897e-11,
+              "step_model": 0.006666666666666667,
+              "steps": 240
+            },
+            "native_checks": [
+              "RDE inventory",
+              "trajectory CSV",
+              "independent SciPy DOP853 reference"
+            ],
+            "software": [
+              {
+                "name": "MATLAB",
+                "version": "25.2.0.2998904 (R2025b)"
+              },
+              {
+                "name": "Simulink",
+                "version": "25.2"
+              }
+            ],
+            "study": "ode2-direct",
+            "study_sha256": "d3bf66fbbf318e297ab463ec468042b23b12b5bb6e809f289c1d035c04475285"
+          },
+          "pdf_sha256": "a8ffacc15f94dd937aac9e19b8599211d1f6ca322f0e7b2f5dfaa7c2718e568e",
+          "profile": {
+            "columns": 2,
+            "digits": 4,
+            "experimental_evidence": "controlled presentation comparison; corpus percentile not inferred",
+            "text_pt": 9.6
+          },
+          "title": "Heun integration of the Lorenz equations under a matched stage budget"
+        }
+      ]
+    },
+    {
+      "family": "data",
+      "presentation_response": {
+        "different_display_table": true,
+        "different_pdf": true,
+        "different_svg": true,
+        "different_text": true,
+        "same_csv": true,
+        "same_science": true
+      },
+      "runs": [
+        {
+          "figure_profile": {
+            "caption": "Observed response across the three measured configurations. The point for the featured trf-unit configuration is shown in orange.",
+            "font_pt": 9,
+            "grid": true,
+            "height_mm": 60,
+            "line_pt": 1.65,
+            "named_x": true,
+            "series": [
+              {
+                "key": "max_parameter_relative_error",
+                "label": "Against NIST certified parameters"
+              }
+            ],
+            "width_mm": 126,
+            "x": "index",
+            "x_label": "SciPy configuration",
+            "x_scale": "linear",
+            "y_label": "Maximum relative parameter error",
+            "y_scale": "log"
+          },
+          "format": {
+            "observations": 3,
+            "pdf_pages": 2,
+            "pdf_text_words": 653,
+            "svg_size": [
+              "357.165354pt",
+              "170.07874pt"
+            ]
+          },
+          "id": "data-1",
+          "measurements_sha256": "4c641cfaba4555ed5398de8d64596124327b658ab4e6cb1358b588c56e99c85b",
+          "observation": {
+            "branch": "b0001-r1",
+            "checks": {
+              "certified_match": true
+            },
+            "decisions": {
+              "budget": 120,
+              "start": 1,
+              "strategy": "trf-unit"
+            },
+            "label": "trf-unit",
+            "metrics": {
+              "certified_match": 1,
+              "certified_sse": 2384.4771393,
+              "max_parameter_relative_error": 6.344563495518239e-06,
+              "residual_calls": 34,
+              "sse": 2384.4771393432475,
+              "sse_delta": 4.324738256400451e-08
+            },
+            "native_checks": [
+              "RDE inventory",
+              "fitted-parameter CSV",
+              "SSE recomputed on 214 NIST observations"
+            ],
+            "software": [
+              {
+                "name": "SciPy",
+                "version": "1.18.1"
+              }
+            ],
+            "source": "Chwirut1.dat",
+            "study": "fits",
+            "study_sha256": "84d5a2f9b0b890451acb0a7482e4bcdcc7e5cbf081769f4d9a8eacdf65f3a20a"
+          },
+          "pdf_sha256": "6fcf04e5eaa83790384d5ca935d2091f0826a3498810d09b77e5e15d662629dc",
+          "profile": {
+            "columns": 1,
+            "digits": 6,
+            "experimental_evidence": "controlled presentation comparison; corpus percentile not inferred",
+            "text_pt": 10.75
+          },
+          "title": "Budgeted trf-unit calibration against the NIST Chwirut1 regression reference"
+        },
+        {
+          "figure_profile": {
+            "caption": "Observed response across the three measured configurations. The point for the featured lm-jac configuration is shown in orange.",
+            "font_pt": 9,
+            "grid": true,
+            "height_mm": 60,
+            "line_pt": 1.65,
+            "named_x": true,
+            "series": [
+              {
+                "key": "max_parameter_relative_error",
+                "label": "Against NIST certified parameters"
+              }
+            ],
+            "width_mm": 126,
+            "x": "index",
+            "x_label": "SciPy configuration",
+            "x_scale": "linear",
+            "y_label": "Maximum relative parameter error",
+            "y_scale": "log"
+          },
+          "format": {
+            "observations": 3,
+            "pdf_pages": 2,
+            "pdf_text_words": 653,
+            "svg_size": [
+              "357.165354pt",
+              "170.07874pt"
+            ]
+          },
+          "id": "data-2",
+          "measurements_sha256": "4c641cfaba4555ed5398de8d64596124327b658ab4e6cb1358b588c56e99c85b",
+          "observation": {
+            "branch": "b0002-r1",
+            "checks": {
+              "certified_match": true
+            },
+            "decisions": {
+              "budget": 120,
+              "start": 1,
+              "strategy": "lm-jac"
+            },
+            "label": "lm-jac",
+            "metrics": {
+              "certified_match": 1,
+              "certified_sse": 2384.4771393,
+              "max_parameter_relative_error": 1.3459476925202886e-06,
+              "residual_calls": 37,
+              "sse": 2384.477139311566,
+              "sse_delta": 1.1566044122446328e-08
+            },
+            "native_checks": [
+              "RDE inventory",
+              "fitted-parameter CSV",
+              "SSE recomputed on 214 NIST observations"
+            ],
+            "software": [
+              {
+                "name": "SciPy",
+                "version": "1.18.1"
+              }
+            ],
+            "source": "Chwirut1.dat",
+            "study": "fits",
+            "study_sha256": "84d5a2f9b0b890451acb0a7482e4bcdcc7e5cbf081769f4d9a8eacdf65f3a20a"
+          },
+          "pdf_sha256": "d2b2b6cea34800654b62ccb487c05c4f0fb222a925ef7f6cd75915191395b73b",
+          "profile": {
+            "columns": 1,
+            "digits": 6,
+            "experimental_evidence": "controlled presentation comparison; corpus percentile not inferred",
+            "text_pt": 10.75
+          },
+          "title": "Budgeted lm-jac calibration against the NIST Chwirut1 regression reference"
+        },
+        {
+          "figure_profile": {
+            "caption": "Observed response across the three measured configurations. The point for the featured dogbox-unit configuration is shown in orange.",
+            "font_pt": 9,
+            "grid": true,
+            "height_mm": 60,
+            "line_pt": 1.65,
+            "named_x": true,
+            "series": [
+              {
+                "key": "max_parameter_relative_error",
+                "label": "Against NIST certified parameters"
+              }
+            ],
+            "width_mm": 126,
+            "x": "index",
+            "x_label": "SciPy configuration",
+            "x_scale": "linear",
+            "y_label": "Maximum relative parameter error",
+            "y_scale": "log"
+          },
+          "format": {
+            "observations": 3,
+            "pdf_pages": 2,
+            "pdf_text_words": 654,
+            "svg_size": [
+              "357.165354pt",
+              "170.07874pt"
+            ]
+          },
+          "id": "data-3",
+          "measurements_sha256": "4c641cfaba4555ed5398de8d64596124327b658ab4e6cb1358b588c56e99c85b",
+          "observation": {
+            "branch": "b0003-r1",
+            "checks": {
+              "certified_match": true
+            },
+            "decisions": {
+              "budget": 120,
+              "start": 1,
+              "strategy": "dogbox-unit"
+            },
+            "label": "dogbox-unit",
+            "metrics": {
+              "certified_match": 1,
+              "certified_sse": 2384.4771393,
+              "max_parameter_relative_error": 1.5044485551656553e-07,
+              "residual_calls": 38,
+              "sse": 2384.47713930944,
+              "sse_delta": 9.440100257052109e-09
+            },
+            "native_checks": [
+              "RDE inventory",
+              "fitted-parameter CSV",
+              "SSE recomputed on 214 NIST observations"
+            ],
+            "software": [
+              {
+                "name": "SciPy",
+                "version": "1.18.1"
+              }
+            ],
+            "source": "Chwirut1.dat",
+            "study": "fits",
+            "study_sha256": "84d5a2f9b0b890451acb0a7482e4bcdcc7e5cbf081769f4d9a8eacdf65f3a20a"
+          },
+          "pdf_sha256": "c61893cc790f6586b4c77de17524b6e95e78c57c861f1109758e03786149464a",
+          "profile": {
+            "columns": 1,
+            "digits": 6,
+            "experimental_evidence": "controlled presentation comparison; corpus percentile not inferred",
+            "text_pt": 10.75
+          },
+          "title": "Budgeted dogbox-unit calibration against the NIST Chwirut1 regression reference"
+        },
+        {
+          "figure_profile": {
+            "caption": "Observed response across the three measured configurations. The point for the featured lm-jac configuration is shown in orange.",
+            "font_pt": 7.5,
+            "grid": false,
+            "height_mm": 53,
+            "line_pt": 1.05,
+            "named_x": true,
+            "series": [
+              {
+                "key": "max_parameter_relative_error",
+                "label": "Against NIST certified parameters"
+              }
+            ],
+            "width_mm": 75,
+            "x": "index",
+            "x_label": "SciPy configuration",
+            "x_scale": "linear",
+            "y_label": "Maximum relative parameter error",
+            "y_scale": "log"
+          },
+          "format": {
+            "observations": 3,
+            "pdf_pages": 2,
+            "pdf_text_words": 712,
+            "svg_size": [
+              "212.598425pt",
+              "150.23622pt"
+            ]
+          },
+          "id": "data-2-compact",
+          "measurements_sha256": "4c641cfaba4555ed5398de8d64596124327b658ab4e6cb1358b588c56e99c85b",
+          "observation": {
+            "branch": "b0002-r1",
+            "checks": {
+              "certified_match": true
+            },
+            "decisions": {
+              "budget": 120,
+              "start": 1,
+              "strategy": "lm-jac"
+            },
+            "label": "lm-jac",
+            "metrics": {
+              "certified_match": 1,
+              "certified_sse": 2384.4771393,
+              "max_parameter_relative_error": 1.3459476925202886e-06,
+              "residual_calls": 37,
+              "sse": 2384.477139311566,
+              "sse_delta": 1.1566044122446328e-08
+            },
+            "native_checks": [
+              "RDE inventory",
+              "fitted-parameter CSV",
+              "SSE recomputed on 214 NIST observations"
+            ],
+            "software": [
+              {
+                "name": "SciPy",
+                "version": "1.18.1"
+              }
+            ],
+            "source": "Chwirut1.dat",
+            "study": "fits",
+            "study_sha256": "84d5a2f9b0b890451acb0a7482e4bcdcc7e5cbf081769f4d9a8eacdf65f3a20a"
+          },
+          "pdf_sha256": "fa8bf333cbc1adedd4b76a9b43bfa5b970c60b2543803870a9b1427ec3d201e9",
+          "profile": {
+            "columns": 2,
+            "digits": 4,
+            "experimental_evidence": "controlled presentation comparison; corpus percentile not inferred",
+            "text_pt": 9.6
+          },
+          "title": "Budgeted lm-jac calibration against the NIST Chwirut1 regression reference"
+        }
+      ]
+    }
+  ],
+  "scope": "Native numerical evidence, benchmark comparisons and output fidelity. Formal publication and physical validation were outside the scope.",
+  "software": {
+    "matplotlib": "3.11.2",
+    "pypdf": "7.2.0",
+    "scipy": "1.18.1"
+  }
+}
