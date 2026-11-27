@@ -1,0 +1,61 @@
+{
+  "id": "mao-cavity-su2-cross-check",
+  "title": "Paper-derived Re=100 cavity benchmark with an independent SU2 method",
+  "question": "How closely do uniform 17- and 33-node SU2 solutions agree with the Ghia Re=100 center velocities on the geometry in Mao’s study?",
+  "capability": "su2.cavity-paper-cross-check",
+  "requirements": [
+    "Steady two-dimensional incompressible cavity, constant moving lid and three stationary no-slip walls",
+    "Reynolds number 100, based on unit lid speed and cavity height",
+    "Cross-check the problem with SU2 finite volume and the common Ghia numerical reference",
+    "Keep the adapter, formulation and pseudo-CFL common across mesh levels"
+  ],
+  "missing": [],
+  "decisions": {
+    "mesh_nodes": {"type": "integer", "choices": [17, 33], "default": 17, "unit": "nodes per side"},
+    "cfl": {"type": "number", "fixed": 10},
+    "formulation": {"type": "string", "fixed": "density-based"},
+    "max_iterations": {"type": "integer", "fixed": 3500}
+  },
+  "verification": {
+    "metrics": ["u_center", "v_center", "ghia_center_abs_l2", "log10_rms_u", "log10_rms_v"],
+    "bounds": {"log10_rms_u": {"max": -8}, "log10_rms_v": {"max": -8}},
+    "replay_atol": 1e-8,
+    "replay_rtol": 1e-7
+  },
+  "related_sources": [
+    {
+      "id": "mao-appendix",
+      "url": "https://arxiv.org/pdf/2407.10093v1",
+      "kind": "code",
+      "locator": "Appendix, PDF pages 19–24. Author streamfunction–vorticity code reviewed as source material."
+    },
+    {
+      "id": "ghia-center",
+      "url": "https://doi.org/10.1016/0021-9991(82)90058-4",
+      "kind": "data",
+      "locator": "Tables I and II, Reynolds number 100, center velocities"
+    }
+  ],
+  "claims": [
+    {
+      "kind": "reported",
+      "statement": "Mao applies no slip at the three stationary walls.",
+      "section": "pdf-page-2",
+      "excerpt": "the other three walls obey the no slip condition"
+    },
+    {
+      "kind": "reported",
+      "statement": "The reported setup chooses Reynolds number 100.",
+      "section": "pdf-page-2",
+      "excerpt": "so in this study Re=100 is adopted as an example"
+    },
+    {
+      "kind": "inferred",
+      "statement": "Ghia’s common benchmark can be used to compare an independent SU2 finite-volume discretization on the same problem. Mao’s author FDM and variable grid would need a separate reproduction."
+    },
+    {
+      "kind": "hypothesis",
+      "statement": "Refining the SU2 uniform mesh from 17 to 33 nodes per side reduces center-point disagreement with Ghia’s velocity vector."
+    }
+  ]
+}
