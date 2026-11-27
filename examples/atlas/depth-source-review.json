@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "reviewer": "RDE independent source-locator audit before extraction execution",
+  "design": "Purposive mixed-domain benchmark. Present cases are source reports on the stated page. Abstention cases cover specific slots using PDF text, not universal negative claims.",
+  "cases": [
+    {
+      "key": "ntrs:ntrs:20080014300",
+      "profile": "cfd",
+      "sha256": "070605fb5f20bc699c89c5f961d7aa13a63127029d8eaf8f0d8fb9344448d588",
+      "source_url": "https://ntrs.nasa.gov/citations/20080014300",
+      "checks": [
+        {
+          "slot": "grid_refinement",
+          "expected": "present",
+          "page": 4,
+          "excerpt": "a grid refinement study was required"
+        },
+        {
+          "slot": "submitted_data_sets",
+          "expected": "present",
+          "page": 4,
+          "excerpt": "A total of 29 data sets were submitted",
+          "value": 29
+        },
+        {
+          "slot": "asymptotic_regime",
+          "expected": "present",
+          "page": 5,
+          "excerpt": "asymptotic range of convergence"
+        },
+        {
+          "slot": "reference_mach",
+          "expected": "abstain",
+          "reason": "No source assertion of this specific slot in the reviewed text."
+        }
+      ]
+    },
+    {
+      "key": "ntrs:ntrs:20190000713",
+      "profile": "cfd",
+      "sha256": "2a0afed30c9bdc1ee21e33fc169178f6769df6c04b028f08decf3bbc8db6c38f",
+      "source_url": "https://ntrs.nasa.gov/citations/20190000713",
+      "checks": [
+        {
+          "slot": "independent_codes",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "several independent codes"
+        },
+        {
+          "slot": "turbulence_model",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "Spalart-Allmaras turbulence model",
+          "value": "Spalart–Allmaras"
+        },
+        {
+          "slot": "reference_mach",
+          "expected": "present",
+          "page": 4,
+          "excerpt": "the reference Mach number Mref = 0.6",
+          "value": 0.6
+        },
+        {
+          "slot": "comparison",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "compare near zero-residual solutions"
+        },
+        {
+          "slot": "submitted_data_sets",
+          "expected": "abstain",
+          "reason": "No source assertion of this specific slot in the reviewed text."
+        }
+      ]
+    },
+    {
+      "key": "joss:joss:10.21105/joss.02369",
+      "profile": "finite-element",
+      "sha256": "f712cc3b01ceda4fceea956a410688a77cd6e9ecd8394b5aa29c7c0215cbe336",
+      "source_url": "https://doi.org/10.21105/joss.02369",
+      "checks": [
+        {
+          "slot": "weak_form",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "accepts weak forms that depend on the values"
+        },
+        {
+          "slot": "quadrature",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "defined at the quadrature points"
+        },
+        {
+          "slot": "adaptive_refinement",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "adaptive mesh refinement"
+        },
+        {
+          "slot": "figure_caption",
+          "expected": "present",
+          "page": 2,
+          "excerpt": "Figure 1: (Top left.) A combination of triangular and quadrilateral elements",
+          "value": "1"
+        },
+        {
+          "slot": "symbolic_backend",
+          "expected": "abstain",
+          "reason": "No source assertion of this specific slot in the reviewed text."
+        }
+      ]
+    },
+    {
+      "key": "joss:joss:10.21105/joss.02520",
+      "profile": "finite-element",
+      "sha256": "f9a64efed4b34abd11fd709f9ca272354c682d3840cb992787f85e3a8c905fb8",
+      "source_url": "https://doi.org/10.21105/joss.02520",
+      "checks": [
+        {
+          "slot": "weak_form",
+          "expected": "present",
+          "page": 2,
+          "excerpt": "users to define their own weak forms"
+        },
+        {
+          "slot": "poisson_demo",
+          "expected": "present",
+          "page": 2,
+          "excerpt": "A Poisson or Stokes problem"
+        },
+        {
+          "slot": "named_quadrature",
+          "expected": "present",
+          "page": 2,
+          "excerpt": "CellQuadrature(trian_Ω, 2*order)"
+        }
+      ]
+    },
+    {
+      "key": "joss:joss:10.21105/joss.03556",
+      "profile": "finite-element",
+      "sha256": "87bdaaf486d9a249e4af49537bf30040c58f6ca07c54dc3f234aad5b67dfc926",
+      "source_url": "https://doi.org/10.21105/joss.03556",
+      "checks": [
+        {
+          "slot": "symbolic_backend",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "The symbolic representations are created using Sympy",
+          "value": "SymPy"
+        },
+        {
+          "slot": "weak_form",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "PDE is first written in a weak form"
+        },
+        {
+          "slot": "basis_functions",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "defining a set of basis functions on each cell"
+        },
+        {
+          "slot": "equation_example",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "∇u · ∇v ="
+        },
+        {
+          "slot": "named_quadrature",
+          "expected": "abstain",
+          "reason": "No source assertion of this specific slot in the reviewed text."
+        }
+      ]
+    },
+    {
+      "key": "joss:joss:10.21105/joss.03859",
+      "profile": "statistics",
+      "sha256": "c57bb1e2b6b7ce287c3a7518b71cbfacac7445b62d91193562f9d969f99ab2df",
+      "source_url": "https://doi.org/10.21105/joss.03859",
+      "checks": [
+        {
+          "slot": "segmented_estimation",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "described by Muggeo (Muggeo, 2003)"
+        },
+        {
+          "slot": "confidence_interval",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "gives confidence intervals for all model variables"
+        },
+        {
+          "slot": "davies_test",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "Davies hypothesis test"
+        },
+        {
+          "slot": "breakpoints_demo",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "Data was generated with 3 breakpoints",
+          "value": 3
+        },
+        {
+          "slot": "gaussian_mixture",
+          "expected": "abstain",
+          "reason": "No source assertion of this specific slot in the reviewed text."
+        }
+      ]
+    },
+    {
+      "key": "joss:joss:10.21105/joss.03054",
+      "profile": "statistics",
+      "sha256": "025de9d798c65abbaec02f7b104416340d3ee695059b536d2c21a1dcf4afbcfc",
+      "source_url": "https://doi.org/10.21105/joss.03054",
+      "checks": [
+        {
+          "slot": "gaussian_mixture",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "standard Gaussian mixture model"
+        },
+        {
+          "slot": "expectation_maximization",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "through expectation maximization"
+        },
+        {
+          "slot": "figure_caption",
+          "expected": "present",
+          "page": 3,
+          "excerpt": "Figure 1: Multimodal regression",
+          "value": "1"
+        },
+        {
+          "slot": "confidence_level",
+          "expected": "abstain",
+          "reason": "No source assertion of this specific slot in the reviewed text."
+        },
+        {
+          "slot": "davies_test",
+          "expected": "abstain",
+          "reason": "No source assertion of this specific slot in the reviewed text."
+        }
+      ]
+    },
+    {
+      "key": "joss:joss:10.21105/joss.02978",
+      "profile": "numerical",
+      "sha256": "96483af6d878fdb6f1977d04002710e0c781582e404973d32afb7b737dd04368",
+      "source_url": "https://doi.org/10.21105/joss.02978",
+      "checks": [
+        {
+          "slot": "fourier_basis",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "variables along Fourier basis"
+        },
+        {
+          "slot": "chebyshev_basis",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "Chebyshev polynomials (vertical direction)"
+        },
+        {
+          "slot": "explicit_tolerance",
+          "expected": "abstain",
+          "reason": "No source assertion of this specific slot in the reviewed text."
+        },
+        {
+          "slot": "bayesian_filtering",
+          "expected": "abstain",
+          "reason": "No source assertion of this specific slot in the reviewed text."
+        }
+      ]
+    },
+    {
+      "key": "joss:joss:10.21105/joss.07048",
+      "profile": "numerical",
+      "sha256": "e7e3069b669bd149f701adb22c21696536a1e104fb1e6384f16f873a560c775a",
+      "source_url": "https://doi.org/10.21105/joss.07048",
+      "checks": [
+        {
+          "slot": "bayesian_filtering",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "ordinary differential equations based on Bayesian filtering and smoothing"
+        },
+        {
+          "slot": "chebyshev_basis",
+          "expected": "abstain",
+          "reason": "No source assertion of this specific slot in the reviewed text."
+        }
+      ]
+    },
+    {
+      "key": "gmd:gmd:10.5194/gmd-14-5155-2021",
+      "profile": "hydrology",
+      "sha256": "482c2718c95de1aa6c685319cdb1260236df5220ee41a38f8a5d06987b573de0",
+      "source_url": "https://doi.org/10.5194/gmd-14-5155-2021",
+      "checks": [
+        {
+          "slot": "observed_discharge",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "compared to observed discharges"
+        },
+        {
+          "slot": "study_catchment",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "application in 3S Basin",
+          "value": "3S"
+        },
+        {
+          "slot": "kge_metric",
+          "expected": "present",
+          "page": 12,
+          "excerpt": "Kling–Gupta efficiency (KGE"
+        },
+        {
+          "slot": "nse_metric",
+          "expected": "present",
+          "page": 12,
+          "excerpt": "Nash–Sutcliffe efficiency (NSE"
+        },
+        {
+          "slot": "paper_limit",
+          "expected": "present",
+          "page": 17,
+          "excerpt": "The biggest limitation of the current implementation"
+        }
+      ]
+    },
+    {
+      "key": "gmd:gmd:10.5194/gmd-17-4561-2024",
+      "profile": "hydrology",
+      "sha256": "71dfed0d149021afc994d09cf79d2e6966832a3fd377a50c565e8fde81fe0a2d",
+      "source_url": "https://doi.org/10.5194/gmd-17-4561-2024",
+      "checks": [
+        {
+          "slot": "kge_metric",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "Kling–Gupta efficiency (KGE"
+        },
+        {
+          "slot": "bootstrap",
+          "expected": "present",
+          "page": 5,
+          "excerpt": "4.5 Bootstrapping"
+        },
+        {
+          "slot": "figure_caption",
+          "expected": "present",
+          "page": 4,
+          "excerpt": "Figure 1. Comparison of the interfaces",
+          "value": "1"
+        },
+        {
+          "slot": "nse_score",
+          "expected": "abstain",
+          "reason": "No source assertion of this specific slot in the reviewed text."
+        }
+      ]
+    },
+    {
+      "key": "gmd:gmd:10.5194/gmd-9-4491-2016",
+      "profile": "hydrology",
+      "sha256": "47181aea5c65a8d14b3ce662cc01ad1943b77c04f8fd8048a12d9de5a2fa0eda",
+      "source_url": "https://doi.org/10.5194/gmd-9-4491-2016",
+      "checks": [
+        {
+          "slot": "nse_score",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "efficiency (NSE) of 0.82",
+          "value": 0.82
+        },
+        {
+          "slot": "nse_metric",
+          "expected": "present",
+          "page": 1,
+          "excerpt": "Nash–Sutcliffe efficiency (NSE"
+        },
+        {
+          "slot": "figure_caption",
+          "expected": "present",
+          "page": 4,
+          "excerpt": "Figure 1. Schematic representation of the work flow",
+          "value": "1"
+        }
+      ]
+    }
+  ]
+}
