@@ -79,7 +79,7 @@ def score(reply, criteria, records):
     }
 
 
-def experiment(output, endpoint):
+def experiment(output, endpoint, replication_model=None):
     protocol_bytes = (HERE / "protocol.json").read_bytes()
     source_bytes = (PREVIOUS / "protocol.json").read_bytes()
     config = json.loads(protocol_bytes)
@@ -88,6 +88,13 @@ def experiment(output, endpoint):
     (output / "protocol.json").write_bytes(protocol_bytes)
     (output / "source-protocol.json").write_bytes(source_bytes)
     model = config["model"]
+    replication_digest = None
+    if replication_model is not None:
+        identity = replication_model.read_bytes()
+        override = json.loads(identity)
+        model = model | {key: override[key] for key in ("alias", "gguf_sha256", "source")}
+        (output / "replication-model.json").write_bytes(identity)
+        replication_digest = hashlib.sha256(identity).hexdigest()
     rng = random.Random(config["order_seed"])
     running = []
     with (output / "raw.jsonl").open("x", encoding="utf-8") as stream:
@@ -138,6 +145,7 @@ def experiment(output, endpoint):
     summary = {
         "protocol_sha256": hashlib.sha256(protocol_bytes).hexdigest(),
         "source_protocol_sha256": hashlib.sha256(source_bytes).hexdigest(),
+        "replication_identity_sha256": replication_digest,
         "model": model, "arms": arms,
         "pairs": [{"case": case, "seed": seed, **value} for (case, seed), value in sorted(pairs.items())],
         "observations": running,
@@ -150,13 +158,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--server", default="http://127.0.0.1:48761")
+    parser.add_argument("--replication-model", type=Path, help="Change model identity and retain the frozen design")
     args = parser.parse_args()
     location = urlsplit(args.server)
     if (location.scheme != "http" or location.hostname != "127.0.0.1" or
             location.port is None or location.path or location.query or
             location.fragment or location.username or location.password):
         parser.error("Use an explicit 127.0.0.1 HTTP endpoint and port")
-    return experiment(args.output, args.server + "/v1/chat/completions")
+    return experiment(args.output, args.server + "/v1/chat/completions", args.replication_model)
 
 
 if __name__ == "__main__":
