@@ -1,0 +1,35 @@
+{
+  "report": {
+    "paper": "a4",
+    "columns": 1,
+    "font_pt": 11,
+    "margin_x_mm": 24,
+    "margin_y_mm": 21,
+    "figure_width_mm": 125,
+    "max_figure_width_mm": 160,
+    "number_sections": true,
+    "number_equations": true
+  },
+  "compact": {
+    "paper": "us-letter",
+    "columns": 2,
+    "font_pt": 10,
+    "margin_x_mm": 18,
+    "margin_y_mm": 19,
+    "figure_width_mm": 74,
+    "max_figure_width_mm": 80,
+    "number_sections": true,
+    "number_equations": true
+  },
+  "review": {
+    "paper": "a4",
+    "columns": 1,
+    "font_pt": 11,
+    "margin_x_mm": 25,
+    "margin_y_mm": 25,
+    "figure_width_mm": 115,
+    "max_figure_width_mm": 150,
+    "number_sections": false,
+    "number_equations": false
+  }
+}

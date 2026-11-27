@@ -1,0 +1,509 @@
+[
+  {
+    "version": 1,
+    "status": "rde-layout",
+    "id": "research-report",
+    "label": "Research report",
+    "inherits": "report",
+    "type": "technical-report",
+    "default_formats": [
+      "markdown",
+      "typst",
+      "pdf"
+    ],
+    "source_url": "https://github.com/hengyuhang61-creator/research-decision-engine"
+  },
+  {
+    "version": 1,
+    "status": "rde-layout",
+    "id": "compact-conference",
+    "label": "Compact conference draft",
+    "inherits": "compact",
+    "type": "conference-paper",
+    "default_formats": [
+      "latex",
+      "typst",
+      "pdf"
+    ],
+    "source_url": "https://github.com/hengyuhang61-creator/research-decision-engine",
+    "section_titles": {
+      "introduction": "Problem and prior work",
+      "methods": "Method",
+      "results": "Results"
+    }
+  },
+  {
+    "version": 1,
+    "status": "rde-layout",
+    "id": "theoretical-study",
+    "label": "Theoretical study",
+    "inherits": "report",
+    "type": "theoretical-paper",
+    "default_formats": [
+      "latex",
+      "typst",
+      "pdf"
+    ],
+    "source_url": "https://github.com/hengyuhang61-creator/research-decision-engine",
+    "section_titles": {
+      "introduction": "Problem and definitions",
+      "methods": "Analysis",
+      "results": "Results and proof",
+      "discussion": "Scope of the result"
+    }
+  },
+  {
+    "version": 1,
+    "status": "rde-layout",
+    "id": "systematic-review",
+    "label": "Systematic review draft",
+    "inherits": "review",
+    "type": "review",
+    "default_formats": [
+      "docx",
+      "html",
+      "pdf"
+    ],
+    "source_url": "https://www.prisma-statement.org/prisma-2020-checklist",
+    "section_titles": {
+      "methods": "Search, eligibility, and synthesis",
+      "results": "Study selection and synthesis"
+    },
+    "official_requirements": {
+      "required_sections": [
+        "methods",
+        "results"
+      ]
+    },
+    "unmapped": [
+      "PRISMA checklist and flow diagram must be completed for the specific review."
+    ]
+  },
+  {
+    "id": "aiaa-journal-full-paper",
+    "label": "AIAA Journal · full paper",
+    "outlet": "AIAA Journal",
+    "inherits": "report",
+    "source_url": "https://aiaa.org/publications/journals/journal-author/preparation-of-an-abstract-and-biography/",
+    "type": "research-article",
+    "version": 1,
+    "checked_on": "2026-11-27",
+    "status": "source-backed-draft",
+    "default_formats": [
+      "latex",
+      "typst",
+      "pdf"
+    ],
+    "official_requirements": {
+      "abstract_words": {
+        "min": 100,
+        "max": 200,
+        "single_paragraph": true
+      }
+    },
+    "template": {
+      "url": "https://aiaa.org/publications/journals/Journal-Author/",
+      "mode": "local-import"
+    },
+    "observed_practice": {
+      "status": "unmeasured"
+    },
+    "unmapped": [
+      "AIAA excludes numeric references, acronyms, and abbreviations in abstracts. Nomenclature, affiliations, citation styling, and the current manuscript template require review."
+    ]
+  },
+  {
+    "id": "ieee-tac-paper",
+    "label": "IEEE TAC · paper",
+    "outlet": "IEEE Transactions on Automatic Control",
+    "inherits": "compact",
+    "source_url": "https://www.ieeecss.org/publication/transactions-automatic-control/author-info",
+    "type": "research-article",
+    "version": 1,
+    "checked_on": "2026-11-27",
+    "status": "source-backed-draft",
+    "default_formats": [
+      "latex",
+      "typst",
+      "pdf"
+    ],
+    "official_requirements": {
+      "abstract_words": {
+        "max": 300,
+        "single_paragraph": true
+      }
+    },
+    "template": {
+      "url": "https://template-selector.ieee.org/",
+      "mode": "local-import"
+    },
+    "observed_practice": {
+      "status": "unmeasured"
+    },
+    "unmapped": [
+      "Abstract equations, references, and footnotes, official template and page limits are outside the automated checks. The 75-word Technical Notes and Correspondence limit belongs to a different article type."
+    ],
+    "csl": "ieee.csl"
+  },
+  {
+    "id": "acm-hypertext-full",
+    "label": "ACM Hypertext 2026 · full paper",
+    "outlet": "ACM Conference on Hypertext and Social Media (2026)",
+    "inherits": "review",
+    "source_url": "https://ht.acm.org/ht2026/open-calls/submission-instructions/",
+    "type": "conference-paper",
+    "version": 1,
+    "checked_on": "2026-11-27",
+    "status": "source-backed-draft",
+    "default_formats": [
+      "latex",
+      "typst",
+      "pdf"
+    ],
+    "official_requirements": {},
+    "template": {
+      "url": "https://www.acm.org/publications/proceedings-template",
+      "mode": "local-import"
+    },
+    "observed_practice": {
+      "status": "unmeasured"
+    },
+    "unmapped": [
+      "ACM article class, anonymization and track-specific page limits need separate checks. This edition is dated 2026."
+    ]
+  },
+  {
+    "id": "physical-review-e-article",
+    "label": "Physical Review E · article",
+    "outlet": "Physical Review E",
+    "inherits": "compact",
+    "source_url": "https://journals.aps.org/pre/authors",
+    "type": "research-article",
+    "version": 1,
+    "checked_on": "2026-11-27",
+    "status": "source-backed-draft",
+    "default_formats": [
+      "latex",
+      "typst",
+      "pdf"
+    ],
+    "official_requirements": {},
+    "template": {
+      "url": "https://journals.aps.org/revtex",
+      "mode": "local-import"
+    },
+    "observed_practice": {
+      "status": "unmeasured"
+    },
+    "unmapped": [
+      "APS recommends REVTeX. Editorial article taxonomy and class-specific styling require review."
+    ],
+    "csl": "american-physical-society-et-al.csl"
+  },
+  {
+    "id": "asme-jfe-research",
+    "label": "ASME Journal of Fluids Engineering · research paper",
+    "outlet": "Journal of Fluids Engineering",
+    "inherits": "report",
+    "source_url": "https://www.asme.org/publications-submissions/journals/information-for-authors/journal-guidelines/writing-a-research-paper",
+    "type": "research-article",
+    "version": 1,
+    "checked_on": "2026-11-27",
+    "status": "source-backed-draft",
+    "default_formats": [
+      "latex",
+      "typst",
+      "pdf"
+    ],
+    "official_requirements": {
+      "abstract_words": {
+        "max": 250
+      }
+    },
+    "template": {
+      "url": "https://www.asme.org/publications-submissions/journals/information-for-authors",
+      "mode": "local-import"
+    },
+    "observed_practice": {
+      "status": "unmeasured"
+    },
+    "unmapped": [
+      "The selected limit comes from ASME journals' shared instructions. Check the JFE-specific policies and the applicable manuscript template."
+    ],
+    "csl": "american-society-of-mechanical-engineers.csl"
+  },
+  {
+    "id": "elsevier-meta-plants-research",
+    "label": "Elsevier Meta Plants · research article",
+    "outlet": "Meta Plants",
+    "inherits": "review",
+    "source_url": "https://www.sciencedirect.com/journal/meta-plants/publish/guide-for-authors",
+    "type": "research-article",
+    "version": 1,
+    "checked_on": "2026-11-27",
+    "status": "source-backed-draft",
+    "default_formats": [
+      "docx",
+      "latex",
+      "pdf"
+    ],
+    "official_requirements": {
+      "abstract_words": {
+        "max": 250
+      }
+    },
+    "template": {
+      "url": "https://www.elsevier.com/researcher/author/policies-and-guidelines/latex-instructions",
+      "mode": "local-import"
+    },
+    "observed_practice": {
+      "status": "unmeasured"
+    },
+    "unmapped": [
+      "This rule applies to Meta Plants. Outlet-specific declarations and image submission policies remain manual."
+    ]
+  },
+  {
+    "id": "scientific-reports-article",
+    "label": "Scientific Reports · article",
+    "outlet": "Scientific Reports",
+    "inherits": "review",
+    "source_url": "https://www.nature.com/srep/author-instructions/submission-guidelines",
+    "type": "research-article",
+    "version": 1,
+    "checked_on": "2026-11-27",
+    "status": "source-backed-draft",
+    "default_formats": [
+      "docx",
+      "latex",
+      "pdf"
+    ],
+    "official_requirements": {
+      "abstract_words": {
+        "max": 200
+      },
+      "title_max_words": 20,
+      "required_declarations": [
+        "data-availability"
+      ]
+    },
+    "template": {
+      "url": "https://www.springernature.com/gp/authors/campaigns/latex-author-support",
+      "mode": "local-import"
+    },
+    "observed_practice": {
+      "status": "unmeasured"
+    },
+    "unmapped": [
+      "Abstract citations, declaration contents, contribution statements, preferred word count, and graphics checks need review."
+    ],
+    "csl": "nature.csl"
+  },
+  {
+    "id": "wiley-ijnme-research",
+    "label": "Wiley IJNME · original research",
+    "outlet": "International Journal for Numerical Methods in Engineering",
+    "inherits": "review",
+    "source_url": "https://onlinelibrary.wiley.com/page/journal/10970207/homepage/forauthors.html",
+    "type": "research-article",
+    "version": 1,
+    "checked_on": "2026-11-27",
+    "status": "source-backed-draft",
+    "default_formats": [
+      "docx",
+      "pdf"
+    ],
+    "official_requirements": {
+      "required_sections": [
+        "introduction",
+        "methods",
+        "results",
+        "conclusion"
+      ]
+    },
+    "template": {
+      "url": "https://authorservices.wiley.com/author-resources/Journal-Authors/Prepare/writing-for-wiley-journals.html",
+      "mode": "local-import"
+    },
+    "observed_practice": {
+      "status": "unmeasured"
+    },
+    "unmapped": [
+      "Free Format supports editable manuscripts or separate files. The supplied profile implements the documented section checklist. The cover page and editorial declarations require review."
+    ]
+  },
+  {
+    "id": "engineering-optimization-draft",
+    "label": "Engineering Optimization · journal draft",
+    "outlet": "Engineering Optimization",
+    "inherits": "review",
+    "source_url": "https://www.tandfonline.com/journals/geno20/about-this-journal",
+    "type": "research-article",
+    "version": 1,
+    "checked_on": "2026-11-27",
+    "status": "outlet-linked-draft",
+    "default_formats": [
+      "docx",
+      "pdf"
+    ],
+    "official_requirements": {},
+    "template": {
+      "url": "https://www.tandfonline.com/action/journalInformation?journalCode=geno20&show=instructions",
+      "mode": "local-import"
+    },
+    "observed_practice": {
+      "status": "unmeasured"
+    },
+    "unmapped": [
+      "The specific author instructions endpoint could not be read in the source audit. This outlet uses the RDE review layout pending rule verification."
+    ]
+  },
+  {
+    "id": "plos-one-research",
+    "label": "PLOS One · research article",
+    "outlet": "PLOS One",
+    "inherits": "review",
+    "source_url": "https://journals.plos.org/plosone/s/submission-guidelines",
+    "type": "research-article",
+    "version": 1,
+    "checked_on": "2026-11-27",
+    "status": "source-backed-draft",
+    "default_formats": [
+      "docx",
+      "html",
+      "pdf"
+    ],
+    "official_requirements": {
+      "abstract_words": {
+        "max": 300
+      },
+      "required_sections": [
+        "introduction",
+        "methods",
+        "results"
+      ],
+      "required_declarations": [
+        "data-availability"
+      ]
+    },
+    "template": {
+      "url": "https://journals.plos.org/plosone/s/latex",
+      "mode": "local-import"
+    },
+    "observed_practice": {
+      "status": "unmeasured"
+    },
+    "unmapped": [
+      "The profile accepts separate or shared discussion/conclusion sections through manuscript content. Initial files, citations embedded in the abstract, ethics declarations, figures, and supporting-information filenames require independent review."
+    ],
+    "csl": "plos.csl",
+    "section_titles": {
+      "methods": "Materials and methods"
+    },
+    "declaration_titles": {
+      "data-availability": "Data Availability"
+    }
+  },
+  {
+    "id": "siam-jsc-paper",
+    "label": "SIAM SISC · paper",
+    "outlet": "SIAM Journal on Scientific Computing",
+    "inherits": "report",
+    "source_url": "https://epubs.siam.org/journal-authors",
+    "type": "research-article",
+    "version": 1,
+    "checked_on": "2026-11-27",
+    "status": "source-backed-draft",
+    "default_formats": [
+      "latex",
+      "typst",
+      "pdf"
+    ],
+    "official_requirements": {
+      "abstract_words": {
+        "max": 250,
+        "single_paragraph": true
+      }
+    },
+    "template": {
+      "url": "https://www.siam.org/publications/siam-journals/author-information/",
+      "mode": "local-import"
+    },
+    "observed_practice": {
+      "status": "unmeasured"
+    },
+    "unmapped": [
+      "The SISC page limit, mathematics subject classifications, class file, and abbreviated reference format require review."
+    ]
+  },
+  {
+    "id": "jfm-paper",
+    "label": "Journal of Fluid Mechanics · paper",
+    "outlet": "Journal of Fluid Mechanics",
+    "inherits": "report",
+    "source_url": "https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/information/author-instructions/preparing-your-materials",
+    "type": "research-article",
+    "version": 1,
+    "checked_on": "2026-11-27",
+    "status": "source-backed-draft",
+    "default_formats": [
+      "latex",
+      "typst",
+      "pdf"
+    ],
+    "official_requirements": {
+      "abstract_words": {
+        "max": 250,
+        "single_paragraph": true
+      }
+    },
+    "template": {
+      "url": "https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/information/author-instructions/preparing-your-materials",
+      "mode": "local-import"
+    },
+    "observed_practice": {
+      "status": "unmeasured"
+    },
+    "unmapped": [
+      "Graphical abstract, section-specific manuscript rules, page fit, JFM class, and online keyword selection require independent review."
+    ]
+  },
+  {
+    "id": "joss-software-paper",
+    "label": "JOSS · software paper",
+    "outlet": "Journal of Open Source Software",
+    "inherits": "review",
+    "source_url": "https://joss.readthedocs.io/en/latest/paper.html",
+    "type": "software-paper",
+    "version": 1,
+    "checked_on": "2026-11-27",
+    "status": "source-backed-draft",
+    "default_formats": [
+      "markdown",
+      "html",
+      "pdf"
+    ],
+    "official_requirements": {
+      "required_sections": [
+        "statement-of-need",
+        "state-of-the-field",
+        "software-design",
+        "research-impact-statement"
+      ],
+      "required_declarations": [
+        "ai-usage-disclosure"
+      ]
+    },
+    "template": {
+      "url": "https://github.com/openjournals/inara",
+      "mode": "local-import"
+    },
+    "observed_practice": {
+      "status": "unmeasured"
+    },
+    "unmapped": [
+      "JOSS requires an Inara-compatible source, author affiliations, acknowledgements and software metadata. The draft is not an Inara submission bundle. Review the 750–1750-word guidance separately."
+    ],
+    "abstract_title": "Summary"
+  }
+]

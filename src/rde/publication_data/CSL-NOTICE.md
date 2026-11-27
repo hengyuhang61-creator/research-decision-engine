@@ -1,0 +1,3 @@
+The optional citation templates in this directory come from the [Citation Style Language (CSL) project](https://citationstyles.org/). They retain the style authors and contributors in their original metadata. The CSL templates are licensed under [Creative Commons Attribution-ShareAlike 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/).
+
+The five files were retrieved without modification from the [CSL styles repository at commit e27b9b7](https://github.com/citation-style-language/styles/tree/e27b9b7e204b1a40998f774ff05c8a6ed6a5f7d8). The rest of RDE is covered by its project license.
