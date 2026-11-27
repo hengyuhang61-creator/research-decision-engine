@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "id": "cantilever-symbolic-verification",
+  "question": "Derive a separate symbolic tip reference from the numerical loading metadata and compare it with the fine mesh result.",
+  "method": "symbolic-cantilever-check",
+  "mode": "fixed",
+  "timeout_seconds": 90
+}

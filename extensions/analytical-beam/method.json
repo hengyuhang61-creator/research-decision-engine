@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "symbolic-cantilever-check",
+  "title": "Symbolic cantilever reference with four boundary conditions",
+  "question": "Does a verified elasticity result agree with the independently derived Euler–Bernoulli reference?",
+  "sources": [
+    {
+      "id": "sympy-solve",
+      "url": "https://docs.sympy.org/latest/modules/solvers/solvers.html",
+      "kind": "manual",
+      "locator": "Algebraic equation solver documentation"
+    }
+  ],
+  "requirements": [
+    "FEA load and dimensions with positive SI values",
+    "Verified end-face deflection in millimeters"
+  ],
+  "missing": [],
+  "capability": "sympy.cantilever",
+  "decisions": {},
+  "verification": {
+    "metrics": [
+      "tip_reference_mm",
+      "observed_tip_mm",
+      "tip_relative_discrepancy"
+    ]
+  },
+  "status": "candidate"
+}

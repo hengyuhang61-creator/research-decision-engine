@@ -2024,7 +2024,7 @@ wheels = [
 
 [[package]]
 name = "research-decision-engine"
-version = "0.2.0"
+version = "0.3.0"
 source = { editable = "." }
 dependencies = [
     { name = "jsonschema" },
@@ -2046,6 +2046,7 @@ science = [
     { name = "matplotlib" },
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "sympy" },
 ]
 
 [package.metadata]
@@ -2058,6 +2059,7 @@ requires-dist = [
     { name = "pypdf", marker = "extra == 'knowledge'", specifier = ">=5,<8" },
     { name = "scikit-fem", marker = "extra == 'engineering'", specifier = "==12.0.2" },
     { name = "scipy", marker = "extra == 'science'", specifier = ">=1.13,<2" },
+    { name = "sympy", marker = "extra == 'science'", specifier = ">=1.14,<2" },
 ]
 provides-extras = ["engineering", "knowledge", "mcp", "science"]
 

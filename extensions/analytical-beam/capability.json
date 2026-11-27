@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "sympy.cantilever",
+  "description": "Derive a symbolic cantilever deflection with a checked numerical comparison.",
+  "domain": "applied-mathematics",
+  "operations": [
+    "derive",
+    "verify"
+  ],
+  "methods": [
+    "symbolic-cantilever-check"
+  ],
+  "input_types": [
+    "elastic-inputs",
+    "elastic-result"
+  ],
+  "output_types": [
+    "tex",
+    "json"
+  ],
+  "software": [
+    "SymPy"
+  ],
+  "requires": {
+    "executables": [],
+    "python_modules": [
+      "sympy"
+    ]
+  },
+  "command": "adapter.py",
+  "evidence": [
+    "beam-solution.tex",
+    "result.json"
+  ],
+  "limits": [
+    "Slender linear Euler–Bernoulli cantilever."
+  ],
+  "alternatives": [],
+  "recovery": [
+    "Verify geometry units and linear elasticity assumptions."
+  ],
+  "cost": 0.08,
+  "quality": 0.93
+}

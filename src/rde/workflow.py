@@ -88,6 +88,11 @@ def _checks(study, limits):
             for name, rule in limits.items()}
 
 
+def _accepted(study, gates):
+    return (study["runtime"] == "passed" and all(gates.values())
+            and all(all(row["quantitative_checks"].values()) for row in study["branches"]))
+
+
 def _execute(root, step, recipes, prior, registry, start):
     if "when" in step:
         gate = step["when"]
@@ -119,9 +124,7 @@ def _execute(root, step, recipes, prior, registry, start):
             plan = compile_plan(specification, registry, bound_inputs=bound)
             study = run(plan, directory, registry)
             checks = _checks(study, step.get("accept", {}))
-            accepted = (study["runtime"] == "passed" and all(checks.values())
-                        and all(all(row["quantitative_checks"].values()) for row in study["branches"]))
-            obs.update(runtime=study["runtime"], gates=checks, accepted=accepted,
+            obs.update(runtime=study["runtime"], gates=checks, accepted=_accepted(study, checks),
                        study_sha256=digest(directory / "study.json"))
         except (ValueError, OSError) as error:
             obs.update(runtime="error", error=str(error), accepted=False)
@@ -138,10 +141,46 @@ def verify_workflow(directory):
     for member, key in (("workflow.json", "definition_sha256"), ("recipes.json", "recipes_sha256")):
         if digest(inside(root, member)) != state[key]:
             raise ValueError(f"Workflow checksum mismatch: {member}")
-    for result in state["steps"].values():
-        for attempt in result["attempts"]:
-            if "study_sha256" in attempt:
-                verify(_attempt_path(root, attempt))
+    definition = validate("workflow", read(root / "workflow.json"))
+    steps = {step["id"]: step for step in definition["steps"]}
+    if definition["id"] != state["id"] or state["steps"].keys() - steps.keys():
+        raise ValueError("Workflow checkpoint IDs do not match its definition")
+    verified = {}
+    for step, row in state["steps"].items():
+        accepted = []
+        for attempt in row["attempts"]:
+            if "study_sha256" not in attempt:
+                if attempt.get("accepted"):
+                    raise ValueError(f"Accepted attempt has no verified study: {step}")
+                continue
+            study = verify(_attempt_path(root, attempt))
+            gates = _checks(study, steps[step].get("accept", {}))
+            if gates != attempt["gates"] or _accepted(study, gates) != attempt["accepted"]:
+                raise ValueError(f"Workflow gate receipt does not match its study: {step}")
+            if attempt["accepted"]:
+                accepted.append(study)
+        if row["status"] == "passed":
+            if len(accepted) != 1 or not row["attempts"][-1]["accepted"]:
+                raise ValueError(f"Passed step lacks one accepted final attempt: {step}")
+            verified[step] = accepted[0]
+        elif accepted:
+            raise ValueError(f"Inconsistent workflow acceptance: {step}")
+    for step, row in state["steps"].items():
+        for attempt in row["attempts"]:
+            expected = {}
+            for key, binding in steps[step].get("bindings", {}).items():
+                source, artifact = binding["step"], binding["artifact"]
+                if source not in verified or artifact not in verified[source]["files"]:
+                    raise ValueError(f"Missing verified binding producer: {step}/{key}")
+                expected[key] = {"type": binding["type"], "sha256": verified[source]["files"][artifact],
+                                 "source": f"{source}/{artifact}"}
+            if attempt["bindings"] != expected:
+                raise ValueError(f"Workflow binding receipt does not match the producer: {step}")
+        if step in verified:
+            inputs = verified[step]["plan"]["inputs"]
+            for key, binding in row["attempts"][-1]["bindings"].items():
+                if key not in inputs or any(inputs[key].get(field) != value for field, value in binding.items()):
+                    raise ValueError(f"Workflow binding does not match the consumer input: {step}/{key}")
     return state
 
 

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "research-decision-engine"
-version = "0.2.0"
+version = "0.3.0"
 description = "Decision-driven scientific studies with executable methods and verifiable evidence"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -15,7 +15,7 @@ dependencies = ["jsonschema>=4.23,<5"]
 engineering = ["build123d==0.13.0", "scikit-fem==12.0.2", "meshio==5.3.5"]
 knowledge = ["pypdf>=5,<8"]
 mcp = ["mcp>=1.12,<2"]
-science = ["matplotlib>=3.9,<4", "scipy>=1.13,<2"]
+science = ["matplotlib>=3.9,<4", "scipy>=1.13,<2", "sympy>=1.14,<2"]
 
 [project.scripts]
 rde = "rde.cli:main"
