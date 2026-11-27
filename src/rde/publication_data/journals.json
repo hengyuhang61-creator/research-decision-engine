@@ -525,5 +525,41 @@
       "JOSS requires an Inara-compatible source, author affiliations, acknowledgements and software metadata. The draft is not an Inara submission bundle. Review the 750–1750-word guidance separately."
     ],
     "abstract_title": "Summary"
+  },
+  {
+    "id": "physical-review-fluids-article",
+    "label": "Physical Review Fluids · article",
+    "outlet": "Physical Review Fluids",
+    "inherits": "report",
+    "source_url": "https://journals.aps.org/prfluids/authors",
+    "type": "research-article",
+    "version": 1,
+    "checked_on": "2026-11-27",
+    "status": "outlet-linked-draft",
+    "default_formats": ["latex", "typst", "pdf"],
+    "official_requirements": {},
+    "template": {"url": "https://journals.aps.org/revtex", "mode": "local-import"},
+    "csl": "american-physical-society-et-al.csl",
+    "unmapped": [
+      "The publisher's article-type, editorial and production requirements remain manual. Use the current APS author guide and native class for submission."
+    ]
+  },
+  {
+    "id": "gmd-model-development",
+    "label": "Geoscientific Model Development · development paper",
+    "outlet": "Geoscientific Model Development",
+    "inherits": "compact",
+    "layout": {"paper": "a4"},
+    "source_url": "https://www.geoscientific-model-development.net/submission/manuscript_types.html",
+    "type": "development-paper",
+    "version": 1,
+    "checked_on": "2026-11-27",
+    "status": "outlet-linked-draft",
+    "default_formats": ["latex", "typst", "pdf"],
+    "official_requirements": {},
+    "template": {"url": "https://publications.copernicus.org/for_authors/manuscript_preparation.html", "mode": "local-import"},
+    "unmapped": [
+      "Verify the development-paper rules, code and data archive and Copernicus template at submission."
+    ]
   }
 ]

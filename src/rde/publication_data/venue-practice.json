@@ -1,0 +1,1148 @@
+{
+  "method": {
+    "body": "Horizontal lines with at least 30 letters and 20% page-width span, between 10% and 92% of page height. Dominant exact font and size weighted by letters.",
+    "columns": "Conservative left/right counts and center-spanning body lines; unresolved cases remain null.",
+    "figure": "Manually located region with PDF page and top-left point bounding box. Only contained vector paths and clipped text are counted.",
+    "page": "Physical PDF crop dimensions in points converted to millimeters."
+  },
+  "papers": 11,
+  "profiles": {
+    "gmd-model-development": {
+      "articles": [
+        {
+          "body_pages": [
+            {
+              "body_font": {
+                "name": "NimbusRomNo9L-Regu",
+                "size_pt": 9.96
+              },
+              "column_proxy": {
+                "crossing_center": 0,
+                "estimate": 2,
+                "left_only": 50,
+                "retained_body_lines": 103,
+                "right_only": 53
+              },
+              "locator": {
+                "body_bounds_pt": [
+                  46.488,
+                  88.971,
+                  548.221,
+                  720.603
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "pdf_page": 2
+              },
+              "page_height_mm": 277.0,
+              "page_width_mm": 210.0
+            },
+            {
+              "body_font": {
+                "name": "NimbusRomNo9L-Regu",
+                "size_pt": 9.96
+              },
+              "column_proxy": {
+                "crossing_center": 0,
+                "estimate": 2,
+                "left_only": 32,
+                "retained_body_lines": 67,
+                "right_only": 35
+              },
+              "locator": {
+                "body_bounds_pt": [
+                  46.488,
+                  88.971,
+                  548.224,
+                  722.097
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "pdf_page": 3
+              },
+              "page_height_mm": 277.0,
+              "page_width_mm": 210.0
+            }
+          ],
+          "figure_regions": [],
+          "measurement_backend": {
+            "name": "PyMuPDF",
+            "version": "1.28.2"
+          },
+          "pdf_pages": 41,
+          "source": {
+            "article_url": "https://gmd.copernicus.org/articles/15/7641/2022/",
+            "discipline": "geoscientific-data-assimilation",
+            "doi": "10.5194/gmd-15-7641-2022",
+            "doi_confirmed_on_first_pdf_page": true,
+            "pdf_url": "https://gmd.copernicus.org/articles/15/7641/2022/gmd-15-7641-2022.pdf",
+            "profile_id": "gmd-model-development",
+            "sha256": "76b6b93815b66a0efaec611dd451c00636b69dd846f9d0e62c1266dbe4fde690",
+            "title": "A fast, single-iteration ensemble Kalman smoother for sequential data assimilation",
+            "venue": "Geoscientific Model Development",
+            "version": "version-of-record",
+            "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+          }
+        },
+        {
+          "body_pages": [
+            {
+              "body_font": {
+                "name": "NimbusRomNo9L-Regu",
+                "size_pt": 9.96
+              },
+              "column_proxy": {
+                "crossing_center": 0,
+                "estimate": 2,
+                "left_only": 50,
+                "retained_body_lines": 101,
+                "right_only": 51
+              },
+              "locator": {
+                "body_bounds_pt": [
+                  46.488,
+                  88.971,
+                  548.221,
+                  720.603
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "pdf_page": 2
+              },
+              "page_height_mm": 277.0,
+              "page_width_mm": 210.0
+            },
+            {
+              "body_font": {
+                "name": "NimbusRomNo9L-Regu",
+                "size_pt": 9.96
+              },
+              "column_proxy": {
+                "crossing_center": 0,
+                "estimate": 2,
+                "left_only": 37,
+                "retained_body_lines": 74,
+                "right_only": 37
+              },
+              "locator": {
+                "body_bounds_pt": [
+                  46.488,
+                  88.971,
+                  548.221,
+                  720.603
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "pdf_page": 3
+              },
+              "page_height_mm": 277.0,
+              "page_width_mm": 210.0
+            }
+          ],
+          "figure_regions": [
+            {
+              "font_sizes_pt": {},
+              "fonts": {},
+              "height_mm": 118.604,
+              "locator": {
+                "bounds_pt": [
+                  309.7,
+                  65.9,
+                  545.8,
+                  402.1
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "label": "Figure 1",
+                "pdf_page": 5
+              },
+              "raster_placements": [
+                {
+                  "bounds_pt": [
+                    310.110107421875,
+                    66.3289794921875,
+                    545.3809814453125,
+                    401.6497497558594
+                  ],
+                  "pixel_dimensions": [
+                    2067,
+                    2946
+                  ]
+                }
+              ],
+              "stroke_widths_pt": {},
+              "vector_paths": 0,
+              "width_mm": 83.291
+            }
+          ],
+          "measurement_backend": {
+            "name": "PyMuPDF",
+            "version": "1.28.2"
+          },
+          "pdf_pages": 20,
+          "source": {
+            "article_url": "https://gmd.copernicus.org/articles/17/8049/2024/",
+            "discipline": "physical-oceanography",
+            "doi": "10.5194/gmd-17-8049-2024",
+            "doi_confirmed_on_first_pdf_page": true,
+            "pdf_url": "https://gmd.copernicus.org/articles/17/8049/2024/gmd-17-8049-2024.pdf",
+            "profile_id": "gmd-model-development",
+            "sha256": "d963bf7ff4b994466f860dc47f52128296a7f338d3fa8a0ba3f7cf8051a7e3b7",
+            "title": "An optimal transformation method for inferring ocean tracer sources and sinks",
+            "venue": "Geoscientific Model Development",
+            "version": "version-of-record",
+            "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+          }
+        }
+      ],
+      "body_font_median_pt": 9.96,
+      "body_font_range_pt": [
+        9.96,
+        9.96
+      ],
+      "body_pages": 4,
+      "column_proxy": {
+        "2": 4
+      },
+      "disciplines": [
+        "geoscientific-data-assimilation",
+        "physical-oceanography"
+      ],
+      "figure_regions": 1,
+      "measured_width_mm": [
+        83.291
+      ],
+      "median_width_mm": 83.291,
+      "papers": 2,
+      "scope": "Purposively selected published PDF body pages and figure regions. Page columns and dominant font are geometric proxies, separate from author requirements and output defaults.",
+      "status": "bounded-measurement"
+    },
+    "jfm-paper": {
+      "articles": [
+        {
+          "body_pages": [
+            {
+              "body_font": {
+                "name": "NimbusRomNo9L-Regu",
+                "size_pt": 10.7
+              },
+              "column_proxy": {
+                "crossing_center": 39,
+                "estimate": 1,
+                "left_only": 1,
+                "retained_body_lines": 40,
+                "right_only": 0
+              },
+              "locator": {
+                "body_bounds_pt": [
+                  62.063,
+                  72.78,
+                  444.686,
+                  633.415
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "pdf_page": 2
+              },
+              "page_height_mm": 246.888,
+              "page_width_mm": 173.99
+            },
+            {
+              "body_font": {
+                "name": "NimbusRomNo9L-Regu",
+                "size_pt": 10.7
+              },
+              "column_proxy": {
+                "crossing_center": 45,
+                "estimate": 1,
+                "left_only": 0,
+                "retained_body_lines": 45,
+                "right_only": 0
+              },
+              "locator": {
+                "body_bounds_pt": [
+                  48.214,
+                  72.78,
+                  430.877,
+                  633.415
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "pdf_page": 3
+              },
+              "page_height_mm": 246.888,
+              "page_width_mm": 173.99
+            }
+          ],
+          "figure_regions": [
+            {
+              "font_sizes_pt": {
+                "8.0": 16,
+                "9.5": 3
+              },
+              "fonts": {
+                "TimesNewRomanPS-ItalicMT": 2,
+                "TimesNewRomanPSMT": 17
+              },
+              "height_mm": 39.864,
+              "locator": {
+                "bounds_pt": [
+                  74,
+                  277,
+                  415.5,
+                  390
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "label": "Figure 2",
+                "pdf_page": 5
+              },
+              "raster_placements": [
+                {
+                  "bounds_pt": [
+                    75.22799682617188,
+                    281.68804931640625,
+                    222.697998046875,
+                    382.8720397949219
+                  ],
+                  "pixel_dimensions": [
+                    308,
+                    212
+                  ]
+                },
+                {
+                  "bounds_pt": [
+                    256.5480041503906,
+                    282.52801513671875,
+                    414.8489990234375,
+                    383.2320251464844
+                  ],
+                  "pixel_dimensions": [
+                    329,
+                    211
+                  ]
+                }
+              ],
+              "stroke_widths_pt": {},
+              "vector_paths": 0,
+              "width_mm": 120.474
+            }
+          ],
+          "measurement_backend": {
+            "name": "PyMuPDF",
+            "version": "1.28.2"
+          },
+          "pdf_pages": 28,
+          "source": {
+            "article_url": "https://doi.org/10.1017/jfm.2025.10599",
+            "discipline": "fluid-mechanics",
+            "doi": "10.1017/jfm.2025.10599",
+            "doi_confirmed_on_first_pdf_page": true,
+            "pdf_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FE3637E4AB9B20A85E150AB2D89D04B8/S0022112025105995a.pdf/div-class-title-development-of-smooth-and-rough-wall-boundary-layers-with-strong-sink-flow-favourable-pressure-gradients-div.pdf",
+            "profile_id": "jfm-paper",
+            "sha256": "be8166e08860d4a2353ee3c39ad5ecd509e5c5c0cb01de765848b35ccbb8acd0",
+            "title": "Development of smooth- and rough-wall boundary layers with strong sink flow favourable pressure gradients",
+            "venue": "Journal of Fluid Mechanics",
+            "version": "version-of-record",
+            "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+          }
+        },
+        {
+          "body_pages": [
+            {
+              "body_font": {
+                "name": "NimbusRomNo9L-Regu",
+                "size_pt": 10.7
+              },
+              "column_proxy": {
+                "crossing_center": 41,
+                "estimate": 1,
+                "left_only": 1,
+                "retained_body_lines": 42,
+                "right_only": 0
+              },
+              "locator": {
+                "body_bounds_pt": [
+                  62.062,
+                  75.768,
+                  444.761,
+                  635.414
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "pdf_page": 2
+              },
+              "page_height_mm": 246.888,
+              "page_width_mm": 173.99
+            },
+            {
+              "body_font": {
+                "name": "NimbusRomNo9L-Regu",
+                "size_pt": 10.7
+              },
+              "column_proxy": {
+                "crossing_center": 37,
+                "estimate": 1,
+                "left_only": 0,
+                "retained_body_lines": 37,
+                "right_only": 0
+              },
+              "locator": {
+                "body_bounds_pt": [
+                  62.064,
+                  72.335,
+                  444.732,
+                  621.463
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "pdf_page": 4
+              },
+              "page_height_mm": 246.888,
+              "page_width_mm": 173.99
+            }
+          ],
+          "figure_regions": [
+            {
+              "font_sizes_pt": {
+                "6.0": 3,
+                "8.0": 19
+              },
+              "fonts": {
+                "MTSYN": 1,
+                "RMTMI": 1,
+                "TimesNewRomanPS-ItalicMT": 9,
+                "TimesNewRomanPSMT": 11
+              },
+              "height_mm": 35.666,
+              "locator": {
+                "bounds_pt": [
+                  104,
+                  63.2,
+                  374.8,
+                  164.3
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "label": "Figure 1",
+                "pdf_page": 3
+              },
+              "raster_placements": [
+                {
+                  "bounds_pt": [
+                    104.38800048828125,
+                    63.64801025390625,
+                    374.364990234375,
+                    163.87200927734375
+                  ],
+                  "pixel_dimensions": [
+                    562,
+                    209
+                  ]
+                }
+              ],
+              "stroke_widths_pt": {},
+              "vector_paths": 0,
+              "width_mm": 95.532
+            }
+          ],
+          "measurement_backend": {
+            "name": "PyMuPDF",
+            "version": "1.28.2"
+          },
+          "pdf_pages": 29,
+          "source": {
+            "article_url": "https://doi.org/10.1017/jfm.2026.11855",
+            "discipline": "experimental-hydrodynamics",
+            "doi": "10.1017/jfm.2026.11855",
+            "doi_confirmed_on_first_pdf_page": true,
+            "pdf_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/34C29E3BDA7C5872A69DF0D751933511/S0022112026118552a.pdf/div-class-title-interaction-of-a-turbulent-boundary-layer-with-a-free-surface-div.pdf",
+            "profile_id": "jfm-paper",
+            "sha256": "1b17ee69f0350b49556f6d9f7346d26c6d9fa2b85b5855bcaf42222179469170",
+            "title": "Interaction of a turbulent boundary layer with a free surface",
+            "venue": "Journal of Fluid Mechanics",
+            "version": "version-of-record",
+            "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+          }
+        }
+      ],
+      "body_font_median_pt": 10.7,
+      "body_font_range_pt": [
+        10.7,
+        10.7
+      ],
+      "body_pages": 4,
+      "column_proxy": {
+        "1": 4
+      },
+      "disciplines": [
+        "experimental-hydrodynamics",
+        "fluid-mechanics"
+      ],
+      "figure_regions": 2,
+      "measured_width_mm": [
+        120.474,
+        95.532
+      ],
+      "median_width_mm": 108.003,
+      "papers": 2,
+      "scope": "Purposively selected published PDF body pages and figure regions. Page columns and dominant font are geometric proxies, separate from author requirements and output defaults.",
+      "status": "bounded-measurement"
+    },
+    "joss-software-paper": {
+      "articles": [
+        {
+          "body_pages": [
+            {
+              "body_font": {
+                "name": "LMSans10-Regular",
+                "size_pt": 9.96
+              },
+              "column_proxy": {
+                "crossing_center": 27,
+                "estimate": 1,
+                "left_only": 0,
+                "retained_body_lines": 27,
+                "right_only": 0
+              },
+              "locator": {
+                "body_bounds_pt": [
+                  166.864,
+                  101.145,
+                  552.757,
+                  726.312
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "pdf_page": 2
+              },
+              "page_height_mm": 297.0,
+              "page_width_mm": 210.002
+            }
+          ],
+          "figure_regions": [],
+          "measurement_backend": {
+            "name": "PyMuPDF",
+            "version": "1.28.2"
+          },
+          "pdf_pages": 15,
+          "source": {
+            "article_url": "https://joss.theoj.org/papers/10.21105/joss.02809",
+            "discipline": "control-engineering",
+            "doi": "10.21105/joss.02809",
+            "doi_confirmed_on_first_pdf_page": true,
+            "pdf_url": "https://joss.theoj.org/papers/10.21105/joss.02809.pdf",
+            "profile_id": "joss-software-paper",
+            "sha256": "44ac6e7d925afbc04d0e5cbf12a2b01ed1683bcd9928c3e6210926b61cd87b6b",
+            "title": "dymos: A Python package for optimal control of multidisciplinary systems",
+            "venue": "Journal of Open Source Software",
+            "version": "version-of-record",
+            "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+          }
+        },
+        {
+          "body_pages": [
+            {
+              "body_font": {
+                "name": "NewCMSans10-Book",
+                "size_pt": 10.06
+              },
+              "column_proxy": {
+                "crossing_center": 13,
+                "estimate": 1,
+                "left_only": 0,
+                "retained_body_lines": 14,
+                "right_only": 1
+              },
+              "locator": {
+                "body_bounds_pt": [
+                  166.526,
+                  97.678,
+                  554.698,
+                  733.719
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "pdf_page": 2
+              },
+              "page_height_mm": 297.0,
+              "page_width_mm": 210.0
+            }
+          ],
+          "figure_regions": [],
+          "measurement_backend": {
+            "name": "PyMuPDF",
+            "version": "1.28.2"
+          },
+          "pdf_pages": 3,
+          "source": {
+            "article_url": "https://joss.theoj.org/papers/10.21105/joss.07300",
+            "discipline": "applied-mathematics",
+            "doi": "10.21105/joss.07300",
+            "doi_confirmed_on_first_pdf_page": true,
+            "pdf_url": "https://joss.theoj.org/papers/10.21105/joss.07300.pdf",
+            "profile_id": "joss-software-paper",
+            "sha256": "1d9fcb7f90c08267eef191b7581b83787619e5ba2ac41dcec4414842a4bf9202",
+            "title": "AutoPDEx: An Automized Partial Differential Equation solver based on JAX",
+            "venue": "Journal of Open Source Software",
+            "version": "version-of-record",
+            "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+          }
+        },
+        {
+          "body_pages": [
+            {
+              "body_font": {
+                "name": "NewCMSans10-Book",
+                "size_pt": 10.06
+              },
+              "column_proxy": {
+                "crossing_center": 8,
+                "estimate": 1,
+                "left_only": 0,
+                "retained_body_lines": 8,
+                "right_only": 0
+              },
+              "locator": {
+                "body_bounds_pt": [
+                  166.526,
+                  123.544,
+                  554.69,
+                  678.007
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "pdf_page": 2
+              },
+              "page_height_mm": 297.0,
+              "page_width_mm": 210.0
+            }
+          ],
+          "figure_regions": [],
+          "measurement_backend": {
+            "name": "PyMuPDF",
+            "version": "1.28.2"
+          },
+          "pdf_pages": 5,
+          "source": {
+            "article_url": "https://joss.theoj.org/papers/10.21105/joss.09160",
+            "discipline": "structural-engineering",
+            "doi": "10.21105/joss.09160",
+            "doi_confirmed_on_first_pdf_page": true,
+            "pdf_url": "https://joss.theoj.org/papers/10.21105/joss.09160.pdf",
+            "profile_id": "joss-software-paper",
+            "sha256": "bea43aaf6014cf4ed0fa64dedafd35bd2ac0785cc68c8045ffdfef677211fe92",
+            "title": "FElupe: Finite element analysis for continuum mechanics of solid bodies",
+            "venue": "Journal of Open Source Software",
+            "version": "version-of-record",
+            "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+          }
+        }
+      ],
+      "body_font_median_pt": 10.06,
+      "body_font_range_pt": [
+        9.96,
+        10.06
+      ],
+      "body_pages": 3,
+      "column_proxy": {
+        "1": 3
+      },
+      "disciplines": [
+        "applied-mathematics",
+        "control-engineering",
+        "structural-engineering"
+      ],
+      "figure_regions": 0,
+      "measured_width_mm": [],
+      "median_width_mm": null,
+      "papers": 3,
+      "scope": "Purposively selected published PDF body pages and figure regions. Page columns and dominant font are geometric proxies, separate from author requirements and output defaults.",
+      "status": "bounded-measurement"
+    },
+    "physical-review-fluids-article": {
+      "articles": [
+        {
+          "body_pages": [
+            {
+              "body_font": {
+                "name": "Times-Roman",
+                "size_pt": 9.96
+              },
+              "column_proxy": {
+                "crossing_center": 49,
+                "estimate": 1,
+                "left_only": 0,
+                "retained_body_lines": 49,
+                "right_only": 0
+              },
+              "locator": {
+                "body_bounds_pt": [
+                  54.75,
+                  82.287,
+                  449.305,
+                  653.642
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "pdf_page": 2
+              },
+              "page_height_mm": 254.0,
+              "page_width_mm": 177.8
+            },
+            {
+              "body_font": {
+                "name": "Times-Roman",
+                "size_pt": 9.96
+              },
+              "column_proxy": {
+                "crossing_center": 39,
+                "estimate": 1,
+                "left_only": 2,
+                "retained_body_lines": 43,
+                "right_only": 2
+              },
+              "locator": {
+                "body_bounds_pt": [
+                  54.756,
+                  84.996,
+                  449.298,
+                  655.136
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "pdf_page": 4
+              },
+              "page_height_mm": 254.0,
+              "page_width_mm": 177.8
+            }
+          ],
+          "figure_regions": [
+            {
+              "font_sizes_pt": {
+                "3.7376": 2,
+                "4.4851": 6,
+                "5.2326": 34,
+                "6.7277": 11,
+                "7.4752": 8
+              },
+              "fonts": {
+                "CMMI10": 6,
+                "CMMI5": 2,
+                "CMMI7": 7,
+                "CMR6": 6,
+                "CMR7": 5,
+                "CMR9": 11,
+                "CMSS10": 2,
+                "CMSS8": 18,
+                "CMSY7": 4
+              },
+              "height_mm": 69.144,
+              "locator": {
+                "bounds_pt": [
+                  70,
+                  69,
+                  435,
+                  265
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "label": "Figure 2",
+                "pdf_page": 5
+              },
+              "raster_placements": [],
+              "stroke_widths_pt": {
+                "0.45": 81,
+                "0.6": 45,
+                "0.75": 16
+              },
+              "vector_paths": 144,
+              "width_mm": 128.764
+            }
+          ],
+          "measurement_backend": {
+            "name": "PyMuPDF",
+            "version": "1.28.2"
+          },
+          "pdf_pages": 14,
+          "source": {
+            "article_url": "https://journals.aps.org/prfluids/abstract/10.1103/PhysRevFluids.9.034601",
+            "discipline": "computational-fluid-mechanics",
+            "doi": "10.1103/PhysRevFluids.9.034601",
+            "doi_confirmed_on_first_pdf_page": true,
+            "pdf_url": "https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevFluids.9.034601/fulltext",
+            "profile_id": "physical-review-fluids-article",
+            "sha256": "9f211e0af97e271cea9b4c8732500f1c11d950de36e875d0e65778f082863001",
+            "title": "Turbulence enhancement in body force opposed flows",
+            "venue": "Physical Review Fluids",
+            "version": "version-of-record",
+            "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+          }
+        },
+        {
+          "body_pages": [
+            {
+              "body_font": {
+                "name": "Times-Roman",
+                "size_pt": 9.96
+              },
+              "column_proxy": {
+                "crossing_center": 48,
+                "estimate": 1,
+                "left_only": 0,
+                "retained_body_lines": 48,
+                "right_only": 0
+              },
+              "locator": {
+                "body_bounds_pt": [
+                  54.756,
+                  82.287,
+                  449.306,
+                  653.642
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "pdf_page": 2
+              },
+              "page_height_mm": 254.0,
+              "page_width_mm": 177.8
+            },
+            {
+              "body_font": {
+                "name": "Times-Roman",
+                "size_pt": 9.96
+              },
+              "column_proxy": {
+                "crossing_center": 22,
+                "estimate": 1,
+                "left_only": 0,
+                "retained_body_lines": 22,
+                "right_only": 0
+              },
+              "locator": {
+                "body_bounds_pt": [
+                  54.764,
+                  82.287,
+                  449.324,
+                  653.642
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "pdf_page": 3
+              },
+              "page_height_mm": 254.0,
+              "page_width_mm": 177.8
+            }
+          ],
+          "figure_regions": [
+            {
+              "font_sizes_pt": {},
+              "fonts": {},
+              "height_mm": 123.296,
+              "locator": {
+                "bounds_pt": [
+                  54.3,
+                  71.3,
+                  451.2,
+                  420.8
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "label": "Figure 1",
+                "pdf_page": 5
+              },
+              "raster_placements": [
+                {
+                  "bounds_pt": [
+                    54.76499938964844,
+                    71.78097534179688,
+                    450.7650146484375,
+                    420.260986328125
+                  ],
+                  "pixel_dimensions": [
+                    1925,
+                    1694
+                  ]
+                }
+              ],
+              "stroke_widths_pt": {},
+              "vector_paths": 0,
+              "width_mm": 140.017
+            }
+          ],
+          "measurement_backend": {
+            "name": "PyMuPDF",
+            "version": "1.28.2"
+          },
+          "pdf_pages": 26,
+          "source": {
+            "article_url": "https://journals.aps.org/prfluids/abstract/10.1103/PhysRevFluids.9.114608",
+            "discipline": "mathematical-fluid-mechanics",
+            "doi": "10.1103/PhysRevFluids.9.114608",
+            "doi_confirmed_on_first_pdf_page": true,
+            "pdf_url": "https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevFluids.9.114608/fulltext",
+            "profile_id": "physical-review-fluids-article",
+            "sha256": "90782b5a8851cf07865bf41ff8d9f749b526edf6f81503fdbc40ce23aa8e6652",
+            "title": "Local precursors to anomalous dissipation in Navier-Stokes turbulence: Burgers vortex-type models and simulation analysis",
+            "venue": "Physical Review Fluids",
+            "version": "version-of-record",
+            "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+          }
+        }
+      ],
+      "body_font_median_pt": 9.96,
+      "body_font_range_pt": [
+        9.96,
+        9.96
+      ],
+      "body_pages": 4,
+      "column_proxy": {
+        "1": 4
+      },
+      "disciplines": [
+        "computational-fluid-mechanics",
+        "mathematical-fluid-mechanics"
+      ],
+      "figure_regions": 2,
+      "measured_width_mm": [
+        128.764,
+        140.017
+      ],
+      "median_width_mm": 134.3905,
+      "papers": 2,
+      "scope": "Purposively selected published PDF body pages and figure regions. Page columns and dominant font are geometric proxies, separate from author requirements and output defaults.",
+      "status": "bounded-measurement"
+    },
+    "scientific-reports-article": {
+      "articles": [
+        {
+          "body_pages": [
+            {
+              "body_font": {
+                "name": "MinionPro-Regular",
+                "size_pt": 9.0
+              },
+              "column_proxy": {
+                "crossing_center": 60,
+                "estimate": 1,
+                "left_only": 0,
+                "retained_body_lines": 60,
+                "right_only": 0
+              },
+              "locator": {
+                "body_bounds_pt": [
+                  155.901,
+                  88.096,
+                  556.396,
+                  710.232
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "pdf_page": 2
+              },
+              "page_height_mm": 276.0,
+              "page_width_mm": 210.0
+            },
+            {
+              "body_font": {
+                "name": "MinionPro-Regular",
+                "size_pt": 9.0
+              },
+              "column_proxy": {
+                "crossing_center": 41,
+                "estimate": 1,
+                "left_only": 0,
+                "retained_body_lines": 41,
+                "right_only": 0
+              },
+              "locator": {
+                "body_bounds_pt": [
+                  155.901,
+                  89.406,
+                  556.32,
+                  511.546
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "pdf_page": 3
+              },
+              "page_height_mm": 276.0,
+              "page_width_mm": 210.0
+            }
+          ],
+          "figure_regions": [
+            {
+              "font_sizes_pt": {
+                "5.1278": 3,
+                "5.1395": 1,
+                "6.8177": 1,
+                "7.75": 4,
+                "8.7406": 11
+              },
+              "fonts": {
+                "Symbol": 4,
+                "TimesNewRomanPSMT": 16
+              },
+              "height_mm": 46.179,
+              "locator": {
+                "bounds_pt": [
+                  193.5,
+                  564.5,
+                  547.5,
+                  695.4
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "label": "Figure 1",
+                "pdf_page": 3
+              },
+              "raster_placements": [
+                {
+                  "bounds_pt": [
+                    193.88418579101562,
+                    564.921142578125,
+                    547.0681762695312,
+                    695.025146484375
+                  ],
+                  "pixel_dimensions": [
+                    1472,
+                    543
+                  ]
+                }
+              ],
+              "stroke_widths_pt": {},
+              "vector_paths": 8,
+              "width_mm": 124.883
+            }
+          ],
+          "measurement_backend": {
+            "name": "PyMuPDF",
+            "version": "1.28.2"
+          },
+          "pdf_pages": 23,
+          "source": {
+            "article_url": "https://www.nature.com/articles/s41598-023-37970-9",
+            "discipline": "experimental-fluid-mechanics",
+            "doi": "10.1038/s41598-023-37970-9",
+            "doi_confirmed_on_first_pdf_page": true,
+            "pdf_url": "https://www.nature.com/articles/s41598-023-37970-9.pdf",
+            "profile_id": "scientific-reports-article",
+            "sha256": "819cd891da90dab8d47afbdc19050748c47246d2f8d42f26617e060913ed610a",
+            "title": "Experimental study on flow and turbulence characteristics of jet impinging on cylinder using three-dimensional Lagrangian particle tracking velocimetry",
+            "venue": "Scientific Reports",
+            "version": "version-of-record",
+            "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+          }
+        },
+        {
+          "body_pages": [
+            {
+              "body_font": {
+                "name": "MinionPro-Regular",
+                "size_pt": 9.0
+              },
+              "column_proxy": {
+                "crossing_center": 29,
+                "estimate": 1,
+                "left_only": 0,
+                "retained_body_lines": 29,
+                "right_only": 0
+              },
+              "locator": {
+                "body_bounds_pt": [
+                  155.906,
+                  88.141,
+                  556.268,
+                  412.282
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "pdf_page": 2
+              },
+              "page_height_mm": 276.0,
+              "page_width_mm": 210.0
+            },
+            {
+              "body_font": {
+                "name": "MinionPro-Regular",
+                "size_pt": 9.0
+              },
+              "column_proxy": {
+                "crossing_center": 41,
+                "estimate": 1,
+                "left_only": 0,
+                "retained_body_lines": 42,
+                "right_only": 1
+              },
+              "locator": {
+                "body_bounds_pt": [
+                  155.905,
+                  88.141,
+                  556.267,
+                  536.852
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "pdf_page": 3
+              },
+              "page_height_mm": 276.0,
+              "page_width_mm": 210.0
+            }
+          ],
+          "figure_regions": [
+            {
+              "font_sizes_pt": {},
+              "fonts": {},
+              "height_mm": 94.968,
+              "locator": {
+                "bounds_pt": [
+                  100.2,
+                  432.7,
+                  554.8,
+                  701.9
+                ],
+                "coordinate_origin": "top-left PDF point",
+                "label": "Figure 1",
+                "pdf_page": 2
+              },
+              "raster_placements": [
+                {
+                  "bounds_pt": [
+                    100.57231140136719,
+                    433.14849853515625,
+                    554.1732177734375,
+                    701.4690551757812
+                  ],
+                  "pixel_dimensions": [
+                    1890,
+                    1118
+                  ]
+                }
+              ],
+              "stroke_widths_pt": {},
+              "vector_paths": 0,
+              "width_mm": 160.373
+            }
+          ],
+          "measurement_backend": {
+            "name": "PyMuPDF",
+            "version": "1.28.2"
+          },
+          "pdf_pages": 12,
+          "source": {
+            "article_url": "https://www.nature.com/articles/s41598-024-84579-7",
+            "discipline": "experimental-fluid-mechanics",
+            "doi": "10.1038/s41598-024-84579-7",
+            "doi_confirmed_on_first_pdf_page": true,
+            "pdf_url": "https://www.nature.com/articles/s41598-024-84579-7.pdf",
+            "profile_id": "scientific-reports-article",
+            "sha256": "d8840806e87afd9e7d42dd5702e7d7ba386e35a65ecd5279f5f5a233a549fced",
+            "title": "Liquid flows induced in a rotating drum with different fill ratios",
+            "venue": "Scientific Reports",
+            "version": "version-of-record",
+            "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+          }
+        }
+      ],
+      "body_font_median_pt": 9.0,
+      "body_font_range_pt": [
+        9.0,
+        9.0
+      ],
+      "body_pages": 4,
+      "column_proxy": {
+        "1": 4
+      },
+      "disciplines": [
+        "experimental-fluid-mechanics"
+      ],
+      "figure_regions": 2,
+      "measured_width_mm": [
+        124.883,
+        160.373
+      ],
+      "median_width_mm": 142.628,
+      "papers": 2,
+      "scope": "Purposively selected published PDF body pages and figure regions. Page columns and dominant font are geometric proxies, separate from author requirements and output defaults.",
+      "status": "bounded-measurement"
+    }
+  },
+  "schema_version": 1,
+  "scope": "Descriptive layout measurements from manually verified public full-text sources.",
+  "venues": 5
+}

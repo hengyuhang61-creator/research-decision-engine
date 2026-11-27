@@ -14,6 +14,7 @@ from zipfile import ZipFile
 
 from .io import inside, inventory, read, valid_id, validate, write
 from .registry import executable
+from .venue_practice import venue_practice
 
 
 _DATA = Path(__file__).with_name("publication_data")
@@ -66,6 +67,8 @@ def journal_profile(profile_id):
     if entry is None:
         raise ValueError(f"Unknown publication profile: {profile_id}")
     inherited = base[entry["inherits"]]
+    if observed := venue_practice(profile_id):
+        entry["observed_practice"] = observed
     return entry | {"layout": inherited | entry.get("layout", {})}
 
 

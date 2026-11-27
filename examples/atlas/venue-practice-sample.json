@@ -1,0 +1,285 @@
+[
+  {
+    "file": "jfm-boundary.pdf",
+    "pages": [
+      2,
+      3
+    ],
+    "figures": [
+      {
+        "label": "Figure 2",
+        "page": 5,
+        "bounds_pt": [
+          74,
+          277,
+          415.5,
+          390
+        ]
+      }
+    ],
+    "source": {
+      "doi": "10.1017/jfm.2025.10599",
+      "title": "Development of smooth- and rough-wall boundary layers with strong sink flow favourable pressure gradients",
+      "venue": "Journal of Fluid Mechanics",
+      "profile_id": "jfm-paper",
+      "discipline": "fluid-mechanics",
+      "article_url": "https://doi.org/10.1017/jfm.2025.10599",
+      "pdf_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FE3637E4AB9B20A85E150AB2D89D04B8/S0022112025105995a.pdf/div-class-title-development-of-smooth-and-rough-wall-boundary-layers-with-strong-sink-flow-favourable-pressure-gradients-div.pdf",
+      "version": "version-of-record",
+      "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+    }
+  },
+  {
+    "file": "jfm-free-surface.pdf",
+    "pages": [
+      2,
+      4
+    ],
+    "figures": [
+      {
+        "label": "Figure 1",
+        "page": 3,
+        "bounds_pt": [
+          104,
+          63.2,
+          374.8,
+          164.3
+        ]
+      }
+    ],
+    "source": {
+      "doi": "10.1017/jfm.2026.11855",
+      "title": "Interaction of a turbulent boundary layer with a free surface",
+      "venue": "Journal of Fluid Mechanics",
+      "profile_id": "jfm-paper",
+      "discipline": "experimental-hydrodynamics",
+      "article_url": "https://doi.org/10.1017/jfm.2026.11855",
+      "pdf_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/34C29E3BDA7C5872A69DF0D751933511/S0022112026118552a.pdf/div-class-title-interaction-of-a-turbulent-boundary-layer-with-a-free-surface-div.pdf",
+      "version": "version-of-record",
+      "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+    }
+  },
+  {
+    "file": "scientific-cylinder.pdf",
+    "pages": [
+      2,
+      3
+    ],
+    "figures": [
+      {
+        "label": "Figure 1",
+        "page": 3,
+        "bounds_pt": [
+          193.5,
+          564.5,
+          547.5,
+          695.4
+        ]
+      }
+    ],
+    "source": {
+      "doi": "10.1038/s41598-023-37970-9",
+      "title": "Experimental study on flow and turbulence characteristics of jet impinging on cylinder using three-dimensional Lagrangian particle tracking velocimetry",
+      "venue": "Scientific Reports",
+      "profile_id": "scientific-reports-article",
+      "discipline": "experimental-fluid-mechanics",
+      "article_url": "https://www.nature.com/articles/s41598-023-37970-9",
+      "pdf_url": "https://www.nature.com/articles/s41598-023-37970-9.pdf",
+      "version": "version-of-record",
+      "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+    }
+  },
+  {
+    "file": "scientific-drum.pdf",
+    "pages": [
+      2,
+      3
+    ],
+    "figures": [
+      {
+        "label": "Figure 1",
+        "page": 2,
+        "bounds_pt": [
+          100.2,
+          432.7,
+          554.8,
+          701.9
+        ]
+      }
+    ],
+    "source": {
+      "doi": "10.1038/s41598-024-84579-7",
+      "title": "Liquid flows induced in a rotating drum with different fill ratios",
+      "venue": "Scientific Reports",
+      "profile_id": "scientific-reports-article",
+      "discipline": "experimental-fluid-mechanics",
+      "article_url": "https://www.nature.com/articles/s41598-024-84579-7",
+      "pdf_url": "https://www.nature.com/articles/s41598-024-84579-7.pdf",
+      "version": "version-of-record",
+      "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+    }
+  },
+  {
+    "file": "prfluids-turbulence.pdf",
+    "pages": [
+      2,
+      4
+    ],
+    "figures": [
+      {
+        "label": "Figure 2",
+        "page": 5,
+        "bounds_pt": [
+          70,
+          69,
+          435,
+          265
+        ]
+      }
+    ],
+    "source": {
+      "doi": "10.1103/PhysRevFluids.9.034601",
+      "title": "Turbulence enhancement in body force opposed flows",
+      "venue": "Physical Review Fluids",
+      "profile_id": "physical-review-fluids-article",
+      "discipline": "computational-fluid-mechanics",
+      "article_url": "https://journals.aps.org/prfluids/abstract/10.1103/PhysRevFluids.9.034601",
+      "pdf_url": "https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevFluids.9.034601/fulltext",
+      "version": "version-of-record",
+      "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+    }
+  },
+  {
+    "file": "prfluids-vortex.pdf",
+    "pages": [
+      2,
+      3
+    ],
+    "figures": [
+      {
+        "label": "Figure 1",
+        "page": 5,
+        "bounds_pt": [
+          54.3,
+          71.3,
+          451.2,
+          420.8
+        ]
+      }
+    ],
+    "source": {
+      "doi": "10.1103/PhysRevFluids.9.114608",
+      "title": "Local precursors to anomalous dissipation in Navier-Stokes turbulence: Burgers vortex-type models and simulation analysis",
+      "venue": "Physical Review Fluids",
+      "profile_id": "physical-review-fluids-article",
+      "discipline": "mathematical-fluid-mechanics",
+      "article_url": "https://journals.aps.org/prfluids/abstract/10.1103/PhysRevFluids.9.114608",
+      "pdf_url": "https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevFluids.9.114608/fulltext",
+      "version": "version-of-record",
+      "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+    }
+  },
+  {
+    "file": "gmd-8049.pdf",
+    "pages": [
+      2,
+      3
+    ],
+    "figures": [
+      {
+        "label": "Figure 1",
+        "page": 5,
+        "bounds_pt": [
+          309.7,
+          65.9,
+          545.8,
+          402.1
+        ]
+      }
+    ],
+    "source": {
+      "doi": "10.5194/gmd-17-8049-2024",
+      "title": "An optimal transformation method for inferring ocean tracer sources and sinks",
+      "venue": "Geoscientific Model Development",
+      "profile_id": "gmd-model-development",
+      "discipline": "physical-oceanography",
+      "article_url": "https://gmd.copernicus.org/articles/17/8049/2024/",
+      "pdf_url": "https://gmd.copernicus.org/articles/17/8049/2024/gmd-17-8049-2024.pdf",
+      "version": "version-of-record",
+      "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+    }
+  },
+  {
+    "file": "gmd-kalman.pdf",
+    "pages": [
+      2,
+      3
+    ],
+    "figures": [],
+    "source": {
+      "doi": "10.5194/gmd-15-7641-2022",
+      "title": "A fast, single-iteration ensemble Kalman smoother for sequential data assimilation",
+      "venue": "Geoscientific Model Development",
+      "profile_id": "gmd-model-development",
+      "discipline": "geoscientific-data-assimilation",
+      "article_url": "https://gmd.copernicus.org/articles/15/7641/2022/",
+      "pdf_url": "https://gmd.copernicus.org/articles/15/7641/2022/gmd-15-7641-2022.pdf",
+      "version": "version-of-record",
+      "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+    }
+  },
+  {
+    "file": "joss-dymos.pdf",
+    "pages": [
+      2
+    ],
+    "figures": [],
+    "source": {
+      "doi": "10.21105/joss.02809",
+      "title": "dymos: A Python package for optimal control of multidisciplinary systems",
+      "venue": "Journal of Open Source Software",
+      "profile_id": "joss-software-paper",
+      "discipline": "control-engineering",
+      "article_url": "https://joss.theoj.org/papers/10.21105/joss.02809",
+      "pdf_url": "https://joss.theoj.org/papers/10.21105/joss.02809.pdf",
+      "version": "version-of-record",
+      "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+    }
+  },
+  {
+    "file": "joss-felupe.pdf",
+    "pages": [
+      2
+    ],
+    "figures": [],
+    "source": {
+      "doi": "10.21105/joss.09160",
+      "title": "FElupe: Finite element analysis for continuum mechanics of solid bodies",
+      "venue": "Journal of Open Source Software",
+      "profile_id": "joss-software-paper",
+      "discipline": "structural-engineering",
+      "article_url": "https://joss.theoj.org/papers/10.21105/joss.09160",
+      "pdf_url": "https://joss.theoj.org/papers/10.21105/joss.09160.pdf",
+      "version": "version-of-record",
+      "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+    }
+  },
+  {
+    "file": "joss-autopdex.pdf",
+    "pages": [
+      2
+    ],
+    "figures": [],
+    "source": {
+      "doi": "10.21105/joss.07300",
+      "title": "AutoPDEx: An Automized Partial Differential Equation solver based on JAX",
+      "venue": "Journal of Open Source Software",
+      "profile_id": "joss-software-paper",
+      "discipline": "applied-mathematics",
+      "article_url": "https://joss.theoj.org/papers/10.21105/joss.07300",
+      "pdf_url": "https://joss.theoj.org/papers/10.21105/joss.07300.pdf",
+      "version": "version-of-record",
+      "version_evidence": "Publisher PDF imprint, published article title and DOI on PDF page 1."
+    }
+  }
+]

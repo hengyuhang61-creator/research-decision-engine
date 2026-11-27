@@ -27,7 +27,7 @@ assert verify_publication('draft') == receipt
 
 ## Scope of outlet profiles
 
-`list_journals()` exposes the resolved registry. It contains four reusable RDE layouts and thirteen outlet records across engineering, physical sciences, numerical methods, multidisciplinary research and software. Records cite their specific author guide and upstream template. `official_requirements` lists only implemented checks. `observed_practice` tracks whether a comparison sample has been measured. `unmapped` gives the remaining outlet-specific review items.
+`list_journals()` exposes the resolved registry. It contains four reusable RDE layouts and fifteen outlet records across engineering, physical sciences, numerical methods, multidisciplinary research and software. Records cite their specific author guide and upstream template. `official_requirements` lists implemented checks. `observed_practice` links measured venue observations where the sample exists. `unmapped` gives the remaining outlet-specific review items. [Venue measurement method and source sample](venue-practice.md)
 
 Selected rules cover abstract length and paragraph form, title word count, required primary sections and declaration presence. Scientific adequacy, editorial eligibility and final production compliance require independent review. Third-party templates may have separate redistribution terms. The PLOS One practice record carries three actual PDF figure widths from two independent articles with its original measurement source.
 
