@@ -2,7 +2,9 @@
 
 import argparse
 import importlib.util
+import json
 import subprocess
+from importlib.metadata import version
 from pathlib import Path
 from time import perf_counter
 from urllib.request import urlopen
@@ -53,7 +55,19 @@ def specification(root, design, phase, name, start, source, strategy=None):
 
 def rc2_call(python, registry, *args):
     command = [str(python), "-I", "-m", "rde.cli", "--registry", str(registry), *map(str, args)]
-    subprocess.run(command, check=True, capture_output=True, timeout=60)
+    process = subprocess.run(command, capture_output=True, timeout=60, text=True, encoding="utf-8", errors="replace")
+    if process.returncode:
+        raise RuntimeError(f"rc2 command {args[0]} failed ({process.returncode}): {process.stderr or process.stdout}")
+
+
+def check_rc2(python):
+    packages = ("research-decision-engine", "numpy", "scipy")
+    command = [str(python), "-I", "-c",
+               "from importlib.metadata import version; import json, sys; print(json.dumps([version(k) for k in sys.argv[1:]]))",
+               *packages]
+    old = json.loads(subprocess.check_output(command, timeout=30))
+    if old != ["0.1.0rc2", version("numpy"), version("scipy")]:
+        raise ValueError(f"Expected released rc2 with matching numerical libraries, saw {dict(zip(packages, old))}")
 
 
 def one_metric(study):
@@ -83,6 +97,7 @@ def main():
     if args.phase == "heldout":
         candidate = read(args.candidate)
         rc2_registry = root / "rc2-registry"
+        check_rc2(args.rc2_python)
         rc2_call(args.rc2_python, rc2_registry, "register", EXTENSION, "--trust-local-code")
         spec = importlib.util.spec_from_file_location("nist_fit", EXTENSION / "adapter.py")
         direct = importlib.util.module_from_spec(spec)

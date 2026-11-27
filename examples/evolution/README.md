@@ -26,6 +26,19 @@ With four strategies in the first development round, the default stayed ahead at
 
 Dogbox saved 131 calls (8.0%) and recovered Nelson start 1. It also failed the agreed certification for Rat43 start 1, which the default had passed. This loss blocked promotion. The default remained active. The two Hahn1 starts failed under all four arms. These results support proceeding with a testable candidate and rejecting it when transfer trades off task success. They do not establish a net improvement in the success rate. [Per-task observations and evidence identifiers](round1-observations.json)
 
+## Second frozen transfer study
+
+The Rat43 failure led to a candidate that spends any remaining call budget on the original TRF strategy when Dogbox's SSE is at least the SSE of a constant-mean fit. The second study used the earlier datasets for development and kept six fresh datasets for transfer. The candidate and unguarded Dogbox tied on development at 21/24 certified starts and 1,901 calls. The deterministic tie-break selected `dogbox-rescue`. During development, Rat43's Dogbox SSE was smaller than the constant-mean SSE by one floating-point rounding unit, so the exact comparison did not trigger the retry. [Second dataset split](design-round2.json)
+
+| Fresh held-out arm | Certified starts | Residual calls |
+| --- | ---: | ---: |
+| A, plain tool | 6/12 | 1,547 |
+| B, RDE rc2 | 6/12 | 1,547 |
+| C, current RDE without learning | 6/12 | 1,547 |
+| D, current RDE with developed choice | 8/12 | 1,376 |
+
+The candidate recovered Bennett5 start 2 and MGH10 start 2, preserved every baseline success, and used 11.1% fewer calls. No new task triggered the retry. The observed benefit came from using Dogbox within this frozen evaluation scope. RDE promoted the new revision in an isolated registry, read it back, and restored the baseline. A separate Bennett5 replay applied the active hint with `agent_decisions`, reproduced certification in 88 calls, and confirmed that an explicit human TRF choice took precedence. [Measured transfer evidence](round2-observations.json)
+
 ## Reproduce
 
 Install the repository using `uv sync --locked --extra science`. Install the public `0.1.0rc2` wheel into a second environment with the same SciPy and NumPy versions. Pass that environment's interpreter to `--rc2-python`. The version used here is SciPy 1.18.1 with NumPy 2.5.5. [rc2 wheel](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v0.1.0rc2)
@@ -34,6 +47,8 @@ Install the repository using `uv sync --locked --extra science`. Install the pub
 uv run --locked --extra science python examples/evolution/benchmark.py development runs/nist-development
 uv run --locked --extra science python examples/evolution/benchmark.py heldout runs/nist-heldout --candidate runs/nist-development/candidate.json --rc2-python /absolute/path/to/rc2/python
 ```
+
+For the second transfer study pass `--design examples/evolution/design-round2.json` to both commands and use fresh run directories. `uv run python examples/evolution/check_store.py` exercises data isolation, promotion and rollback using small manufactured square-root calculations.
 
 The script downloads and verifies the declared public inputs. A prepopulated `--data-cache` directory can provide the same `.dat` files offline. Each RDE arm retains original inputs, commands, numerical output, logs and checksums. The summary includes paired task metrics and descriptive wall times. The evaluation gate uses residual calls, not wall times. SQLite history records qualifying promotions and rollback, and the study result also preserves rejected candidates.
 

@@ -59,6 +59,13 @@ def _observations(directory, decision, success_metric, cost_metric):
         for key in ("capability", "decisions", "seed"):
             if request[key] != branch[key]:
                 raise ValueError(f"Branch {name} choices differ from the verified adapter request")
+        if request["inputs"] != {key: "../../" + item["path"] for key, item in plan["inputs"].items()}:
+            raise ValueError(f"Branch {name} references different inputs from the frozen plan")
+        prefix = f"adapters/{capability}/"
+        observed_files = {key.removeprefix(prefix): checksum for key, checksum in study["files"].items()
+                          if key.startswith(prefix)}
+        if not observed_files or observed_files != study["adapter_files"][capability]:
+            raise ValueError(f"Branch {name} adapter identity differs from the verified source files")
         metrics = adapter["metrics"]
         success, work = metrics[success_metric], metrics[cost_metric]
         if type(success) not in (int, float) or success not in (0, 1) or (
@@ -68,7 +75,7 @@ def _observations(directory, decision, success_metric, cost_metric):
         if choice not in rule["choices"]:
             raise ValueError(f"Branch {name} did not execute a declared policy choice")
         scope = {"method": plan["method"]["id"], "capability": capability,
-                 "adapter_sha256": _hash(study["adapter_files"][capability]),
+                 "adapter_sha256": _hash(observed_files),
                  "decision_definition": rule, "software": adapter.get("software", [])}
         context = {key: value for key, value in branch["decisions"].items() if key != decision}
         yield scope, {"task": _hash({"inputs": inputs, "context": context, "seed": branch["seed"]}),
