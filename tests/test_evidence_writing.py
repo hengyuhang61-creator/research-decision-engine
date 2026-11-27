@@ -12,15 +12,15 @@ class EvidenceDraftTests(unittest.TestCase):
                                          "sections": {"results": {"additional_words": [5, 15]}}})
         claims = {"value": {"statement": "The observed error was 2.03 mm.", "evidence": ["paper"]}}
         sources = {"paper": {"reference": {}}}
-        draft = {"paragraphs": [{"text": "The primary metric expresses displacement discrepancy.", "claims": ["value"]}]}
+        draft = {"paragraphs": ["The primary metric expresses displacement discrepancy."]}
         report = _materialize(json.dumps(draft), "results", claims, sources, policy)
         self.assertTrue(report[0]["text"].endswith("The observed error was 2.03 mm."))
         self.assertEqual(report[0]["citations"], ["paper"])
-        draft["paragraphs"][0]["text"] = "Displacement changed by 9 mm."
+        draft["paragraphs"][0] = "Displacement changed by 9 mm."
         with self.assertRaisesRegex(ValueError, "digit"):
             _materialize(json.dumps(draft), "results", claims, sources, policy)
-        draft["paragraphs"][0].update(text="The primary metric expresses displacement discrepancy.", claims=["value", "value"])
-        with self.assertRaisesRegex(ValueError, "one anchor"):
+        draft["paragraphs"] = ["The primary metric expresses displacement discrepancy."] * 2
+        with self.assertRaisesRegex(ValueError, "exactly"):
             _materialize(json.dumps(draft), "results", claims, sources, policy)
 
     def test_writing_endpoint_rejects_remote_and_redirect_paths(self):
