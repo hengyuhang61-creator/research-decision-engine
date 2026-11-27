@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "id": "step-cantilever-elasticity",
+  "steps": [
+    {
+      "id": "cad",
+      "study": "cantilever-cad.json",
+      "after": [],
+      "bindings": {},
+      "accept": {
+        "solid_count": {
+          "min": 1,
+          "max": 1
+        },
+        "face_count": {
+          "min": 6,
+          "max": 6
+        },
+        "volume_rel_error": {
+          "max": 1e-9
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "id": "fea",
+      "study": "cantilever-fea.json",
+      "after": [
+        "cad"
+      ],
+      "bindings": {
+        "geometry_step": {
+          "step": "cad",
+          "artifact": "branches/b0001-r1/model.step",
+          "type": "step"
+        },
+        "geometry_spec": {
+          "step": "cad",
+          "artifact": "branches/b0001-r1/geometry.json",
+          "type": "json"
+        }
+      },
+      "accept": {
+        "vertical_force_rel_imbalance": {
+          "max": 1e-7
+        },
+        "clamp_moment_rel_imbalance": {
+          "max": 1e-7
+        },
+        "free_l2_rel_residual": {
+          "max": 1e-7
+        }
+      },
+      "attempts": 1
+    }
+  ]
+}

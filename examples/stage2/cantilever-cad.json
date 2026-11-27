@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "cantilever-cad",
+  "question": "Generate and dimension-check an editable 200 × 20 × 20 mm rectangular cantilever.",
+  "method": "parametric-cantilever-step",
+  "mode": "fixed",
+  "fixed": {
+    "length_mm": 200,
+    "width_mm": 20,
+    "height_mm": 20
+  },
+  "timeout_seconds": 120
+}

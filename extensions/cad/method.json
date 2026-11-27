@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "missing": [],
+  "status": "candidate",
+  "id": "parametric-cantilever-step",
+  "title": "Parametric rectangular cantilever in STEP",
+  "question": "Can an editable rectangular beam be modeled and exported as a dimensionally checked solid?",
+  "capability": "build123d.cantilever",
+  "sources": [
+    {
+      "id": "build123d-step",
+      "url": "https://github.com/gumyr/build123d/blob/38effd343e1508964673faf59300a5cc68fbedc1/src/build123d/exporters3d.py",
+      "locator": "export_step, OpenCASCADE STEP export and millimetre units",
+      "kind": "code"
+    }
+  ],
+  "requirements": [
+    "The beam starts at the origin and extends along positive x.",
+    "Native solid has six faces, one solid, and dimensions in millimetres."
+  ],
+  "decisions": {
+    "length_mm": {
+      "type": "number",
+      "default": 200,
+      "min": 100,
+      "max": 500,
+      "unit": "mm",
+      "meaning": "Axial length from clamp to end."
+    },
+    "width_mm": {
+      "type": "number",
+      "default": 20,
+      "min": 10,
+      "max": 50,
+      "unit": "mm",
+      "meaning": "Cross-section width along y."
+    },
+    "height_mm": {
+      "type": "number",
+      "default": 20,
+      "min": 10,
+      "max": 50,
+      "unit": "mm",
+      "meaning": "Cross-section depth along z."
+    }
+  },
+  "verification": {
+    "metrics": [
+      "solid_count",
+      "face_count",
+      "length_mm",
+      "width_mm",
+      "height_mm",
+      "volume_mm3",
+      "volume_rel_error"
+    ],
+    "bounds": {
+      "solid_count": {
+        "min": 1,
+        "max": 1
+      },
+      "face_count": {
+        "min": 6,
+        "max": 6
+      },
+      "volume_rel_error": {
+        "max": 1e-9
+      }
+    },
+    "replay_atol": 1e-8,
+    "replay_rtol": 1e-9
+  }
+}

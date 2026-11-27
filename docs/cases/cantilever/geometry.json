@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "family": "solid-axis-aligned-rectangular-cantilever",
+  "units": "mm",
+  "dimensions_mm": {
+    "length": 200.0,
+    "width": 20.0,
+    "height": 20.0
+  },
+  "step_sha256": "6b64a744e2719c965ac432f123d7dd0015a086ac5d1ad1fc4869898d999a877b"
+}

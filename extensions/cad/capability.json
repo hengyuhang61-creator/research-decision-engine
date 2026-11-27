@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "requires": {
+    "executables": [],
+    "python_modules": [
+      "build123d"
+    ]
+  },
+  "command": "adapter.py",
+  "reproducibility": 0.85,
+  "id": "build123d.cantilever",
+  "description": "Generate editable build123d models, a dimensioned drawing and native STEP for a rectangular structural cantilever. Check B-rep topology, dimensions and volume.",
+  "domain": "computer-aided-design",
+  "operations": [
+    "model",
+    "design",
+    "export"
+  ],
+  "methods": [
+    "parametric-cantilever-step",
+    "parametric CAD",
+    "rectangular beam",
+    "STEP export"
+  ],
+  "input_types": [],
+  "output_types": [
+    "step",
+    "json",
+    "python",
+    "svg"
+  ],
+  "software": [
+    "build123d",
+    "OpenCASCADE"
+  ],
+  "evidence": [
+    "model.py",
+    "model.step",
+    "geometry.json",
+    "drawing.svg",
+    "result.json"
+  ],
+  "limits": [
+    "One axis-aligned rectangular solid in millimetres."
+  ],
+  "alternatives": [
+    "CAD exports from FreeCAD or CadQuery can be qualified separately."
+  ],
+  "recovery": [
+    "Install the pinned CAD requirements and repeat the topology and dimension checks."
+  ],
+  "cost": 0.2,
+  "quality": 0.85
+}

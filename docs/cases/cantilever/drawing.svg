@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 258" role="img" aria-labelledby="title">
+<title id="title">Orthographic views of the STEP cantilever, with dimensions in millimetres</title>
+<rect width="650" height="258" fill="#fff"/>
+<g fill="#eaf3fa" stroke="#162a3e" stroke-width="1.4">
+<rect x="72" y="52" width="500.0" height="50.0"/>
+<rect x="72" y="159" width="500.0" height="50.0"/>
+</g>
+<g font-family="sans-serif" font-size="13" fill="#162a3e">
+<text x="24" y="25" font-size="17" font-weight="bold">Cantilever geometry (mm)</text>
+<text x="72" y="47">Front · x–z</text>
+<text x="72" y="154">Plan · x–y</text>
+<text x="580.0" y="82.0">H 20</text>
+<text x="580.0" y="189.0">W 20</text>
+<text x="322.0" y="250" text-anchor="middle">L 200</text>
+</g>
+<path d="M72 236H572.0 M72 232V240 M572.0 232V240" stroke="#162a3e" fill="none"/>
+</svg>

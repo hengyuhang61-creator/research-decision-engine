@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "cantilever-fea",
+  "question": "Compare three nested three-dimensional finite element meshes on the CAD cantilever under 100 N distributed transverse end traction.",
+  "method": "cantilever-tip-deflection",
+  "mode": "hybrid",
+  "requirements": {
+    "domain": "structural-mechanics",
+    "operation": "simulate",
+    "input_types": [
+      "step",
+      "json"
+    ]
+  },
+  "fixed": {
+    "force_n": 100,
+    "young_gpa": 70,
+    "poisson": 0.33
+  },
+  "design": {
+    "kind": "factorial",
+    "axes": {
+      "axial_cells": [
+        16,
+        32,
+        64
+      ]
+    },
+    "repetitions": 1,
+    "budget_percent": 100
+  },
+  "objectives": [
+    {
+      "metric": "beam_rel_discrepancy",
+      "direction": "min",
+      "weight": 0.8
+    },
+    {
+      "metric": "hex_elements",
+      "direction": "min",
+      "weight": 0.2
+    }
+  ],
+  "timeout_seconds": 180
+}

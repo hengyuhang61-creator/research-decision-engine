@@ -1,0 +1,19 @@
+{
+  "mesh_cells": [
+    64,
+    512,
+    4096
+  ],
+  "tip_deflection_mm": [
+    0.23591007077650478,
+    0.27056454302917976,
+    0.2814331404514849
+  ],
+  "euler_bernoulli_mm": 0.28571428571428575,
+  "fine_discrepancy_percent": 1.4984008419803074,
+  "observed_medium_to_fine_change_mm": 0.010868597422305115,
+  "observed_order": 1.6728757734982154,
+  "richardson_estimate_mm": 0.28639938242368734,
+  "gci_style_scale_mm": 0.006207802465253101,
+  "scope": "Discretization sensitivity estimate for one quantity and fixed input; no calibrated coverage or physical validation."
+}

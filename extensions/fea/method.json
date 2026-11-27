@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "missing": [],
+  "status": "candidate",
+  "id": "cantilever-tip-deflection",
+  "title": "Three-dimensional linear elastic cantilever",
+  "question": "How does hexahedral mesh refinement affect traction-weighted tip deflection under a transverse load?",
+  "capability": "skfem.cantilever",
+  "sources": [
+    {
+      "id": "mit-beam-deflection",
+      "url": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/resources/mit2_080jf13_lecture5/",
+      "locator": "MIT 2.080J Structural Mechanics lecture 5, shell and beam theory: solution method for beam deflections",
+      "kind": "manual"
+    },
+    {
+      "id": "skfem-solid-elasticity",
+      "url": "https://github.com/kinnala/scikit-fem/blob/a9c43abbc3b17c36a059132c9f571447b755920e/docs/examples/ex11.py",
+      "locator": "Example 11, trilinear hexahedra and isotropic linear elasticity assembly",
+      "kind": "code"
+    },
+    {
+      "id": "build123d-step",
+      "url": "https://github.com/gumyr/build123d/blob/38effd343e1508964673faf59300a5cc68fbedc1/src/build123d/exporters3d.py",
+      "locator": "export_step, OpenCASCADE STEP export and millimetre units",
+      "kind": "code"
+    }
+  ],
+  "requirements": [
+    "Reimport STEP and verify the matching geometry manifest and SHA-256.",
+    "Clamp all three displacement components at x=0.",
+    "Uniform downward traction over the end face has a fixed total force.",
+    "Verify the free residual, total vertical reaction and clamp bending moment."
+  ],
+  "decisions": {
+    "axial_cells": {
+      "type": "integer",
+      "default": 32,
+      "choices": [
+        16,
+        32,
+        64
+      ],
+      "unit": "elements",
+      "meaning": "Axial trilinear hex elements. Each transverse axis has axial_cells / 8 elements."
+    },
+    "force_n": {
+      "type": "number",
+      "default": 100,
+      "min": 10,
+      "max": 500,
+      "unit": "N",
+      "meaning": "Total downward load smeared uniformly over the right end face."
+    },
+    "young_gpa": {
+      "type": "number",
+      "default": 70,
+      "min": 10,
+      "max": 300,
+      "unit": "GPa",
+      "meaning": "Isotropic linear elastic Young modulus."
+    },
+    "poisson": {
+      "type": "number",
+      "default": 0.33,
+      "min": 0,
+      "max": 0.45,
+      "unit": "1",
+      "meaning": "Isotropic linear elastic Poisson ratio."
+    }
+  },
+  "verification": {
+    "metrics": [
+      "hex_elements",
+      "degrees_of_freedom",
+      "tip_deflection_mm",
+      "tip_center_z_mm",
+      "beam_theory_mm",
+      "beam_with_shear_mm",
+      "beam_rel_discrepancy",
+      "vertical_force_rel_imbalance",
+      "clamp_moment_rel_imbalance",
+      "free_l2_rel_residual"
+    ],
+    "bounds": {
+      "tip_deflection_mm": {
+        "min": 1e-10
+      },
+      "vertical_force_rel_imbalance": {
+        "max": 1e-7
+      },
+      "clamp_moment_rel_imbalance": {
+        "max": 1e-7
+      },
+      "free_l2_rel_residual": {
+        "max": 1e-7
+      }
+    },
+    "replay_atol": 1e-8,
+    "replay_rtol": 1e-7
+  }
+}
