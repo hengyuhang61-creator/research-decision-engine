@@ -69,6 +69,7 @@ function connectControls(data) {
     }
   }
   form.addEventListener("input", update);
+  form.addEventListener("change", update);
   update();
   for (const [key, item] of Object.entries(data.parameters)) {
     const label = document.createElement("dt");
