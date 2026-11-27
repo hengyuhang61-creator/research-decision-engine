@@ -1,0 +1,29 @@
+{
+  "baseline": "trf-unit",
+  "budget": 200,
+  "choices": ["trf-unit", "dogbox-unit", "dogbox-rescue"],
+  "development": {
+    "BoxBOD": "fc44fbed04e3be16df6498e722d4c8aedfd0af210110bc396d9f99acecd77e21",
+    "DanWood": "5eae83de8b34e34c631a5738d640183b0628913e728437ae77f066e832186e24",
+    "Gauss1": "20d0b85ffc73681ce9bdd69c566e53969a65e0e2192c3de16ad4a1dcfdca6c27",
+    "Lanczos1": "dc7a419a4d7e7c0891e378dcde953a3e5dd273618b64b2cee8301e51577b428a",
+    "Misra1a": "9d3194d537d9a6bbf92eb819504070923a1885d0191f40b6b3aaeedd130b98e2",
+    "Eckerle4": "8ec2133b29a0a7cecbfccd51f7c61ee432f73c460bf5ce7106d672642e57a61e",
+    "ENSO": "0c644f45b0e586cb1bb0613bad68f63c704efadacd086e768468d33d83f3e5d9",
+    "Hahn1": "7e885af48e18a222033a66cb22b491f0f5bc761b652142c0d9b28132daf63956",
+    "Nelson": "82fe77ef1a79a4441e7af5083680fc5046f9eb29b33bc2f2b76c478ecbe976d7",
+    "Rat43": "36f08908d0f09b1d075e3701ca567701535c58ac0d795ff68fb3c04e172c2c5d",
+    "Roszman1": "fb526231ae6b02929e3de54e072e259b3d87424089abd4b1015ffb946b1e0ab0",
+    "Thurber": "806b8d00a5365eff907561db796fec3af8a26a5f353297d4311fd46ed5b0146f"
+  },
+  "heldout": {
+    "Bennett5": "b34d160605b959c301d13aac6627b693743d32ad98a6c4f830a3f728cdff0f52",
+    "Chwirut1": "d9a055dfe5af71a8754c00f073ef00f8fed2e3fd1c6fd20cea8fd62d7cc3ed84",
+    "Kirby2": "cbd288dd9d8586ec97ca408277d1a27ef41b19b543c158d594af189de80ae61c",
+    "MGH09": "6419da83fd9ab34615769413dc2a6d35b11372f512a9401628a1565067c51d10",
+    "MGH10": "a0eb140580fdd6dcf6fba2cbbd81afa598c5226f1e6d702d1313c72a7a6e6fb4",
+    "MGH17": "75edb5522ee639794ae1f0d0f4a1e3638e963c6854888b853e1f45cea3c2f4d7"
+  },
+  "nist_url_template": "https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/{dataset}.dat",
+  "starts": [1, 2]
+}

@@ -26,6 +26,13 @@ MODEL = {
     "Nelson": lambda p, x: p[0] - p[1] * x[0] * np.exp(-p[2] * x[1]),
     "Roszman1": lambda p, x: p[0] - p[1] * x - np.arctan(p[2] / (x - p[3])) / np.pi,
     "Rat43": lambda p, x: p[0] * np.exp(-np.logaddexp(0, p[1] - p[2] * x) / p[3]),
+    "Chwirut1": lambda p, x: np.exp(-p[0] * x) / (p[1] + p[2] * x),
+    "Bennett5": lambda p, x: p[0] * (p[1] + x) ** (-1 / p[2]),
+    "MGH09": lambda p, x: p[0] * (x*x + p[1]*x) / (x*x + p[2]*x + p[3]),
+    "MGH10": lambda p, x: p[0] * np.exp(p[1] / (x + p[2])),
+    "MGH17": lambda p, x: p[0] + p[1] * np.exp(-x * p[3]) + p[2] * np.exp(-x * p[4]),
+    "Kirby2": lambda p, x: np.polynomial.polynomial.polyval(x, p[:3])
+    / np.polynomial.polynomial.polyval(x, np.r_[1, p[3:]]),
     "ENSO": lambda p, x: p[0] + p[1] * np.cos((2 * np.pi / 12) * x) + p[2] * np.sin((2 * np.pi / 12) * x)
     + p[4] * np.cos((2 * np.pi / p[3]) * x) + p[5] * np.sin((2 * np.pi / p[3]) * x)
     + p[7] * np.cos((2 * np.pi / p[6]) * x) + p[8] * np.sin((2 * np.pi / p[6]) * x),
@@ -62,6 +69,8 @@ def load(path):
 
 
 def fit(path, *, start, budget, strategy):
+    if type(start) is not int or start not in (1, 2) or type(budget) is not int or not 10 <= budget <= 10000:
+        raise ValueError("Use a published starting value and an integer evaluation budget of 10–10000")
     name, initial, x, y, certified_sse = load(path)
     start = initial[start - 1]
     reference = initial[2]
@@ -82,11 +91,18 @@ def fit(path, *, start, budget, strategy):
             best_sse, best_fit = sse, parameters.copy()
         return errors
 
-    try:
-        answer = least_squares(residual, start, max_nfev=budget, **STRATEGIES[strategy])
-        stop = f"SciPy termination status {answer.status}: {answer.message}"
-    except EvaluationLimit:
-        stop = "Total residual-evaluation budget exhausted (includes numerical Jacobian calls)."
+    def optimize(solver):
+        try:
+            answer = least_squares(residual, start, max_nfev=budget - evaluations, **STRATEGIES[solver])
+            return f"{solver} terminated with status {answer.status}: {answer.message}"
+        except EvaluationLimit:
+            return f"{solver} exhausted the total residual-evaluation budget (includes numerical Jacobian calls)."
+
+    rescue = strategy == "dogbox-rescue"
+    stop = optimize("dogbox-unit" if rescue else strategy)
+    centered = y - np.mean(y)
+    if rescue and evaluations < budget and best_sse >= float(centered @ centered):
+        stop += " The fitted SSE did not beat the mean-response predictor. Retried with " + optimize("trf-unit")
     if not np.isfinite(best_sse):
         raise ValueError("Every attempted residual vector was nonfinite")
     relative_parameters = abs(best_fit - reference) / np.maximum(1e-10, abs(reference))

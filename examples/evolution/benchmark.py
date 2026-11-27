@@ -69,12 +69,13 @@ def main():
     parser.add_argument("--data-cache", type=Path)
     parser.add_argument("--candidate", type=Path)
     parser.add_argument("--rc2-python", type=Path)
+    parser.add_argument("--design", type=Path, default=HERE / "design.json")
     args = parser.parse_args()
     if args.phase == "heldout" and not (args.candidate and args.rc2_python):
         parser.error("heldout requires the sealed development --candidate and an independently installed --rc2-python")
     root = args.output.resolve()
     root.mkdir(parents=True, exist_ok=False)
-    design = read(HERE / "design.json")
+    design = read(args.design)
     registry = Registry(root / "registry")
     case_data = root / "case-data"
     case_data.mkdir()

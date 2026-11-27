@@ -13,7 +13,7 @@
   "decisions": {
     "start": {"type": "integer", "choices": [1, 2], "default": 1, "meaning": "NIST published start index"},
     "budget": {"type": "integer", "min": 10, "max": 10000, "default": 200, "meaning": "Total residual vector evaluations including finite-difference Jacobian calls"},
-    "strategy": {"type": "string", "choices": ["trf-unit", "trf-jac", "lm-unit", "lm-jac", "dogbox-unit"], "default": "trf-unit", "meaning": "SciPy driver and scale policy"}
+    "strategy": {"type": "string", "choices": ["trf-unit", "trf-jac", "lm-unit", "lm-jac", "dogbox-unit", "dogbox-rescue"], "default": "trf-unit", "meaning": "SciPy driver and scale policy. The rescue policy spends remaining calls on TRF if Dogbox did not beat the mean-response baseline."}
   },
   "verification": {
     "metrics": ["residual_calls", "certified_match", "sse", "certified_sse", "sse_delta", "max_parameter_relative_error"],
