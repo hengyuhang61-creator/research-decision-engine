@@ -407,8 +407,9 @@ def _stats(conn, visibility):
         (visibility,)).fetchone()[0] for layer in LAYERS if layer != "inventory"}
     if visibility == "public":
         result["source_share_pct"] = {key: round(100 * value / total, 3) for key, value in result["source"].items()}
-        result["rights"] = dict(Counter(json.loads(row[0]).get("license") or "UNKNOWN" for row in
-                                       conn.execute("SELECT metadata FROM items WHERE visibility='public'")))
+        result["rights"] = dict(Counter(
+            (json.loads(row[0]).get("license") or "unknown").strip().casefold()
+            for row in conn.execute("SELECT metadata FROM items WHERE visibility='public'")))
     return result
 
 
