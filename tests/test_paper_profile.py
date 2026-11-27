@@ -11,7 +11,7 @@ BODY = """
 <article xmlns:m="http://www.w3.org/1998/Math/MathML" xml:lang="en" article-type="research-article">
  <front><article-meta><article-id pub-id-type="doi">10.1234/profile</article-id>
   <title-group><article-title>Measurement illustration</article-title></title-group>
-  <abstract><p>This abstract must remain outside the main word count.</p></abstract>
+  <abstract><sec><title>Background</title><p>THIS ABSTRACT must remain outside the main word count.</p></sec></abstract>
  </article-meta></front>
  <body>
   <sec sec-type="methods"><title>Methods</title>
@@ -27,6 +27,7 @@ BODY = """
    <fig id="f1"><label>Figure 1</label><caption><p>A scatter plot of candidates.</p></caption></fig>
    <table-wrap id="t1"><label>Table 1</label><table><tbody><tr><td>2</td></tr></tbody></table></table-wrap>
   </sec>
+  <sec sec-type="conclusions"><title>4. Discussion</title><p>The computational scope is deliberately narrow.</p></sec>
  </body>
  <back><ref-list><ref id="r1"><mixed-citation>A reference.</mixed-citation></ref></ref-list></back>
 </article>
@@ -58,6 +59,8 @@ class PaperProfileTest(unittest.TestCase):
         self.assertEqual(profile["tables"][0]["rows"], 1)
         self.assertEqual(len(profile["software_mentions"]), 1)
         self.assertIn("methods", profile["section_features"])
+        self.assertIn("discussion", profile["section_features"])
+        self.assertNotIn("introduction", profile["section_features"])
         self.assertEqual(compact["figures"], [])
         self.assertEqual(compact["features"], f)
 

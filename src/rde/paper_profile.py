@@ -10,6 +10,7 @@ from .io import digest
 
 
 VERSION = "1.0"
+PARSER_VERSION = "1.1"
 UNKNOWN = "UNKNOWN"
 WORD = re.compile(r"[^\W\d_]+(?:[-'’][^\W\d_]+)*", re.UNICODE)
 SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z\"(])")
@@ -19,13 +20,19 @@ PARAGRAPH_TAGS = {"p", "statement"}
 CAPTION = re.compile(r"^((?i:fig(?:ure)?\.?|table))\s+([Ss]?\d+[a-z]?)\s*[:.–—]?\s+([A-Z].{5,})$")
 EQUATION = re.compile(r"(.{2,}?[=≤≥∑∫].*?)\s*\(([1-9]\d{0,2}[a-z]?)\)\s*$")
 MAX_BYTES = 40 * 1024 * 1024
+HEADING_NUMBER = re.compile(r"^(?:[IVX]+[. )]|\d+(?:\.\d+)*[a-z]?(?:[.)]|\s))\s*")
 SECTION_KINDS = {
     "abstract": "abstract", "intro": "introduction", "introduction": "introduction",
     "background": "introduction", "theory": "theory", "formulation": "theory",
+    "theoretical framework": "theory",
     "methods": "methods", "method": "methods", "materials": "methods",
     "methodology": "methods", "implementation": "methods", "experiment": "experiments",
     "experiments": "experiments", "experimental": "experiments",
+    "materials and methods": "methods", "patients and methods": "methods",
+    "experimental design": "methods", "study design": "methods",
     "result": "results", "results": "results", "discussion": "discussion",
+    "test cases and results": "results", "results and discussion": "results-discussion",
+    "discussion and conclusions": "discussion-conclusions",
     "conclusions": "conclusion", "conclusion": "conclusion",
     "limitations": "limitations", "appendix": "appendix",
     "reference": "references", "references": "references", "bibliography": "references",
@@ -101,13 +108,16 @@ def _body_text(node):
     return "".join(parts)
 
 
-def _kind(heading, tag=""):
-    label = (tag or heading).casefold()
-    if label in SECTION_KINDS:
-        return SECTION_KINDS[label]
-    if label.startswith(("materials and method", "patients and method")):
-        return "methods"
-    return SECTION_KINDS.get(label.split(" ", 1)[0], "other")
+def _heading(heading):
+    return HEADING_NUMBER.sub("", heading).casefold().strip(" :.")
+
+
+def _kind(heading, tag="", fallback="other"):
+    label = _heading(heading)
+    for known in (label, tag.casefold(), " ".join(label.split()[:2]), label.split(" ", 1)[0]):
+        if known in SECTION_KINDS:
+            return SECTION_KINDS[known]
+    return fallback if fallback != "body" else "other"
 
 
 def _interior_text(root):
@@ -124,7 +134,8 @@ def _interior_text(root):
                 child_locator = f"{locator}/{tag}[{index}]"
                 if tag == "sec":
                     title = _text(child.find("title"))
-                    add(child, child_locator, title, _kind(title, child.get("sec-type", "")))
+                    child_kind = "abstract" if kind == "abstract" else _kind(title, child.get("sec-type", ""), kind)
+                    add(child, child_locator, title, child_kind)
                 elif tag in PARAGRAPH_TAGS:
                     text = _clean(_body_text(child))
                     if text:
@@ -261,12 +272,12 @@ def _pdf(path):
             if not line:
                 continue
             location = f"page:{page_index}/text-line:{line_index}"
-            possible_title = re.sub(r"^(?:[IVX]+|\d+(?:\.\d+)*)[. )]+\s*", "", line).casefold()
-            if possible_title in SECTION_KINDS or possible_title in {"materials and methods", "results and discussion"}:
+            possible_title = _heading(line)
+            if possible_title in SECTION_KINDS:
                 if paragraph_items:
                     sections.append((kind, heading, first_locator, paragraph_items, Counter()))
                     paragraph_items = []
-                kind, heading, first_locator = _kind(possible_title), line, location
+                kind, heading, first_locator = SECTION_KINDS[possible_title], line, location
                 continue
             caption = CAPTION.fullmatch(line)
             if caption:
@@ -464,7 +475,7 @@ def parse_document(path, metadata, *, details=True):
             summary["features"] = {name: _observation(value, unit, method, trail, paper, proxy=proxy)
                                    for name, (value, unit, method, proxy) in _language(paragraphs, english, structured=structured).items()}
             section_data.append(summary)
-        if kind in {"abstract", "introduction", "theory", "methods", "experiments", "results", "discussion", "conclusion", "limitations", "appendix"}:
+        if kind not in {"body", "other", "references"}:
             grouped_sections.setdefault(kind, []).extend(paragraphs)
     # A paper contributes one observation per section role to calibration.
     section_features = {
@@ -475,7 +486,7 @@ def parse_document(path, metadata, *, details=True):
 
     profile = {
         "schema_version": VERSION, "paper": paper,
-        "parser": {"name": "jats-elementtree" if structured else "pypdf-text", "version": VERSION,
+        "parser": {"name": "jats-elementtree" if structured else "pypdf-text", "version": PARSER_VERSION,
                    "full_text_class": "structured-body" if structured else "text-with-coverage-heuristic",
                    "limitations": (["Article XML does not establish typography or the correctness of claims."]
                                    if structured else ["No OCR or verified reading order.", "PDF labels and equations are candidates only."])},
@@ -508,5 +519,5 @@ def attach_jats(paper, path, *, source_url, sha256=None):
     full_text = {"status": "available", "format": "jats", "url": source_url,
                  "sha256": source["sha256"], "origin": "caller_supplied",
                  "limitations": ["Citation URL is supplied by the caller. The hash identifies the supplied bytes.",
-                                 "Sections contain normalized paragraph text." ]}
+                                 "Sections contain normalized paragraph text."]}
     return paper | {"sections": previous + attached, "full_text": full_text}

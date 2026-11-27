@@ -133,7 +133,7 @@ def calibrate(profiles, *, include_ecdf=True):
     groups = defaultdict(lambda: {"paper_count": 0, "partitions": Counter(), "formats": Counter(),
                                   "sources": Counter(), "metrics": {}})
     coverage = Counter()
-    sources, domains, years, formats, paper_types, languages = (Counter() for _ in range(6))
+    sources, domains, years, formats, paper_types, languages, parser_revisions = (Counter() for _ in range(7))
 
     def add(stratum, features, paper_id, paper, split):
         group = groups[stratum]
@@ -167,6 +167,8 @@ def calibrate(profiles, *, include_ecdf=True):
         domains[domain] += 1
         years[str(paper.get("year", UNKNOWN))] += 1
         formats[source_format] += 1
+        parser = profile["parser"]
+        parser_revisions[f"{parser['name']}:{parser['version']}"] += 1
         paper_types[paper_type] += 1
         languages[paper.get("language", UNKNOWN)] += 1
         coverage["full_text_parsed"] += 1
@@ -217,7 +219,8 @@ def calibrate(profiles, *, include_ecdf=True):
         "coverage": dict(coverage), "metrics": groups.get("all", {}).get("metrics", {}),
         "groups": dict(groups),
         "inventory": {"sources": dict(sources), "disciplines": dict(domains), "years": dict(years),
-                      "formats": dict(formats), "types": dict(paper_types), "languages": dict(languages)},
+                      "formats": dict(formats), "types": dict(paper_types), "languages": dict(languages),
+                      "parser_revisions": dict(parser_revisions)},
         "rules": {
             "reference_split": "First SHA-256 byte of normalized DOI or stable ID below 51 is held out (about 20%).",
             "percentile": "Fraction below the target plus half the fraction tied at it, times 100.",
