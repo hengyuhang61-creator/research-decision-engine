@@ -31,6 +31,7 @@ def resolve_writing_policy(config):
         "schema_version": 1,
         "preset": selected,
         "citation_granularity": config.get("citation_granularity", "paragraph"),
+        **({"claim_layout": config["claim_layout"]} if "claim_layout" in config else {}),
         "repair_budget": config.get("repair_budget", 3),
         "scope": "evidence_bound",
         "sections": sections,

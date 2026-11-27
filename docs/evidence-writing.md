@@ -4,6 +4,8 @@ RDE generates six complete English manuscript sections through a configured loop
 
 The writing policy groups evidence by section or by individual claim. The model writes original prose for each group through structured completion. RDE appends the frozen scientific statements and constructs citations from the source registry. Each body paragraph points to its recorded evidence. Model-generated digits, value placeholders, incorrect paragraph counts and out-of-range lengths are rejected. The model receives the discrepancy and can repair a rejected section within the configured budget. Incomplete outputs retain raw attempts and a WITHHELD receipt.
 
+Set `"claim_layout": "inline"` in the writing policy to place frozen statements within the paragraph. The model places each assigned marker such as `[[claim-id]]` once in its own sentence slot. RDE substitutes the exact ledger statement, links the paragraph's citations and measures the model's supporting prose separately. Generation, verification and scoped revision use the same placement rules. Existing policies use appended statements.
+
 The [writing standards](../spec/writing-standards.json) expand a preset into measurable section controls. The preset is experimental by design. Individual section budgets, claim-level attribution and repair allowance can be explicitly set. The [existing measure tool](../examples/expression/) reports linguistic features as proxies. Scientific entailment and good argumentation require source review. Successful generation returns READY_FOR_SCIENTIFIC_REVIEW.
 
 ## Run
@@ -22,7 +24,7 @@ A generated bundle includes the ledger, policy, every completion and rejection, 
 
 Record an independent semantic review with [exact prose excerpts](../spec/writing-review.schema.json). Then run `rde writing revise out/writing review.json out/revision`. The tool verifies each review excerpt against the generated prose, regenerates only materially flagged sections, and checks that retained sections and the evidence ledger have not changed. The revision returns for scientific review.
 
-Use `rde writing resume out/withheld out/resumed` after a model or section-budget failure. The command reopens the previous raw attempts, preserves accepted sections, and repairs the remaining ones. A supplied replacement configuration cannot change previously accepted controls or citation grouping.
+Use `rde writing resume out/withheld out/resumed` after a model or section-budget failure. The command reopens the previous raw attempts, preserves accepted sections, and repairs the remaining ones. A supplied replacement configuration cannot change previously accepted controls, claim placement or citation grouping.
 
 `rde writing align policy.json reference.json methods --venue 'PLOS ONE' --output aligned.json` takes the exact cohort's training p10–p90 sentence-length interval for a measurable section target. If that cohort has too little evidence, the command abstains. Compare the measured holdout coverage before applying a descriptive reference.
 

@@ -22,6 +22,9 @@
         "claim"
       ]
     },
+    "claim_layout": {
+      "enum": ["append", "inline"]
+    },
     "repair_budget": {
       "type": "integer",
       "minimum": 0,
