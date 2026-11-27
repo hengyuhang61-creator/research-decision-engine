@@ -81,13 +81,14 @@ def create_server(workspace, registry=None):
         return search_literature(question, providers=tuple(providers or ["crossref", "arxiv"]), limit=limit)
 
     @server.tool()
-    def acquire_paper_evidence(identifier: str, output: str, full_text: bool = True) -> dict:
+    def acquire_paper_evidence(identifier: str, output: str, full_text: bool = True,
+                               provider: str | None = None) -> dict:
         """Acquire a DOI or arXiv paper from public providers and save its evidence."""
         from .knowledge import acquire_paper
         target = location(output)
         if target.exists():
             raise ValueError("Choose a new paper evidence path")
-        paper = acquire_paper(identifier, full_text=full_text)
+        paper = acquire_paper(identifier, full_text=full_text, provider=provider)
         write(target, paper)
         return {"paper": target.relative_to(root).as_posix(), "metadata": paper.get("metadata", {}),
                 "available_sections": len(paper.get("sections", []))}

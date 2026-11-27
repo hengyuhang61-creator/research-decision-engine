@@ -68,6 +68,7 @@ def _parser():
     acquire_paper = commands.add_parser("acquire-paper", help="Acquire public paper metadata and optional full text")
     acquire_paper.add_argument("identifier")
     acquire_paper.add_argument("--full-text", action="store_true")
+    acquire_paper.add_argument("--provider", choices=("crossref", "arxiv", "tooluniverse"))
     acquire_paper.add_argument("--out", type=Path)
     extract_method = commands.add_parser("extract-method", help="Check a method mapping against acquired paper evidence")
     extract_method.add_argument("paper", type=Path)
@@ -113,11 +114,12 @@ def main(argv=None):
                                      limit=args.limit)
         elif command == "acquire-paper":
             from .knowledge import acquire_paper
-            data = acquire_paper(args.identifier, full_text=args.full_text)
+            data = acquire_paper(args.identifier, full_text=args.full_text, provider=args.provider)
             if args.out:
                 if args.out.exists():
                     raise ValueError("Choose a new paper evidence path")
                 write(args.out, data)
+                data = {"paper": str(args.out), "sections": len(data["sections"]), "full_text": data["full_text"]}
         elif command == "extract-method":
             from .knowledge import paper_to_method
             data = paper_to_method(read(args.paper), read(args.mapping))

@@ -4,10 +4,10 @@ RDE turns research decisions into executable scientific studies. A researcher or
 
 ## Install and run
 
-Install from the [Founding Release](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v0.1.0rc2).
+Install from the [Founding Release](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v0.2.0).
 
 ```sh
-uv tool install "research-decision-engine[mcp] @ https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v0.1.0rc2/research_decision_engine-0.1.0rc2-py3-none-any.whl"
+uv tool install "research-decision-engine[mcp] @ https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v0.2.0/research_decision_engine-0.2.0-py3-none-any.whl"
 rde install-skill .agents/skills
 rde doctor
 ```
@@ -28,6 +28,17 @@ rde replay runs/cavity runs/cavity-replay
 ```
 
 The optional Lorenz case uses licensed MATLAB and Simulink. Expose `matlab` on PATH or set `RDE_MATLAB`. The [Lorenz study](docs/cases/Lorenz-1963-study.md) includes a PowerShell 7 host runner for Windows environments where the nested MATLAB launcher needs a separate native invocation.
+
+## Workflows and studies
+
+| Scientific task | Working entry point | Observed result |
+| --- | --- | --- |
+| Produce a CAD model and solve elasticity | [STEP → FEA workflow](examples/stage2/cantilever.workflow.json) | Three 3D meshes, editable CAD source, STEP and VTK displacement |
+| Study a continuous execution decision | [SU2 CFL study](examples/workflows/cavity-continuous.json) | Five levels and two repeats per level. 468 to 215 native iterations |
+| Preserve a solver failure and recover | [SU2 workflow](examples/workflows/cavity-recovery.json) | Native pressure-based CFL failure, qualified recovery and conditional follow-up |
+| Acquire a paper and run a sourced method | [Public-paper example](examples/knowledge/cavity_from_paper.py) | Source excerpts checked against page evidence, then an actual native SU2 study |
+
+Install the `engineering` extra for the CAD and FEA study and the `knowledge` extra for PDF text acquisition. See the [workflow guide](docs/workflows.md) for artifact routing and checkpoints. The [Decision Lab report source](docs/stage2/cfl-study.typ) uses measurements from the released studies.
 
 ## Founding studies
 
