@@ -120,7 +120,7 @@ def _kind(heading, tag="", fallback="other"):
     return fallback if fallback != "body" else "other"
 
 
-def _interior_text(root):
+def _interior_text(root, *, paragraph_xrefs=None):
     """Return paragraph observations with stable source locators."""
     sections = []
 
@@ -140,7 +140,10 @@ def _interior_text(root):
                     text = _clean(_body_text(child))
                     if text:
                         paragraphs.append((child_locator, text))
-                    xrefs.update(item.get("ref-type", UNKNOWN) for item in child.iter("xref"))
+                    refs = Counter(item.get("ref-type", UNKNOWN) for item in child.iter("xref"))
+                    xrefs.update(refs)
+                    if paragraph_xrefs is not None and refs:
+                        paragraph_xrefs[child_locator] = dict(refs)
                 elif tag not in ASSET_TAGS | {"label", "title", "graphic", "app-group"}:
                     visit(child, child_locator)
 
@@ -183,7 +186,7 @@ def _formula(node, kind, location):
     }
 
 
-def _jats(path):
+def _jats(path, *, paragraph_xrefs=None):
     raw = path.read_bytes()
     # JATS routinely declares a public DTD. Its URL is never loaded by ElementTree.
     # Reject local/custom entity and internal subset declarations before parsing.
@@ -201,7 +204,7 @@ def _jats(path):
         root = root[0]
     if _name(root) not in ARTICLE_TAGS or root.find("body") is None:
         raise ValueError("A single JATS article with a body is required")
-    sections = _interior_text(root)
+    sections = _interior_text(root, paragraph_xrefs=paragraph_xrefs)
     body_words = sum(len(WORD.findall(text)) for kind, _, _, items, _ in sections
                      if kind != "abstract" for _, text in items)
     if body_words < 100:
@@ -398,6 +401,19 @@ def _doi(value):
     return str(value).strip().casefold().removeprefix("https://doi.org/").removeprefix("doi:")
 
 
+def _read_pdf(path, metadata):
+    try:
+        from pypdf import PdfReader
+        from pypdf.errors import PyPdfError
+    except ImportError as error:
+        raise ValueError("PDF paper profiles require rde[knowledge] (pypdf)") from error
+    try:
+        with path.open("rb") as stream:
+            is_joss_vor = metadata.get("source") == "joss" and metadata.get("content_version") == "vor"
+            return _pdf(PdfReader(stream).pages, allow_software_note=is_joss_vor)
+    except PyPdfError as error:
+        raise ValueError(f"Invalid or inaccessible PDF: {error}") from error
+
 def parse_document(path, metadata, *, details=True):
     """Extract a local profile. A compact profile retains calibration metrics and provenance."""
     path = Path(path)
@@ -410,18 +426,7 @@ def parse_document(path, metadata, *, details=True):
     if structured:
         sections, figures, tables, formulas, updates, extras = _jats(path)
     else:
-        try:
-            from pypdf import PdfReader
-            from pypdf.errors import PyPdfError
-        except ImportError as error:
-            raise ValueError("PDF paper profiles require rde[knowledge] (pypdf)") from error
-        try:
-            with path.open("rb") as stream:
-                is_joss_vor = metadata.get("source") == "joss" and metadata.get("content_version") == "vor"
-                sections, figures, tables, formulas, updates, extras = _pdf(
-                    PdfReader(stream).pages, allow_software_note=is_joss_vor)
-        except PyPdfError as error:
-            raise ValueError(f"Invalid or inaccessible PDF: {error}") from error
+        sections, figures, tables, formulas, updates, extras = _read_pdf(path, metadata)
     paper = _paper(metadata, updates, path, "jats" if structured else "pdf")
     english = str(paper["language"]).lower().replace("_", "-").split("-", 1)[0] in {"en", "eng", "english"}
     body = [pair for kind, _, _, paragraphs, _ in sections if kind not in {"abstract", "references"}

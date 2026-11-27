@@ -25,6 +25,8 @@ literals. The resulting files include the typed specifications and SHA-256 recei
 
 ## Writing Atlas
 
+The [full-corpus reference and cue benchmark](WRITING_ATLAS.md) extends the original 40-work example.
+
 - `analyze_writing(sections, discipline=..., article_type=..., venue=...)`
   accepts role-keyed paragraphs. Each section reports distributions for sentence
   and paragraph lengths, cue rates with denominators, tagged move locations and

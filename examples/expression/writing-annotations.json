@@ -1,0 +1,684 @@
+{
+  "annotation": {
+    "annotators": 1,
+    "reviewer": "single assistant reading the selected public source sentences",
+    "scope": "Sentence-level labels; discourse structure crossing sentence boundaries, scientific correctness, external validation and citation entailment require separate evaluation.",
+    "selected_before_scoring": true,
+    "selection": "Fixed section positions from six public works, with extra first/last discussion and results checks. Positions require eight whitespace-delimited tokens. This sample is not a random draw.",
+    "source_storage": "Signed source IDs, paragraph locators and sentence fingerprints only."
+  },
+  "labels": {
+    "assertion_candidate": "A substantive conclusion, evaluation or recommendation endorsed by the author; exclude general background.",
+    "basis_candidate": "A named model, dataset, comparison, observation, or bibliographically anchored background as support for the claim. Generic invocations of results are insufficient.",
+    "gap": "An explicit unresolved research or practical shortcoming that motivates new work.",
+    "limitation": "Identifies a restriction or validation gap of the current work, including a stated need to extend its tested scope.",
+    "objective": "Explicit current study purpose or method contribution; exclude section roadmaps and general benefits.",
+    "qualification_candidate": "An explicit scope condition, limitation of applicability or genuine uncertainty in a claim. Exclude a contrast marker alone.",
+    "result": "Reports a finding of the present work; exclude references to results without a finding and case setup.",
+    "warrant_candidate": "A stated reason, mechanism or conditional link from a premise to a claim. A bare transition marker does not establish this role."
+  },
+  "schema_version": 1,
+  "works": [
+    {
+      "discipline": "earth-environment",
+      "doc_sha256": "0f879a926a1ebbcee3c91b262f57fe2620eedd0f5209bb5c98863d1a67b1788d",
+      "doi": "10.1371/journal.pone.0254620",
+      "id": "design",
+      "sentences": [
+        {
+          "code": "design-1",
+          "gold": [
+            "warrant_candidate"
+          ],
+          "paragraph_locator": "/article/front/article-meta/abstract/p[1]",
+          "role": "abstract",
+          "sentence_index": 1,
+          "sentence_sha256": "4a5da94768bbc96df6a919e262207b9bd3632b40dd51de2a56a78b983f2414f1"
+        },
+        {
+          "code": "design-2",
+          "gold": [
+            "result",
+            "assertion_candidate"
+          ],
+          "paragraph_locator": "/article/front/article-meta/abstract/p[1]",
+          "role": "abstract",
+          "sentence_index": 14,
+          "sentence_sha256": "59c0a29ea0b6403809a776c88f2a388e2431322aa28dd3f5cecdd4c17b1fbd22"
+        },
+        {
+          "code": "design-3",
+          "gold": [
+            "warrant_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[1]/p[2]",
+          "role": "introduction",
+          "sentence_index": 1,
+          "sentence_sha256": "4648d6a3463a3b1a809fa7ea5d28ce16bf2458526070560dfd7ffe88923b004c"
+        },
+        {
+          "code": "design-4",
+          "gold": [
+            "gap",
+            "basis_candidate",
+            "warrant_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[2]/p[2]",
+          "role": "introduction",
+          "sentence_index": 5,
+          "sentence_sha256": "877a69fb225639941d6b477ec54e767d3cad717891d6f6385a2b7f9578c1b3c0"
+        },
+        {
+          "code": "design-5",
+          "gold": [],
+          "paragraph_locator": "/article/body/sec[2]/sec[4]/p[2]",
+          "role": "methods",
+          "sentence_index": 1,
+          "sentence_sha256": "e1a7c81bd5f69e1f8e4c954ff4b2e530ac07db60ee8bd73df458f549e6d09c42"
+        },
+        {
+          "code": "design-6",
+          "gold": [],
+          "paragraph_locator": "/article/body/sec[4]/sec[3]/p[2]",
+          "role": "results",
+          "sentence_index": 1,
+          "sentence_sha256": "41da8fcb7979a38667c55af727a880b4fc72f45be01e6975395cf7108f5cdcb2"
+        },
+        {
+          "code": "design-7",
+          "gold": [
+            "gap",
+            "warrant_candidate"
+          ],
+          "paragraph_locator": "/article/front/article-meta/abstract/p[1]",
+          "role": "abstract",
+          "sentence_index": 2,
+          "sentence_sha256": "0847b7172b00bc3190400785a514d397affbf136a81aadcebcae0aa84b1bcfa2"
+        },
+        {
+          "code": "design-8",
+          "gold": [
+            "result",
+            "assertion_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[5]/p[2]",
+          "role": "discussion-conclusions",
+          "sentence_index": 1,
+          "sentence_sha256": "af9a7aba019265fb9dc5ba964c9624f7c53fc503dce4b4428dc2756d6ffb2eb1"
+        },
+        {
+          "code": "design-9",
+          "gold": [],
+          "paragraph_locator": "/article/body/sec[5]/p[6]",
+          "role": "discussion-conclusions",
+          "sentence_index": 9,
+          "sentence_sha256": "6bd97d234082f1dc6bb2ba3cc58202cf2aee372cba9a2bdcedc7376340c91af7"
+        },
+        {
+          "code": "design-10",
+          "gold": [
+            "result",
+            "assertion_candidate",
+            "basis_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[4]/p[2]",
+          "role": "results",
+          "sentence_index": 6,
+          "sentence_sha256": "6cd6cf419243820356939f64815bd0d441aa3bde10b1554030ccc15a7b353e45"
+        }
+      ],
+      "url": "https://doi.org/10.1371/journal.pone.0254620",
+      "venue": "PLOS ONE"
+    },
+    {
+      "discipline": "earth-environment",
+      "doc_sha256": "2c816ab9ad81dabf2e38bc7d541eeaf17945eaf1bc606c1b2d6c68011117a310",
+      "doi": "10.1371/journal.pone.0292991",
+      "id": "mekong",
+      "sentences": [
+        {
+          "code": "mekong-1",
+          "gold": [],
+          "paragraph_locator": "/article/front/article-meta/abstract/p[1]",
+          "role": "abstract",
+          "sentence_index": 1,
+          "sentence_sha256": "d8e963d1a833d00c46645c85dd430ed47d5570b91b03393235ab087c25381205"
+        },
+        {
+          "code": "mekong-2",
+          "gold": [
+            "warrant_candidate",
+            "qualification_candidate"
+          ],
+          "paragraph_locator": "/article/front/article-meta/abstract/p[1]",
+          "role": "abstract",
+          "sentence_index": 8,
+          "sentence_sha256": "278a15e43774f1ef01667ec190abde19107cd640aacde467c21abb5b038ea341"
+        },
+        {
+          "code": "mekong-3",
+          "gold": [
+            "basis_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[1]/p[2]",
+          "role": "introduction",
+          "sentence_index": 1,
+          "sentence_sha256": "c75635d908e42f7fa467321afe440b384aeb90b2cbdedc8098b07b6e75217af8"
+        },
+        {
+          "code": "mekong-4",
+          "gold": [],
+          "paragraph_locator": "/article/body/sec[1]/p[5]",
+          "role": "introduction",
+          "sentence_index": 6,
+          "sentence_sha256": "e127ee17641698a2f498e435a092e481e53ee642c918b845e545d22df27bf090"
+        },
+        {
+          "code": "mekong-5",
+          "gold": [],
+          "paragraph_locator": "/article/body/sec[2]/sec[2]/p[2]",
+          "role": "methods",
+          "sentence_index": 1,
+          "sentence_sha256": "4ee02aa22ca219cf9e121b860902eaed4e4f9ea718e4bdcc0d54fc16a14dab22"
+        },
+        {
+          "code": "mekong-6",
+          "gold": [
+            "result",
+            "assertion_candidate",
+            "basis_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[3]/sec[2]/p[2]",
+          "role": "results",
+          "sentence_index": 1,
+          "sentence_sha256": "9c3547e74b430a11fcea230533b090d3f88abc39e49f8d9025f8f47437205d34"
+        },
+        {
+          "code": "mekong-7",
+          "gold": [
+            "basis_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[4]/p[2]",
+          "role": "discussion",
+          "sentence_index": 1,
+          "sentence_sha256": "091b8b54560c8775555ceb7e2f86e470b655ac79a9bcd6f4c91f51ac28848fc7"
+        },
+        {
+          "code": "mekong-8",
+          "gold": [
+            "assertion_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[5]/p[2]",
+          "role": "conclusion",
+          "sentence_index": 6,
+          "sentence_sha256": "4278ff30cc7ec33994af603f504dee74df0ceafda4749c9f01de44eb6e34805b"
+        },
+        {
+          "code": "mekong-9",
+          "gold": [],
+          "paragraph_locator": "/article/front/article-meta/abstract/p[1]",
+          "role": "abstract",
+          "sentence_index": 2,
+          "sentence_sha256": "1281018f5bf8e887b536840af01a9512a0bc180193271d185990201021be2b2a"
+        },
+        {
+          "code": "mekong-10",
+          "gold": [
+            "limitation",
+            "qualification_candidate",
+            "warrant_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[4]/p[8]",
+          "role": "discussion",
+          "sentence_index": 5,
+          "sentence_sha256": "1a783c6b1073db34b88414822e4a95c62ca11a3265056567e03de1ab655afb53"
+        },
+        {
+          "code": "mekong-11",
+          "gold": [
+            "assertion_candidate",
+            "warrant_candidate",
+            "qualification_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[5]/p[2]",
+          "role": "conclusion",
+          "sentence_index": 1,
+          "sentence_sha256": "0353a659d078211794bcd1aca08e63671d5e6094f5ce4ef7f362b8dfc8bb3171"
+        },
+        {
+          "code": "mekong-12",
+          "gold": [
+            "objective"
+          ],
+          "paragraph_locator": "/article/body/sec[5]/p[2]",
+          "role": "conclusion",
+          "sentence_index": 5,
+          "sentence_sha256": "d9a2999901314e650e8241ef47d4cbed2b9e6edd666e92da0b21023cf2d18f52"
+        },
+        {
+          "code": "mekong-13",
+          "gold": [
+            "result",
+            "assertion_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[3]/sec[4]/p[2]",
+          "role": "results",
+          "sentence_index": 5,
+          "sentence_sha256": "203ebb6dec5ee2b5bc68cc99f1cc4830e5cfc8c433a327160c9e9f4c6fcf2855"
+        }
+      ],
+      "url": "https://doi.org/10.1371/journal.pone.0292991",
+      "venue": "PLOS ONE"
+    },
+    {
+      "discipline": "computer-science-ai",
+      "doc_sha256": "c6320f13fc4aecf1a59c2ec3a04a8205324a15a6eac24c4218ded1a1cb67479d",
+      "doi": "10.1371/journal.pbio.1001745",
+      "id": "computing",
+      "sentences": [
+        {
+          "code": "computing-1",
+          "gold": [
+            "objective",
+            "assertion_candidate"
+          ],
+          "paragraph_locator": "/article/front/article-meta/abstract/sec[1]/p[2]",
+          "role": "abstract",
+          "sentence_index": 1,
+          "sentence_sha256": "67585ea64c23617164459a20bdc2f9c5495a3ee8b381efb1d64bb7c58430a356"
+        },
+        {
+          "code": "computing-2",
+          "gold": [
+            "assertion_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[1]/boxed-text[9]/sec[1]/list[2]/list-item[1]/list[2]/list-item[1]/p[1]",
+          "role": "introduction",
+          "sentence_index": 1,
+          "sentence_sha256": "7169dad2c2996c3e0a84b1b10e64b5be0c2b75bc8bedc96b1e7426729f9e2344"
+        },
+        {
+          "code": "computing-3",
+          "gold": [
+            "assertion_candidate",
+            "warrant_candidate",
+            "qualification_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[1]/p[8]",
+          "role": "introduction",
+          "sentence_index": 3,
+          "sentence_sha256": "95297fdc9ea2ba5503a7ec2dd31280bc75f1f79ac96be7fa1ba2dd51719cc61a"
+        },
+        {
+          "code": "computing-4",
+          "gold": [
+            "assertion_candidate",
+            "warrant_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[10]/p[6]",
+          "role": "conclusion",
+          "sentence_index": 3,
+          "sentence_sha256": "08bf403931099f05f5edce10839242d28a0af616a003fa753656cb4f4644ad47"
+        },
+        {
+          "code": "computing-5",
+          "gold": [],
+          "paragraph_locator": "/article/body/sec[10]/p[2]",
+          "role": "conclusion",
+          "sentence_index": 1,
+          "sentence_sha256": "17575c46c8731fef704d5d46051ff493020c199e40fe2537bdca1397a9a6bdef"
+        },
+        {
+          "code": "computing-6",
+          "gold": [
+            "assertion_candidate",
+            "warrant_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[10]/p[6]",
+          "role": "conclusion",
+          "sentence_index": 2,
+          "sentence_sha256": "7eefab8230defb2a2ad5fc849be43d5b888f24326106ed512fc0399d8b3009dc"
+        }
+      ],
+      "url": "https://doi.org/10.1371/journal.pbio.1001745",
+      "venue": "PLoS Biology"
+    },
+    {
+      "discipline": "economics-statistics",
+      "doc_sha256": "157052ed05d37ae36c275e19a9a1948ce56ee3b15cfcbfee7f4c198851aabeae",
+      "doi": "10.1371/journal.pone.0291651",
+      "id": "finance",
+      "sentences": [
+        {
+          "code": "finance-1",
+          "gold": [],
+          "paragraph_locator": "/article/front/article-meta/abstract/p[1]",
+          "role": "abstract",
+          "sentence_index": 1,
+          "sentence_sha256": "e5e604b8562cceb00b784760165757f7cb31b14d228623b39f1faba483b3f453"
+        },
+        {
+          "code": "finance-2",
+          "gold": [
+            "result",
+            "assertion_candidate",
+            "basis_candidate"
+          ],
+          "paragraph_locator": "/article/front/article-meta/abstract/p[1]",
+          "role": "abstract",
+          "sentence_index": 7,
+          "sentence_sha256": "da9254d7c468b0d70877d1f9cd9d5c1730d83a607e44131db42747e5534f83a8"
+        },
+        {
+          "code": "finance-3",
+          "gold": [
+            "basis_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[1]/p[2]",
+          "role": "introduction",
+          "sentence_index": 1,
+          "sentence_sha256": "a1ad3d66c78c6c893ea93a2bdfc64e52e12cda2217e2d3bf938727e276d1e5a5"
+        },
+        {
+          "code": "finance-4",
+          "gold": [],
+          "paragraph_locator": "/article/body/sec[1]/p[5]",
+          "role": "introduction",
+          "sentence_index": 4,
+          "sentence_sha256": "5e1b88274750b6f947f26156531ec25c7688324fdff4e20317ee8ec5a037beb3"
+        },
+        {
+          "code": "finance-5",
+          "gold": [],
+          "paragraph_locator": "/article/body/sec[5]/p[2]",
+          "role": "results",
+          "sentence_index": 1,
+          "sentence_sha256": "c402aa85aa4758a52d5277241799627454742cf3e29d9a693d1e237a6402595e"
+        },
+        {
+          "code": "finance-6",
+          "gold": [
+            "limitation"
+          ],
+          "paragraph_locator": "/article/body/sec[6]/p[6]",
+          "role": "conclusion",
+          "sentence_index": 5,
+          "sentence_sha256": "037d595f507a8e7db8163483ca0fae3362b1bd0ae0acbdc842346114af8ace27"
+        },
+        {
+          "code": "finance-7",
+          "gold": [
+            "warrant_candidate"
+          ],
+          "paragraph_locator": "/article/front/article-meta/abstract/p[1]",
+          "role": "abstract",
+          "sentence_index": 2,
+          "sentence_sha256": "133443bc4353c7c6640b04ccb873d6a0a67b00f7f97d796051332a2ae96dbe15"
+        },
+        {
+          "code": "finance-8",
+          "gold": [
+            "objective"
+          ],
+          "paragraph_locator": "/article/body/sec[6]/p[2]",
+          "role": "conclusion",
+          "sentence_index": 1,
+          "sentence_sha256": "b817eb137af8cac73d467fcf8bdcd0c4977758ac3a8405a5b12e2fc76c8d0cf8"
+        },
+        {
+          "code": "finance-9",
+          "gold": [
+            "assertion_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[6]/p[6]",
+          "role": "conclusion",
+          "sentence_index": 4,
+          "sentence_sha256": "fc30b838d96d58979a3aa743a839357526a1495e0e52ff4cf4c0c03f1f1f2100"
+        },
+        {
+          "code": "finance-10",
+          "gold": [
+            "warrant_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[5]/p[12]",
+          "role": "results",
+          "sentence_index": 5,
+          "sentence_sha256": "3bd641f2c1eec6aee3c5426b68cec53de649b16e1ef984305a747a32c99f0fd1"
+        }
+      ],
+      "url": "https://doi.org/10.1371/journal.pone.0291651",
+      "venue": "PLOS ONE"
+    },
+    {
+      "discipline": "fluid-dynamics",
+      "doc_sha256": "0001b9c3a5a6077338943f09a9096354927ef22bd6b5f1cc35a06cfd01fa82fe",
+      "doi": "10.3390/ijerph16040592",
+      "id": "wind",
+      "sentences": [
+        {
+          "code": "wind-1",
+          "gold": [],
+          "paragraph_locator": "/article/front/article-meta/abstract/p[1]",
+          "role": "abstract",
+          "sentence_index": 1,
+          "sentence_sha256": "64af6d443e9a412ba7b721df41dc6cf80beaf657880951e404dd098aaeff67f7"
+        },
+        {
+          "code": "wind-2",
+          "gold": [
+            "assertion_candidate"
+          ],
+          "paragraph_locator": "/article/front/article-meta/abstract/p[1]",
+          "role": "abstract",
+          "sentence_index": 9,
+          "sentence_sha256": "df7e0b3286b2c9995429fa1b5a06e2abf6d01be0cf5bcfcb25d73a0d2237f691"
+        },
+        {
+          "code": "wind-3",
+          "gold": [
+            "basis_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[1]/p[2]",
+          "role": "introduction",
+          "sentence_index": 1,
+          "sentence_sha256": "bf1af9267d9fe93fc15271349dd63ea66d7bfce3ba928c6f386503747a0db0a8"
+        },
+        {
+          "code": "wind-4",
+          "gold": [
+            "result",
+            "assertion_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[1]/p[5]",
+          "role": "introduction",
+          "sentence_index": 9,
+          "sentence_sha256": "2aa1c985eda189c01f8e5ae5e246e35262ef4034107324854836b254e55de62e"
+        },
+        {
+          "code": "wind-5",
+          "gold": [],
+          "paragraph_locator": "/article/body/sec[2]/sec[2]/p[2]",
+          "role": "methods",
+          "sentence_index": 1,
+          "sentence_sha256": "06d7bcb20d92f45f181f9679b76dec8a209c82b8ba4c2832571fd48520d4b3b1"
+        },
+        {
+          "code": "wind-6",
+          "gold": [],
+          "paragraph_locator": "/article/body/sec[3]/sec[2]/p[2]",
+          "role": "results",
+          "sentence_index": 1,
+          "sentence_sha256": "aef8c26ae3ab13ecc5d3158c409a97b8087bc23b20703dde8ebe93b7e50d0118"
+        },
+        {
+          "code": "wind-7",
+          "gold": [
+            "result",
+            "assertion_candidate",
+            "basis_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[4]/sec[2]/p[2]",
+          "role": "discussion",
+          "sentence_index": 1,
+          "sentence_sha256": "4e3e7f67e634220ad33212f2affe05d264cc87754e3bbc799388efdce10dd739"
+        },
+        {
+          "code": "wind-8",
+          "gold": [
+            "assertion_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[5]/p[2]",
+          "role": "conclusion",
+          "sentence_index": 7,
+          "sentence_sha256": "25b158bfeae307f4e622d580a6e25f0116d20d6eaee3e77f3d14532091bd8642"
+        },
+        {
+          "code": "wind-9",
+          "gold": [
+            "gap",
+            "warrant_candidate"
+          ],
+          "paragraph_locator": "/article/front/article-meta/abstract/p[1]",
+          "role": "abstract",
+          "sentence_index": 2,
+          "sentence_sha256": "3aa9857a9d7c6c3f58bc4c005acdfcf398731c1e4de5dc60fd879225378f281d"
+        },
+        {
+          "code": "wind-10",
+          "gold": [
+            "result",
+            "assertion_candidate",
+            "basis_candidate",
+            "qualification_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[4]/sec[3]/p[3]",
+          "role": "discussion",
+          "sentence_index": 8,
+          "sentence_sha256": "7267b275c220c74959336da91ec020aa827f7d4900aafaf7fe86c16077b006c6"
+        },
+        {
+          "code": "wind-11",
+          "gold": [],
+          "paragraph_locator": "/article/body/sec[5]/p[2]",
+          "role": "conclusion",
+          "sentence_index": 1,
+          "sentence_sha256": "12cea0f7992bd14b7e4e39d3a6ebdd145f7b6b7e6597a7d75c590116d53de884"
+        },
+        {
+          "code": "wind-12",
+          "gold": [
+            "result",
+            "assertion_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[5]/p[2]",
+          "role": "conclusion",
+          "sentence_index": 6,
+          "sentence_sha256": "4282644d6d60d1d5534c003cb9cdf9ca4b897ee9cbdc028c4a04f99759ed1384"
+        },
+        {
+          "code": "wind-13",
+          "gold": [
+            "result",
+            "assertion_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[3]/sec[5]/p[2]",
+          "role": "results",
+          "sentence_index": 6,
+          "sentence_sha256": "ccda612fa079fd988ecde34a32fb99b8010b32b2d8f38f86528661c3c7d573db"
+        }
+      ],
+      "url": "https://doi.org/10.3390/ijerph16040592",
+      "venue": "International Journal of Environmental Research and Public Health"
+    },
+    {
+      "discipline": "control-systems",
+      "doc_sha256": "008b7cd9dbef09ac4629415a25593d253b7841aad888c073cbc48245198ed300",
+      "doi": "10.3390/s23083844",
+      "id": "vehicle",
+      "sentences": [
+        {
+          "code": "vehicle-1",
+          "gold": [
+            "objective"
+          ],
+          "paragraph_locator": "/article/front/article-meta/abstract/p[1]",
+          "role": "abstract",
+          "sentence_index": 1,
+          "sentence_sha256": "b136e5c52c5170ecbf57005f4d473cad2b4ea9c3c1abac8d895fa044c3ba454c"
+        },
+        {
+          "code": "vehicle-2",
+          "gold": [
+            "result",
+            "assertion_candidate",
+            "qualification_candidate"
+          ],
+          "paragraph_locator": "/article/front/article-meta/abstract/p[1]",
+          "role": "abstract",
+          "sentence_index": 9,
+          "sentence_sha256": "d23b5071e2bde0c6a89d2fb699fd75ab76cbfde249a840be89d8f5d625c01a33"
+        },
+        {
+          "code": "vehicle-3",
+          "gold": [],
+          "paragraph_locator": "/article/body/sec[1]/p[2]",
+          "role": "introduction",
+          "sentence_index": 1,
+          "sentence_sha256": "974acb5362ff42f943c76800cf2b597cab23f44f019c5d85cebab531fe3fde47"
+        },
+        {
+          "code": "vehicle-4",
+          "gold": [],
+          "paragraph_locator": "/article/body/sec[1]/p[9]",
+          "role": "introduction",
+          "sentence_index": 4,
+          "sentence_sha256": "1a04437fac610900a9fd7a7592ffb25355c6ad92b3b1d5ec2603d1ba44afad6c"
+        },
+        {
+          "code": "vehicle-5",
+          "gold": [
+            "assertion_candidate",
+            "qualification_candidate"
+          ],
+          "paragraph_locator": "/article/body/sec[6]/p[2]",
+          "role": "conclusion",
+          "sentence_index": 7,
+          "sentence_sha256": "c5b63db514f8f0edbcadd4db46b9ac90765fe3d3fb9fc482735159954bca46f0"
+        },
+        {
+          "code": "vehicle-6",
+          "gold": [
+            "gap",
+            "warrant_candidate"
+          ],
+          "paragraph_locator": "/article/front/article-meta/abstract/p[1]",
+          "role": "abstract",
+          "sentence_index": 2,
+          "sentence_sha256": "9ddbd8abda70e140687c257c17a215fb111cb17871931af9c3a30c3130a71e2c"
+        },
+        {
+          "code": "vehicle-7",
+          "gold": [
+            "objective"
+          ],
+          "paragraph_locator": "/article/body/sec[6]/p[2]",
+          "role": "conclusion",
+          "sentence_index": 1,
+          "sentence_sha256": "b9038b36b9afd0961135011e623db07a92e620014a1d906ec5212beb097aeb88"
+        },
+        {
+          "code": "vehicle-8",
+          "gold": [
+            "limitation"
+          ],
+          "paragraph_locator": "/article/body/sec[6]/p[2]",
+          "role": "conclusion",
+          "sentence_index": 6,
+          "sentence_sha256": "45959fbda3bcb43b2c719ecbb7d09d00a4ca0e9336a39e73b6b130a6fa2a69fe"
+        }
+      ],
+      "url": "https://doi.org/10.3390/s23083844",
+      "venue": "Sensors (Basel, Switzerland)"
+    }
+  ]
+}

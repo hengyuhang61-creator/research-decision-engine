@@ -1,0 +1,369 @@
+{
+  "coverage": {
+    "abstained_metric_cells": 554075,
+    "article_types": {
+      "abstract": 114,
+      "addendum": 1,
+      "announcement": 2,
+      "article-commentary": 19,
+      "book-review": 5,
+      "brief-report": 149,
+      "case-report": 76,
+      "case-study": 3,
+      "chapter-article": 23,
+      "conference-paper": 47,
+      "contractor-report": 6,
+      "correction": 41,
+      "data-paper": 67,
+      "discussion": 8,
+      "editorial": 83,
+      "expression-of-concern": 1,
+      "journal-article": 74,
+      "letter": 58,
+      "meeting-report": 1,
+      "methods-article": 9,
+      "news": 2,
+      "other": 63,
+      "preprint": 139,
+      "presentation": 5,
+      "product-review": 2,
+      "protocol": 2,
+      "rapid-communication": 10,
+      "registered-report-protocol": 1,
+      "reply": 1,
+      "research-article": 8745,
+      "research-software-paper": 140,
+      "retraction": 11,
+      "review-article": 587,
+      "study-protocol": 3,
+      "systematic-review": 6,
+      "technical-memorandum": 13,
+      "technical-publication": 4
+    },
+    "attempted": 10552,
+    "descriptive_metric_cells": 15621,
+    "disciplines": {
+      "aerodynamics": 48,
+      "aerospace-propulsion": 240,
+      "applied-mathematics": 25,
+      "built-environment": 175,
+      "chemistry": 724,
+      "computer-science-ai": 727,
+      "control-engineering": 26,
+      "control-systems": 506,
+      "earth-environment": 827,
+      "economics-statistics": 705,
+      "electrical-engineering": 641,
+      "fluid-dynamics": 772,
+      "fluid-mechanics": 14,
+      "hydrology": 24,
+      "life-science": 755,
+      "materials": 790,
+      "mathematics": 562,
+      "mechanical-cad": 624,
+      "mechanical-design": 23,
+      "medicine": 729,
+      "physics": 195,
+      "social-science": 629,
+      "statistics": 25,
+      "structural-engineering": 44,
+      "structural-mechanics": 691
+    },
+    "excluded": {
+      "duplicate_or_missing_content_hash": 670,
+      "duplicate_work_identity": 26,
+      "nonpublic_source": 2,
+      "structured_article_language_unknown_or_non_english": 5
+    },
+    "facets_with_descriptive_support": {
+      "jats/all": 1,
+      "jats/article_type": 8,
+      "jats/discipline": 17,
+      "jats/venue": 27,
+      "pdf/all": 1,
+      "pdf/article_type": 3,
+      "pdf/discipline": 2,
+      "pdf/venue": 4
+    },
+    "jats_section_roles": 54769,
+    "jats_works": 10086,
+    "partition_counts": {
+      "holdout": 2061,
+      "train": 8460
+    },
+    "pdf_section_roles": 1240,
+    "pdf_works": 435,
+    "providers": {
+      "arxiv": 134,
+      "gmd": 74,
+      "joss": 140,
+      "ntrs": 87,
+      "plos": 93,
+      "pmc-oa-aws": 9993
+    },
+    "venue_label_count_including_unknown": 1953,
+    "works": 10521
+  },
+  "limits": [
+    "The corpus is an available-source sample. Source and discipline proportions do not estimate global publishing frequencies.",
+    "JATS work identity is deduplicated before paper-held-out comparison. PDF roles come from recognized headings and carry lower confidence.",
+    "English cue calibration uses structured sections. PDF language may be unknown, and PDF sentence, paragraph, rhetorical and argument distributions are suppressed.",
+    "Cues and assertion-plus-reference co-location describe surface evidence; scientific correctness, citation entailment and paper quality require independent review.",
+    "Calibration is per section within one facet at a time. Cutoffs indicate descriptive support only and values from sparse cells are withheld.",
+    "Venue spelling is merged case-insensitively. Article-type spacing and case variants are merged; stronger taxonomic equivalence requires a separately verified mapping."
+  ],
+  "partition_rule": {
+    "hash_seed": "writing-reference-2.0",
+    "holdout_percent": 20,
+    "unit": "DOI or distinct content SHA-256 when DOI unavailable"
+  },
+  "protocol": "writing-reference-2.0",
+  "provenance": {
+    "argumentative-zoning": "https://doi.org/10.3115/977035.977051",
+    "citation-functions": "https://aclanthology.org/N19-1361/",
+    "rhetorical-moves": "https://www.phrasebank.manchester.ac.uk/introducing-work/",
+    "stance": "https://doi.org/10.1177/1461445605050365"
+  },
+  "reference_sha256": "b3d2e7386116e040c9b4f75798dc46736d69a3aedc00c61f647a23c3aefa4c3a",
+  "representative_queries": {
+    "jats_methods_all": {
+      "cohort_coverage": {
+        "holdout_works": 1333,
+        "train_works": 5477
+      },
+      "facet": "all",
+      "format": "jats",
+      "measurement": {
+        "holdout_in_training_p10_p90": 0.790698,
+        "holdout_n": 1333,
+        "holdout_quantiles": {
+          "p10": 17.61388,
+          "p25": 19.7922,
+          "p50": 21.8169,
+          "p75": 24.375,
+          "p90": 27.0
+        },
+        "status": "descriptive",
+        "train_n": 5477,
+        "train_quantiles": {
+          "p10": 17.91904,
+          "p25": 19.9,
+          "p50": 22.0638,
+          "p75": 24.5,
+          "p90": 27.27436
+        }
+      },
+      "metric": "mean_sentence_words",
+      "protocol": "writing-reference-2.0",
+      "role": "methods",
+      "status": "descriptive",
+      "value": "all"
+    },
+    "jats_methods_plos": {
+      "cohort_coverage": {
+        "holdout_works": 101,
+        "train_works": 427
+      },
+      "facet": "venue",
+      "format": "jats",
+      "measurement": {
+        "holdout_in_training_p10_p90": 0.80198,
+        "holdout_n": 101,
+        "holdout_quantiles": {
+          "p10": 18.2326,
+          "p25": 20.1226,
+          "p50": 22.2203,
+          "p75": 24.2791,
+          "p90": 26.7778
+        },
+        "status": "descriptive",
+        "train_n": 427,
+        "train_quantiles": {
+          "p10": 18.21082,
+          "p25": 19.98215,
+          "p50": 22.1139,
+          "p75": 24.20955,
+          "p90": 26.92282
+        }
+      },
+      "metric": "mean_sentence_words",
+      "protocol": "writing-reference-2.0",
+      "role": "methods",
+      "status": "descriptive",
+      "value": "PLOS ONE"
+    },
+    "jats_methods_research_article": {
+      "cohort_coverage": {
+        "holdout_works": 1254,
+        "train_works": 5206
+      },
+      "facet": "article_type",
+      "format": "jats",
+      "measurement": {
+        "holdout_in_training_p10_p90": 0.791866,
+        "holdout_n": 1254,
+        "holdout_quantiles": {
+          "p10": 17.65923,
+          "p25": 19.792275,
+          "p50": 21.8135,
+          "p75": 24.3287,
+          "p90": 26.86503
+        },
+        "status": "descriptive",
+        "train_n": 5206,
+        "train_quantiles": {
+          "p10": 17.9402,
+          "p25": 19.913475,
+          "p50": 22.06365,
+          "p75": 24.436825,
+          "p90": 27.14615
+        }
+      },
+      "metric": "mean_sentence_words",
+      "protocol": "writing-reference-2.0",
+      "role": "methods",
+      "status": "descriptive",
+      "value": "research-article"
+    },
+    "jats_results_fluid": {
+      "cohort_coverage": {
+        "holdout_works": 89,
+        "train_works": 355
+      },
+      "facet": "discipline",
+      "format": "jats",
+      "measurement": {
+        "holdout_in_training_p10_p90": 0.808989,
+        "holdout_n": 89,
+        "holdout_quantiles": {
+          "p10": 17.72296,
+          "p25": 20.4,
+          "p50": 22.6125,
+          "p75": 25.7692,
+          "p90": 28.39818
+        },
+        "status": "descriptive",
+        "train_n": 355,
+        "train_quantiles": {
+          "p10": 18.39334,
+          "p25": 20.5556,
+          "p50": 23.2036,
+          "p75": 26.33335,
+          "p90": 29.60398
+        }
+      },
+      "metric": "mean_sentence_words",
+      "protocol": "writing-reference-2.0",
+      "role": "results",
+      "status": "descriptive",
+      "value": "fluid-dynamics"
+    },
+    "jats_structure_discussion": {
+      "cohort_coverage": {
+        "holdout_works": 115,
+        "train_works": 480
+      },
+      "facet": "discipline",
+      "format": "jats",
+      "measurement": {
+        "holdout_in_training_p10_p90": 1.0,
+        "holdout_n": 54,
+        "holdout_quantiles": {
+          "p10": 0.0,
+          "p25": 0.8,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "status": "descriptive",
+        "train_n": 221,
+        "train_quantiles": {
+          "p10": 0.0,
+          "p25": 0.666667,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0
+        }
+      },
+      "metric": "assertion_with_reference_fraction",
+      "protocol": "writing-reference-2.0",
+      "role": "discussion",
+      "status": "descriptive",
+      "value": "structural-mechanics"
+    },
+    "pdf_results_all": {
+      "cohort_coverage": {
+        "holdout_works": 15,
+        "train_works": 48
+      },
+      "facet": "all",
+      "format": "pdf",
+      "measurement": {
+        "holdout_in_training_p10_p90": 0.866667,
+        "holdout_n": 15,
+        "holdout_quantiles": {
+          "p10": 369.0,
+          "p25": 1007.5,
+          "p50": 1420.0,
+          "p75": 2734.0,
+          "p90": 4098.8
+        },
+        "status": "descriptive",
+        "train_n": 48,
+        "train_quantiles": {
+          "p10": 238.2,
+          "p25": 985.0,
+          "p50": 1902.0,
+          "p75": 3474.25,
+          "p90": 4771.2
+        }
+      },
+      "metric": "word_count",
+      "protocol": "writing-reference-2.0",
+      "role": "results",
+      "status": "descriptive",
+      "value": "all"
+    }
+  },
+  "sample_floor": {
+    "holdout": 10,
+    "train": 25
+  },
+  "schema_version": 1,
+  "venue_labels_with_supported_cells": {
+    "jats": {
+      "acs omega": "ACS Omega",
+      "biomimetics": "Biomimetics",
+      "chemical science": "Chemical Science",
+      "critical care": "Critical Care",
+      "cureus": "Cureus",
+      "data in brief": "Data in Brief",
+      "entropy": "Entropy",
+      "frontiers in bioengineering and biotechnology": "Frontiers in Bioengineering and Biotechnology",
+      "frontiers in microbiology": "Frontiers in Microbiology",
+      "frontiers in plant science": "Frontiers in Plant Science",
+      "heliyon": "Heliyon",
+      "international journal of environmental research and public health": "International Journal of Environmental Research and Public Health",
+      "international journal of molecular sciences": "International Journal of Molecular Sciences",
+      "materials": "Materials",
+      "micromachines": "Micromachines",
+      "molecules": "Molecules",
+      "nanomaterials": "Nanomaterials",
+      "nature communications": "Nature Communications",
+      "peerj": "PeerJ",
+      "plants": "Plants",
+      "plos one": "PLoS ONE",
+      "polymers": "Polymers",
+      "proceedings of the national academy of sciences of the united states of america": "Proceedings of the National Academy of Sciences of the United States of America",
+      "rsc advances": "RSC Advances",
+      "scientific reports": "Scientific Reports",
+      "sensors (basel, switzerland)": "Sensors (Basel, Switzerland)",
+      "the scientific world journal": "The Scientific World Journal"
+    },
+    "pdf": {
+      "arxiv": "arXiv",
+      "geoscientific model development": "Geoscientific Model Development"
+    }
+  },
+  "work_manifest_sha256": "0fb2c564377375c899a0521b2b852add286cde3e7ebe2fb004fe2ae4a363fb66"
+}

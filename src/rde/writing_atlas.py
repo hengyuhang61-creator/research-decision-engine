@@ -15,6 +15,7 @@ SOURCES = {
     "rhetorical-moves": "https://www.phrasebank.manchester.ac.uk/introducing-work/",
     "stance": "https://doi.org/10.1177/1461445605050365",
     "citation-functions": "https://aclanthology.org/N19-1361/",
+    "argumentative-zoning": "https://doi.org/10.3115/977035.977051",
 }
 
 _MOVES = {
@@ -56,13 +57,34 @@ _DIMENSIONS = {
 }
 
 
+_ARGUMENT_CUES = {
+    "assertion_candidate": r"\b(?:we (?:find|found|observe|observed|conclude|show)|(?:results|findings) (?:show|indicate|suggest)|demonstrat(?:e|es|ed) that)\b",
+    "basis_candidate": r"\b(?:based on (?:the|our)|according to|we (?:measured|observed|computed)|(?:data|measurements?|observations?|results?) (?:show|indicate|support))\b",
+    "warrant_candidate": r"\b(?:since|because|therefore|as a result|so that|given that|implies that|consistent with)\b",
+    "qualification_candidate": r"\b(?:however|only (?:for|under|within)|may|might|could|cannot|under (?:these|such|the stated) conditions|assuming)\b",
+    "counterclaim_candidate": r"\b(?:in contrast|whereas|contrary to|does not support|counterexample|inconsistent with)\b",
+    "numeric_result_candidate": r"\b(?:we (?:measured|found|observed)|yielded|decreased|increased|resulted in|estimated)\b.{0,95}?\d",
+}
+_COMPILED_MOVES = {name: re.compile(pattern, re.I) for name, pattern in _MOVES.items()}
+_COMPILED_ARGUMENT = {name: re.compile(pattern, re.I) for name, pattern in _ARGUMENT_CUES.items()}
+_COMPILED_SIGNALS = {name: re.compile(pattern, re.I) for name, pattern in _SIGNALS.items()}
+
+
+def writing_sentence_signals(sentence):
+    """Expose versioned English sentence cues for reproducible benchmark scoring."""
+    if not isinstance(sentence, str):
+        raise ValueError("Writing signals require a text sentence")
+    return {"moves": [name for name, rule in _COMPILED_MOVES.items() if rule.search(sentence)],
+            "argument": [name for name, rule in _COMPILED_ARGUMENT.items() if rule.search(sentence)]}
+
 def _sentences(paragraph):
     protected = _ABBREVIATION.sub(lambda match: match[0].replace(".", "\u2024"), paragraph)
     return [sentence.replace("\u2024", ".") for sentence in _SENTENCE.split(protected)
             if paper_profile.WORD.search(sentence)]
 
 
-def _measure(paragraphs, *, language, glossary, citations=None, structured=True):
+def _measure(paragraphs, *, language, glossary, citations=None, reference_segments=None,
+             structured=True, include_locators=True):
     word_lengths = [len(paper_profile.WORD.findall(text)) for text in paragraphs]
     count = sum(word_lengths)
     english = language.lower().replace("_", "-").split("-", 1)[0] in {"en", "eng", "english"}
@@ -70,39 +92,50 @@ def _measure(paragraphs, *, language, glossary, citations=None, structured=True)
     metrics = {"word_count": count, "paragraph_count": len(paragraphs) if structured else None,
                "mean_paragraph_words": round(mean(word_lengths), 4) if structured and word_lengths else None}
     if english and count:
-        sentences = [sentence for paragraph in paragraphs for sentence in _sentences(paragraph)]
-        lengths = [len(paper_profile.WORD.findall(sentence)) for sentence in sentences]
-        metrics.update({"sentence_count": len(sentences), "mean_sentence_words": round(mean(lengths), 4)})
-        metrics.update({key: round(len(re.findall(pattern, text, re.I)) * 1000 / count, 4)
-                        for key, pattern in _SIGNALS.items()})
-        moves = Counter()
-        move_locations = {}
+        metrics.update({key: round(len(rule.findall(text)) * 1000 / count, 4)
+                        for key, rule in _COMPILED_SIGNALS.items()})
+    lengths, move_locations, argument_locations, transitions = [], {}, {}, []
+    if english and count and structured:
+        moves, arguments = Counter(), Counter()
+        assertion_segments = set()
         for index, paragraph in enumerate(paragraphs, 1):
             for number, sentence in enumerate(_sentences(paragraph), 1):
-                for move, pattern in _MOVES.items():
-                    if re.search(pattern, sentence, re.I):
-                        moves[move] += 1
-                        locations = move_locations.setdefault(move, [])
-                        if len(locations) < 8:
-                            locations.append({"segment": index, "sentence": number})
-        metrics.update({f"move_{move}_rate": round(moves[move] * 1000 / count, 4)
-                        for move in _MOVES})
+                lengths.append(len(paper_profile.WORD.findall(sentence)))
+                cues = writing_sentence_signals(sentence)
+                if "assertion_candidate" in cues["argument"]:
+                    assertion_segments.add(index)
+                for namespace, tally, locations in (
+                    ("moves", moves, move_locations), ("argument", arguments, argument_locations)
+                ):
+                    tally.update(cues[namespace])
+                    if include_locators:
+                        for label in cues[namespace]:
+                            entries = locations.setdefault(label, [])
+                            if len(entries) < 8:
+                                entries.append({"segment": index, "sentence": number})
+        metrics.update({"sentence_count": len(lengths), "mean_sentence_words": round(mean(lengths), 4)})
+        metrics.update({f"move_{move}_rate": round(moves[move] * 1000 / count, 4) for move in _MOVES})
+        metrics.update({f"argument_{cue}_rate": round(arguments[cue] * 1000 / count, 4)
+                        for cue in _ARGUMENT_CUES})
         transitions = [i for i, paragraph in enumerate(paragraphs, 1)
                        if re.match(r"\W*(?:however|therefore|in contrast|similarly|consequently|furthermore)\b", paragraph, re.I)]
-    else:
-        lengths, move_locations, transitions = [], {}, []
+        metrics["transition_paragraph_fraction"] = round(len(transitions) / len(paragraphs), 6)
+        if reference_segments is not None:
+            metrics["assertion_with_reference_fraction"] = (
+                round(len(assertion_segments & reference_segments) / len(assertion_segments), 6)
+                if assertion_segments else None)
     if glossary and count:
         alternatives = "|".join(re.escape(term) for term in sorted(glossary, key=len, reverse=True))
         metrics["glossary_term_rate"] = round(len(re.findall(rf"(?<!\w)(?:{alternatives})(?!\w)", text, re.I)) * 1000 / count, 4)
     if citations is not None and count:
         metrics.update({f"structured_{role}_reference_rate": round(citations.get(tag, 0) * 1000 / count, 4)
                         for role, tag in {"bibliography": "bibr", "figure": "fig", "table": "table", "equation": "disp-formula"}.items()})
+        metrics["structured_reference_paragraph_fraction"] = round(len(reference_segments) / len(paragraphs), 6)
     return {"metrics": metrics, "sentence_words_histogram": dict(sorted(Counter(lengths).items())),
             "paragraph_words_histogram": dict(sorted(Counter(word_lengths).items())) if structured else None,
-            "move_locations": move_locations, "transition_starts": transitions,
+            "move_locations": move_locations, "argument_locations": argument_locations,
+            "transition_starts": transitions if include_locators else [],
             "measurement": "structured paragraphs" if structured else "PDF text segments"}
-
-
 def analyze_writing(sections, *, discipline="unspecified", article_type="unspecified",
                     venue="unspecified", language="en", glossary=()):
     """Measure independently interpretable signals in role-keyed manuscript paragraphs."""
@@ -128,22 +161,28 @@ def _report(sections, *, discipline, article_type, venue, language):
             "measurement_note": "Counts describe textual features. English lexical cues approximate syntax, rhetorical moves and stance."}
 
 
-def analyze_writing_document(path, metadata, *, glossary=()):
-    """Measure an existing XML or PDF article and record source identity without returning its text."""
+def _document_sections(path, metadata):
     path = Path(path)
     if path.stat().st_size > paper_profile.MAX_BYTES:
         raise ValueError("Paper exceeds the 40 MiB parser limit")
     format_key = str(metadata.get("format") or path.suffix).lower().lstrip(".")
+    paragraph_xrefs = {}
     if format_key in {"jats", "jats_xml", "xml", "nxml", "application/xml", "text/xml"}:
-        structured = True
-        extracted = paper_profile._jats(path)
+        source_format = "jats"
+        extracted = paper_profile._jats(path, paragraph_xrefs=paragraph_xrefs)
     elif format_key in {"pdf", "application/pdf"}:
-        structured = False
-        extracted = paper_profile._pdf(path)
+        source_format = "pdf"
+        extracted = paper_profile._read_pdf(path, metadata)
     else:
         raise ValueError("Use JATS XML or a text PDF")
     sections, _, _, _, updates, _ = extracted
-    paper = paper_profile._paper(metadata, updates, path, "jats" if structured else "pdf")
+    return sections, paper_profile._paper(metadata, updates, path, source_format), paragraph_xrefs
+
+
+def analyze_writing_document(path, metadata, *, glossary=(), include_locators=True):
+    """Measure XML or text PDF. PDF layout sections and lexical counts carry lower confidence."""
+    sections, paper, paragraph_xrefs = _document_sections(path, metadata)
+    structured = paper["format"] == "jats"
     grouped = {}
     for role, _, _, paragraphs, xrefs in sections:
         if role in {"appendix", "references"}:
@@ -153,13 +192,18 @@ def analyze_writing_document(path, metadata, *, glossary=()):
             locators.append(locator)
             text.append(value)
         citations.update(xrefs)
-    measured = {role: _measure(text, language=paper["language"], glossary=glossary,
-                               citations=citations if structured else None, structured=structured) | {"locators": locators}
-                for role, (locators, text, citations) in grouped.items()}
-    return _report(measured, discipline=paper["discipline"], article_type=paper["type"],
+    result = {}
+    for role, (locators, text, citations) in grouped.items():
+        evidence_tags = {"bibr", "fig", "table", "disp-formula"}
+        reference_segments = {index for index, locator in enumerate(locators, 1)
+                              if evidence_tags & paragraph_xrefs.get(locator, {}).keys()} if structured else None
+        observed = _measure(text, language=paper["language"], glossary=glossary,
+                            citations=citations if structured else None, reference_segments=reference_segments,
+                            structured=structured, include_locators=include_locators)
+        result[role] = observed | {"locators": locators} if include_locators else observed
+    return _report(result, discipline=paper["discipline"], article_type=paper["type"],
                    venue=paper["venue"], language=paper["language"]) | {
         "source": {key: paper[key] for key in ("id", "doi", "sha256", "source", "url", "format", "license")}}
-
 
 def writing_reference(reports, *, discipline=None, article_type=None, venue=None,
                       minimum=5, language="en", source_format=None):

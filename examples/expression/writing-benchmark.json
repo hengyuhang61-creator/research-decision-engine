@@ -1,0 +1,841 @@
+{
+  "documents": 6,
+  "labels": {
+    "assertion_candidate": {
+      "f1": 0.16,
+      "fn": 21,
+      "fp": 0,
+      "positive_annotations": 23,
+      "precision": 1.0,
+      "precision_wilson_95": [
+        0.34238,
+        1.0
+      ],
+      "recall": 0.086957,
+      "recall_wilson_95": [
+        0.02418,
+        0.26796
+      ],
+      "tn": 37,
+      "tp": 2
+    },
+    "basis_candidate": {
+      "f1": 0.285714,
+      "fn": 8,
+      "fp": 2,
+      "positive_annotations": 10,
+      "precision": 0.5,
+      "precision_wilson_95": [
+        0.150039,
+        0.849961
+      ],
+      "recall": 0.2,
+      "recall_wilson_95": [
+        0.056682,
+        0.509838
+      ],
+      "tn": 48,
+      "tp": 2
+    },
+    "gap": {
+      "f1": 0.0,
+      "fn": 4,
+      "fp": 0,
+      "positive_annotations": 4,
+      "precision": null,
+      "precision_wilson_95": null,
+      "recall": 0.0,
+      "recall_wilson_95": [
+        0.0,
+        0.489891
+      ],
+      "tn": 56,
+      "tp": 0
+    },
+    "limitation": {
+      "f1": 0.0,
+      "fn": 3,
+      "fp": 0,
+      "positive_annotations": 3,
+      "precision": null,
+      "precision_wilson_95": null,
+      "recall": 0.0,
+      "recall_wilson_95": [
+        0.0,
+        0.561497
+      ],
+      "tn": 57,
+      "tp": 0
+    },
+    "objective": {
+      "f1": 0.333333,
+      "fn": 4,
+      "fp": 0,
+      "positive_annotations": 5,
+      "precision": 1.0,
+      "precision_wilson_95": [
+        0.206549,
+        1.0
+      ],
+      "recall": 0.2,
+      "recall_wilson_95": [
+        0.036224,
+        0.624465
+      ],
+      "tn": 55,
+      "tp": 1
+    },
+    "qualification_candidate": {
+      "f1": 0.4,
+      "fn": 4,
+      "fp": 5,
+      "positive_annotations": 7,
+      "precision": 0.375,
+      "precision_wilson_95": [
+        0.136844,
+        0.694258
+      ],
+      "recall": 0.428571,
+      "recall_wilson_95": [
+        0.15822,
+        0.749542
+      ],
+      "tn": 48,
+      "tp": 3
+    },
+    "result": {
+      "f1": 0.375,
+      "fn": 9,
+      "fp": 1,
+      "positive_annotations": 12,
+      "precision": 0.75,
+      "precision_wilson_95": [
+        0.300642,
+        0.954413
+      ],
+      "recall": 0.25,
+      "recall_wilson_95": [
+        0.088942,
+        0.532305
+      ],
+      "tn": 47,
+      "tp": 3
+    },
+    "warrant_candidate": {
+      "f1": 0.285714,
+      "fn": 11,
+      "fp": 4,
+      "positive_annotations": 14,
+      "precision": 0.428571,
+      "precision_wilson_95": [
+        0.15822,
+        0.749542
+      ],
+      "recall": 0.214286,
+      "recall_wilson_95": [
+        0.075714,
+        0.475892
+      ],
+      "tn": 42,
+      "tp": 3
+    }
+  },
+  "micro": {
+    "f1": 0.269231,
+    "fn": 64,
+    "fp": 12,
+    "positive_annotations": 78,
+    "precision": 0.538462,
+    "precision_wilson_95": [
+      0.354579,
+      0.712441
+    ],
+    "recall": 0.179487,
+    "recall_wilson_95": [
+      0.110039,
+      0.279024
+    ],
+    "tn": 390,
+    "tp": 14
+  },
+  "mismatches": [
+    {
+      "false_positives": [
+        "basis_candidate"
+      ],
+      "gold": [
+        "assertion_candidate",
+        "result"
+      ],
+      "id": "design-2",
+      "misses": [],
+      "predicted": [
+        "assertion_candidate",
+        "basis_candidate",
+        "result"
+      ],
+      "role": "abstract",
+      "work": "design"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "warrant_candidate"
+      ],
+      "id": "design-3",
+      "misses": [
+        "warrant_candidate"
+      ],
+      "predicted": [],
+      "role": "introduction",
+      "work": "design"
+    },
+    {
+      "false_positives": [
+        "qualification_candidate"
+      ],
+      "gold": [
+        "basis_candidate",
+        "gap",
+        "warrant_candidate"
+      ],
+      "id": "design-4",
+      "misses": [
+        "basis_candidate",
+        "gap"
+      ],
+      "predicted": [
+        "qualification_candidate",
+        "warrant_candidate"
+      ],
+      "role": "introduction",
+      "work": "design"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "gap",
+        "warrant_candidate"
+      ],
+      "id": "design-7",
+      "misses": [
+        "gap",
+        "warrant_candidate"
+      ],
+      "predicted": [],
+      "role": "abstract",
+      "work": "design"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "assertion_candidate",
+        "result"
+      ],
+      "id": "design-8",
+      "misses": [
+        "assertion_candidate",
+        "result"
+      ],
+      "predicted": [],
+      "role": "discussion-conclusions",
+      "work": "design"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "assertion_candidate",
+        "basis_candidate",
+        "result"
+      ],
+      "id": "design-10",
+      "misses": [
+        "assertion_candidate",
+        "basis_candidate",
+        "result"
+      ],
+      "predicted": [],
+      "role": "results",
+      "work": "design"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "qualification_candidate",
+        "warrant_candidate"
+      ],
+      "id": "mekong-2",
+      "misses": [
+        "warrant_candidate"
+      ],
+      "predicted": [
+        "qualification_candidate"
+      ],
+      "role": "abstract",
+      "work": "mekong"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "basis_candidate"
+      ],
+      "id": "mekong-3",
+      "misses": [
+        "basis_candidate"
+      ],
+      "predicted": [],
+      "role": "introduction",
+      "work": "mekong"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "assertion_candidate",
+        "basis_candidate",
+        "result"
+      ],
+      "id": "mekong-6",
+      "misses": [
+        "assertion_candidate",
+        "basis_candidate",
+        "result"
+      ],
+      "predicted": [],
+      "role": "results",
+      "work": "mekong"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "basis_candidate"
+      ],
+      "id": "mekong-7",
+      "misses": [
+        "basis_candidate"
+      ],
+      "predicted": [],
+      "role": "discussion",
+      "work": "mekong"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "assertion_candidate"
+      ],
+      "id": "mekong-8",
+      "misses": [
+        "assertion_candidate"
+      ],
+      "predicted": [],
+      "role": "conclusion",
+      "work": "mekong"
+    },
+    {
+      "false_positives": [
+        "qualification_candidate"
+      ],
+      "gold": [],
+      "id": "mekong-9",
+      "misses": [],
+      "predicted": [
+        "qualification_candidate"
+      ],
+      "role": "abstract",
+      "work": "mekong"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "limitation",
+        "qualification_candidate",
+        "warrant_candidate"
+      ],
+      "id": "mekong-10",
+      "misses": [
+        "limitation",
+        "warrant_candidate"
+      ],
+      "predicted": [
+        "qualification_candidate"
+      ],
+      "role": "discussion",
+      "work": "mekong"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "assertion_candidate",
+        "qualification_candidate",
+        "warrant_candidate"
+      ],
+      "id": "mekong-11",
+      "misses": [
+        "assertion_candidate",
+        "qualification_candidate",
+        "warrant_candidate"
+      ],
+      "predicted": [],
+      "role": "conclusion",
+      "work": "mekong"
+    },
+    {
+      "false_positives": [
+        "result"
+      ],
+      "gold": [
+        "objective"
+      ],
+      "id": "mekong-12",
+      "misses": [
+        "objective"
+      ],
+      "predicted": [
+        "result"
+      ],
+      "role": "conclusion",
+      "work": "mekong"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "assertion_candidate",
+        "result"
+      ],
+      "id": "mekong-13",
+      "misses": [
+        "assertion_candidate",
+        "result"
+      ],
+      "predicted": [],
+      "role": "results",
+      "work": "mekong"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "assertion_candidate",
+        "objective"
+      ],
+      "id": "computing-1",
+      "misses": [
+        "assertion_candidate",
+        "objective"
+      ],
+      "predicted": [],
+      "role": "abstract",
+      "work": "computing"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "assertion_candidate"
+      ],
+      "id": "computing-2",
+      "misses": [
+        "assertion_candidate"
+      ],
+      "predicted": [],
+      "role": "introduction",
+      "work": "computing"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "assertion_candidate",
+        "qualification_candidate",
+        "warrant_candidate"
+      ],
+      "id": "computing-3",
+      "misses": [
+        "assertion_candidate",
+        "warrant_candidate"
+      ],
+      "predicted": [
+        "qualification_candidate"
+      ],
+      "role": "introduction",
+      "work": "computing"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "assertion_candidate",
+        "warrant_candidate"
+      ],
+      "id": "computing-4",
+      "misses": [
+        "assertion_candidate",
+        "warrant_candidate"
+      ],
+      "predicted": [],
+      "role": "conclusion",
+      "work": "computing"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "assertion_candidate",
+        "warrant_candidate"
+      ],
+      "id": "computing-6",
+      "misses": [
+        "assertion_candidate",
+        "warrant_candidate"
+      ],
+      "predicted": [],
+      "role": "conclusion",
+      "work": "computing"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "assertion_candidate",
+        "basis_candidate",
+        "result"
+      ],
+      "id": "finance-2",
+      "misses": [
+        "assertion_candidate",
+        "result"
+      ],
+      "predicted": [
+        "basis_candidate"
+      ],
+      "role": "abstract",
+      "work": "finance"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "basis_candidate"
+      ],
+      "id": "finance-3",
+      "misses": [
+        "basis_candidate"
+      ],
+      "predicted": [],
+      "role": "introduction",
+      "work": "finance"
+    },
+    {
+      "false_positives": [
+        "qualification_candidate"
+      ],
+      "gold": [
+        "limitation"
+      ],
+      "id": "finance-6",
+      "misses": [
+        "limitation"
+      ],
+      "predicted": [
+        "qualification_candidate"
+      ],
+      "role": "conclusion",
+      "work": "finance"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "warrant_candidate"
+      ],
+      "id": "finance-7",
+      "misses": [
+        "warrant_candidate"
+      ],
+      "predicted": [],
+      "role": "abstract",
+      "work": "finance"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "assertion_candidate"
+      ],
+      "id": "finance-9",
+      "misses": [
+        "assertion_candidate"
+      ],
+      "predicted": [],
+      "role": "conclusion",
+      "work": "finance"
+    },
+    {
+      "false_positives": [
+        "basis_candidate"
+      ],
+      "gold": [
+        "warrant_candidate"
+      ],
+      "id": "finance-10",
+      "misses": [
+        "warrant_candidate"
+      ],
+      "predicted": [
+        "basis_candidate"
+      ],
+      "role": "results",
+      "work": "finance"
+    },
+    {
+      "false_positives": [
+        "warrant_candidate"
+      ],
+      "gold": [],
+      "id": "wind-1",
+      "misses": [],
+      "predicted": [
+        "warrant_candidate"
+      ],
+      "role": "abstract",
+      "work": "wind"
+    },
+    {
+      "false_positives": [
+        "warrant_candidate"
+      ],
+      "gold": [
+        "assertion_candidate"
+      ],
+      "id": "wind-2",
+      "misses": [
+        "assertion_candidate"
+      ],
+      "predicted": [
+        "warrant_candidate"
+      ],
+      "role": "abstract",
+      "work": "wind"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "basis_candidate"
+      ],
+      "id": "wind-3",
+      "misses": [
+        "basis_candidate"
+      ],
+      "predicted": [],
+      "role": "introduction",
+      "work": "wind"
+    },
+    {
+      "false_positives": [
+        "warrant_candidate"
+      ],
+      "gold": [
+        "assertion_candidate",
+        "result"
+      ],
+      "id": "wind-4",
+      "misses": [
+        "assertion_candidate",
+        "result"
+      ],
+      "predicted": [
+        "warrant_candidate"
+      ],
+      "role": "introduction",
+      "work": "wind"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "assertion_candidate",
+        "basis_candidate",
+        "result"
+      ],
+      "id": "wind-7",
+      "misses": [
+        "assertion_candidate",
+        "basis_candidate"
+      ],
+      "predicted": [
+        "result"
+      ],
+      "role": "discussion",
+      "work": "wind"
+    },
+    {
+      "false_positives": [
+        "warrant_candidate"
+      ],
+      "gold": [
+        "assertion_candidate"
+      ],
+      "id": "wind-8",
+      "misses": [
+        "assertion_candidate"
+      ],
+      "predicted": [
+        "warrant_candidate"
+      ],
+      "role": "conclusion",
+      "work": "wind"
+    },
+    {
+      "false_positives": [
+        "qualification_candidate"
+      ],
+      "gold": [
+        "gap",
+        "warrant_candidate"
+      ],
+      "id": "wind-9",
+      "misses": [
+        "gap"
+      ],
+      "predicted": [
+        "qualification_candidate",
+        "warrant_candidate"
+      ],
+      "role": "abstract",
+      "work": "wind"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "assertion_candidate",
+        "basis_candidate",
+        "qualification_candidate",
+        "result"
+      ],
+      "id": "wind-10",
+      "misses": [
+        "assertion_candidate",
+        "qualification_candidate",
+        "result"
+      ],
+      "predicted": [
+        "basis_candidate"
+      ],
+      "role": "discussion",
+      "work": "wind"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "assertion_candidate",
+        "result"
+      ],
+      "id": "wind-12",
+      "misses": [
+        "assertion_candidate",
+        "result"
+      ],
+      "predicted": [],
+      "role": "conclusion",
+      "work": "wind"
+    },
+    {
+      "false_positives": [
+        "qualification_candidate"
+      ],
+      "gold": [
+        "assertion_candidate",
+        "result"
+      ],
+      "id": "wind-13",
+      "misses": [
+        "assertion_candidate"
+      ],
+      "predicted": [
+        "qualification_candidate",
+        "result"
+      ],
+      "role": "results",
+      "work": "wind"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "objective"
+      ],
+      "id": "vehicle-1",
+      "misses": [
+        "objective"
+      ],
+      "predicted": [],
+      "role": "abstract",
+      "work": "vehicle"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "assertion_candidate",
+        "qualification_candidate",
+        "result"
+      ],
+      "id": "vehicle-2",
+      "misses": [
+        "qualification_candidate",
+        "result"
+      ],
+      "predicted": [
+        "assertion_candidate"
+      ],
+      "role": "abstract",
+      "work": "vehicle"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "assertion_candidate",
+        "qualification_candidate"
+      ],
+      "id": "vehicle-5",
+      "misses": [
+        "assertion_candidate",
+        "qualification_candidate"
+      ],
+      "predicted": [],
+      "role": "conclusion",
+      "work": "vehicle"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "gap",
+        "warrant_candidate"
+      ],
+      "id": "vehicle-6",
+      "misses": [
+        "gap",
+        "warrant_candidate"
+      ],
+      "predicted": [],
+      "role": "abstract",
+      "work": "vehicle"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "objective"
+      ],
+      "id": "vehicle-7",
+      "misses": [
+        "objective"
+      ],
+      "predicted": [],
+      "role": "conclusion",
+      "work": "vehicle"
+    },
+    {
+      "false_positives": [],
+      "gold": [
+        "limitation"
+      ],
+      "id": "vehicle-8",
+      "misses": [
+        "limitation"
+      ],
+      "predicted": [],
+      "role": "conclusion",
+      "work": "vehicle"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Fixed-position sample, single assistant annotation pass. Cue accuracy is distinct from factual validity and citation entailment.",
+  "sentences": 60
+}
