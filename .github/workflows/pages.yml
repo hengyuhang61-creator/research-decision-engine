@@ -19,6 +19,7 @@ jobs:
           cp docs/v1/standards-v1.json docs/v1/longley-response.svg docs/v1/heat-study.svg docs/v1/longley-*.pdf _site/assets/
           cp examples/v1-longley/Longley.dat _site/assets/
           cp docs/vnext/writing-results.json _site/assets/
+          cp docs/academic/panel.json _site/assets/academic-panel.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

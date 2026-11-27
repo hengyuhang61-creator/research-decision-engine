@@ -9,13 +9,14 @@
   <script defer src="lab.js"></script>
   <script defer src="atlas.js"></script>
   <script defer src="standards.js"></script>
+  <script defer src="academic.js"></script>
   <script defer src="writing-results.js"></script>
 </head>
 <body>
   <header>
     <a class="mark" href="#home" aria-label="Research Decision Engine home">RDE</a>
     <nav aria-label="Primary">
-      <a href="#research">Research</a><a href="#standards">Standards</a><a href="#atlas">Paper Atlas</a><a href="#writing-results">Writing</a><a href="#publication">Publication</a><a href="#start">Install</a>
+      <a href="#research">Research</a><a href="#academic">Academic tasks</a><a href="#standards">Standards</a><a href="#atlas">Paper Atlas</a><a href="#writing-results">Writing</a><a href="#publication">Publication</a><a href="#start">Install</a>
     </nav>
   </header>
   <main id="home">
@@ -38,6 +39,64 @@
           <div class="body"><h3>From editable CAD to elasticity</h3><p>RDE transfers a checked STEP file from build123d to scikit-fem. Three 3D meshes measure tip deflection against Euler–Bernoulli beam theory.</p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/docs/cases/cantilever">Geometry, drawing and method ↗</a></div>
         </article>
         <article class="evidence"><div class="body"><h3>From a public paper to a Skill</h3><p>Retrieve a public article, check a method mapping against cited pages, run the candidate with an approved adapter, and qualify it after an independent replay.</p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/knowledge">Run the paper-derived example ↗</a><h3>Open evidence</h3><p>Download native fields, calculations, workflow receipts, and the editable report source.</p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v0.2.0">Workflow release and data ↗</a></div></article>
+      </div>
+    </section>
+
+    <section id="academic">
+      <h2>Academic task decisions</h2>
+      <p>Explore published plans resolved by RDE. For your own task, generate a plan with the CLI or MCP and open it here.</p>
+      <div class="control">
+        <div class="atlas-fields">
+          <label>Example<select id="academic-case" disabled><option value="">Choose an example</option></select></label>
+          <label>Planning tier<select id="academic-tier" disabled><option value="compact">Compact</option><option value="standard" selected>Standard</option><option value="audit">Audit</option></select></label>
+        </div>
+        <div class="links">
+          <button type="button" class="primary" id="academic-download" disabled>Download task JSON</button>
+          <label>Open plan JSON<input id="academic-import" type="file" accept=".json,application/json"></label>
+        </div>
+        <p id="academic-status" role="status">Loading published cases…</p>
+        <p class="academic-command">CLI <code>rde academic plan rde-academic-task.json --out rde-academic-plan.json</code><br>MCP <code>plan_academic_task</code></p>
+      </div>
+      <div id="academic-report" hidden>
+        <article class="control">
+          <h3 id="academic-title">Decision</h3>
+          <p id="academic-request"></p>
+          <dl id="academic-summary" class="academic-facts"></dl>
+          <div id="academic-decisions"></div>
+        </article>
+        <div class="atlas-fields academic-grid">
+          <article class="control">
+            <h3>Research path</h3>
+            <ol id="academic-path" class="academic-list"></ol>
+          </article>
+          <article class="control">
+            <h3>Settings and sources</h3>
+            <details open>
+              <summary>Standards</summary>
+              <ul id="academic-standards" class="academic-list"></ul>
+            </details>
+            <details>
+              <summary>Detailed settings</summary>
+              <ul id="academic-settings" class="academic-list"></ul>
+            </details>
+            <details>
+              <summary>Capability inventory</summary>
+              <ul id="academic-tools" class="academic-list"></ul>
+            </details>
+          </article>
+        </div>
+        <article class="control">
+          <h3>Evidence and claims</h3>
+          <p id="academic-proof"></p>
+          <details>
+            <summary id="academic-receipt-count">Run receipts</summary>
+            <ul id="academic-receipts" class="academic-list"></ul>
+          </details>
+          <details>
+            <summary id="academic-claim-count">Scientific claims</summary>
+            <ul id="academic-claims" class="academic-list"></ul>
+          </details>
+        </article>
       </div>
     </section>
 
