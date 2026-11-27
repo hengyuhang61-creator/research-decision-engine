@@ -4,7 +4,7 @@ from pathlib import Path
 
 from .cli import _summary
 from .engine import compare, replay, run, verify
-from .io import read
+from .io import read, validate, write
 from .registry import Registry
 from .specification import compile_plan
 from .task import plan_task
@@ -36,6 +36,34 @@ def create_server(workspace, registry=None):
             parent = (path.parent / content["extends"]).relative_to(root)
             plan_location(parent, (*stack, path))
         return path
+
+    @server.tool()
+    def prepare_task(task: dict, specification: str) -> dict:
+        """Save a new typed research task and resolve it without requiring a shell.
+
+        Task object: schema_version=1, id, question, optional method, requirements
+        (for example {"operation": "simulate"}), fixed decisions and design
+        (for example {"kind": "factorial", "axes": {"parameter": [1, 2]}}).
+        Return the resolved study path for run_study.
+        """
+        validate("rds", task)
+        if task.get("extends"):
+            raise ValueError("Use plan to compile an existing inherited specification")
+        target = location(specification)
+        if target.exists():
+            raise ValueError("Choose a new specification path")
+        for item in task.get("inputs", {}).values():
+            location((target.parent / item["path"]).relative_to(root)).resolve(strict=True)
+        if "method" in task:
+            write(target, task)
+            compiled = plan_task(target, Registry(registry))
+        else:
+            draft = target.with_name(target.name + ".task.json")
+            if draft.exists():
+                raise ValueError("Choose a new task path")
+            write(draft, task)
+            compiled = plan_task(draft, Registry(registry), target)
+        return {"study": target.relative_to(root).as_posix(), "compiled": compiled}
 
     @server.tool()
     def discover(operation: str = "", domain: str = "", method: str = "",

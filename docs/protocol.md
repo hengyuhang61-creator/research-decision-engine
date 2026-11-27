@@ -39,4 +39,4 @@ The PaperFlow 0.1 export is a compatible manifest for its artifact-verification 
 
 ## MCP
 
-Install the wheel with the `mcp` extra. Start `rde-mcp` over stdio with `RDE_MCP_WORKSPACE` set to a dedicated existing research directory. The server takes paths relative to that directory. It exposes discovery, method inspection, planning, run, verify, compare and replay. Keep the workspace and locally installed adapter code under the host user's control.
+Install the wheel with the `mcp` extra. Start `rde-mcp` over stdio with `RDE_MCP_WORKSPACE` set to a dedicated existing research directory. The server takes paths relative to that directory. `prepare_task` accepts an inline RDS task, saves the resolved specification in the workspace, and returns a path accepted by `run_study`. Other tools expose discovery, method inspection, file-based planning, verify, compare and replay. Keep the workspace and locally installed adapter code under the host user's control.

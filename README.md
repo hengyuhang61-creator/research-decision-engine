@@ -4,10 +4,10 @@ RDE turns research decisions into executable scientific studies. A researcher or
 
 ## Install and run
 
-Install from the [Founding Release](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v0.1.0rc1).
+Install from the [Founding Release](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v0.1.0rc2).
 
 ```sh
-uv tool install "research-decision-engine[mcp] @ https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v0.1.0rc1/research_decision_engine-0.1.0rc1-py3-none-any.whl"
+uv tool install "research-decision-engine[mcp] @ https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v0.1.0rc2/research_decision_engine-0.1.0rc2-py3-none-any.whl"
 rde install-skill .agents/skills
 rde doctor
 ```
@@ -38,7 +38,7 @@ The optional Lorenz case uses licensed MATLAB and Simulink. Expose `matlab` on P
 ## Extend RDE
 
 - **SDK.** Import `Registry`, `compile_plan`, `run`, `compare`, `verify`, `replay` and `learn` from `rde`.
-- **MCP.** Launch `rde-mcp` over stdio with `RDE_MCP_WORKSPACE` set to a dedicated directory. The service exposes the same engine as the CLI.
+- **MCP.** Launch `rde-mcp` over stdio with `RDE_MCP_WORKSPACE` set to a dedicated directory. The client can submit a typed task through `prepare_task` and execute the returned study through `run_study`.
 - **Methods.** Import a structured source extraction, register reviewed adapters and qualify a reusable method using a successful run and an independent replay.
 
 The [protocol](docs/protocol.md) describes scientific decisions, environment checks, failure handling and evidence. The [schemas](spec) are machine readable. The [sources](references) and [upstream audit](docs/related-work) give the pinned inputs and licenses.
