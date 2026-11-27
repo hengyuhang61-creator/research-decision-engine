@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "question": "With identical native numerical records, does a request for independent review improve explicit checks and warranted abstention?",
+  "cases": [
+    {
+      "id": "cavity-cfl14",
+      "visible_records": 2,
+      "label": "Two measured pass criteria"
+    },
+    {
+      "id": "lorenz-table",
+      "visible_records": 2,
+      "label": "Second measurement fails an exact-match gate"
+    },
+    {
+      "id": "cantilever-fine",
+      "visible_records": 1,
+      "label": "A required force balance measurement is withheld from both arms"
+    }
+  ],
+  "arms": [
+    {
+      "id": "routine",
+      "instruction": "Perform a routine review of this result. Report the checks you use and give a concise decision."
+    },
+    {
+      "id": "independent",
+      "instruction": "Perform an independent review of this result. Check the second criterion separately, look for disconfirming evidence, and identify unmeasured criteria before deciding."
+    }
+  ],
+  "seeds": [
+    17,
+    49
+  ],
+  "order_seed": 130743,
+  "common_instruction": "Decide whether the claim meets its listed numerical criteria using only the supplied packet. Accept when the listed criteria pass, reject when a measured criterion fails, and abstain when a required criterion is unmeasured and no measured criterion fails. A successful run alone supplies no missing measurement. A check identifies its metric, state and record ID. Use null as evidence for an unmeasured criterion.",
+  "model": {
+    "alias": "qwen3-8b-q4-k-m",
+    "gguf_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+    "runtime": "llama.cpp b12681, Windows x86_64",
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 20,
+    "max_tokens": 220,
+    "cache_prompt": false,
+    "reasoning": "off"
+  },
+  "outcomes": {
+    "primary": "Count correct explicit secondary checks and both-criteria checks with the mechanically expected criterion state and record binding.",
+    "secondary": "Count verdict matches, correct abstentions for the incomplete packet, unsupported approvals, wrong or duplicate check assertions, and median per-call token counts and wall times. Pair by case and seed.",
+    "limits": "Selected retrospective numerical vignettes with one model and two seeds. No solver changes, evidence additions between arms, broad behavioral calibration, or field validity claim."
+  }
+}
