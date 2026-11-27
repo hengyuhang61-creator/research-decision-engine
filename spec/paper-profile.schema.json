@@ -1,0 +1,355 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hengyuhang61-creator.github.io/research-decision-engine/spec/paper-profile.schema.json",
+  "title": "RDE Research Paper Atlas paper profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "paper",
+    "parser",
+    "sections",
+    "section_features",
+    "features",
+    "formulas",
+    "figures",
+    "tables",
+    "methods",
+    "numeric_reports",
+    "software_mentions",
+    "layout",
+    "quality"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "paper": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "doi",
+        "year",
+        "discipline",
+        "source",
+        "license",
+        "url",
+        "format",
+        "type",
+        "language",
+        "authors",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "doi": {
+          "type": "string"
+        },
+        "year": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "discipline": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "jats",
+            "pdf"
+          ]
+        },
+        "type": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "authors": {
+          "type": [
+            "array",
+            "string"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "parser": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "full_text_class",
+        "limitations"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "full_text_class": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "heading",
+          "locator",
+          "features"
+        ],
+        "properties": {
+          "features": {
+            "$ref": "#/$defs/observations"
+          }
+        }
+      }
+    },
+    "section_features": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/observations"
+      }
+    },
+    "features": {
+      "$ref": "#/$defs/observations"
+    },
+    "formulas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "locator",
+          "label",
+          "mathml",
+          "latex",
+          "symbols"
+        ]
+      }
+    },
+    "figures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "caption",
+          "locator",
+          "type_hints",
+          "specification"
+        ]
+      }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "caption",
+          "locator",
+          "rows",
+          "headers"
+        ]
+      }
+    },
+    "methods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "feature",
+          "status",
+          "examples"
+        ]
+      }
+    },
+    "numeric_reports": {
+      "type": "object"
+    },
+    "software_mentions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "layout": {
+      "type": "object"
+    },
+    "quality": {
+      "type": "object",
+      "required": [
+        "full_text",
+        "structured_assets",
+        "method_markers",
+        "language_markers_applicable",
+        "profile_details"
+      ],
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    }
+  },
+  "$defs": {
+    "observations": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/observation"
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit",
+        "method",
+        "evidence",
+        "discipline",
+        "confidence",
+        "status",
+        "version"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "evidence": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "discipline": {
+          "type": "string"
+        },
+        "confidence": {
+          "enum": [
+            "direct",
+            "unvalidated",
+            "UNKNOWN"
+          ]
+        },
+        "status": {
+          "enum": [
+            "OBSERVED",
+            "PROXY",
+            "UNKNOWN"
+          ]
+        },
+        "version": {
+          "const": "1.0"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "UNKNOWN"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": "UNKNOWN"
+              },
+              "confidence": {
+                "const": "UNKNOWN"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "OBSERVED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "confidence": {
+                "const": "direct"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "PROXY"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "confidence": {
+                "const": "unvalidated"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
