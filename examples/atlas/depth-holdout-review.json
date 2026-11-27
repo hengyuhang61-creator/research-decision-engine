@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "reviewer": "RDE fixed-rule off-fixture source audit",
+  "design": "Independent of the vocabulary fixture. Sources read and review fixed after the code commit, before running the detector on these papers.",
+  "cases": [
+    {
+      "key": "ntrs:ntrs:20200002748",
+      "profile": "cfd",
+      "sha256": "22ca827cd7bdd194173790b63b2328344716302a9cf3089a92679000e6a6e9ec",
+      "source_url": "https://ntrs.nasa.gov/citations/20200002748",
+      "checks": [
+        {
+          "slot": "grid_refinement",
+          "expected": "present",
+          "excerpt": "refinement (edge splitting) is used to optimize the resolution",
+          "page": 8
+        },
+        {
+          "slot": "submitted_data_sets",
+          "expected": "abstain",
+          "reason": "The inspected paper does not report this specific slot."
+        }
+      ]
+    },
+    {
+      "key": "joss:joss:10.21105/joss.03982",
+      "profile": "finite-element",
+      "sha256": "3a25f019a670b49380af29dbe42366b85302baf53b350c674027031358ad8cd0",
+      "source_url": "https://doi.org/10.21105/joss.03982",
+      "checks": [
+        {
+          "slot": "basis_functions",
+          "expected": "present",
+          "excerpt": "The basis functions of the finite element",
+          "page": 1
+        },
+        {
+          "slot": "quadrature",
+          "expected": "present",
+          "excerpt": "for integral functionals, quadrature points and weights are used",
+          "page": 3
+        },
+        {
+          "slot": "named_quadrature",
+          "expected": "abstain",
+          "reason": "The inspected paper does not report this specific slot."
+        }
+      ]
+    },
+    {
+      "key": "joss:joss:10.21105/joss.04847",
+      "profile": "statistics",
+      "sha256": "b87dfc99bf624356e68ca84623e424050a7fa31e7b81db0f87bff3c5c6f8f812",
+      "source_url": "https://doi.org/10.21105/joss.04847",
+      "checks": [
+        {
+          "slot": "confidence_interval",
+          "expected": "present",
+          "excerpt": "coefficients and confidence intervals when appropriate",
+          "page": 2
+        },
+        {
+          "slot": "davies_test",
+          "expected": "abstain",
+          "reason": "The inspected paper does not report this specific slot."
+        }
+      ]
+    },
+    {
+      "key": "joss:joss:10.21105/joss.05430",
+      "profile": "numerical",
+      "sha256": "34891eeec191d035ad3311d0e8fdba050cd73403fb272164e07877867bbab16e",
+      "source_url": "https://doi.org/10.21105/joss.05430",
+      "checks": [
+        {
+          "slot": "chebyshev_basis",
+          "expected": "present",
+          "excerpt": "using nonoscillatory (spectral Chebyshev) and a specialised oscillatory solver",
+          "page": 1
+        },
+        {
+          "slot": "bayesian_filtering",
+          "expected": "abstain",
+          "reason": "The inspected paper does not report this specific slot."
+        }
+      ]
+    },
+    {
+      "key": "hess:hess:10.5194/hess-20-2611-2016",
+      "profile": "hydrology",
+      "sha256": "39c8bbc79cf81b9d6387b4ee3bb63449f261413ee1c6f3b9a461f85787ac0912",
+      "source_url": "https://doi.org/10.5194/hess-20-2611-2016",
+      "checks": [
+        {
+          "slot": "nse_metric",
+          "expected": "present",
+          "excerpt": "based on the Nash– Sutcliffe efficiency (NSE",
+          "page": 4
+        },
+        {
+          "slot": "study_catchment",
+          "expected": "abstain",
+          "reason": "The inspected paper does not report this specific slot."
+        }
+      ]
+    },
+    {
+      "key": "pmc-oa-aws:pmc:pmc7265536",
+      "profile": "hydrology",
+      "sha256": "fd972567f6bb37c535cc39af86347618998b31c8568acd20f359541e4335c136",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7265536/",
+      "checks": [
+        {
+          "slot": "comparison",
+          "expected": "present",
+          "excerpt": "a 70° slope compared to a 5° slope",
+          "locator": "/article/front/article-meta/abstract/p[1]"
+        },
+        {
+          "slot": "kge_metric",
+          "expected": "abstain",
+          "reason": "The inspected paper does not report this specific slot."
+        }
+      ]
+    }
+  ]
+}
