@@ -1,0 +1,116 @@
+{
+  "measurements": [
+    {
+      "bounds_pt": [
+        196,
+        71,
+        416,
+        395
+      ],
+      "colors": {},
+      "figure": "Figure 1",
+      "font_sizes_pt": {},
+      "fonts": {},
+      "height_mm": 114.30000000000001,
+      "page": 3,
+      "raster_placements": [
+        {
+          "bounds_pt": [
+            196.5590057373047,
+            72.00198364257812,
+            415.43902587890625,
+            394.4179992675781
+          ],
+          "pixel_dimensions": [
+            1520,
+            2239
+          ]
+        }
+      ],
+      "schema_version": 1,
+      "scope": "User-selected region. Fully contained PDF vector paths and clipped text spans; no inferred data, axes, legends or font sizes for raster content.",
+      "source_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "stroke_widths_pt": {},
+      "text_spans": 0,
+      "url": "https://arxiv.org/pdf/1706.03762v7",
+      "vector_paths": 0,
+      "width_mm": 77.61111111111111
+    },
+    {
+      "bounds_pt": [
+        118,
+        84,
+        505,
+        305
+      ],
+      "colors": {
+        "(0.122, 0.467, 0.706)": 69,
+        "(0.173, 0.627, 0.173)": 69,
+        "(0.498, 0.498, 0.498)": 70,
+        "(0.549, 0.337, 0.294)": 68,
+        "(0.58, 0.404, 0.741)": 71,
+        "(0.827, 0.827, 0.827)": 66,
+        "(0.839, 0.153, 0.157)": 69,
+        "(0.89, 0.467, 0.761)": 72,
+        "(1.0, 0.498, 0.055)": 70
+      },
+      "figure": "Figure 3",
+      "font_sizes_pt": {
+        "7.7788": 66
+      },
+      "fonts": {
+        "ArialMT": 66
+      },
+      "height_mm": 77.96388888888889,
+      "page": 13,
+      "raster_placements": [],
+      "schema_version": 1,
+      "scope": "User-selected region. Fully contained PDF vector paths and clipped text spans; no inferred data, axes, legends or font sizes for raster content.",
+      "source_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "stroke_widths_pt": {
+        "1.5557": 22
+      },
+      "text_spans": 66,
+      "url": "https://arxiv.org/pdf/1706.03762v7",
+      "vector_paths": 624,
+      "width_mm": 136.52499999999998
+    },
+    {
+      "bounds_pt": [
+        155,
+        401,
+        577,
+        684
+      ],
+      "colors": {},
+      "figure": "Figure 2",
+      "font_sizes_pt": {},
+      "fonts": {},
+      "height_mm": 99.83611111111111,
+      "page": 5,
+      "raster_placements": [
+        {
+          "bounds_pt": [
+            155.50900268554688,
+            401.7259826660156,
+            575.9439697265625,
+            683.2059936523438
+          ],
+          "pixel_dimensions": [
+            1752,
+            1173
+          ]
+        }
+      ],
+      "schema_version": 1,
+      "scope": "User-selected region. Fully contained PDF vector paths and clipped text spans; no inferred data, axes, legends or font sizes for raster content.",
+      "source_sha256": "9880a886b4fc937abade3e14d82203611074698e329b676da0a95db1eaafd231",
+      "stroke_widths_pt": {},
+      "text_spans": 0,
+      "url": "https://doi.org/10.1371/journal.pone.0292991",
+      "vector_paths": 0,
+      "width_mm": 148.8722222222222
+    }
+  ],
+  "schema_version": 1
+}

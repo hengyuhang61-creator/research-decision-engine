@@ -1,0 +1,2201 @@
+{
+  "reference_groups": {
+    "article_type": {
+      "brief-report": {
+        "sections": {
+          "abstract": {
+            "hedge_marker_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_paragraph_words": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_sentence_words": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "move_limitation_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "word_count": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            }
+          },
+          "introduction": {
+            "hedge_marker_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_paragraph_words": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_sentence_words": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "move_limitation_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "word_count": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            }
+          }
+        },
+        "work_count": 1
+      },
+      "editorial": {
+        "sections": {},
+        "work_count": 1
+      },
+      "letter": {
+        "sections": {
+          "abstract": {
+            "hedge_marker_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_paragraph_words": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_sentence_words": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "move_limitation_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "word_count": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            }
+          }
+        },
+        "work_count": 1
+      },
+      "research-article": {
+        "sections": {
+          "abstract": {
+            "hedge_marker_rate": {
+              "n": 36,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 36,
+              "quartiles": [
+                86.8125,
+                173.5,
+                218.0
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 36,
+              "quartiles": [
+                20.425,
+                24.0556,
+                28.0556
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 36,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 36,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 36,
+              "quartiles": [
+                175.75,
+                214.5,
+                244.25
+              ],
+              "status": "descriptive"
+            }
+          },
+          "discussion": {
+            "hedge_marker_rate": {
+              "n": 18,
+              "quartiles": [
+                1.9647,
+                4.6539,
+                8.3652
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 18,
+              "quartiles": [
+                133.3274,
+                164.6051,
+                201.85
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 18,
+              "quartiles": [
+                21.9485,
+                24.7719,
+                28.0803
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 18,
+              "quartiles": [
+                0.0,
+                0.2751,
+                1.1971
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 18,
+              "quartiles": [
+                5.5595,
+                10.8548,
+                19.4694
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 18,
+              "quartiles": [
+                837.75,
+                976.5,
+                1498.25
+              ],
+              "status": "descriptive"
+            }
+          },
+          "introduction": {
+            "hedge_marker_rate": {
+              "n": 35,
+              "quartiles": [
+                0.0,
+                1.6207,
+                2.7793
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 35,
+              "quartiles": [
+                103.8666,
+                136.5,
+                171.7024
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 35,
+              "quartiles": [
+                22.8614,
+                24.8085,
+                27.4503
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 35,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 35,
+              "quartiles": [
+                23.1785,
+                30.9194,
+                42.6188
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 35,
+              "quartiles": [
+                571.0,
+                653.0,
+                1004.0
+              ],
+              "status": "descriptive"
+            }
+          },
+          "methods": {
+            "hedge_marker_rate": {
+              "n": 21,
+              "quartiles": [
+                0.0,
+                0.0,
+                1.292
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 21,
+              "quartiles": [
+                85.5,
+                128.5556,
+                151.2222
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 21,
+              "quartiles": [
+                20.1839,
+                22.1188,
+                23.0172
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 21,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 21,
+              "quartiles": [
+                4.2105,
+                12.3722,
+                18.974
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 21,
+              "quartiles": [
+                724.0,
+                1157.0,
+                1423.0
+              ],
+              "status": "descriptive"
+            }
+          },
+          "results": {
+            "hedge_marker_rate": {
+              "n": 22,
+              "quartiles": [
+                0.0,
+                0.0,
+                1.2664
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 22,
+              "quartiles": [
+                84.6773,
+                107.1905,
+                141.8875
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 22,
+              "quartiles": [
+                20.375,
+                22.2004,
+                26.6751
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 22,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 22,
+              "quartiles": [
+                0.0,
+                0.0,
+                1.9202
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 22,
+              "quartiles": [
+                404.0,
+                666.5,
+                1051.5
+              ],
+              "status": "descriptive"
+            }
+          }
+        },
+        "work_count": 36
+      },
+      "review-article": {
+        "sections": {
+          "abstract": {
+            "hedge_marker_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_paragraph_words": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_sentence_words": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "move_limitation_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "word_count": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            }
+          },
+          "introduction": {
+            "hedge_marker_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_paragraph_words": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_sentence_words": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "move_limitation_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "word_count": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            }
+          }
+        },
+        "work_count": 1
+      }
+    },
+    "discipline": {
+      "computer-science-ai": {
+        "sections": {
+          "abstract": {
+            "hedge_marker_rate": {
+              "n": 7,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 7,
+              "quartiles": [
+                70.375,
+                121.0,
+                223.0
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 7,
+              "quartiles": [
+                20.3834,
+                22.5,
+                23.5055
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 7,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 7,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 7,
+              "quartiles": [
+                211.5,
+                229.0,
+                295.0
+              ],
+              "status": "descriptive"
+            }
+          },
+          "discussion": {
+            "hedge_marker_rate": {
+              "n": 5,
+              "quartiles": [
+                4.9505,
+                8.3873,
+                9.9502
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 5,
+              "quartiles": [
+                143.5714,
+                163.9375,
+                165.2727
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 5,
+              "quartiles": [
+                21.8696,
+                22.3333,
+                25.6056
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 5,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.5501
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 5,
+              "quartiles": [
+                10.451,
+                10.7643,
+                10.9453
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 5,
+              "quartiles": [
+                1005.0,
+                1006.0,
+                1818.0
+              ],
+              "status": "descriptive"
+            }
+          },
+          "introduction": {
+            "hedge_marker_rate": {
+              "n": 6,
+              "quartiles": [
+                0.9586,
+                1.5598,
+                3.1886
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 6,
+              "quartiles": [
+                106.8542,
+                133.9583,
+                168.6875
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 6,
+              "quartiles": [
+                23.5577,
+                24.4451,
+                26.2031
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 6,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 6,
+              "quartiles": [
+                20.6324,
+                27.1005,
+                36.3149
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 6,
+              "quartiles": [
+                441.75,
+                681.0,
+                998.25
+              ],
+              "status": "descriptive"
+            }
+          },
+          "methods": {
+            "hedge_marker_rate": {
+              "n": 5,
+              "quartiles": [
+                0.0,
+                0.8547,
+                2.8474
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 5,
+              "quartiles": [
+                117.0,
+                135.0769,
+                171.6667
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 5,
+              "quartiles": [
+                20.1839,
+                22.0952,
+                22.9412
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 5,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 5,
+              "quartiles": [
+                3.9863,
+                8.6207,
+                20.5128
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 5,
+              "quartiles": [
+                1170.0,
+                1373.0,
+                1756.0
+              ],
+              "status": "descriptive"
+            }
+          },
+          "results": {
+            "hedge_marker_rate": {
+              "n": 5,
+              "quartiles": [
+                0.0,
+                2.2506,
+                2.637
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 5,
+              "quartiles": [
+                97.5143,
+                122.0,
+                165.125
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 5,
+              "quartiles": [
+                20.3333,
+                20.5,
+                21.1587
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 5,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 5,
+              "quartiles": [
+                0.0,
+                0.0,
+                7.3249
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 5,
+              "quartiles": [
+                366.0,
+                1321.0,
+                1333.0
+              ],
+              "status": "descriptive"
+            }
+          }
+        },
+        "work_count": 8
+      },
+      "control-systems": {
+        "sections": {
+          "abstract": {
+            "hedge_marker_rate": {
+              "n": 8,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 8,
+              "quartiles": [
+                169.0,
+                179.0,
+                219.25
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 8,
+              "quartiles": [
+                20.8132,
+                22.9028,
+                25.1786
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 8,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 8,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 8,
+              "quartiles": [
+                169.0,
+                179.0,
+                219.25
+              ],
+              "status": "descriptive"
+            }
+          },
+          "discussion": {
+            "hedge_marker_rate": {
+              "n": 4,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_paragraph_words": {
+              "n": 4,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_sentence_words": {
+              "n": 4,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "move_limitation_rate": {
+              "n": 4,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 4,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "word_count": {
+              "n": 4,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            }
+          },
+          "introduction": {
+            "hedge_marker_rate": {
+              "n": 8,
+              "quartiles": [
+                0.0,
+                0.4288,
+                1.2595
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 8,
+              "quartiles": [
+                124.95,
+                131.0208,
+                158.5491
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 8,
+              "quartiles": [
+                23.0971,
+                23.6275,
+                25.2394
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 8,
+              "quartiles": [
+                0.0,
+                0.4009,
+                0.9837
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 8,
+              "quartiles": [
+                20.802,
+                21.7896,
+                29.6957
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 8,
+              "quartiles": [
+                777.75,
+                1096.0,
+                1186.25
+              ],
+              "status": "descriptive"
+            }
+          },
+          "methods": {
+            "hedge_marker_rate": {
+              "n": 2,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_paragraph_words": {
+              "n": 2,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_sentence_words": {
+              "n": 2,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "move_limitation_rate": {
+              "n": 2,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 2,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "word_count": {
+              "n": 2,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            }
+          },
+          "results": {
+            "hedge_marker_rate": {
+              "n": 4,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_paragraph_words": {
+              "n": 4,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_sentence_words": {
+              "n": 4,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "move_limitation_rate": {
+              "n": 4,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 4,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "word_count": {
+              "n": 4,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            }
+          }
+        },
+        "work_count": 8
+      },
+      "fluid-dynamics": {
+        "sections": {
+          "abstract": {
+            "hedge_marker_rate": {
+              "n": 8,
+              "quartiles": [
+                0.0,
+                0.0,
+                5.7021
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 8,
+              "quartiles": [
+                139.25,
+                173.5,
+                246.5
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 8,
+              "quartiles": [
+                21.7812,
+                24.2,
+                28.5278
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 8,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 8,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 8,
+              "quartiles": [
+                165.0,
+                209.5,
+                256.75
+              ],
+              "status": "descriptive"
+            }
+          },
+          "discussion": {
+            "hedge_marker_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_paragraph_words": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_sentence_words": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "move_limitation_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "word_count": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            }
+          },
+          "introduction": {
+            "hedge_marker_rate": {
+              "n": 7,
+              "quartiles": [
+                0.0,
+                1.065,
+                2.9691
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 7,
+              "quartiles": [
+                144.9583,
+                153.625,
+                179.1071
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 7,
+              "quartiles": [
+                22.9887,
+                24.4706,
+                26.7563
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 7,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 7,
+              "quartiles": [
+                30.338,
+                30.8587,
+                36.8703
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 7,
+              "quartiles": [
+                723.5,
+                832.0,
+                1084.0
+              ],
+              "status": "descriptive"
+            }
+          },
+          "methods": {
+            "hedge_marker_rate": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_paragraph_words": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_sentence_words": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "move_limitation_rate": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "word_count": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            }
+          },
+          "results": {
+            "hedge_marker_rate": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_paragraph_words": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_sentence_words": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "move_limitation_rate": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "word_count": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            }
+          }
+        },
+        "work_count": 8
+      },
+      "mathematics": {
+        "sections": {
+          "abstract": {
+            "hedge_marker_rate": {
+              "n": 8,
+              "quartiles": [
+                0.0,
+                0.0,
+                4.4156
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 8,
+              "quartiles": [
+                174.75,
+                195.5,
+                224.75
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 8,
+              "quartiles": [
+                20.0667,
+                26.2778,
+                30.55
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 8,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 8,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 8,
+              "quartiles": [
+                174.75,
+                195.5,
+                224.75
+              ],
+              "status": "descriptive"
+            }
+          },
+          "discussion": {
+            "hedge_marker_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_paragraph_words": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_sentence_words": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "move_limitation_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "word_count": {
+              "n": 1,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            }
+          },
+          "introduction": {
+            "hedge_marker_rate": {
+              "n": 8,
+              "quartiles": [
+                1.2155,
+                1.813,
+                2.7302
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 8,
+              "quartiles": [
+                103.8625,
+                136.0357,
+                155.6667
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 8,
+              "quartiles": [
+                22.7952,
+                25.4541,
+                26.4786
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 8,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 8,
+              "quartiles": [
+                21.2172,
+                37.327,
+                47.5725
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 8,
+              "quartiles": [
+                559.5,
+                619.5,
+                758.5
+              ],
+              "status": "descriptive"
+            }
+          },
+          "methods": {
+            "hedge_marker_rate": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_paragraph_words": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_sentence_words": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "move_limitation_rate": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "word_count": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            }
+          },
+          "results": {
+            "hedge_marker_rate": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_paragraph_words": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "mean_sentence_words": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "move_limitation_rate": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            },
+            "word_count": {
+              "n": 3,
+              "quartiles": null,
+              "status": "insufficient_sample"
+            }
+          }
+        },
+        "work_count": 8
+      },
+      "structural-mechanics": {
+        "sections": {
+          "abstract": {
+            "hedge_marker_rate": {
+              "n": 8,
+              "quartiles": [
+                0.0,
+                0.0,
+                1.0684
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 8,
+              "quartiles": [
+                56.6875,
+                63.825,
+                73.8125
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 8,
+              "quartiles": [
+                20.2143,
+                26.3187,
+                27.1603
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 8,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 8,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 8,
+              "quartiles": [
+                204.0,
+                237.5,
+                287.5
+              ],
+              "status": "descriptive"
+            }
+          },
+          "discussion": {
+            "hedge_marker_rate": {
+              "n": 7,
+              "quartiles": [
+                2.1145,
+                2.7488,
+                6.3281
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 7,
+              "quartiles": [
+                127.8333,
+                151.2667,
+                213.65
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 7,
+              "quartiles": [
+                21.9762,
+                26.0805,
+                28.7892
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 7,
+              "quartiles": [
+                0.5056,
+                1.0893,
+                1.26
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 7,
+              "quartiles": [
+                14.4014,
+                19.7287,
+                29.6795
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 7,
+              "quartiles": [
+                864.5,
+                964.0,
+                1404.0
+              ],
+              "status": "descriptive"
+            }
+          },
+          "introduction": {
+            "hedge_marker_rate": {
+              "n": 8,
+              "quartiles": [
+                0.0,
+                2.2043,
+                3.1454
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 8,
+              "quartiles": [
+                85.5,
+                113.4666,
+                159.1042
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 8,
+              "quartiles": [
+                23.8986,
+                26.7374,
+                30.2423
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 8,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.6158
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 8,
+              "quartiles": [
+                32.6299,
+                39.5451,
+                47.5194
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 8,
+              "quartiles": [
+                394.5,
+                544.5,
+                603.0
+              ],
+              "status": "descriptive"
+            }
+          },
+          "methods": {
+            "hedge_marker_rate": {
+              "n": 8,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.1757
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 8,
+              "quartiles": [
+                56.0375,
+                85.25,
+                145.4214
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 8,
+              "quartiles": [
+                19.1103,
+                21.4896,
+                22.3321
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 8,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 8,
+              "quartiles": [
+                15.081,
+                16.4797,
+                21.5404
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 8,
+              "quartiles": [
+                674.25,
+                787.0,
+                902.75
+              ],
+              "status": "descriptive"
+            }
+          },
+          "results": {
+            "hedge_marker_rate": {
+              "n": 7,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "mean_paragraph_words": {
+              "n": 7,
+              "quartiles": [
+                92.1572,
+                103.5,
+                118.75
+              ],
+              "status": "descriptive"
+            },
+            "mean_sentence_words": {
+              "n": 7,
+              "quartiles": [
+                19.4404,
+                22.1786,
+                28.0371
+              ],
+              "status": "descriptive"
+            },
+            "move_limitation_rate": {
+              "n": 7,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "structured_bibliography_reference_rate": {
+              "n": 7,
+              "quartiles": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "status": "descriptive"
+            },
+            "word_count": {
+              "n": 7,
+              "quartiles": [
+                325.0,
+                621.0,
+                712.5
+              ],
+              "status": "descriptive"
+            }
+          }
+        },
+        "work_count": 8
+      }
+    }
+  },
+  "schema_version": 1,
+  "selected": 40,
+  "selection": "One XML fulltext per sorted corpus hash, with English JATS and public provenance; bounded discipline strata. No representative sample claim.",
+  "skipped": {},
+  "venue_work_counts": {
+    "BMC Musculoskeletal Disorders": 1,
+    "BMC Oral Health": 1,
+    "Beilstein Journal of Nanotechnology": 2,
+    "BioMed Research International": 1,
+    "BioMedical Engineering OnLine": 1,
+    "Biomedical physics & engineering express": 1,
+    "Boundary-Layer Meteorology": 1,
+    "Entropy": 1,
+    "European Journal of Nuclear Medicine and Molecular Imaging": 1,
+    "European Radiology": 1,
+    "Frontiers in Behavioral Neuroscience": 1,
+    "Frontiers in Oncology": 1,
+    "Frontiers in Systems Biology": 1,
+    "Geriatric Orthopaedic Surgery & Rehabilitation": 1,
+    "International Journal of Environmental Research and Public Health": 1,
+    "International Journal of Molecular Sciences": 1,
+    "JOR Spine": 1,
+    "Journal of Dental Sciences": 1,
+    "Journal of Healthcare Engineering": 1,
+    "Journal of Interpersonal Violence": 1,
+    "Journal of Mathematical Biology": 1,
+    "Journal of Medical Internet Research": 1,
+    "Korean Journal of Orthodontics": 1,
+    "Materials": 1,
+    "Micromachines": 1,
+    "PLoS ONE": 3,
+    "Physics of Fluids": 1,
+    "Polymers": 1,
+    "RSC Advances": 1,
+    "Scientific Reports": 3,
+    "Sensors (Basel, Switzerland)": 4,
+    "bioRxiv": 1
+  },
+  "witnesses": [
+    {
+      "article_type": "research-article",
+      "discipline": "fluid-dynamics",
+      "doi": "10.3390/ijerph16040592",
+      "format": "jats",
+      "id": "PMC6407013",
+      "license": "CC BY",
+      "sha256": "0001b9c3a5a6077338943f09a9096354927ef22bd6b5f1cc35a06cfd01fa82fe",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6407013/",
+      "venue": "International Journal of Environmental Research and Public Health"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "fluid-dynamics",
+      "doi": "10.3390/mi15040542",
+      "format": "jats",
+      "id": "PMC11051858",
+      "license": "CC BY",
+      "sha256": "003df179e62902bc65fb82fe3d5755d6c9ecab303f81a5ff01569bdf2813335a",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11051858/",
+      "venue": "Micromachines"
+    },
+    {
+      "article_type": "letter",
+      "discipline": "fluid-dynamics",
+      "doi": "10.1063/5.0031996",
+      "format": "jats",
+      "id": "PMC7684679",
+      "license": "CC BY",
+      "sha256": "00fc6f8760a9a430d3457895e94ea4380353c4ce5ed5bc3239e0cd0b62af6206",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7684679/",
+      "venue": "Physics of Fluids"
+    },
+    {
+      "article_type": "review-article",
+      "discipline": "fluid-dynamics",
+      "doi": "10.3389/fonc.2019.00966",
+      "format": "jats",
+      "id": "PMC6783516",
+      "license": "CC BY",
+      "sha256": "0143972ab8dd80d9d4ce6992a33bc0bbf4b0a9e89e541eb9fdc6f6b47c212b9c",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6783516/",
+      "venue": "Frontiers in Oncology"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "fluid-dynamics",
+      "doi": "10.1186/1475-925X-13-85",
+      "format": "jats",
+      "id": "PMC4079174",
+      "license": "CC BY",
+      "sha256": "02036419bd74fc459268c5f691abd584bf3da166729712e7b3788d3240ea8a95",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4079174/",
+      "venue": "BioMedical Engineering OnLine"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "fluid-dynamics",
+      "doi": "10.1038/s41598-024-52673-5",
+      "format": "jats",
+      "id": "PMC10821907",
+      "license": "CC BY",
+      "sha256": "0356fb5465be8cd0d91b18141fcc4b3cee2409401e891ded040004532214bb3b",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10821907/",
+      "venue": "Scientific Reports"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "fluid-dynamics",
+      "doi": "10.3762/bjnano.11.92",
+      "format": "jats",
+      "id": "PMC7385336",
+      "license": "CC BY",
+      "sha256": "03efb8463f706d0e43d123212445fae3f6532419e515309dc9f743b76cdd1de3",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7385336/",
+      "venue": "Beilstein Journal of Nanotechnology"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "fluid-dynamics",
+      "doi": "10.1007/s10546-017-0300-z",
+      "format": "jats",
+      "id": "PMC6952043",
+      "license": "CC BY",
+      "sha256": "03f694dca00d2e1d442f22ffead7cf972855934a29d91dd505557141c8c1d730",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6952043/",
+      "venue": "Boundary-Layer Meteorology"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "structural-mechanics",
+      "doi": "10.4041/kjod23.261",
+      "format": "jats",
+      "id": "PMC11422677",
+      "license": "CC BY-NC",
+      "sha256": "01c87807b1a6f513740a998bee7f421de735322e8f37b4a5dc071ba875ff77c9",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11422677/",
+      "venue": "Korean Journal of Orthodontics"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "structural-mechanics",
+      "doi": "10.1155/2019/9687127",
+      "format": "jats",
+      "id": "PMC6702849",
+      "license": "CC BY",
+      "sha256": "026913fed0a3e39b6b6c2d8423b61c54dec7ee8f2461854d6d0c88fe907dfa7a",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6702849/",
+      "venue": "Journal of Healthcare Engineering"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "structural-mechanics",
+      "doi": "10.1177/2151459320956958",
+      "format": "jats",
+      "id": "PMC7649924",
+      "license": "CC BY-NC",
+      "sha256": "02b393ba6dfe275a1d619d065bfbb1b146fa145457df2ba08b94922afcc8d21a",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7649924/",
+      "venue": "Geriatric Orthopaedic Surgery & Rehabilitation"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "structural-mechanics",
+      "doi": "10.1002/jsp2.70008",
+      "format": "jats",
+      "id": "PMC11525814",
+      "license": "CC BY-NC-ND",
+      "sha256": "02d60811cde092a8eee4ba1a2193277ebb3bc8df288bcc9e07ec174d95669b74",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525814/",
+      "venue": "JOR Spine"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "structural-mechanics",
+      "doi": "10.1016/j.jds.2017.03.010",
+      "format": "jats",
+      "id": "PMC6388833",
+      "license": "CC BY-NC-ND",
+      "sha256": "0332539fd6b758f2b29d3801d74fc1ee16ce2eec0bc39514005f85cce71f0e93",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6388833/",
+      "venue": "Journal of Dental Sciences"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "structural-mechanics",
+      "doi": "10.1186/1471-2474-13-72",
+      "format": "jats",
+      "id": "PMC3503692",
+      "license": "CC BY",
+      "sha256": "034c69b6d1467cbb53bd22418feeafc94ef2dfbd8155698b8dc65a992a4c88c7",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3503692/",
+      "venue": "BMC Musculoskeletal Disorders"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "structural-mechanics",
+      "doi": "10.1155/2020/7435054",
+      "format": "jats",
+      "id": "PMC7755472",
+      "license": "CC BY",
+      "sha256": "0379451fee118f9967d91993f63f29451d191c73fe9ee47307eae6209c16ba71",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7755472/",
+      "venue": "BioMed Research International"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "structural-mechanics",
+      "doi": "10.1186/s12903-020-01214-3",
+      "format": "jats",
+      "id": "PMC7437004",
+      "license": "CC BY",
+      "sha256": "03ddfb8033d28c0b35bfae6d1801432b1bf680c88d22b9df35092e85c477e27a",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7437004/",
+      "venue": "BMC Oral Health"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "control-systems",
+      "doi": "10.1088/2057-1976/ad460a",
+      "format": "jats",
+      "id": "PMC11539896",
+      "license": "CC BY",
+      "sha256": "007eec2905eaab0b406668911729514b11ca1228f9358fb16ba4690e572d4372",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11539896/",
+      "venue": "Biomedical physics & engineering express"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "control-systems",
+      "doi": "10.3390/s23083844",
+      "format": "jats",
+      "id": "PMC10141848",
+      "license": "CC BY",
+      "sha256": "008b7cd9dbef09ac4629415a25593d253b7841aad888c073cbc48245198ed300",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10141848/",
+      "venue": "Sensors (Basel, Switzerland)"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "control-systems",
+      "doi": "10.1101/2024.09.05.611289",
+      "format": "jats",
+      "id": "PMC11418950",
+      "license": "CC BY-NC-ND",
+      "sha256": "00b33a14a8e3dfb6dcf15b9516bb6781cf435dcc9a3943adb328cf8e11076f1a",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11418950/",
+      "venue": "bioRxiv"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "control-systems",
+      "doi": "10.3390/s19214627",
+      "format": "jats",
+      "id": "PMC6864480",
+      "license": "CC BY",
+      "sha256": "01220f395fe475c7f114b4e898ce6d9e1b3e623e2f73170af91d40ea4194a2fb",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6864480/",
+      "venue": "Sensors (Basel, Switzerland)"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "control-systems",
+      "doi": "10.3390/e26030236",
+      "format": "jats",
+      "id": "PMC10969150",
+      "license": "CC BY",
+      "sha256": "02bd08002621700ac8fea673d0d34595c82ce414701ff1baa570f850c0aa91f3",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10969150/",
+      "venue": "Entropy"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "control-systems",
+      "doi": "10.3390/s16071103",
+      "format": "jats",
+      "id": "PMC4970148",
+      "license": "CC BY",
+      "sha256": "02f69e9062e11b4fd17d0ed677f7e95dadf51cc06268cf5abb1826a6829f7db2",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4970148/",
+      "venue": "Sensors (Basel, Switzerland)"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "control-systems",
+      "doi": "10.1007/s00285-019-01327-6",
+      "format": "jats",
+      "id": "PMC6469698",
+      "license": "CC BY",
+      "sha256": "03253749eef7a9673e5254447318262678db9c01a47f6539e7baff50f77c6a4f",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6469698/",
+      "venue": "Journal of Mathematical Biology"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "control-systems",
+      "doi": "10.1371/journal.pone.0194110",
+      "format": "jats",
+      "id": "PMC5849315",
+      "license": "CC BY",
+      "sha256": "0405b5cd96fb0c3845dff7c789f7c4336af6531355bed0a55313e8eecb7c6bb8",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5849315/",
+      "venue": "PLoS ONE"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "mathematics",
+      "doi": "10.1371/journal.pone.0084912",
+      "format": "jats",
+      "id": "PMC3886994",
+      "license": "CC BY",
+      "sha256": "00b3410211f1a5882008488e9f3226374bcc18fb6e1d63d3fea2729f1cac4b4e",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3886994/",
+      "venue": "PLoS ONE"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "mathematics",
+      "doi": "10.3390/polym16202918",
+      "format": "jats",
+      "id": "PMC11511394",
+      "license": "CC BY",
+      "sha256": "00f46ea6efd08ababfb3212def08453dbc33c9e00cb8d91fe24f8f57ac116152",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511394/",
+      "venue": "Polymers"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "mathematics",
+      "doi": "10.3762/bjnano.9.175",
+      "format": "jats",
+      "id": "PMC6037021",
+      "license": "CC BY",
+      "sha256": "013e0ef6416110975e8d483de2f714144ca6803bdbeab21bb2066b6444422fa5",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6037021/",
+      "venue": "Beilstein Journal of Nanotechnology"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "mathematics",
+      "doi": "10.3390/s20195458",
+      "format": "jats",
+      "id": "PMC7582242",
+      "license": "CC BY",
+      "sha256": "0228c6bf26bc30e92665d72125665db436babcba1fbeca59d59b5c6c1719379c",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7582242/",
+      "venue": "Sensors (Basel, Switzerland)"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "mathematics",
+      "doi": "10.1038/s41598-020-60479-4",
+      "format": "jats",
+      "id": "PMC7046615",
+      "license": "CC BY",
+      "sha256": "0262e5117bc50d585861788173536c29a684b2d4362593b4be9f456d2f4ef765",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7046615/",
+      "venue": "Scientific Reports"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "mathematics",
+      "doi": "10.3390/ma8105362",
+      "format": "jats",
+      "id": "PMC5455385",
+      "license": "CC BY",
+      "sha256": "02bf7e9b477d80fa2548a5bf8faeb3e8b2547f146194f092d02edd5ca18d6092",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5455385/",
+      "venue": "Materials"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "mathematics",
+      "doi": "10.3390/ijms161125987",
+      "format": "jats",
+      "id": "PMC4661846",
+      "license": "CC BY",
+      "sha256": "03644e391da7bdc66e2273bedc397f20f49d0d38589555515c0b33f8ee72ee11",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4661846/",
+      "venue": "International Journal of Molecular Sciences"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "mathematics",
+      "doi": "10.1038/s41598-020-77114-x",
+      "format": "jats",
+      "id": "PMC7713134",
+      "license": "CC BY",
+      "sha256": "042391074617c455bf2ea872c9f2ae076073729466b7d3429b1e08a8baf5990c",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7713134/",
+      "venue": "Scientific Reports"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "computer-science-ai",
+      "doi": "10.1177/08862605241301793",
+      "format": "jats",
+      "id": "PMC12504789",
+      "license": "CC BY-NC",
+      "sha256": "02233d6a4ba067d0b2d3f67a28aab73aeea329eab1dc432e8de9ac8d05c9132f",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12504789/",
+      "venue": "Journal of Interpersonal Violence"
+    },
+    {
+      "article_type": "brief-report",
+      "discipline": "computer-science-ai",
+      "doi": "10.1007/s00330-020-07417-0",
+      "format": "jats",
+      "id": "PMC8128798",
+      "license": "CC BY",
+      "sha256": "031c085cb9df7a63e1777be049bd8788f5a1b4a578dc3e7a01842c71418b60c8",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8128798/",
+      "venue": "European Radiology"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "computer-science-ai",
+      "doi": "10.1039/d0ra08209k",
+      "format": "jats",
+      "id": "PMC9058322",
+      "license": "CC BY",
+      "sha256": "03d6cb2c1880afd9bb17bc3451b22bb92705c23ff91ffd8920264492f07263c5",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9058322/",
+      "venue": "RSC Advances"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "computer-science-ai",
+      "doi": "10.3389/fnbeh.2015.00243",
+      "format": "jats",
+      "id": "PMC4585325",
+      "license": "CC BY",
+      "sha256": "041e9e5cbb2a93ceb94c7802ec609b3e75b43d04c8ba50b1b85d195ef6752c28",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4585325/",
+      "venue": "Frontiers in Behavioral Neuroscience"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "computer-science-ai",
+      "doi": "10.1371/journal.pone.0143425",
+      "format": "jats",
+      "id": "PMC4658148",
+      "license": "CC0",
+      "sha256": "04434e61ad56067c8eda2f5066723020971fd543f2362c5f767a0761c70a1b03",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4658148/",
+      "venue": "PLoS ONE"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "computer-science-ai",
+      "doi": "10.2196/jmir.4612",
+      "format": "jats",
+      "id": "PMC4642409",
+      "license": "CC BY",
+      "sha256": "04ffc513168ba609e07031f493b9ff0c394ccd8d733f96326b265aaa093f2ae6",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4642409/",
+      "venue": "Journal of Medical Internet Research"
+    },
+    {
+      "article_type": "editorial",
+      "discipline": "computer-science-ai",
+      "doi": "10.3389/fsysb.2024.1367549",
+      "format": "jats",
+      "id": "PMC12342011",
+      "license": "CC BY",
+      "sha256": "050db46070c1e42059b547240b593c488cc195cbd816b46642362f129db29ebe",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12342011/",
+      "venue": "Frontiers in Systems Biology"
+    },
+    {
+      "article_type": "research-article",
+      "discipline": "computer-science-ai",
+      "doi": "10.1007/s00259-020-05006-3",
+      "format": "jats",
+      "id": "PMC8036183",
+      "license": "CC BY",
+      "sha256": "05a467705570056fbf58edb098af89c209fadcd11a84d64351ccf35bf86e2b1f",
+      "source": "pmc-oa-aws",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8036183/",
+      "venue": "European Journal of Nuclear Medicine and Molecular Imaging"
+    }
+  ]
+}
