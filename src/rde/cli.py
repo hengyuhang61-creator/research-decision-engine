@@ -163,9 +163,11 @@ def main(argv=None):
         elif command == "atlas":
             from .paper_cli import execute as execute_atlas
             data = execute_atlas(args)
-        elif command in {"standards", "atlas2", "publication", "expression"}:
+        elif command in {"standards", "atlas2", "publication", "expression", "writing", "evidence-policy"}:
             from .cli_v1 import execute as execute_v1
             data = execute_v1(args)
+            if data.get("status") in {"WITHHELD", "INSUFFICIENT", "REJECTED"} and command in {"writing", "evidence-policy"}:
+                status = 1
         elif command == "verify":
             data = _summary(verify(args.study)) | {"integrity": "verified"}
         elif command == "literature":

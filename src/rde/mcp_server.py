@@ -265,6 +265,33 @@ def create_server(workspace, registry=None):
         return control_writing(sections, policy, **context)
 
     @server.tool()
+    def writing_policy(config: dict | None = None) -> dict:
+        """Read writing controls or expand the measurable targets for a selected preset."""
+        from .writing_standards import resolve_writing_policy, writing_catalog
+        return writing_catalog() if config is None else resolve_writing_policy(config)
+
+    @server.tool()
+    def assess_numerical_evidence(configuration: dict, study: str, branches: list[str] | None = None,
+                                  replay: str | None = None) -> dict:
+        """Read a verified study and apply declared measurement and reproducibility requirements."""
+        from .decision_evidence import evaluate_evidence_policy
+        return evaluate_evidence_policy(configuration, location(study), branches=branches or (),
+                                        replay=location(replay) if replay else None)
+
+    @server.tool()
+    def generate_evidence_manuscript(ledger: str, configuration: dict, output: str, seed: int = 42) -> dict:
+        """Run the host-configured local writing model and return evidence-gate results."""
+        from .study_writing import generate_manuscript
+        endpoint = os.environ.get("RDE_WRITING_ENDPOINT")
+        model = os.environ.get("RDE_WRITING_MODEL")
+        if not endpoint or not model:
+            raise ValueError("Host must configure a local writing endpoint and model")
+        source = location(ledger)
+        report = generate_manuscript(read(source), configuration, location(output), endpoint=endpoint,
+                                     model=model, seed=seed, asset_root=source.parent)
+        return {key: report[key] for key in ("status", "study_sha256", "ledger_sha256", "failures")}
+
+    @server.tool()
     def render_scientific_figure(specification: dict, data: dict, output: str) -> dict:
         """Generate a native-tool scientific figure with data binding and readback."""
         from .figure_atlas import render_figure

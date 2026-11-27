@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "preset": {
+      "enum": [
+        "compact",
+        "standard",
+        "audit"
+      ]
+    },
+    "citation_granularity": {
+      "enum": [
+        "paragraph",
+        "claim"
+      ]
+    },
+    "repair_budget": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8
+    },
+    "sections": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "abstract": {
+          "$ref": "#/$defs/section"
+        },
+        "introduction": {
+          "$ref": "#/$defs/section"
+        },
+        "methods": {
+          "$ref": "#/$defs/section"
+        },
+        "results": {
+          "$ref": "#/$defs/section"
+        },
+        "discussion": {
+          "$ref": "#/$defs/section"
+        },
+        "conclusion": {
+          "$ref": "#/$defs/section"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "additional_words"
+      ],
+      "properties": {
+        "additional_words": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 250
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    }
+  }
+}

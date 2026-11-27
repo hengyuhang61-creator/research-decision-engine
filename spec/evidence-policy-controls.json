@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "parameters": {
+    "research.evidence-tier": {
+      "name": "Evidence tier",
+      "type": "aggregate",
+      "apply": "Expand to source linkage, prior gates and repeat-run requirements",
+      "observe": "Read expanded requirements and each contributing check",
+      "source": "https://doi.org/10.1038/sdata.2016.18",
+      "scope": "Numerical comparison with verified native artifacts"
+    },
+    "validation.observable-gates": {
+      "name": "Required quantitative evidence",
+      "type": "typed metric-bound map",
+      "apply": "Require every predeclared metric on each selected branch",
+      "observe": "Evaluate out-of-bound versus absent evidence using actual recorded metrics",
+      "source": "https://doi.org/10.1038/sdata.2016.18",
+      "scope": "Numerical comparison with verified native artifacts"
+    },
+    "validation.artifact-linkage": {
+      "name": "Traceability",
+      "type": "boolean",
+      "apply": "Require native result artifact links for selected metrics",
+      "observe": "Cross-check RDE branch evidence inventory",
+      "source": "https://doi.org/10.1038/sdata.2016.18",
+      "scope": "Numerical comparison with verified native artifacts"
+    },
+    "validation.method-agreement": {
+      "name": "Method acceptance gates",
+      "type": "boolean",
+      "apply": "Also apply all method-specific evaluation bounds",
+      "observe": "Inspect branch quantitative check booleans",
+      "source": "https://doi.org/10.1038/sdata.2016.18",
+      "scope": "Numerical comparison with verified native artifacts"
+    },
+    "validation.repeat-run": {
+      "name": "Repeat-run agreement",
+      "type": "boolean",
+      "apply": "Compare distinct runs of the same frozen plan and executable environment",
+      "observe": "Check declared metrics with existing method tolerances",
+      "source": "https://doi.org/10.1038/sdata.2016.18",
+      "scope": "Numerical comparison with verified native artifacts"
+    },
+    "experiment.coverage": {
+      "name": "Minimum branch count",
+      "type": "branches",
+      "apply": "Require the configured number of selected branches",
+      "observe": "Count verified branch IDs in observed scope",
+      "source": "https://doi.org/10.1038/sdata.2016.18",
+      "scope": "Numerical comparison with verified native artifacts"
+    }
+  },
+  "tiers": {
+    "measured": {
+      "require_source_locators": false,
+      "require_method_gates": false,
+      "require_replay": false,
+      "minimum_branches": 1
+    },
+    "source-linked": {
+      "require_source_locators": true,
+      "require_method_gates": true,
+      "require_replay": false,
+      "minimum_branches": 1
+    },
+    "independently-replayed": {
+      "require_source_locators": true,
+      "require_method_gates": true,
+      "require_replay": true,
+      "minimum_branches": 1
+    }
+  },
+  "limitations": [
+    "Experimental numerical controls. A replay of the same software/data is not an independent empirical validation.",
+    "Scoped requirements may be overridden explicitly; the expanded policy is always read back."
+  ]
+}

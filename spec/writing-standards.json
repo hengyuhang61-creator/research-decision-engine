@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "parameters": {
+    "research.claim-scope": {
+      "kind": "general",
+      "name": "Claim scope",
+      "unit": "evidence status",
+      "mapping": "Required limits and qualified interpretation in discussion/conclusion",
+      "measure": "Coverage of frozen limitation anchors and blinded semantic review",
+      "source": "https://www.nature.com/articles/sdata201618",
+      "status": "ENFORCED_ANCHORS",
+      "limits": "Anchor inclusion has no implication for semantic correctness.",
+      "depends": []
+    },
+    "discipline.evidence-ledger": {
+      "kind": "discipline",
+      "name": "Discipline evidence ledger",
+      "unit": "typed claim roles",
+      "mapping": "Select sections and admissible evidence supplied by the researcher",
+      "measure": "Coverage of roles and linked sources by section",
+      "source": "https://doi.org/10.18653/v1/2023.emnlp-main.398",
+      "status": "ENFORCED_LINKS",
+      "limits": "The discipline cannot be inferred from writing style.",
+      "depends": []
+    },
+    "technical.original-quantity": {
+      "kind": "technical",
+      "name": "Original quantitative claim",
+      "unit": "declared study units",
+      "mapping": "Materialize an unchanged source-located statement at a model-selected anchor",
+      "measure": "Missing, duplicated and newly typed numeric anchors, plus exact output readback",
+      "source": "https://doi.org/10.18653/v1/2023.emnlp-main.398",
+      "status": "ENFORCED_LITERAL",
+      "limits": "Spelled quantities and semantic implications require separate review.",
+      "depends": [
+        "discipline.evidence-ledger"
+      ]
+    },
+    "writing.exposition-preset": {
+      "kind": "writing",
+      "name": "Exposition depth",
+      "unit": "additional words per section",
+      "mapping": "Expand the preset to independent compact, standard or audit word intervals",
+      "measure": "Realized word count by section after anchor substitution and repair rounds",
+      "source": "https://www.phrasebank.manchester.ac.uk/introducing-work/",
+      "status": "EXPERIMENT_CONTROL",
+      "limits": "Intervals are experimental targets; they are not norms or scientific quality scores.",
+      "depends": [
+        "discipline.evidence-ledger"
+      ]
+    },
+    "writing.section-budget": {
+      "kind": "writing",
+      "name": "Section budget",
+      "unit": "additional words",
+      "mapping": "Override a named section's word interval",
+      "measure": "Word counts before and after anchor substitution",
+      "source": "https://www.phrasebank.manchester.ac.uk/introducing-work/",
+      "status": "ENFORCED",
+      "limits": "The English tokenizer may segment hyphenated or mathematical terms differently.",
+      "depends": [
+        "writing.exposition-preset"
+      ]
+    },
+    "writing.citation-unit": {
+      "kind": "writing",
+      "name": "Citation attribution unit",
+      "unit": "paragraph or claim",
+      "mapping": "Require every body paragraph to cite one or more ledgers, with a single claim in claim mode",
+      "measure": "Count claims associated with each paragraph and compare against CSL source IDs",
+      "source": "https://doi.org/10.18653/v1/2023.emnlp-main.398",
+      "status": "ENFORCED_LINKS",
+      "limits": "Citation presence and exact references do not establish entailment.",
+      "depends": [
+        "discipline.evidence-ledger"
+      ]
+    },
+    "writing.repair-budget": {
+      "kind": "writing",
+      "name": "Repair allowance",
+      "unit": "additional model requests per section",
+      "mapping": "On a failed deterministic check, pass the observed discrepancy into a bounded fresh model request",
+      "measure": "Capture attempt history and exhausted sections",
+      "source": "https://github.com/ggml-org/llama.cpp/tree/master/tools/server",
+      "status": "ENFORCED",
+      "limits": "Retries can exhaust the allowance and cannot substitute for peer review.",
+      "depends": [
+        "writing.section-budget"
+      ]
+    },
+    "artifact.evidence-manifest": {
+      "kind": "scientific-artifact",
+      "name": "Evidence manifest",
+      "unit": "SHA-256",
+      "mapping": "Bind generated manuscripts to the ledger, outcome, source locators and section reports",
+      "measure": "Verify asset bytes, exact backed anchors and source IDs",
+      "source": "https://www.nature.com/articles/sdata201618",
+      "status": "ENFORCED",
+      "limits": "Verification establishes declared file and claim identity.",
+      "depends": []
+    },
+    "publication.editorial-route": {
+      "kind": "publication",
+      "name": "Editorial route",
+      "unit": "publication profile ID",
+      "mapping": "Send the standalone Manuscript Specification through an existing journal profile",
+      "measure": "Profile identifier, rendered formats and publication readback",
+      "source": "https://pandoc.org/MANUAL.html",
+      "status": "IMPLEMENTED",
+      "limits": "Publication format checks cover the implemented subset.",
+      "depends": [
+        "artifact.evidence-manifest"
+      ]
+    }
+  },
+  "presets": {
+    "compact": {
+      "sections": {
+        "abstract": {
+          "additional_words": [
+            14,
+            42
+          ],
+          "function": "State the problem, evidence approach, main result and boundary in one paragraph."
+        },
+        "introduction": {
+          "additional_words": [
+            20,
+            52
+          ],
+          "function": "Give the supplied motivation and research question a clear progression."
+        },
+        "methods": {
+          "additional_words": [
+            24,
+            65
+          ],
+          "function": "Relate the frozen design, comparators and verification rules so they can be inspected."
+        },
+        "results": {
+          "additional_words": [
+            24,
+            66
+          ],
+          "function": "Describe the observed response and how its comparisons should be read."
+        },
+        "discussion": {
+          "additional_words": [
+            31,
+            78
+          ],
+          "function": "Distinguish measured findings and limitations. Discuss only interpretations supported by the ledger."
+        },
+        "conclusion": {
+          "additional_words": [
+            14,
+            35
+          ],
+          "function": "State what the evidence warrants and preserve the study boundary."
+        }
+      }
+    },
+    "standard": {
+      "sections": {
+        "abstract": {
+          "additional_words": [
+            35,
+            70
+          ],
+          "function": "State the problem, evidence approach, main result and boundary in one paragraph."
+        },
+        "introduction": {
+          "additional_words": [
+            46,
+            89
+          ],
+          "function": "Give the supplied motivation and research question a clear progression."
+        },
+        "methods": {
+          "additional_words": [
+            55,
+            105
+          ],
+          "function": "Relate the frozen design, comparators and verification rules so they can be inspected."
+        },
+        "results": {
+          "additional_words": [
+            55,
+            105
+          ],
+          "function": "Describe the observed response and how its comparisons should be read."
+        },
+        "discussion": {
+          "additional_words": [
+            66,
+            120
+          ],
+          "function": "Distinguish measured findings and limitations. Discuss only interpretations supported by the ledger."
+        },
+        "conclusion": {
+          "additional_words": [
+            28,
+            57
+          ],
+          "function": "State what the evidence warrants and preserve the study boundary."
+        }
+      }
+    },
+    "audit": {
+      "sections": {
+        "abstract": {
+          "additional_words": [
+            61,
+            105
+          ],
+          "function": "State the problem, evidence approach, main result and boundary in one paragraph."
+        },
+        "introduction": {
+          "additional_words": [
+            93,
+            155
+          ],
+          "function": "Give the supplied motivation and research question a clear progression."
+        },
+        "methods": {
+          "additional_words": [
+            100,
+            173
+          ],
+          "function": "Relate the frozen design, comparators and verification rules so they can be inspected."
+        },
+        "results": {
+          "additional_words": [
+            100,
+            173
+          ],
+          "function": "Describe the observed response and how its comparisons should be read."
+        },
+        "discussion": {
+          "additional_words": [
+            116,
+            200
+          ],
+          "function": "Distinguish measured findings and limitations. Discuss only interpretations supported by the ledger."
+        },
+        "conclusion": {
+          "additional_words": [
+            55,
+            97
+          ],
+          "function": "State what the evidence warrants and preserve the study boundary."
+        }
+      }
+    }
+  }
+}

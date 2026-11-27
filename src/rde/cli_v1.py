@@ -1,4 +1,5 @@
 """Command-line integration for research standards, Atlas 2 and publication."""
+import os
 from pathlib import Path
 
 from .io import read, validate, write
@@ -38,6 +39,29 @@ def configure(commands):
     evidence.add_argument("key")
     evidence.add_argument("--include-private", action="store_true")
 
+    drafts = commands.add_parser("writing", help="Generate and audit manuscripts from frozen scientific evidence")
+    actions = drafts.add_subparsers(dest="action", required=True)
+    actions.add_parser("standards")
+    actions.add_parser("policy").add_argument("configuration", type=Path)
+    generate = actions.add_parser("generate")
+    generate.add_argument("ledger", type=Path)
+    generate.add_argument("configuration", type=Path)
+    generate.add_argument("output", type=Path)
+    generate.add_argument("--endpoint", default=os.environ.get("RDE_WRITING_ENDPOINT"))
+    generate.add_argument("--model", default=os.environ.get("RDE_WRITING_MODEL"))
+    generate.add_argument("--seed", type=int, default=42)
+    actions.add_parser("verify").add_argument("output", type=Path)
+
+    evidence_policy = commands.add_parser("evidence-policy", help="Evaluate a declared numerical claim against existing runs")
+    actions = evidence_policy.add_subparsers(dest="action", required=True)
+    actions.add_parser("standards")
+    actions.add_parser("plan").add_argument("configuration", type=Path)
+    assess = actions.add_parser("assess")
+    assess.add_argument("configuration", type=Path)
+    assess.add_argument("study", type=Path)
+    assess.add_argument("--replay", type=Path)
+    assess.add_argument("--branch", action="append", default=[])
+
     publication = commands.add_parser("publication", help="Inspect journal profiles and render evidence-bound manuscripts")
     actions = publication.add_subparsers(dest="action", required=True)
     actions.add_parser("profiles").add_argument("profile", nargs="?")
@@ -72,6 +96,33 @@ def configure(commands):
 
 
 def execute(args):
+    if args.command == "evidence-policy":
+        from .decision_evidence import evidence_policy_catalog, evaluate_evidence_policy, resolve_evidence_policy
+        if args.action == "standards":
+            return evidence_policy_catalog()
+        config = read(args.configuration)
+        if args.action == "plan":
+            return resolve_evidence_policy(config)
+        return evaluate_evidence_policy(config, args.study, branches=args.branch, replay=args.replay)
+
+    if args.command == "writing":
+        from .study_writing import generate_manuscript, verify_manuscript_generation
+        from .writing_standards import resolve_writing_policy, writing_catalog
+        if args.action == "standards":
+            return writing_catalog()
+        if args.action == "policy":
+            return resolve_writing_policy(read(args.configuration))
+        if args.action == "generate":
+            if not args.endpoint or not args.model:
+                raise ValueError("Set the loopback writing endpoint and model name")
+            report = generate_manuscript(read(args.ledger), read(args.configuration), args.output,
+                                         endpoint=args.endpoint, model=args.model, seed=args.seed,
+                                         asset_root=args.ledger.resolve().parent)
+        else:
+            report = verify_manuscript_generation(args.output)
+        return {key: report[key] for key in ("status", "model", "study_sha256", "ledger_sha256", "failures")} | {
+            "output": str(args.output), "sections": list(report["sections"])}
+
     if args.command == "standards":
         from .research_standards import parameter_catalog, standard_observations
         catalog = parameter_catalog()
