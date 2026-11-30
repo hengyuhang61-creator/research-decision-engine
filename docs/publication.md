@@ -4,6 +4,8 @@ Use a single evidence-bound manuscript with multiple target profiles. The study 
 
 ## Use
 
+For an editable Markdown-only bundle, specify `--format markdown`. Without Pandoc, the built-in exporter preserves prose, source equations, tables, figures and a manifest. Citeproc and the journal layout require the external formatter.
+
 Install Pandoc 3.1 or newer and set `RDE_PANDOC` when the executable is outside `PATH`. PDF also uses Typst. Put it on `PATH` or set `RDE_TYPST`. With the RDE `atlas` or `knowledge` extra, PDF verification reopens the pages and records their size and text count.
 
 ```python

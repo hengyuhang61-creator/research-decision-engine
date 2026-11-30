@@ -77,27 +77,31 @@ def _response_schema(group_count):
     }
 
 
-def _request(endpoint, model, prompt, seed, schema, *, system=SYSTEM):
+def _post_chat(endpoint, body):
     request = Request(endpoint, method="POST", headers={"Content-Type": "application/json"},
-                      data=json.dumps({"model": model, "seed": seed, "temperature": 0.45,
-                                       "max_tokens": 750, "stream": False,
-                                       "response_format": {"type": "json_schema", "json_schema": {
-                                           "name": "evidence_bound_section", "strict": True, "schema": schema}},
-                                       "messages": [{"role": "system", "content": system},
-                                                    {"role": "user", "content": prompt}]}).encode())
+                      data=json.dumps(body).encode())
     start = perf_counter()
     opener = build_opener(ProxyHandler({}), _NoRedirect())
     with opener.open(request, timeout=95) as response:
         data = response.read(2**20 + 1)
     if len(data) > 2**20:
         raise ValueError("Model response exceeded the size limit")
-    result = json.loads(data)
+    return json.loads(data), round(perf_counter() - start, 3)
+
+
+def _request(endpoint, model, prompt, seed, schema, *, system=SYSTEM):
+    result, seconds = _post_chat(endpoint, {
+        "model": model, "seed": seed, "temperature": 0.45, "max_tokens": 750, "stream": False,
+        "response_format": {"type": "json_schema", "json_schema": {
+            "name": "evidence_bound_section", "strict": True, "schema": schema}},
+        "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
+    })
     choice = result["choices"][0]
     content = choice["message"]["content"]
     if not isinstance(content, str):
         raise ValueError("Model returned no prose")
     return content, {"model_reported": result.get("model"), "usage": result.get("usage", {}),
-                     "finish_reason": choice.get("finish_reason"), "seconds": round(perf_counter() - start, 3)}
+                     "finish_reason": choice.get("finish_reason"), "seconds": seconds}
 
 
 def _prepare(ledger):

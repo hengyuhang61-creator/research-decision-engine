@@ -1,6 +1,8 @@
 # Research Decision Engine
 
-RDE turns research decisions into executable scientific studies. A researcher or AI defines a question, the evidence needed and the decisions to vary. RDE discovers eligible methods and software, freezes the inputs, runs branches, and keeps the native files and quantitative findings together.
+Help AI carry out professional research. RDE gives the host source-linked standards, techniques from published studies, and access to scientific tools. The host decides how to investigate the question, run the analysis, and deliver an editable manuscript, data, code, or figures. Each reported finding can be traced back to its source or execution record.
+
+[Install the Windows Codex plugin](docs/codex.md) · [Use the scientific writing guidance](docs/scientific-writing.md) · [Run a worked research task](examples/academic-michelso)
 
 ## Plan an academic task
 
@@ -14,6 +16,10 @@ rde academic atlas --type systematic_review
 
 See the [academic protocol and capability inventory](docs/academic/README.md), [worked examples](examples/academic) and [public decision panel](https://hengyuhang61-creator.github.io/research-decision-engine/#academic). Use `plan_academic_task` over MCP and `resolve_academic_task` in the Python SDK. The [evidence writing guide](docs/evidence-writing.md) documents optional inline claim placement.
 
+For a manuscript grounded in supplied sources, use `rde writing brief` or MCP `prepare_scientific_writing` for relevant research strategies and source-located paper practices. The host can write the editable draft using its own model and tools. [Scientific writing workflow](docs/scientific-writing.md) · [Airfoil prediction example](examples/scientific-writing-airfoil)
+
+The [Michelso example](examples/academic-michelso) shows plain-language planning, execution receipts and comparison against independent NIST values from a source checkout.
+
 ## Research standards and publication
 
 RDE 1.1 adds generated evidence-bound manuscripts, scoped scientific review and revision, cohort-scale writing measurements, source-located paper analysis, and a second native Figure Spec backend. See the [evidence writing workflow](docs/evidence-writing.md), [paper depth workflow](docs/paper-depth.md), [measured venue practice](docs/venue-practice.md) and [MATLAB Figure Spec handoff](docs/figure-matlab.md).
@@ -23,6 +29,16 @@ RDE 1.1 adds generated evidence-bound manuscripts, scoped scientific review and 
 - Use the [Writing, Figure and Mathematics examples](examples/expression) to measure author-selected section variants, render data-bound scientific figures, and produce editable equations and scientific evidence. The open heat-conduction verification uses SciPy and SymPy.
 
 ## Install and run
+
+On Windows, install the development checkout as a local Codex plugin with PowerShell 7, `uv`, and Codex on PATH.
+
+```powershell
+./scripts/install-codex.ps1 -InstallRoot <dedicated-install-directory>
+```
+
+Open a new Codex chat and describe the research task. The plugin provides the Research Decision Engine Skill and the `rde_research` MCP server. The installer accepts `-PaperAtlas` and `-WritingReference` to reuse existing local reference assets. Read [installation, access and recovery](docs/codex.md).
+
+### Public stable version
 
 Install from [RDE 1.2.0](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.2.0).
 

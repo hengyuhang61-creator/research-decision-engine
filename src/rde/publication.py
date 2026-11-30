@@ -355,6 +355,68 @@ def _observed(root, formats, *, pdf_readback):
     return observations
 
 
+
+def _basic_markdown(document, manuscript, profile):
+    """Serialize the validated manuscript subset as editable Markdown without a converter."""
+    refs = manuscript.get("references", [])
+    indices = {item["id"]: index for index, item in enumerate(refs, 1)}
+
+    def escape(value):
+        return re.sub(r"([\\\[\]*_|\x60$])", r"\\\1", str(value)).replace("<", "&lt;").replace(">", "&gt;")
+
+    def inlines(nodes):
+        chunks = []
+        for node in nodes:
+            kind = node["t"]
+            if kind == "Str":
+                chunks.append(escape(node["c"]))
+            elif kind == "Space":
+                chunks.append(" ")
+            elif kind == "Math":
+                chunks.append(f"$$\n{node['c'][1]}\n$$")
+            else:  # Citation IDs are checked when the manuscript AST is constructed.
+                chunks.append("[" + ", ".join(str(indices[x["citationId"]]) for x in node["c"][0]) + "]")
+        return "".join(chunks)
+
+    def table_row(row):
+        return "| " + " | ".join(inlines(cell[4][0]["c"]) for cell in row[1]) + " |"
+
+    content = [f"# {escape(manuscript['title'])}"]
+    for item in (manuscript.get("subtitle"), ", ".join(manuscript.get("authors", []))):
+        if item:
+            content.append(escape(item))
+    if manuscript.get("abstract"):
+        content.extend((f"## {escape(profile.get('abstract_title', 'Abstract'))}", escape(manuscript["abstract"])))
+    if keywords := manuscript.get("keywords"):
+        content.append(f"**Keywords** · {escape(', '.join(keywords))}")
+    for block in document["blocks"]:
+        kind, data = block["t"], block["c"]
+        if kind == "Header":
+            content.append(f"{'#' * (1 + data[0])} {inlines(data[2])}")
+        elif kind == "Para":
+            content.append(inlines(data))
+        elif kind == "Figure":
+            image = data[2][0]["c"][0]["c"]
+            content.extend((f"![{inlines(image[1])}]({image[2][0]})", inlines(data[1][1][0]["c"])))
+        elif kind == "Table":
+            header = data[3][1][0]
+            rows = [table_row(header), "| " + " | ".join("---" for _ in header[1]) + " |"]
+            rows.extend(table_row(row) for row in data[4][0][3])
+            if data[1][1]:
+                content.append(inlines(data[1][1][0]["c"]))
+            content.append("\n".join(rows))
+    if refs:
+        content.append("## References")
+        for index, item in enumerate(refs, 1):
+            names = ", ".join(author.get("literal") or " ".join(
+                author.get(key, "") for key in ("given", "family")).strip() for author in item.get("author", []))
+            entry = ". ".join(escape(value) for value in (names, item.get("title"), item.get("container-title")) if value)
+            # URLs are kept as text because the built-in output has no citeproc or URL renderer.
+            source = item.get("URL") or item.get("DOI")
+            content.append(f"{index}. {entry}" + (f". {escape(source)}" if source else ""))
+    return "\n\n".join(content) + "\n"
+
+
 def publish_manuscript(manuscript, output, *, profile="research-report", formats=None,
                        asset_root=None, pandoc=None, typst=None, csl=None, latex_template=None,
                        reference_docx=None, native_latex=False):
@@ -378,26 +440,33 @@ def publish_manuscript(manuscript, output, *, profile="research-report", formats
     source = Path(asset_root or ".").resolve(strict=True)
     pandoc = pandoc or executable("pandoc")
     typst = typst or executable("typst")
-    if not pandoc:
-        raise ValueError("Pandoc 3.1+ is required. Set RDE_PANDOC or put pandoc on PATH.")
+    if not pandoc and (chosen != ["markdown"] or csl or latex_template or reference_docx):
+        raise ValueError("Pandoc 3.1+ is required for this output. Set RDE_PANDOC or request plain Markdown.")
     if "pdf" in chosen and not typst:
         raise ValueError("Typst is required for PDF. Set RDE_TYPST or request editable formats.")
-    pandoc = Path(pandoc).resolve(strict=True)
+    if pandoc:
+        pandoc = Path(pandoc).resolve(strict=True)
     if typst:
         typst = Path(typst).resolve(strict=True)
     target.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".rde-publication-", dir=target.parent) as staging:
         root = Path(staging) / "bundle"
         root.mkdir()
-        software = {"pandoc": _command([pandoc, "--version"], root).stdout.splitlines()[0]}
-        api = json.loads(_command([pandoc, "--from=markdown", "--to=json"], root, data="").stdout)
+
+        if pandoc:
+            software = {"pandoc": _command([pandoc, "--version"], root).stdout.splitlines()[0]}
+            api = json.loads(_command([pandoc, "--from=markdown", "--to=json"], root, data="").stdout)
+        else:
+            software = {"markdown": "RDE built-in Markdown"}
+            api = {"pandoc-api-version": []}
         document, copies = _render_document(manuscript, selected, root, source, api["pandoc-api-version"])
         has_tables = any(block["t"] == "Table" for block in document["blocks"])
         write(root / "manuscript.json", manuscript)
         write(root / "profile.json", selected)
-        write(root / "manuscript.pandoc.json", document)
+        if pandoc:
+            write(root / "manuscript.pandoc.json", document)
 
-        style = csl or selected.get("csl")
+        style = (csl or selected.get("csl")) if pandoc else None
         if style:
             candidate = Path(csl) if csl else _DATA / style
             shutil.copyfile(candidate.resolve(strict=True), root / "publication.csl")
@@ -419,6 +488,12 @@ def publish_manuscript(manuscript, output, *, profile="research-report", formats
         diagnostics = {}
         for kind in chosen:
             backend, filename = _FORMATS[kind]
+
+            if not pandoc:
+                (root / filename).write_text(_basic_markdown(document, manuscript, selected), encoding="utf-8")
+                outputs[kind] = filename
+                diagnostics[kind] = "Built-in Markdown. Citeproc and journal layout were not applied."
+                continue
             if backend == "typst" and (root / "paper.typ").is_file():
                 if kind == "typst":
                     outputs[kind] = filename

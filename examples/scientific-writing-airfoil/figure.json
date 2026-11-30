@@ -1,0 +1,27 @@
+{
+  "id": "airfoil-condition-errors",
+  "width_mm": 155,
+  "height_mm": 80,
+  "font_pt": 9,
+  "caption": "Mean absolute prediction error within each held-out wind-tunnel condition. Indices follow the lexicographic order of the archived angle, chord and velocity tokens.",
+  "data_source": {
+    "id": "held-condition-errors",
+    "kind": "computed",
+    "url": "https://archive.ics.uci.edu/dataset/291/airfoil+self+noise"
+  },
+  "panels": [
+    {
+      "id": "held-conditions",
+      "kind": "scatter",
+      "x": {"quantity": "Held-out condition index", "unit": "1", "ticks": [1, 4, 7, 10, 13, 16, 18]},
+      "y": {"quantity": "Mean absolute error", "unit": "dB"},
+      "legend": true,
+      "grid": true,
+      "series": [
+        {"data": "mean", "label": "Training mean", "marker": "o"},
+        {"data": "frequency-ridge", "label": "Frequency ridge", "marker": "s"},
+        {"data": "full-ridge", "label": "Full ridge", "marker": "^"}
+      ]
+    }
+  ]
+}

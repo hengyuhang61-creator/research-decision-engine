@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "discipline_cues": {
+    "fluid-dynamics": "\\b(?:SWBLI|CFD|fluid dynamics|turbulence model)\\b|流体力学|激波|湍流模型"
+  },
+  "basis": {
+    "ref-2029": {
+      "kind": "formal assessment framework",
+      "scope": "REF contribution assessment, not a manuscript rubric",
+      "url": "https://2029.ref.ac.uk/panel-criteria-and-working-methods/annex-a-assessment-criteria-and-level-definitions/"
+    },
+    "plos-one": {
+      "kind": "venue requirements",
+      "scope": "PLOS One applicable decisions only",
+      "url": "https://journals.plos.org/plosone/s/criteria-for-publication"
+    },
+    "dora": {
+      "kind": "assessment principles",
+      "scope": "Evaluate research on its own merits and account for diverse outputs",
+      "url": "https://sfdora.org/read/"
+    },
+    "phrasebank": {
+      "kind": "writing resource",
+      "scope": "Genre-based communicative moves, not fixed sentence patterns",
+      "url": "https://www.phrasebank.manchester.ac.uk/about-academic-phrasebank/"
+    },
+    "equator": {
+      "kind": "reporting guideline directory",
+      "scope": "Select the applicable health-study guideline via the academic standards workflow",
+      "url": "https://www.equator-network.org/"
+    }
+  },
+  "defaults": {
+    "kind": "provisional engineering default",
+    "case_limit": 2,
+    "case_selection": "Exact supplied discipline precedes cross-disciplinary examples. Rank by matched purpose or method, then total matches. A small catalog limits coverage; use Paper Atlas or host retrieval to extend it.",
+    "strategy_selection": "Recognizable English and Chinese cues propose priorities. An explicit ordered selection replaces inference. No weights or global quality score.",
+    "reference_values": {
+      "kind": "descriptive corpus observations",
+      "tool": "rde writing reference",
+      "condition": "Choose a section, discipline, article type, venue and source format where available. Use observed ranges only as optional context. Preserve cohort abstention and keep PDF text segments distinct from structured paragraphs."
+    },
+    "instructions": [
+      "Write connected prose and integrate supplied quantities, units, mathematical notation, and evidence in context. Choose paragraph and sentence structure for the argument.",
+      "Keep measured observations, interpretation, historical activity, and proposed tests distinct. Preserve the scope, denominator, comparator, and uncertainty status where they change meaning.",
+      "Place [evidence:ID] after major claims based on provided evidence, using the supplied identifiers. The marks are optional editorial pointers. Preserve any explicit requested draft structure.",
+      "Avoid fabricating publications, evidence, computations, resource capabilities, or guarantees. Use the major result to answer the research question, then explain what the evidence leaves unresolved."
+    ],
+    "rigor": "Review claim scope and fitness of evidence independently of preferred strategy. Use the academic evidence ledger for verified quantitative bindings and impact analysis.",
+    "venue": "Read applicable manuscript and reporting requirements through the Academic and Journal Atlases.",
+    "effort": "Set sample, compute and verification effort from the research question and the user budget. Production priorities carry no implied allocation."
+  },
+  "strategies": {
+    "explore": {
+      "axis": "purpose",
+      "cues": "\\b(?:explor(?:e|atory|ation)|novel hypothes(?:is|es)|hypothesis generation|ideation)\\b|创新|探索|新颖假设",
+      "actions": [
+        "Develop plausible alternatives from a concrete anomaly or gap. Specify an observation that would differentiate them and label unrun tests as proposals."
+      ],
+      "tools": [
+        "paper_atlas_reference",
+        "plan_academic_task"
+      ]
+    },
+    "explain": {
+      "axis": "purpose",
+      "cues": "\\b(?:explain|explanation|mechanis(?:m|tic)|causal|why)\\b|物理机制|科学解释|因果|机理",
+      "actions": [
+        "State the mechanism and its observable implications. Use competing explanations and discriminating observations. Acknowledge what each contrast or measurement could identify."
+      ],
+      "tools": [
+        "paper_depth_evidence",
+        "plan_academic_task"
+      ]
+    },
+    "predict": {
+      "axis": "purpose",
+      "cues": "\\b(?:predict(?:ion|ive|ions)?|generali[sz](?:ation|e)|held[- ]out|out[- ]of[- ]sample)\\b|预测|泛化|样本外",
+      "actions": [
+        "Define what is unseen at use time. Link the split unit to that scenario, fit transformations on training data, and compare common held-out errors against a meaningful baseline. Describe the transfer limits of the split."
+      ],
+      "tools": [
+        "plan_academic_task",
+        "render_scientific_figure"
+      ]
+    },
+    "characterize": {
+      "axis": "purpose",
+      "cues": "\\b(?:characteri[sz](?:ation|e)|descriptiv(?:e|ely)|sensitivity|quantif(?:y|ication))\\b|描述性|表征|敏感性",
+      "actions": [
+        "Define the sampled support, estimand and denominator. Show which findings survive changes in aggregation, support or error definition that matter to the question."
+      ],
+      "tools": [
+        "render_scientific_figure",
+        "inspect_academic_impact"
+      ]
+    },
+    "synthesize": {
+      "axis": "purpose",
+      "cues": "\\b(?:synthesis|synthesize|systematic review|meta.analysis|literature review)\\b|综述|文献综合|证据整合",
+      "actions": [
+        "Explain how studies were selected and compare compatible populations, definitions and outcomes. Preserve contradictory and missing evidence when integrating a conclusion."
+      ],
+      "tools": [
+        "paper_atlas_reference",
+        "plan_academic_task"
+      ]
+    },
+    "apply": {
+      "axis": "purpose",
+      "cues": "\\b(?:engineering decision|deployment|trade.off|engineering application|design decision)\\b|工程应用|工程性能|部署|设计决策",
+      "actions": [
+        "Name the target decision, operating envelope and trade-off. Report the comparator, relevant loads or usage conditions, and the threshold only when it is sourced."
+      ],
+      "tools": [
+        "plan_academic_task",
+        "assess_numerical_evidence"
+      ]
+    },
+    "theory": {
+      "axis": "method",
+      "cues": "\\b(?:theorem|formal proof|derivation|theoretic(?:al|ally)|asymptotic)\\b|理论|推导|定理|数学证明",
+      "actions": [
+        "State the objects, assumptions and quantifiers before the result. Explain key proof dependencies and exhibit a limiting case or counterexample when it clarifies scope."
+      ],
+      "tools": [
+        "plan_academic_task",
+        "publish_study_manuscript"
+      ]
+    },
+    "experiment": {
+      "axis": "method",
+      "cues": "\\b(?:measurements?|wind.tunnel|experiment(?:s|al)?)\\b|实验|测量",
+      "actions": [
+        "Distinguish measurement protocol, calibration, independent units and technical repeats. Report relevant resolution and uncertainty beside the observation they qualify."
+      ],
+      "tools": [
+        "plan_academic_task",
+        "render_scientific_figure"
+      ]
+    },
+    "computation": {
+      "axis": "method",
+      "cues": "\\b(?:CFD|SWBLI|numerical|computational|simulation|solver)\\b|数值|仿真|计算流体|求解器",
+      "actions": [
+        "Report governing assumptions, boundary conditions, convergence checks and comparison definitions where germane. Distinguish numerical adequacy, agreement on matched observables and physical validation."
+      ],
+      "tools": [
+        "assess_numerical_evidence",
+        "render_scientific_figure"
+      ]
+    },
+    "reproduction": {
+      "axis": "method",
+      "cues": "\\b(?:reproduc(?:e|tion|ibility)|replicat(?:e|ion)|certified|recompute)\\b|复现|复算|认证值",
+      "actions": [
+        "Identify original inputs, what was actually rerun, result definitions and tolerance. Connect each major result to a receipt or source locus and preserve discrepancies."
+      ],
+      "tools": [
+        "inspect_academic_impact",
+        "plan_academic_task"
+      ]
+    },
+    "argument": {
+      "axis": "presentation",
+      "cues": "\\b(?:manuscript|argument|rewrite|discussion|writing|article)\\b|论文|论证|写作|润色|讨论",
+      "actions": [
+        "Frame a concrete research question. Use decisive comparisons to develop the argument. Put limitations beside the conclusion they qualify and use earlier work to explain the contribution delta."
+      ],
+      "tools": [
+        "measure_writing",
+        "journal_profiles"
+      ]
+    },
+    "figures": {
+      "axis": "presentation",
+      "cues": "\\b(?:figures?|captions?|charts?|visuali[sz]ation|plots?)\\b|图表|图注|可视化",
+      "actions": [
+        "Use the figure to answer a scientific comparison. Identify axes, units, symbol meanings, sampling or grouping and what uncertainty marks represent. Keep plotted data available."
+      ],
+      "tools": [
+        "render_scientific_figure",
+        "publish_study_manuscript"
+      ]
+    },
+    "contribution": {
+      "axis": "presentation",
+      "cues": "\\b(?:contribution|research significance|research impact|literature gap)\\b|学科贡献|研究意义|贡献|研究缺口",
+      "actions": [
+        "State what the result changes relative to the closest credible comparison. Separate novelty, scientific importance and rigor, and bound any claim of downstream benefit."
+      ],
+      "tools": [
+        "paper_depth_evidence",
+        "plan_academic_task"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "shmueli-modeling-paths",
+      "title": "Galit Shmueli — To Explain or to Predict?",
+      "version": "arXiv 1101.0891v1, corresponding journal DOI 10.1214/10-STS330",
+      "url": "https://arxiv.org/abs/1101.0891v1",
+      "fulltext": "https://arxiv.org/pdf/1101.0891v1",
+      "license": "arXiv nonexclusive distribution license. Local research copy.",
+      "sha256": "69b9212fa7c75a790d7dcdac352b22a19bb9813961d6c5d27c3fca092e9b197e",
+      "disciplines": [
+        "any"
+      ],
+      "strategies": [
+        "predict",
+        "explain",
+        "characterize",
+        "argument"
+      ],
+      "locus": "§1.1 Fig. 1, §2.2.2, §2.6.2, §2.7 and §3; PDF pp. 2–3, 9, 12–14",
+      "observation": "The same model-development stages are traced under two purposes. Figure 1 separates theoretical constructs and measurable quantities. Evaluation contrasts fit against performance on data withheld from estimation, and the reporting section carries that purpose into the paper.",
+      "transfer": "Open with the use condition and the scientific endpoint. Report fit and held-out loss only in the roles they serve. For prediction, describe what was withheld, the common comparison set and the boundary beyond which transfer is unknown.",
+      "limit": "This conceptual distinction does not identify a mechanism or supply a universally valid splitting method."
+    },
+    {
+      "id": "clauset-discriminating-comparisons",
+      "title": "Clauset, Shalizi and Newman — Power-Law Distributions in Empirical Data",
+      "version": "arXiv 0706.1062v2; journal DOI 10.1137/070710111",
+      "url": "https://arxiv.org/abs/0706.1062v2",
+      "fulltext": "https://arxiv.org/pdf/0706.1062v2",
+      "license": "arXiv nonexclusive distribution license. Local research copy.",
+      "sha256": "b73aede05194f26b2446bd7003129f4d2caeaa5d9a0c47e5a652d3387ec2ac9f",
+      "disciplines": [
+        "any"
+      ],
+      "strategies": [
+        "explore",
+        "theory",
+        "explain",
+        "characterize",
+        "figures",
+        "argument"
+      ],
+      "locus": "§3.1 Eq. (3.1), Table 3.1 and Fig. 3.2; §4 Fig. 4.1 and §5; PDF pp. 5–9, 15–19",
+      "observation": "The continuous estimator is stated with its lower support threshold. Synthetic data compare estimators against known truth. Figure 4.1 juxtaposes visually similar distribution tails and then varies sample size, making the visual ambiguity and the evidence needed to resolve it visible.",
+      "transfer": "Use a figure or example to expose competing explanations for the same observed pattern. State support and assumptions beside an equation. Pair an apparent fit with a comparison that can expose its failure, and describe inconclusive comparisons plainly.",
+      "limit": "Its numerical thresholds, tail model and simulated sample requirements apply to the paper's designs. They are not defaults for different questions."
+    },
+    {
+      "id": "friedlander-matched-observables",
+      "title": "Friedlander et al. — Numerical Simulations of an Axisymmetric Shock-Wave/Boundary-Layer Interaction",
+      "version": "NASA NTRS 20240014430 public manuscript",
+      "url": "https://ntrs.nasa.gov/citations/20240014430",
+      "fulltext": "https://ntrs.nasa.gov/api/citations/20240014430/downloads/Axi_SWBLI_CFD_Friedlander_V7c_1.pdf",
+      "license": "NASA NTRS public distribution. Preserve rights statements in the original. Local research copy.",
+      "sha256": "7414c69f3bda48ea3644e1588fd87ef0f30d0f9a30d44a66dd90d41793d46dd9",
+      "disciplines": [
+        "fluid-dynamics",
+        "aerodynamics"
+      ],
+      "strategies": [
+        "computation",
+        "experiment",
+        "explain",
+        "characterize",
+        "figures"
+      ],
+      "locus": "Grid study Fig. 7, § results Figs. 15–21; PDF pp. 7, 12–16",
+      "observation": "The comparison locates profile stations on the wall-pressure overview, defines the compared observable and reports where agreement changes. The discussion qualifies turbulence-stress comparisons with the averaging definition and near-wall measurement limits.",
+      "transfer": "Pair a global plot showing the measurement locations with local profiles. Define nondimensionalization, station, measured observable, uncertainty and comparison support. Use discrepancies to motivate bounded alternatives and keep grid tests separate from experimental comparison.",
+      "limit": "This paper's cases and measurement support do not transfer to different shock generators, grids or facility conditions."
+    },
+    {
+      "id": "reising-matched-measurements",
+      "title": "Reising et al. — Cross-Measurement Comparisons for a CFD Validation Dataset on Mach 2.5 Axisymmetric Turbulent Shock-Wave/Boundary-Layer Interactions",
+      "version": "NASA NTRS 20240014435 public manuscript",
+      "url": "https://ntrs.nasa.gov/citations/20240014435",
+      "fulltext": "https://ntrs.nasa.gov/api/citations/20240014435/downloads/Reising_Scitech25_ProbePIVcomparison%201.pdf",
+      "license": "NASA NTRS public distribution. Consult the original rights statement before redistribution.",
+      "sha256": "7f4662a4b0481553aee9825db227e54d0edb064b30ec6273f30ca297b12c1bc5",
+      "disciplines": ["fluid-dynamics", "aerodynamics"],
+      "strategies": ["experiment", "explain", "characterize", "figures"],
+      "locus": "PIV acquisition and optical access; mean flow averaging definitions; Fig. 18 mean axial velocities at hot-wire survey stations; PDF pp. 4–8, 20–22",
+      "observation": "The methods identify a blind region near the wall and derive the relation between density-weighted and time-averaged quantities. Figure 18 places the different instruments and computations at the same axial survey stations before comparing their velocity profiles.",
+      "transfer": "Before interpreting a profile difference, audit where the instruments can measure and how the observables are averaged and normalized. Use the common physical support and report precisely what quantity each curve represents.",
+      "limit": "The optical access and density-fluctuation estimates apply to these acquisition conditions. A velocity profile alone does not locate zero wall shear or provide a universal conversion between averaging definitions."
+    },
+    {
+      "id": "sandve-result-lineage",
+      "title": "Sandve et al. — Ten Simple Rules for Reproducible Computational Research",
+      "version": "PLOS Computational Biology publisher JATS, DOI 10.1371/journal.pcbi.1003285",
+      "url": "https://doi.org/10.1371/journal.pcbi.1003285",
+      "fulltext": "https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.1003285&type=manuscript",
+      "license": "Creative Commons Attribution License as stated in JATS license-p.",
+      "sha256": "ceebcff22f523baedcd50c42e3d603e590db4b345dd99c5a178839c866b43d66",
+      "disciplines": [
+        "any"
+      ],
+      "strategies": [
+        "reproduction",
+        "computation",
+        "figures"
+      ],
+      "locus": "Publisher JATS Rules 1, 5, 7–9",
+      "observation": "The article connects statements to the analysis hierarchy and asks for data underlying plots to be preserved, so a reader can move from a report through results to the computation.",
+      "transfer": "Keep the claim, figure data and execution receipt aligned by stable identifiers. Distinguish archived facts, executed calculations and proposed checks in the manuscript.",
+      "limit": "These are reproducibility practices. Re-executability alone does not verify a physical or statistical interpretation."
+    }
+  ]
+}

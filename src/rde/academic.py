@@ -83,8 +83,12 @@ def academic_standards():
 REQUEST_PATTERNS = {
     "course_paper": r"课程.{0,12}的论文|paper for (?:my|a|the) course",
 }
+INDEXED_JOURNAL_REQUEST = re.compile(r"(?<![a-z])(?:sci|scie|ssci)\s*(?:期刊\s*)?论文")
 FLUENT_REQUEST = re.compile(r"(?:使用|用|在)\s*(?:ansys\s+)?fluent(?![a-z]).{0,35}(?:研究|仿真|模拟|计算|求解)"
                             r"|(?:use|run) (?:ansys )?fluent\b.{0,50}(?:model|simulat|study|solv)", re.I)
+BENCHMARK_REQUEST = re.compile(
+    r"\b(?:recompute|recalculate|reproduce)\b.{0,80}\b(?:nist|benchmark|published|certified)\b"
+    r"|(?:复算|重算|复现).{0,35}(?:nist|原文|基准|认证值)", re.I)
 
 
 def _classify(task, types):
@@ -104,6 +108,11 @@ def _classify(task, types):
     candidates = sorted(set(candidates) | {key for key, pattern in REQUEST_PATTERNS.items() if re.search(pattern, request)})
     if not candidates and FLUENT_REQUEST.search(request):
         return "engineering_report", ["engineering_report"], "provisional_from_solver_request"
+    if not candidates and BENCHMARK_REQUEST.search(request):
+        return "replication_study", ["replication_study"], "provisional_from_benchmark_request"
+    if (not candidates and INDEXED_JOURNAL_REQUEST.search(request)
+            and any(item["kind"] == "dataset" for item in task.get("available_inputs", []))):
+        return "journal_research_article", ["journal_research_article"], "provisional_from_research_materials"
     if len(candidates) == 1:
         return candidates[0], candidates, "inferred_from_request"
     return None, candidates, "needs_type"

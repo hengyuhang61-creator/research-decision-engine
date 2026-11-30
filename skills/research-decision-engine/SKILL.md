@@ -6,9 +6,21 @@ compatibility: Python 3.11+, RDE CLI or RDE MCP. Native tools depend on the sele
 
 # Research Decision Engine
 
-## Start with the task
+## Start with the scientific decision
 
-For an academic deliverable, use `rde academic plan` or MCP `plan_academic_task` with the request and any known institution, venue, inputs or tool constraints. Read [Academic task routing](references/academic.md) for Search First, source authority, live capability inventory and evidence updates. A scientific computation can then enter the numeric study workflow below.
+Identify the quantity, comparison, and decision the reader needs. Inspect the materials for what was measured, what was calculated, and which links would need new evidence. Choose the work that can change the answer. A predictive result needs data held out in the way the method will be used. A mechanism claim needs an observation that could distinguish it from a competing explanation. An exploratory result needs its data scope and the next discriminating test.
+
+When the conclusion depends on the literature, open the primary text. Find the equation or methods passage that defines the observable, then inspect the figure, caption or table that supports the claim. Look for acquisition limits, normalization, conditions and competing explanations in the discussion or supplement. Record a precise locator in the deliverable. Use one or two relevant papers to learn a specific move that helps this study. See [working from papers and data](references/research-practice.md).
+
+Plan, calculate and draft with the tools available to the host. For institution rules and task evidence, open [academic task routing](references/academic.md). For a bounded paper case, cohort statistic, or native figure or publication operation, open [scientific artifacts](references/scientific-artifacts.md). Use whichever reference serves the task. The guidance here and those references are usable without RDE MCP.
+
+## Complete the professional work
+
+- For literature and scientific claims, find the primary paper through available search tools, `search_papers`, or the configured `search_paper_atlas`. Obtain the original with `acquire_paper_evidence` or a suitable PDF, JATS, PaperQA, or institutional reader. Read the passages, equations, figures and supplemental methods that determine the claim. Use the applicable original standard when the Atlas scope is incomplete.
+- For a requested calculation, execute a suitable installed scientific tool and read back measured results. Choose the existing RDE operation where it fits or use the host's native Python, MATLAB, SymPy, SU2 or Fluent interface. Record inputs, units, versions, method, and observed failures. Follow up on surprising results with a check that can change the conclusion.
+- For a data figure, save the source data and plotting script or Figure Spec beside the SVG, FIG or other editable output. Use engineering or drawing tools for schematics, and image generation where the deliverable calls for an illustration. Build equations and tables from their sources and calculations.
+- For an artifact request, save the editable source and requested format. Reopen or read back the actual files. Provide links, exact reproduction entry points where relevant, and material evidence gaps. Apply only the work relevant to the user's request.
+- In the manuscript, connect each main result to its comparison, units, data support and figure. Explain what the observation changes and what would distinguish a rival interpretation. Use the structure, mathematical detail and terminology the study needs.
 
 ## Execute an evidence-bound study
 

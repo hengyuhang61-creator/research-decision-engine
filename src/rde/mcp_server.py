@@ -1,4 +1,5 @@
 """Model Context Protocol entry point using the official Python SDK."""
+from importlib.metadata import PackageNotFoundError, version
 import os
 from pathlib import Path
 
@@ -14,11 +15,18 @@ from .workflow import run_workflow, verify_workflow
 
 def create_server(workspace, registry=None):
     from mcp.server.fastmcp import FastMCP
+    from mcp.types import ToolAnnotations
 
     root = Path(workspace).resolve(strict=True)
+    try:
+        build = version("research-decision-engine")
+    except PackageNotFoundError:
+        build = "source checkout"
     server = FastMCP("Research Decision Engine", instructions=(
-        "Discover eligible scientific capabilities, read source-bound methods, and run decision studies. "
+        f"RDE {build}. "
+        "Find source-located practices, standards and reference cohorts. Run scientific operations on demand. "
         "Use workspace-relative paths and a fresh destination for each run. Adapters are locally trusted by the host."))
+    read_only = ToolAnnotations(readOnlyHint=True)
 
     def location(relative):
         path = Path(relative)
@@ -26,6 +34,14 @@ def create_server(workspace, registry=None):
         if path.is_absolute() or not resolved.is_relative_to(root) or resolved == root:
             raise ValueError("Use a path inside the RDE MCP workspace")
         return resolved
+
+    def reference_location(relative, setting):
+        if relative:
+            return location(relative)
+        configured = os.environ.get(setting)
+        if not configured:
+            raise ValueError(f"No default source configured in {setting}. Supply a workspace-relative path.")
+        return Path(configured).resolve(strict=True)
 
     def plan_location(relative, stack=()):
         path = location(relative)
@@ -67,7 +83,7 @@ def create_server(workspace, registry=None):
             compiled = plan_task(draft, Registry(registry), target)
         return {"study": target.relative_to(root).as_posix(), "compiled": compiled}
 
-    @server.tool()
+    @server.tool(annotations=read_only)
     def discover(operation: str = "", domain: str = "", method: str = "",
                  question: str = "", input_types: list[str] | None = None) -> list[dict]:
         """List supported research operations and their environment readiness."""
@@ -221,25 +237,35 @@ def create_server(workspace, registry=None):
                     **standard_observations(parameter, location(study) if study else None)}
         return catalog
 
-    @server.tool()
-    def paper_atlas_summary(index: str) -> dict:
-        """Summarize a four-layer atlas in this workspace without returning private documents."""
+    @server.tool(annotations=read_only)
+    def paper_atlas_summary(index: str = "") -> dict:
+        """Summarize a workspace Atlas or the host's configured Atlas. Exclude private records."""
         from .paper_atlas import atlas_summary
-        return atlas_summary(location(index))
+        return atlas_summary(reference_location(index, "RDE_PAPER_ATLAS"))
 
-    @server.tool()
-    def paper_atlas_reference(index: str, feature: str, discipline: str | None = None,
+    @server.tool(annotations=read_only)
+    def search_paper_atlas(query: str, index: str = "", discipline: str | None = None, limit: int = 8) -> list[dict]:
+        """Find public Atlas records by title or search term without returning private documents."""
+        from .paper_atlas import atlas_records
+        return atlas_records(reference_location(index, "RDE_PAPER_ATLAS"), search=query,
+                             discipline=discipline, limit=limit)
+
+    @server.tool(annotations=read_only)
+    def paper_atlas_reference(index: str = "", feature: str = "", discipline: str | None = None,
                               work_type: str | None = None, material: str | None = None) -> dict:
         """Query a public, deduplicated Atlas 2 reference cohort."""
         from .paper_atlas import atlas_reference
-        return atlas_reference(location(index), feature, discipline=discipline, work_type=work_type, material=material)
+        return atlas_reference(reference_location(index, "RDE_PAPER_ATLAS"), feature,
+                               discipline=discipline, work_type=work_type, material=material)
 
-    @server.tool()
-    def paper_depth_evidence(index: str, key: str, profile: str | None = None, review: str | None = None) -> dict:
+    @server.tool(annotations=read_only)
+    def paper_depth_evidence(key: str, index: str = "", profile: str | None = None, review: str | None = None) -> dict:
         """Extract source-located observations and abstentions from a public Atlas record."""
         from .paper_depth import analyze_paper
-        return analyze_paper(location(index), key, profile=profile, review=location(review) if review else None)
-    @server.tool()
+        return analyze_paper(reference_location(index, "RDE_PAPER_ATLAS"), key, profile=profile,
+                             review=location(review) if review else None)
+
+    @server.tool(annotations=read_only)
     def journal_profiles(profile: str | None = None) -> list[dict] | dict:
         """Inspect source-linked publication profiles and supported output formats."""
         from .publication import journal_profile, list_journals
@@ -276,12 +302,15 @@ def create_server(workspace, registry=None):
         from .writing_standards import resolve_writing_policy, writing_catalog
         return writing_catalog() if config is None else resolve_writing_policy(config)
 
-    @server.tool()
-    def writing_reference(reference: str, section: str, metric: str | None = None,
-                          discipline: str | None = None, venue: str | None = None) -> dict:
-        """Read a writing metric for an exact public reference cohort."""
+    @server.tool(annotations=read_only)
+    def writing_reference(reference: str = "", section: str = "", metric: str | None = None,
+                          discipline: str | None = None, venue: str | None = None,
+                          source_format: str = "jats", article_type: str | None = None) -> dict:
+        """Read an exact public writing cohort from a workspace file or the host's configured reference."""
         from .writing_calibration import lookup_writing_reference
-        return lookup_writing_reference(location(reference), section, metric=metric, discipline=discipline, venue=venue)
+        return lookup_writing_reference(reference_location(reference, "RDE_WRITING_REFERENCE"), section,
+                                        metric=metric, discipline=discipline, venue=venue,
+                                        source_format=source_format, article_type=article_type)
 
     @server.tool()
     def assess_numerical_evidence(configuration: dict, study: str, branches: list[str] | None = None,
@@ -290,6 +319,22 @@ def create_server(workspace, registry=None):
         from .decision_evidence import evaluate_evidence_policy
         return evaluate_evidence_policy(configuration, location(study), branches=branches or (),
                                         replay=location(replay) if replay else None)
+
+    @server.tool(annotations=read_only)
+    def prepare_scientific_writing(request: str, evidence: list[dict] | None = None,
+                                   strategies: list[str] | None = None, discipline: str | None = None) -> dict:
+        """Select research strategies and paper practices, and return host-ready writing messages."""
+        from .scientific_writing import writing_brief, writing_messages
+
+        brief = writing_brief(request, evidence=evidence or (), strategies=strategies, discipline=discipline)
+        return brief | {"messages": writing_messages(brief)}
+
+    @server.tool(annotations=read_only)
+    def search_scientific_cases(query: str = "", strategy: str | None = None,
+                                discipline: str | None = None, limit: int = 4) -> list[dict]:
+        """Find reviewed scientific practices, original-source URLs and section or figure locators."""
+        from .scientific_writing import search_scientific_cases as search
+        return search(query, strategy=strategy, discipline=discipline, limit=limit)
 
     @server.tool()
     def generate_evidence_manuscript(ledger: str, configuration: dict, output: str, seed: int = 42) -> dict:
@@ -324,7 +369,7 @@ def create_server(workspace, registry=None):
         return render_equation(specification, location(output))
 
 
-    @server.tool()
+    @server.tool(annotations=read_only)
     def academic_standards(task_type: str | None = None) -> dict:
         """Read scoped institutional requirements, observed practice, rubrics and verified methods."""
         from .academic import academic_standards as academic_catalog
@@ -334,7 +379,26 @@ def create_server(workspace, registry=None):
             atlas["records"] = [row for row in atlas["records"] if task_type in row["scope"]["task_types"]]
         return atlas
 
+
+    @server.tool(annotations=read_only)
+    def plan_academic_request(request: str, materials: str | None = None,
+                              identifier: str = "academic-request") -> dict:
+        """Plan from natural language and a workspace-relative folder of candidate materials."""
+        from .academic import resolve_academic_task
+        from .academic_request import academic_request
+
+        task = academic_request(request, identifier=identifier, materials=location(materials) if materials else None)
+        return {"task": task, "plan": resolve_academic_task(task, registry=Registry(registry), root=root)}
+
     @server.tool()
+    def inspect_academic_impact(evidence: str) -> dict:
+        """Find stale inputs, outputs and claims in a workspace-relative academic evidence ledger."""
+        from .academic_evidence import inspect_impact
+
+        return inspect_impact(read(location(evidence)), root)
+
+
+    @server.tool(annotations=read_only)
     def plan_academic_task(task: dict, inventory: dict | None = None, evidence: str | None = None,
                            artifact_root: str | None = None, atlas: str | None = None) -> dict:
         """Resolve academic task types, official defaults, external options and evidence gaps.

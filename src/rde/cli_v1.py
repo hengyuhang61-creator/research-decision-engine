@@ -49,9 +49,30 @@ def configure(commands):
     depth_eval.add_argument("benchmark", type=Path)
     depth_eval.add_argument("--include-private", action="store_true")
 
-    drafts = commands.add_parser("writing", help="Generate and audit manuscripts from frozen scientific evidence")
+    drafts = commands.add_parser("writing", help="Plan, draft and audit scientific manuscripts")
     actions = drafts.add_subparsers(dest="action", required=True)
     actions.add_parser("standards")
+    actions.add_parser("strategies", help="Read sourced strategy options and paper cases")
+    cases = actions.add_parser("cases", help="Find reviewed paper practices and original-source locators")
+    cases.add_argument("query", nargs="?", default="")
+    cases.add_argument("--strategy")
+    cases.add_argument("--discipline")
+    cases.add_argument("--limit", type=int, default=4)
+    for name in ("brief", "draft"):
+        command = actions.add_parser(name, help=f"Prepare a scientific writing {name} from a plain-language request")
+        command.add_argument("request")
+        command.add_argument("--evidence", type=Path, help="JSON array of source-located evidence entries")
+        command.add_argument("--strategy", action="append", dest="strategies")
+        command.add_argument("--discipline")
+        command.add_argument("--without-cases", action="store_true")
+        if name == "draft":
+            command.add_argument("--endpoint", default=os.environ.get("RDE_WRITING_ENDPOINT"))
+            command.add_argument("--model", default=os.environ.get("RDE_WRITING_MODEL"))
+            command.add_argument("--seed", type=int, default=42)
+            command.add_argument("--max-tokens", type=int, default=1400)
+    review = actions.add_parser("review-draft", help="Check a Markdown draft's explicit evidence pointers")
+    review.add_argument("draft", type=Path)
+    review.add_argument("evidence", type=Path)
     actions.add_parser("policy").add_argument("configuration", type=Path)
     generate = actions.add_parser("generate")
     generate.add_argument("ledger", type=Path)
@@ -154,6 +175,28 @@ def execute(args):
         return evaluate_evidence_policy(config, args.study, branches=args.branch, replay=args.replay)
 
     if args.command == "writing":
+        if args.action == "cases":
+            from .scientific_writing import search_scientific_cases
+            return {"cases": search_scientific_cases(args.query, strategy=args.strategy,
+                                                     discipline=args.discipline, limit=args.limit)}
+        if args.action in {"strategies", "brief", "draft", "review-draft"}:
+            from .scientific_writing import (draft_scientific_writing, review_scientific_draft,
+                                             scientific_writing_catalog, writing_brief, writing_messages)
+
+            if args.action == "strategies":
+                return scientific_writing_catalog()
+            evidence = read(args.evidence) if args.evidence else ()
+            if args.action == "review-draft":
+                brief = writing_brief("Review this draft", evidence=evidence, include_cases=False)
+                return review_scientific_draft(args.draft.read_text(encoding="utf-8-sig"), brief)
+            brief = writing_brief(args.request, evidence=evidence, strategies=args.strategies,
+                                  discipline=args.discipline, include_cases=not args.without_cases)
+            if args.action == "brief":
+                return brief | {"messages": writing_messages(brief)}
+            if not args.endpoint or not args.model:
+                raise ValueError("Set the loopback writing endpoint and model name")
+            return draft_scientific_writing(brief, endpoint=args.endpoint, model=args.model,
+                                            seed=args.seed, max_tokens=args.max_tokens)
         from .study_writing import generate_manuscript, resume_manuscript, revise_manuscript, verify_manuscript_generation
         from .writing_standards import align_writing_policy, resolve_writing_policy, writing_catalog
         if args.action == "standards":

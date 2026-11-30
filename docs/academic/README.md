@@ -16,6 +16,18 @@ Supply the live [capability inventory](../../spec/capability-inventory.schema.js
 
 For example, a host can scope ToolUniverse to the Crossref DOI lookup, ask its official MCP server for the schema, and call the selected tool with a DOI. The verified release receipt documents the actual stdio call. DOI metadata still needs primary text for substantive claims. MATLAB and Fluent remain native, optional providers. Pandoc renders the Manuscript Specification and RDE produces QMD for Quarto. On Windows, Quarto can take process-local writable cache and temporary directories when the system defaults are inaccessible.
 
+
+## Plain-language and local analysis
+
+Use `rde academic plan --request "Write a research article from these results" --materials MATERIALS --task-out task.json` to produce a task and see candidate inputs. The bounded scan only lists recognized top-level files in the directory. It never executes materials or attributes findings from filenames.
+
+After reviewing a local, self-contained Python script, run `rde academic run-analysis analyze.py new-run --input materials/data.csv --arg optional-setting` from the evidence root. The script receives the supplied arguments followed by a directory of copied inputs. It writes `metrics.json` in its working directory as `{"metrics":{"key":{"value":1.23,"unit":"m","statistic":"Sample mean"}}}`. Optional outputs can include native tables, figures and logs. The receipt preserves the input and code digests, analysis snapshots, exit status, standard streams and output inventory. The script runs with the caller’s permissions. The separate MCP path supplies planning and impact inspection while the host retains execution approval.
+
+Link the input dataset receipts to a `data_analysis` receipt with validator `rde_analysis` and artifact `new-run/analysis-manifest.json`. An optional `measurement` links one computed claim to this receipt and metric. Declare the original unit and statistic and the rounded value with its decimal places. Place `{value} {unit}` once in the claim sentence. The planner checks the original artifact and emits the read-back statement. The claim still requires scientific review.
+
+Run `rde academic impact evidence.json` after a data or script revision. Use the reported dependencies to decide which analysis to run again and which manuscript content needs review. Current hashes identify unchanged files, while interpretation, completeness and scientific approval remain human review steps.
+
+
 ## Evidence, recovery and completion
 
 Use [academic evidence](../../spec/academic-evidence.schema.json). Update the ledger as sources, computations and artifacts actually arrive. Record the plan's `task_sha256`; receipts name the stage and evidence kind, and link earlier inputs by ID. Relative artifact paths stay within the supplied evidence root and are rechecked by SHA-256. Supply native software versions and parameters. A validation receipt needs the performed checks. Keep failed attempts when adding their recoveries. RDE study and publication manifests can be verified directly with the matching receipt validator.

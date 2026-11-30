@@ -176,7 +176,8 @@
           "validator": {
             "enum": [
               "rde_study",
-              "rde_publication"
+              "rde_publication",
+              "rde_analysis"
             ]
           },
           "outputs": {
@@ -240,6 +241,46 @@
               "pattern": "^[a-z][a-z0-9._-]{0,79}$"
             },
             "uniqueItems": true
+          },
+          "measurement": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "receipt",
+              "metric",
+              "value",
+              "unit",
+              "statistic",
+              "decimals"
+            ],
+            "properties": {
+              "receipt": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9._-]{0,79}$"
+              },
+              "metric": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"
+              },
+              "value": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "statistic": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "decimals": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 15
+              }
+            }
           }
         }
       }
