@@ -289,9 +289,15 @@ def lookup_writing_reference(reference, role, *, discipline=None, article_type=N
     result = reference["cohorts"].get(source_format, {}).get(key, {}).get(label, {}).get(role)
     measurement = result and result["metrics"].get(metric) if metric else result
     coverage = {name: result[name] for name in ("train_works", "holdout_works")} if result else None
+    status = "abstained"
+    if measurement and metric:
+        status = measurement["status"]
+    elif measurement:
+        section_status = measurement.get("status")
+        # Early v2 references record support per metric without a section status.
+        if section_status == "measured_section" or (section_status is None and any(
+                row.get("status") == "descriptive" for row in measurement["metrics"].values())):
+            status = "available"
     return {"format": source_format, "facet": key, "value": value, "role": role,
             "cohort_coverage": coverage,
-            "protocol": _PROTOCOL, "metric": metric,
-            "status": (measurement["status"] if metric and measurement else
-                       "available" if not metric and measurement and measurement["status"] == "measured_section"
-                       else "abstained"), "measurement": measurement}
+            "protocol": _PROTOCOL, "metric": metric, "status": status, "measurement": measurement}

@@ -31,6 +31,11 @@ class WritingCalibrationTest(unittest.TestCase):
         self.assertEqual(sparse["status"], "abstained")
         self.assertEqual(sparse["cohort_coverage"], {"train_works": 1, "holdout_works": 1})
         self.assertEqual(coverage["facets_with_descriptive_support"]["jats/venue"], 1)
+        venue = next(iter(cohorts["jats"]["venue"].values()))
+        for section in ("methods", "results"):
+            venue[section].pop("status")
+        self.assertEqual(lookup_writing_reference(reference, "methods", venue="PLOS ONE")["status"], "available")
+        self.assertEqual(lookup_writing_reference(reference, "results", venue="PLOS ONE")["status"], "abstained")
         with self.assertRaises(ValueError):
             lookup_writing_reference(reference, "methods", venue="PLOS ONE", discipline="engineering")
 
