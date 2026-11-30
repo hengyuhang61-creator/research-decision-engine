@@ -19,6 +19,12 @@ def _summary(study):
                          for row in study["branches"]]}
 
 
+SKILL_PACKAGES = {
+    "research-decision-engine": "skill",
+    "rde-scientific-writing": "scientific_writing_skill",
+}
+
+
 def _parser():
     parser = argparse.ArgumentParser(prog="rde", description="Run and replay scientific decisions")
     parser.add_argument("--registry", type=Path, help="Local trusted adapter and method registry")
@@ -111,21 +117,22 @@ def _parser():
     export = commands.add_parser("export", help="Export a PaperFlow 0.1 evidence manifest")
     export.add_argument("study", type=Path)
     export.add_argument("output", type=Path)
-    install_skill = commands.add_parser("install-skill", help="Install the Agent Skill into a skills directory")
+    install_skill = commands.add_parser("install-skill", help="Install an Agent Skill into a skills directory")
     install_skill.add_argument("skills_directory", type=Path)
+    install_skill.add_argument("--skill", choices=SKILL_PACKAGES, default="research-decision-engine")
     from .academic_cli import add_commands as add_academic_commands
 
     add_academic_commands(commands)
     return parser
 
 
-def _install_skill(destination):
+def _install_skill(destination, name="research-decision-engine"):
     import shutil
 
-    skill = Path(__file__).parent / "skill"
+    skill = Path(__file__).parent / SKILL_PACKAGES[name]
     if not skill.is_dir():
-        skill = Path(__file__).parents[2] / "skills" / "research-decision-engine"
-    target = destination.resolve() / "research-decision-engine"
+        skill = Path(__file__).parents[2] / "skills" / name
+    target = destination.resolve() / name
     shutil.copytree(skill, target)
     return {"skill": str(target / "SKILL.md")}
 
@@ -162,7 +169,7 @@ def main(argv=None):
     try:
         command = args.command
         if command == "install-skill":
-            data = _install_skill(args.skills_directory)
+            data = _install_skill(args.skills_directory, args.skill)
         elif command == "academic":
             from .academic_cli import execute as execute_academic
 

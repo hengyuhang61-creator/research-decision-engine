@@ -1,6 +1,27 @@
 # Scientific writing
 
-Start with a research request and the evidence the reader should be able to trace. RDE suggests research purposes, methods, and presentation priorities. A request emphasizing prediction calls for a meaningful baseline and a split that matches what will be unseen. A request emphasizing mechanism calls for discriminating observations. A request involving both can compose the two.
+RDE Scientific Writing is an [Agent Skill](../skills/rde-scientific-writing/SKILL.md) for drafting or editing real research material. It teaches the host how to find the scientific comparison, use a publication as a model for a specific writing move, tie claims to supporting evidence, and preserve the author's technical meaning. Open only the references relevant to the task.
+
+## Install in Codex
+
+Copy `skills/rde-scientific-writing` from this checkout into your project's `.agents/skills/` directory. The resulting file path is `.agents/skills/rde-scientific-writing/SKILL.md`. Alternatively, extract the release's Skill archive into `.agents/skills/`. With PowerShell, from your research project:
+
+```powershell
+New-Item -ItemType Directory -Force .agents/skills | Out-Null
+Copy-Item -Recurse '<RDE checkout>/skills/rde-scientific-writing' .agents/skills/
+```
+
+Start a new Codex chat in that project. Use `$rde-scientific-writing` or ask for a scientific draft or revision. Provide the passage and supporting study material. Add an earlier article for author style or the target journal when appropriate. For an update, replace only the installed `rde-scientific-writing` folder with the same folder from the chosen version.
+
+Codex also supports user-level `~/.agents/skills/`. Claude Code documents project-level `.claude/skills/` and user-level `~/.claude/skills/`. The folder follows the Agent Skills format. Local smoke testing covers Codex. [Codex discovery](https://learn.chatgpt.com/docs/skills) · [Claude Code discovery](https://code.claude.com/docs/en/skills) · [Agent Skills format](https://agentskills.io/specification)
+
+Try the [airfoil writing case](../examples/scientific-writing-airfoil/README.md). It includes the original request and initial draft, the observations used by the edit, and a figure with its underlying values.
+
+## Add research tools on demand
+
+From an installed 1.3-series wheel, `rde install-skill .agents/skills --skill rde-scientific-writing` installs the same writing Skill. The [full Codex plugin](codex.md) packages both Skills plus the optional MCP server. When the plugin already supplies the writing Skill, select that entry in the host.
+
+Start with the research request and the evidence the reader should be able to trace. A predictive study calls for a meaningful baseline and a split that matches what will be unseen. A mechanism claim calls for discriminating observations. RDE suggests research purposes, methods, and presentation priorities, and a host can combine these.
 
 | Interface | Purpose |
 | --- | --- |

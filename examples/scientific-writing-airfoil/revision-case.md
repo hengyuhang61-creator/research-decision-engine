@@ -1,0 +1,7 @@
+# Updating the affected part of a flow manuscript
+
+This archived RDE QA replay used a copy of the Mach 2.05 compression-corner velocity comparison from the public SWBLI Bench project. The original paired evaluation had 348 matched velocity coordinates at 10 stations. The reported value was the dimensionless pooled normalized MAE for Spalart–Allmaras minus the corresponding value for SST. [SWBLI Bench and scope](https://github.com/hengyuhang61-creator/swbli-physics-bench/blob/main/reports/PHYSICS_EXPERIMENTS.md)
+
+A controlled QA run modified one SA velocity cell in a copy. The academic evidence ledger identified six stale records: the Mach 2.05 input, run, figure and table, and the dependent manuscript and publication. The rerun changed the pooled difference from 0.0065161866 to 0.0077636918 in the copy. Mach 2.5 was left out of the rerun, and its figure and Results passage matched the originals byte for byte. The Methods and Discussion remained identical. [Observed replay summary](revision-readback.json)
+
+The changed cell is a synthetic test and carries no physical inference. The QA replay demonstrates input hashing, execution-backed value tracking and targeted revision. For a real revision, confirm any affected explanation or conclusion against the new evidence. See [publication and editing](../../docs/publication.md) and [academic evidence and impact](../../docs/academic/README.md).

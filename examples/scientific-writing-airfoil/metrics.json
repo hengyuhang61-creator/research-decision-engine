@@ -1,0 +1,60 @@
+{
+  "metrics": {
+    "train-rows": {
+      "value": 1253,
+      "unit": "row",
+      "statistic": "count"
+    },
+    "test-rows": {
+      "value": 250,
+      "unit": "row",
+      "statistic": "count"
+    },
+    "train-groups": {
+      "value": 88,
+      "unit": "condition",
+      "statistic": "count"
+    },
+    "test-groups": {
+      "value": 18,
+      "unit": "condition",
+      "statistic": "count"
+    },
+    "duplicate-rows": {
+      "value": 0,
+      "unit": "row",
+      "statistic": "identical source records beyond first"
+    },
+    "mean-mae": {
+      "value": 5.202890502793298,
+      "unit": "dB",
+      "statistic": "pooled test mean absolute error"
+    },
+    "mean-rmse": {
+      "value": 6.250336946770002,
+      "unit": "dB",
+      "statistic": "pooled test root mean square error"
+    },
+    "frequency-ridge-mae": {
+      "value": 4.8122112775632155,
+      "unit": "dB",
+      "statistic": "pooled test mean absolute error"
+    },
+    "frequency-ridge-rmse": {
+      "value": 5.991655283722129,
+      "unit": "dB",
+      "statistic": "pooled test root mean square error"
+    },
+    "full-ridge-mae": {
+      "value": 3.5807999152141754,
+      "unit": "dB",
+      "statistic": "pooled test mean absolute error"
+    },
+    "full-ridge-rmse": {
+      "value": 4.426492646540593,
+      "unit": "dB",
+      "statistic": "pooled test root mean square error"
+    }
+  },
+  "numpy": "2.5.5"
+}

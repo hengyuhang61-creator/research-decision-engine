@@ -31,7 +31,7 @@ $plugin = Join-Path $marketplace 'plugins/research-decision-engine'
 $runtime = Join-Path $target "runtime/$version"
 $python = Join-Path $runtime 'Scripts/python.exe'
 $server = Join-Path $runtime 'Scripts/rde-mcp.exe'
-$skills = Join-Path $plugin 'skills/research-decision-engine'
+$skills = Join-Path $plugin 'skills'
 $bin = Join-Path $plugin 'bin'
 foreach ($directory in @($workspace, $catalog, $skills, $bin)) {
     New-Item -ItemType Directory -Path $directory -Force | Out-Null
@@ -55,10 +55,14 @@ Assert-NativeSuccess
 $installedVersion = & $python -c "from importlib.metadata import version; print(version('research-decision-engine'))"
 Assert-NativeSuccess
 if ($installedVersion -ne $version) { throw "Installed unexpected RDE version $installedVersion." }
-$pluginVersion = $version -replace '\.dev(\d+)$', '-dev.$1'
-$packagedSkill = & $python -c "from pathlib import Path; import rde; print(Path(rde.__file__).parent / 'skill')"
+$pluginVersion = $version -replace '\.dev(\d+)$', '-dev.$1' -replace 'rc(\d+)$', '-rc.$1'
+$packagedSkills = & $python -c 'import json; from rde.cli import SKILL_PACKAGES; from pathlib import Path; import rde; print(json.dumps({name: str(Path(rde.__file__).parent / folder) for name, folder in SKILL_PACKAGES.items()}))'
 Assert-NativeSuccess
-Get-ChildItem -LiteralPath $packagedSkill -Force | Copy-Item -Destination $skills -Recurse -Force
+foreach ($entry in ($packagedSkills | ConvertFrom-Json -AsHashtable).GetEnumerator()) {
+    $destination = Join-Path $skills $entry.Key
+    New-Item -ItemType Directory -Path $destination -Force | Out-Null
+    Get-ChildItem -LiteralPath $entry.Value -Force | Copy-Item -Destination $destination -Recurse -Force
+}
 # uv generates this launcher with a reference to the dedicated venv's Python.
 # Ship the launcher inside the plugin so Codex can resolve it within its cache.
 Copy-Item -LiteralPath $server -Destination $bin -Force

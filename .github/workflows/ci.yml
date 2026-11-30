@@ -16,8 +16,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install ".[mcp]"
-      - run: python -m unittest discover -s tests
+      - run: python -m pip install ".[mcp]" pytest
+      - run: python -m pytest -q
       - run: rde doctor
   native-su2:
     runs-on: ubuntu-latest

@@ -1,0 +1,42 @@
+{
+  "scope": "synthetic QA only; physical inference prohibited",
+  "changed_cell": {
+    "x_mm": "50",
+    "y_mm": "0.25",
+    "field": "U_SA_m_s",
+    "before": 195.13210360183714,
+    "after": 495.1321036018371
+  },
+  "input_sha256_before": "689f4245647d0170e01c6be648bdb8726c5f476b9dd85d78203d44dde607712a",
+  "input_sha256_after": "c217e443f51aa5ea0c3a6e788f3e43f04fd71634505bc95f7933670feb450557",
+  "stale_receipts": [
+    "data-m205",
+    "figure-m205",
+    "manuscript",
+    "publication",
+    "run-m205",
+    "table-m205"
+  ],
+  "current_after_revalidation": [
+    "data-m205",
+    "data-m25",
+    "run-m205",
+    "run-m25",
+    "figure-m205",
+    "table-m205",
+    "figure-m25",
+    "table-m25",
+    "manuscript",
+    "publication"
+  ],
+  "unchanged": {
+    "methods": true,
+    "discussion": true,
+    "m25-results": true,
+    "m25-svg": true
+  },
+  "m205_reexecuted": true,
+  "m25_reexecuted": false,
+  "old_delta": 0.006516186562850426,
+  "new_delta": 0.007763691830949493
+}

@@ -1,12 +1,35 @@
 # Research Decision Engine
 
-Help AI carry out professional research. RDE gives the host source-linked standards, techniques from published studies, and access to scientific tools. The host decides how to investigate the question, run the analysis, and deliver an editable manuscript, data, code, or figures. Each reported finding can be traced back to its source or execution record.
+**From AI-generated text to real AI-executed work.**
 
-[Install the Windows Codex plugin](docs/codex.md) · [Use the scientific writing guidance](docs/scientific-writing.md) · [Run a worked research task](examples/academic-michelso)
+RDE gives AI the scientific judgment and tools to turn your research materials into an editable manuscript, a reproducible analysis, or a figure you can revise. Start with the writing Skill for a single paragraph or a whole section. Add the research tools when you need source lookup, calculations, figures, or evidence-linked revision.
+
+## A real before and after
+
+> **First draft:** “The full ridge model significantly outperformed both the training-mean baseline and the frequency-only ridge model …”
+
+> **Edited Results:** “On the same 250 test rows, the five-predictor model reduced mean absolute error (MAE) to 3.58 dB, compared with 4.81 dB for frequency-only ridge and 5.20 dB for the training mean.”
+
+The edit gives the reader the actual comparison and its sample. The Discussion explains what a single archive split and four jointly added predictors allow the author to conclude. Read the [archived first draft, evidence, edited manuscript and editable figure](examples/scientific-writing-airfoil/README.md).
+
+## Start with the writing Skill
+
+Copy the [`rde-scientific-writing` folder](skills/rde-scientific-writing) into your project's `.agents/skills/` and start a new Codex chat in the project. The standalone Skill archive contains the same folder. Python, a paper database and an MCP server are optional. [Install and update](docs/scientific-writing.md#install-in-codex)
+
+> Use `$rde-scientific-writing` to revise my Results and Discussion from the attached draft and analysis. Keep the reported values and citations, clarify what the comparison supports, and give me an editable revision.
+
+| What you need | Where to start |
+| --- | --- |
+| Draft or revise a paper, strengthen the argument, or match author and journal style | [Scientific Writing Skill](skills/rde-scientific-writing/SKILL.md) |
+| Learn from published methods, figures and reporting practice | [Source-located paper examples](skills/rde-scientific-writing/references/argument.md) and [Paper Atlas](docs/atlas2.md) |
+| Run an analysis, produce an editable figure, or follow changes through a manuscript | [Full CLI and Windows Codex plugin](docs/codex.md), [publication tools](docs/publication.md) and [research examples](#workflows-and-studies) |
+| Find standards for a research task or journal | [Academic Standards](docs/academic/README.md) and [Journal Atlas](docs/venue-practice.md) |
+
+This is the **1.3.0rc1** source candidate. The latest public stable release is [v1.2.0](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.2.0). The writing case demonstrates a real edit with source readback. Its single-task history leaves comparative model quality and editing-time savings unmeasured. The full toolset depends on the available backends, configured reference assets, and host permissions. [Release scope and limitations](docs/release-notes/1.3.0rc1.md)
 
 ## Plan an academic task
 
-RDE 1.2 adds a model-independent academic task protocol. A short request resolves to one of thirteen task types, scoped standards, a conditional research path and the evidence required at each stage. Hosts can contribute newly discovered MCP and Agent Skills metadata and execute their reviewed tools through native interfaces.
+The academic task protocol is model independent. A short request resolves to one of thirteen task types, scoped standards, a conditional research path and the evidence required at each stage. Hosts can contribute newly discovered MCP and Agent Skills metadata and execute their reviewed tools through native interfaces.
 
 ```sh
 rde academic plan examples/academic/course-task.json
@@ -28,30 +51,9 @@ RDE 1.1 adds generated evidence-bound manuscripts, scoped scientific review and 
 - Run the [NIST Longley benchmark](examples/v1-longley) to compare numerical decisions and reproduce an evidence-gated fallback. Render the same study with distinct prose and publication profiles. The [publication guide](docs/publication.md) describes the Manuscript Specification and editable output formats.
 - Use the [Writing, Figure and Mathematics examples](examples/expression) to measure author-selected section variants, render data-bound scientific figures, and produce editable equations and scientific evidence. The open heat-conduction verification uses SciPy and SymPy.
 
-## Install and run
+## Full research tools
 
-On Windows, install the development checkout as a local Codex plugin with PowerShell 7, `uv`, and Codex on PATH.
-
-```powershell
-./scripts/install-codex.ps1 -InstallRoot <dedicated-install-directory>
-```
-
-Open a new Codex chat and describe the research task. The plugin provides the Research Decision Engine Skill and the `rde_research` MCP server. The installer accepts `-PaperAtlas` and `-WritingReference` to reuse existing local reference assets. Read [installation, access and recovery](docs/codex.md).
-
-### Public stable version
-
-Install from [RDE 1.2.0](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.2.0).
-
-```sh
-uv tool install "research-decision-engine[atlas,mcp,science] @ https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v1.2.0/research_decision_engine-1.2.0-py3-none-any.whl"
-rde install-skill .agents/skills
-rde doctor
-rde standards statistics.arithmetic
-rde publication profiles
-rde writing standards
-```
-
-Provide your agent with the research question. The installed [Agent Skill](skills/research-decision-engine/SKILL.md) explains how to read public sources, match an eligible capability and bind the evidence. In clients using a different skills directory, pass its actual path to `install-skill`.
+Use the [CLI and Windows Codex installation guide](docs/codex.md) and choose the extras needed for your work. The research examples below run from the source checkout.
 
 The open CFD case requires [SU2 8.6.0 OpenMP](https://github.com/su2code/SU2/releases/tag/v8.6.0). Put `SU2_CFD` on PATH or set `RDE_SU2_CFD` to the executable. Use the source checkout for the decision examples.
 

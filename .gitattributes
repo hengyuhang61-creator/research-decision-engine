@@ -8,3 +8,10 @@ examples/v1-longley/Longley.dat binary
 examples/extensions/outlet-traction/outlet_traction_witness.py -text
 examples/extensions/outlet-traction/outlet-traction.csv -text
 examples/extensions/outlet-traction/LICENSE -text
+
+# Frozen writing and analysis artifacts retain the source bytes used in readback.
+examples/scientific-writing-airfoil/before.md -text whitespace=cr-at-eol
+examples/scientific-writing-airfoil/condition-errors.csv -text whitespace=cr-at-eol
+examples/scientific-writing-airfoil/metrics.json -text whitespace=cr-at-eol
+examples/scientific-writing-airfoil/revision-readback.json -text whitespace=cr-at-eol
+examples/scientific-writing-airfoil/figure.svg -text whitespace=cr-at-eol,-blank-at-eol
