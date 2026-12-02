@@ -93,6 +93,16 @@ Install the `engineering` extra for the CAD and FEA study and the `knowledge` ex
 - **Numerical dynamics.** Simulink compares Euler, Heun and RK4 on the original Lorenz initial-value problem. The study includes the editable model, numerical data and a check against the historical printed table. [Study and evidence](docs/cases/Lorenz-1963-study.md)
 - **Existing evidence reuse.** Register the reviewed SolverFails example and replay the same three archived SU2 outlet states using two acceptance gates. [Study](examples/outlet-traction.json) · [Source and license](examples/extensions/outlet-traction/NOTICE.md)
 
+## Standalone audits and regression assets
+
+RDE includes independently installable and runnable research assets. These are source-checkout tools, not automatic integrations into the RDE runtime.
+
+- [CFD Profile Audit](tools/cfd-profile-audit/README.md): check physical definitions, coverage and comparison eligibility before interpreting CFD errors. Install without RDE: `python -m pip install ./tools/cfd-profile-audit`. [Pinned import provenance](tools/cfd-profile-audit/IMPORT_PROVENANCE.md).
+- [SolverFails regression casebook](benchmarks/solverfails/README.md): reproduce evidence-gate failures, survey denominator errors, coordinate and sampling counterexamples, and native-state regression checks. The existing [RDE outlet-traction adapter](examples/outlet-traction.json) remains available.
+- [MachAtlas](https://github.com/hengyuhang61-creator/machatlas): native CFD research and public experimental-data comparisons. Full native solver evidence belongs there; the regression casebook retains only the portable evidence and checks needed for replay.
+
+The independent repositories remain available for historical releases, citations and standalone users. An import with matching source hashes is not a claim that integrated tests have passed.
+
 ## Extend RDE
 
 - **SDK.** Import `Registry`, `compile_plan`, `run`, `compare`, `verify`, `replay` and `learn` from `rde`.

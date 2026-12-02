@@ -55,3 +55,46 @@ jobs:
       - name: Compare solver arithmetic against certified Longley statistics
         run: python examples/v1-longley/run_longley.py runs/longley
       - run: rde verify-workflow runs/longley/recovery
+  standalone-profile-audit:
+    name: Profile Audit (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ['3.10', '3.12', '3.13']
+    defaults:
+      run:
+        working-directory: tools/cfd-profile-audit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install .
+      - run: python -m unittest discover -s tests -v
+      - run: cfd-profile-audit demo --plot demo.svg --write-csv demo-data
+      - name: Reject incomplete support
+        shell: python
+        run: |
+          import subprocess
+          p = subprocess.run(['cfd-profile-audit', 'compare', 'demo-data/reference.csv', 'demo-data/computed.csv', '--coordinate', 'y', '--field', 'u'])
+          assert p.returncode == 1, p.returncode
+      - run: cfd-profile-audit nasa --case duct --source derived --plot nasa.svg
+  standalone-solverfails:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: benchmarks/solverfails
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test checks.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python replay/test_witness.py
+      - run: python replay/outlet_traction_witness.py
+      - run: python challenge/verify.py
