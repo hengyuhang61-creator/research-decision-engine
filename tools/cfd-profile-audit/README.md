@@ -11,7 +11,10 @@ An apparently perfect velocity-profile RMSE can hide missing CFD support. Here, 
 ## Run in 60 seconds — no external data or dependencies
 
 ```sh
-python -m pip install .
+git clone https://github.com/hengyuhang61-creator/research-decision-engine.git
+cd research-decision-engine
+python -m pip install ./tools/cfd-profile-audit
+cd tools/cfd-profile-audit
 cfd-profile-audit demo --plot coverage.svg --write-csv demo-data
 ```
 
@@ -27,10 +30,9 @@ The demonstration intentionally exposes a *failed* full-domain comparison; exit 
 
 ## Audit your own files
 
-Install the wheel from the [latest pre-release](https://github.com/hengyuhang61-creator/cfd-profile-audit/releases/tag/v0.1.0rc3), then run the local audit with two CSVs or two Tecplot point tables. Quoted column names select literal headers. A table with several named zones needs an explicit zone selection.
+Install from the RDE checkout as shown above, then run the local audit with two CSVs or two Tecplot point tables. Quoted column names select literal headers. A table with several named zones needs an explicit zone selection.
 
 ```sh
-python -m pip install cfd_profile_audit-0.1.0rc3-py3-none-any.whl
 cfd-profile-audit audit reference.csv computed.csv --coordinate "y [mm]" --field "U [m/s]" --output audit.json
 ```
 
@@ -53,11 +55,11 @@ Each field in the JSON report records its input file SHA-256, source location, r
 
 Declare the coordinate frame (origin and positive direction), quantity/component, reference scale, averaging and nominal conditions for each side using its own evidence. For a zone titled as an axis position, supply a structured station such as `{"axis":"x","origin":"plate leading edge","direction":"downstream","value":"10","unit":"mm"}`. A title without a unit requires the documented native station unit and printed value. Confirmed stations such as 10 mm and 0.01 m match when their frames agree. Supported coordinate lengths are converted from their decimal text before float sampling. Different field units need offline conversion with recorded provenance. Case, averaging and other semantic labels are compared as declared. Solver settings, documentation and normalization values still need source review.
 
-Specify `--max-gap` in reference coordinate units if interior interpolation is needed. Exit 0 means `ELIGIBLE_DESCRIPTIVE` under the recorded definitions and full support. Exit 1 indicates a conflict or failed support and exit 2 indicates unresolved evidence or invalid input. Scientific validation remains unassessed. The [legacy CSV comparison](#legacy-csv-entry) remains available.
+Specify `--max-gap` in reference coordinate units to check computed segment lengths. When a reference sample needs interpolation, omitting the limit leaves that check unresolved. Exit 0 means `ELIGIBLE_DESCRIPTIVE` under the recorded definitions and full support. Exit 1 indicates a conflict or failed support and exit 2 indicates unresolved evidence or invalid input. Scientific validation remains unassessed. The [legacy CSV comparison](#legacy-csv-entry) remains available.
 
 ## Legacy CSV entry
 
-`reference.csv` and `computed.csv` should have headers, for example:
+Both `compare` and `audit` accept UTF-8 CSV with an optional BOM and quoted fields. Each row must have the same number of cells as the header, and header names must be unique. Use `--sort` for unordered coordinate rows. Coordinates must still be unique. A minimal input looks like this.
 
 ```csv
 y,u
@@ -70,7 +72,23 @@ y,u
 cfd-profile-audit compare reference.csv computed.csv --coordinate y --field u --json
 ```
 
-The JSON reports `reference_samples`, `supported_reference_samples`, `sample_coverage`, `reference_domain`, `computed_domain`, `domain_intersection`, `interval_length_coverage`, `overlap_mae`, `overlap_rmse`, `full_domain_eligible`, `verdict`, and warnings. Strict mode is the default: incomplete support is a nonzero exit status and *cannot* get a full-domain PASS. To deliberately evaluate only supported samples:
+`full_sample_support` reports whether every reference sample is supported. `full_interval_support` reports whether allowed computed segments continuously cover the positive-length reference interval. Strict mode requires both for `full_domain_eligible`. A gap equal to `--max-gap` is allowed. A wider gap removes interval support between its endpoints, while exact computed nodes still support matching reference samples. A singleton reference can have sample support and has `null` interval-length coverage.
+
+Save this two-row counterexample as `endpoints.csv` and compare it with itself.
+
+```csv
+y,u
+0,0
+4,4
+```
+
+```sh
+cfd-profile-audit compare endpoints.csv endpoints.csv --max-gap 2 --max-rmse 0 --json
+```
+
+It exits 1 with `FAIL_INCOMPLETE_SUPPORT`. The sample coverage is `1.0` and `overlap_rmse` is `0.0`. The gap leaves `interval_length_coverage` at `0.0` and `full_domain_eligible` at `false`.
+
+Use overlap mode to evaluate supported samples when full-domain support is incomplete.
 
 ```sh
 cfd-profile-audit compare reference.csv computed.csv --mode overlap --max-gap 0.5 --json
@@ -108,10 +126,12 @@ cfd-profile-audit compare examples/reference.csv examples/reference.csv --prefli
 cfd-profile-audit compare examples/reference.csv examples/computed.csv --preflight examples/preflight.json --json
 ```
 
-The first command scores exact supported points. The second reports incomplete support. A declared mismatch exits 1 and suppresses the score. Missing identity or unspecified admissible spacing for interpolated points exits 2 and suppresses the score. Supply `--max-gap` in reference coordinate units when interpolation is needed. Exact sampling makes the interpolation gap check `NOT_APPLICABLE`. With `--mode overlap` and a supplied gap limit the discrepancy is conditional on supported points. Numeric scores use the existing CLI thresholds and support rules.
+The first command scores exact supported points. The second reports incomplete support. A declared mismatch exits 1 and suppresses the score. Missing identity or unresolved gap evidence can suppress the score and produce exit 2. The preflight reports sample and interval support independently. A supplied `--max-gap` checks segments with positive overlap with the reference interval, even when every reference point is an exact computed node. If the limit is omitted and no reference points need interpolation, the gap check is `NOT_APPLICABLE` and interval support uses the computed coordinate bounds. Overlap-mode errors use only supported reference samples.
 
 CSV column flags select the actual columns. Unit labels may live in the JSON, or come from the existing `--ref-*` and `--computed-*` unit flags. When both are given they must agree. Different coordinate units require `--computed-coordinate-scale`. The preflight checks the factor for km, m, cm, mm and um. Convert other coordinate or field units before comparing and record the resulting definitions.
 
 Optional `reference_kind` is `experiment`, `analytic` or `simulation`. The optional `evidence` object accepts citations under `iteration`, `grid` and `experiment_uncertainty`. Adequacy remains `UNKNOWN` pending review of the sources. Experimental uncertainty is `NOT_APPLICABLE` for analytic and simulation references. The checks establish consistency of declarations and one-dimensional sampling. Physical equivalence, input accuracy, outlier interpretation and uncertainty budgets require domain evidence.
 
-Version **0.1.0rc3** is distributed on GitHub Releases. [MIT license](LICENSE) applies to this project's original assets; [third-party notices](THIRD_PARTY_NOTICES.md) apply to upstream data. Run tests with `python -m unittest discover -s tests -v` and see the [Windows/Linux CI workflow](.github/workflows/ci.yml). [GitHub Actions runs](https://github.com/hengyuhang61-creator/cfd-profile-audit/actions). [Contribute](CONTRIBUTING.md) by opening a reproducible [issue](https://github.com/hengyuhang61-creator/cfd-profile-audit/issues) or a focused PR.
+CFD Profile Audit is maintained in Research Decision Engine. Open reproducible issues and focused pull requests in RDE and include `tools/cfd-profile-audit` in the report. After installing, run `python -m unittest discover -s tests -v` from this directory. [RDE issues](https://github.com/hengyuhang61-creator/research-decision-engine/issues) · [RDE pull requests](https://github.com/hengyuhang61-creator/research-decision-engine/pulls) · [RDE CI](../../.github/workflows/ci.yml) · [Profile Audit contribution notes](CONTRIBUTING.md)
+
+The MIT license applies to the tool's original assets. Third-party notices cover upstream data. [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Import provenance](IMPORT_PROVENANCE.md)

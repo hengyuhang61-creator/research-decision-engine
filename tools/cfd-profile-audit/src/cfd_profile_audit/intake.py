@@ -1,5 +1,4 @@
 """Local, provenance-aware intake for CSV and 1-D Tecplot point tables."""
-import csv
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from hashlib import sha256
@@ -8,8 +7,8 @@ import json
 from pathlib import Path
 import re
 
-from .core import Profile, ProfileError, audit
-from .preflight import IDENTITY, LENGTH_POWER, validation_evidence
+from .core import Profile, ProfileError, audit, read_csv_rows
+from .preflight import IDENTITY, LENGTH_POWER, interpolation_gap_check, validation_evidence
 
 HEADER_UNITS = {*LENGTH_POWER, "1", "%", "m/s", "cm/s", "mm/s", "ft/s", "Pa", "kPa",
                 "MPa", "K", "s", "kg/m^3", "N/m^2", "W/m^2"}
@@ -120,19 +119,15 @@ def read_table(path, coordinate, field, zone=None):
     if Path(path).suffix.lower() == ".csv":
         if zone is not None:
             raise ProfileError(f"{path}: zones are only available for Tecplot inputs")
-        reader = csv.reader(StringIO(data, newline=""), strict=True)
-        columns = next(reader, [])
+        columns, rows = read_csv_rows(StringIO(data, newline=""), path)
         header = 1
-        rows = [(reader.line_num, row) for row in reader if row]
-        if any(len(row) != len(columns) for _, row in rows):
-            raise ProfileError(f"{path}: CSV rows must have the same width as the header")
     else:
         try:
             columns, header, rows, zone = _tecplot(data.splitlines(), zone)
         except ProfileError as exc:
             raise ProfileError(f"{path}: {exc}") from exc
-    if len(set(columns)) != len(columns):
-        raise ProfileError(f"{path}: duplicate column names")
+        if len(set(columns)) != len(columns):
+            raise ProfileError(f"{path}: duplicate column names")
     if coordinate == field or coordinate not in columns or field not in columns:
         raise ProfileError(f"{path}: select two distinct columns from {columns!r}")
     return Table(_source(path, raw, f"line {header}"), columns, rows, (coordinate, field), zone)
@@ -264,16 +259,10 @@ def audit_inputs(reference, computed, *, declarations=None, max_gap=None, sort=F
     checks, power = _check_identity(*fields.values())
     ref, comp = reference.profile(sort=sort), computed.profile(power, sort=sort)
     numeric = audit(ref, comp, max_gap=max_gap)
-    knots = set(comp.x)
-    interior = sum(comp.x[0] < x < comp.x[-1] and x not in knots for x in ref.x)
-    covered = sum(comp.x[0] <= x <= comp.x[-1] for x in ref.x)
-    gap = "NOT_APPLICABLE"
-    if interior:
-        gap = ("UNKNOWN" if max_gap is None else
-               "PASS" if covered == numeric["supported_reference_samples"] else "FAIL")
-    complete = numeric.pop("full_domain_eligible")
+    gap_check = interpolation_gap_check(ref, comp, max_gap, numeric)
+    gap = gap_check["status"]
     scores = {name: numeric.pop(name) for name in ("overlap_mae", "overlap_rmse")}
-    for name in ("mode", "verdict", "warnings"):
+    for name in ("mode", "verdict"):
         numeric.pop(name)
     if {"MISMATCH", "CONFLICT"}.intersection(checks.values()):
         consistency = "MISMATCH"
@@ -283,7 +272,7 @@ def audit_inputs(reference, computed, *, declarations=None, max_gap=None, sort=F
         eligibility = "INELIGIBLE_IDENTITY"
     elif consistency == "INCOMPLETE":
         eligibility = "UNKNOWN_IDENTITY"
-    elif not complete:
+    elif not numeric["full_domain_eligible"]:
         eligibility = "INELIGIBLE_SUPPORT"
     elif gap == "UNKNOWN":
         eligibility = "UNKNOWN_INTERPOLATION"
@@ -301,7 +290,7 @@ def audit_inputs(reference, computed, *, declarations=None, max_gap=None, sort=F
             "computed_coordinate_scale": {"power_of_ten": power, "status": "DERIVED" if power else "NOT_APPLIED",
                                           "rule": "computed unit to reference unit"},
             "max_gap_in_reference_coordinates": max_gap, "interpolation_gap": gap,
-            "interior_interpolated_reference_samples": interior,
+            "interior_interpolated_reference_samples": gap_check["interior_reference_samples"],
             "scope": "numeric coordinates; physical interpretation requires eligible identity",
         },
         "error_metrics": scores if eligibility == "ELIGIBLE_DESCRIPTIVE" else None,
