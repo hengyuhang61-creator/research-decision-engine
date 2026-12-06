@@ -6,9 +6,11 @@ in A09/A10. It does not reuse or modify a third-party interpolation implementati
 from __future__ import annotations
 
 from bisect import bisect_left
+from collections.abc import Iterator
 from dataclasses import dataclass
 import csv
-from math import isfinite, sqrt
+from fractions import Fraction
+from math import isfinite, sqrt, ulp
 from pathlib import Path
 from typing import TextIO
 
@@ -31,49 +33,80 @@ class Profile:
             raise ProfileError("coordinates must be strictly increasing (no duplicates)")
 
 
-def read_csv_rows(handle: TextIO, path: str | Path) -> tuple[list[str], list[tuple[int, list[str]]]]:
-    """Read named CSV records and validate their shape before selecting columns."""
+def _read_csv_records(handle: TextIO, path: str | Path) -> tuple[list[str], Iterator[tuple[int, list[str]]]]:
+    """Read the header and stream validated records while the handle is open."""
     reader = csv.reader(handle, strict=True)
-    rows = []
     try:
         columns = next(reader, [])
-        if len(set(columns)) != len(columns):
-            raise ProfileError(f"{path}: duplicate column names")
-        for row in reader:
-            if not row:
-                continue
-            if len(row) != len(columns):
-                raise ProfileError(f"{path}: CSV row at line {reader.line_num} has {len(row)} cells; "
-                                   f"expected {len(columns)} from the header")
-            rows.append((reader.line_num, row))
     except csv.Error as exc:
         raise ProfileError(f"{path}: invalid CSV at line {reader.line_num}: {exc}") from exc
-    return columns, rows
+    if len(set(columns)) != len(columns):
+        raise ProfileError(f"{path}: duplicate column names")
+
+    def records() -> Iterator[tuple[int, list[str]]]:
+        try:
+            for row in reader:
+                if not row:
+                    continue
+                if len(row) != len(columns):
+                    raise ProfileError(f"{path}: CSV row at line {reader.line_num} has {len(row)} cells; "
+                                       f"expected {len(columns)} from the header")
+                yield reader.line_num, row
+        except csv.Error as exc:
+            raise ProfileError(f"{path}: invalid CSV at line {reader.line_num}: {exc}") from exc
+
+    return columns, records()
+
+
+def read_csv_rows(handle: TextIO, path: str | Path) -> tuple[list[str], list[tuple[int, list[str]]]]:
+    """Materialize validated CSV records for structured intake."""
+    columns, records = _read_csv_records(handle, path)
+    return columns, list(records)
 
 
 def load_csv(path: str | Path, coordinate: str, field: str, *, sort: bool = False) -> Profile:
-    with open(path, newline="", encoding="utf-8-sig") as handle:
-        columns, records = read_csv_rows(handle, path)
-    if coordinate not in columns or field not in columns:
-        raise ProfileError(f"CSV requires named columns {coordinate!r} and {field!r}")
-    if coordinate == field:
-        raise ProfileError("coordinate and field must be different columns")
-    x_index, value_index = columns.index(coordinate), columns.index(field)
     rows: list[tuple[float, float]] = []
-    for line, row in records:
+    with open(path, newline="", encoding="utf-8-sig") as handle:
+        columns, records = _read_csv_records(handle, path)
         try:
-            x, value = float(row[x_index]), float(row[value_index])
-        except ValueError as exc:
-            raise ProfileError(f"invalid numeric cell in {path} at line {line}") from exc
-        if not isfinite(x) or not isfinite(value):
-            raise ProfileError(f"non-finite cell in {path} at line {line}")
-        rows.append((x, value))
+            if coordinate not in columns or field not in columns:
+                raise ProfileError(f"CSV requires named columns {coordinate!r} and {field!r}")
+            if coordinate == field:
+                raise ProfileError("coordinate and field must be different columns")
+            x_index, value_index = columns.index(coordinate), columns.index(field)
+            for line, row in records:
+                try:
+                    x, value = float(row[x_index]), float(row[value_index])
+                except ValueError as exc:
+                    raise ProfileError(f"invalid numeric cell in {path} at line {line}") from exc
+                if not isfinite(x) or not isfinite(value):
+                    raise ProfileError(f"non-finite cell in {path} at line {line}")
+                rows.append((x, value))
+        except ProfileError:
+            # Preserve CSV structure errors ahead of column selection and numeric errors.
+            for _ in records:
+                pass
+            raise
     if sort:
         rows.sort(key=lambda r: r[0])
     try:
         return Profile(tuple(r[0] for r in rows), tuple(r[1] for r in rows))
     except ProfileError as exc:
         raise ProfileError(f"{path}: {exc}; use --sort to reorder unsorted input") from exc
+
+
+def _gap_exceeds_limit(left: float, right: float, max_gap: float | None) -> bool:
+    if max_gap is None:
+        return False
+    gap = right - left
+    if isfinite(gap) and isfinite(max_gap):
+        # Subtraction can expose rounding of the endpoints, whose ULPs may be
+        # larger than the gap's. Near the limit, compare the shortest round-trip
+        # decimals exactly; the ULP bound only selects this comparison.
+        roundoff = ulp(left) + ulp(right) + ulp(gap) + ulp(max_gap)
+        if abs(gap - max_gap) <= roundoff:
+            return Fraction(str(right)) - Fraction(str(left)) > Fraction(str(max_gap))
+    return gap > max_gap
 
 
 def sample(computed: Profile, x: float, max_gap: float | None = None) -> float | None:
@@ -88,7 +121,7 @@ def sample(computed: Profile, x: float, max_gap: float | None = None) -> float |
     if j == 0 or j == len(computed.x):
         return None
     lo, hi = computed.x[j - 1], computed.x[j]
-    if max_gap is not None and hi - lo > max_gap:
+    if _gap_exceeds_limit(lo, hi, max_gap):
         return None
     t = (x - lo) / (hi - lo)
     return computed.values[j - 1] + t * (computed.values[j] - computed.values[j - 1])
@@ -116,7 +149,7 @@ def _interval_support(ref: Profile, computed: Profile,
         overlap_start, overlap_end = max(left, start), min(right, end)
         if overlap_start >= overlap_end:
             continue
-        if max_gap is not None and right - left > max_gap:
+        if _gap_exceeds_limit(left, right, max_gap):
             gap_excluded = True
             continue
         length += overlap_end * scale - overlap_start * scale

@@ -74,6 +74,8 @@ cfd-profile-audit compare reference.csv computed.csv --coordinate y --field u --
 
 `full_sample_support` reports whether every reference sample is supported. `full_interval_support` reports whether allowed computed segments continuously cover the positive-length reference interval. Strict mode requires both for `full_domain_eligible`. A gap equal to `--max-gap` is allowed. A wider gap removes interval support between its endpoints, while exact computed nodes still support matching reference samples. A singleton reference can have sample support and has `null` interval-length coverage.
 
+When binary subtraction puts a gap within rounding distance of `--max-gap`, both support checks compare the shortest round-trip decimal forms of the coordinates and limit exactly. For example, `0.4 - 0.3` rounds slightly above `0.1` in binary arithmetic, but its decimal gap meets a limit of `0.1` and exceeds `0.0999`.
+
 Save this two-row counterexample as `endpoints.csv` and compare it with itself.
 
 ```csv

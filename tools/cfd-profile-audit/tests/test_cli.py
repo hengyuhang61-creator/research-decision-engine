@@ -54,6 +54,8 @@ class CLITests(unittest.TestCase):
                 ('y,u,note\n0,0\n', 'has 2 cells; expected 3'),
                 ('y,u,note\n0,0,a,b\n', 'has 4 cells; expected 3'),
                 ('y,u,note\n0,0,"unterminated\n', 'invalid CSV at line 2'),
+                ('y,u,note\n0,0,"first\nrow"\n4,4\n', 'CSV row at line 4 has 2 cells; expected 3'),
+                ('y,u,note\n0,bad,first\n4,4\n', 'CSV row at line 3 has 2 cells; expected 3'),
             ):
                 reference.write_text(data, encoding='utf-8')
                 for command in ('compare', 'audit'):
