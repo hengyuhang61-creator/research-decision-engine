@@ -44,6 +44,77 @@ class CLITests(unittest.TestCase):
             self.assertEqual(p.returncode,2)
             self.assertIn('duplicates',p.stderr)
 
+    def test_compare_and_audit_reject_the_same_bad_csv_shapes(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            reference, computed = root / 'ref.csv', root / 'computed.csv'
+            computed.write_text('y,u,note\n0,0,first\n4,4,last\n', encoding='utf-8')
+            for data, message in (
+                ('y,u,note,"note"\n0,0,a,b\n', 'duplicate column names'),
+                ('y,u,note\n0,0\n', 'has 2 cells; expected 3'),
+                ('y,u,note\n0,0,a,b\n', 'has 4 cells; expected 3'),
+                ('y,u,note\n0,0,"unterminated\n', 'invalid CSV at line 2'),
+                ('y,u,note\n0,0,"first\nrow"\n4,4\n', 'CSV row at line 4 has 2 cells; expected 3'),
+                ('y,u,note\n0,bad,first\n4,4\n', 'CSV row at line 3 has 2 cells; expected 3'),
+            ):
+                reference.write_text(data, encoding='utf-8')
+                for command in ('compare', 'audit'):
+                    with self.subTest(command=command, message=message):
+                        result = self.run_cli(command, str(reference), str(computed), '--json')
+                        self.assertEqual(result.returncode, 2, result.stdout)
+                        self.assertIn(message, result.stderr)
+
+    def test_compare_and_audit_accept_quoted_bom_csv_and_sort(self):
+        with TemporaryDirectory() as directory:
+            profile = Path(directory) / 'profile.csv'
+            profile.write_bytes(('"y, station","u ""value""",note\r\n'
+                                 '"4","4","last, note"\r\n'
+                                 '"0","0","first\r\nnote"\r\n').encode('utf-8-sig'))
+            args = (str(profile), str(profile), '--coordinate', 'y, station',
+                    '--field', 'u "value"', '--sort', '--max-gap', '4', '--json')
+            compare = self.run_cli('compare', *args, '--max-rmse', '0')
+            self.assertEqual(compare.returncode, 0, compare.stderr)
+            result = json.loads(compare.stdout)
+            self.assertEqual(result['reference_domain'], [0.0, 4.0])
+            self.assertTrue(result['full_domain_eligible'])
+
+            intake = self.run_cli('audit', *args, '--declarations', str(ROOT / 'examples/preflight.json'))
+            self.assertEqual(intake.returncode, 0, intake.stderr)
+            support = json.loads(intake.stdout)['numeric_support']
+            self.assertEqual(support['reference_domain'], [0.0, 4.0])
+            self.assertEqual(support['interpolation_gap'], 'PASS')
+            self.assertTrue(support['full_domain_eligible'])
+
+    def test_preflight_and_intake_explain_endpoint_only_gap(self):
+        with TemporaryDirectory() as directory:
+            profile = Path(directory) / 'endpoints.csv'
+            profile.write_text('y,u\n0,0\n4,4\n', encoding='utf-8')
+            metadata = str(ROOT / 'examples/preflight.json')
+            args = (str(profile), str(profile), '--max-gap', '2', '--json')
+            compare = self.run_cli('compare', *args, '--preflight', metadata, '--max-rmse', '0')
+            self.assertEqual(compare.returncode, 1, compare.stderr)
+            result = json.loads(compare.stdout)
+            self.assertEqual(result['verdict'], 'FAIL_INCOMPLETE_SUPPORT')
+            self.assertEqual(result['overlap_rmse'], 0.0)
+            self.assertFalse(result['full_domain_eligible'])
+            checks = result['preflight']['checks']
+            self.assertEqual(checks['sample_support']['status'], 'PASS')
+            self.assertEqual(checks['interval_support'], {'status': 'FAIL', 'length_coverage': 0.0})
+            self.assertEqual(checks['interpolation_gap']['status'], 'FAIL')
+            self.assertEqual(checks['interpolation_gap']['interior_reference_samples'], 0)
+
+            intake = self.run_cli('audit', *args, '--declarations', metadata)
+            self.assertEqual(intake.returncode, 1, intake.stderr)
+            report = json.loads(intake.stdout)
+            self.assertEqual(report['comparison_eligibility'], 'INELIGIBLE_SUPPORT')
+            support = report['numeric_support']
+            self.assertTrue(support['full_sample_support'])
+            self.assertFalse(support['full_domain_eligible'])
+            self.assertEqual(support['interval_length_coverage'], 0.0)
+            self.assertEqual(support['interpolation_gap'], 'FAIL')
+            self.assertEqual(support['interior_interpolated_reference_samples'], 0)
+            self.assertIsNone(report['error_metrics'])
+
     def test_comparison_preflight(self):
         identity = dict(case='channel', station='x=1 m', coordinate='y from lower wall',
                         field='streamwise velocity', coordinate_unit='m', field_unit='m/s',

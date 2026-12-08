@@ -32,7 +32,7 @@ C_{\mathrm{sample}} = |I| / N,\qquad
 \mathrm{RMSE}_{I}=\sqrt{\frac{1}{|I|}\sum_{i\in I}(\hat u(y_i)-u_i)^2}.
 \]
 
-No overlap means the errors are `null`, not zero. For \(N=1\), the interval-length coverage is undefined (`null`). For a nonzero reference span, separately report \(C_{\mathrm{length}}=\operatorname{length}(S\cap[y_1,y_N])/(y_N-y_1)\); its denominator is length rather than sample count. `full_domain_eligible` means every reference **sample** is supported, not that the entire continuous physical domain or uncertainty has been validated.
+With no supported samples the errors are `null`. For \(N=1\), the interval-length coverage is undefined (`null`). For a nonzero reference span the tool reports \(C_{\mathrm{length}}=\operatorname{length}(S\cap[y_1,y_N])/(y_N-y_1)\). `full_domain_eligible` requires every reference sample to be supported and the entire positive-length interval \([y_1,y_N]\) to be contained in \(S\). The tool checks the interval endpoints and excluded gaps directly, so rounding in the reported length fraction cannot change eligibility.
 
 `--mode strict` refuses full-domain PASS on partial coverage. `--mode overlap` reports a conditional error while visibly marking the comparison as overlap-only. A full-domain `PASS` needs an explicit `--max-rmse` threshold; coverage alone is not physical validation. A low overlap error is never automatically a success on omitted points. Units must be explicitly supplied for machine-checkable compatibility; an explicit coordinate scale, not implicit guessing, is required for any conversion. Different observation windows, reference grids, or populations are not automatically commensurate.
 

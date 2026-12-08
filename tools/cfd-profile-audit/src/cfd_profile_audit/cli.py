@@ -11,7 +11,7 @@ from .core import Profile, ProfileError, audit, clamped_sample, load_csv, scaled
 from .intake import audit_inputs, read_table
 from .nasa import run_nasa
 from .plotting import coverage_svg
-from .preflight import read_preflight
+from .preflight import interpolation_gap_check, read_preflight
 
 
 def demo_profiles() -> tuple[Profile,Profile]:
@@ -42,7 +42,7 @@ def parser() -> argparse.ArgumentParser:
     c.add_argument('--computed-coordinate',help='computed CSV coordinate column (defaults to --coordinate)')
     c.add_argument('--computed-field',help='computed CSV field column (defaults to --field)')
     c.add_argument('--mode',choices=('strict','overlap'),default='strict')
-    c.add_argument('--max-gap',type=float,metavar='LENGTH',help='reject interior interpolation across wider computed gaps')
+    c.add_argument('--max-gap',type=float,metavar='LENGTH',help='exclude wider computed gaps from interval support and interpolation')
     c.add_argument('--max-rmse',type=float,help='threshold for full-domain PASS; cannot override incomplete support')
     c.add_argument('--ref-coordinate-unit');c.add_argument('--computed-coordinate-unit')
     c.add_argument('--ref-field-unit');c.add_argument('--computed-field-unit')
@@ -61,7 +61,7 @@ def parser() -> argparse.ArgumentParser:
     a.add_argument('--reference-zone', help='exact Tecplot zone title for the reference')
     a.add_argument('--computed-zone', help='exact Tecplot zone title for the computed profile')
     a.add_argument('--declarations', metavar='JSON', help='confirmed identity definitions for each side')
-    a.add_argument('--max-gap', type=float, metavar='LENGTH', help='largest allowed interpolation gap in reference units')
+    a.add_argument('--max-gap', type=float, metavar='LENGTH', help='largest supported computed gap in reference units')
     a.add_argument('--sort', action='store_true', help='explicitly sort rows; duplicate coordinates remain invalid')
     a.add_argument('--template', metavar='NEW_JSON', help='save unresolved identity fields to fill in')
     a.add_argument('--json', action='store_true', help='machine-readable report only')
@@ -85,7 +85,8 @@ def pretty(result: dict) -> None:
         return
     print(f"verdict={result['verdict']} | reference={result['reference_samples']} supported={result['supported_reference_samples']} ({100*result['sample_coverage']:.1f}%)")
     if result['overlap_rmse'] is None:
-        print('overlap MAE/RMSE: N/A (no matched reference samples)')
+        reason = 'preflight requirements unresolved' if result['supported_reference_samples'] else 'no matched reference samples'
+        print(f'overlap MAE/RMSE: N/A ({reason})')
     else:
         print(f"overlap-only MAE={result['overlap_mae']:.6g}, RMSE={result['overlap_rmse']:.6g}; full_domain_eligible={result['full_domain_eligible']}")
     for warning in result['warnings']:
@@ -128,8 +129,12 @@ def run_intake(args):
         if mismatches:
             print(f"  conflicting definitions: {', '.join(mismatches)}")
         support = report['numeric_support']
+        fraction = support['interval_length_coverage']
+        interval = 'N/A' if fraction is None else f'{fraction:.1%}'
         print(f"  numeric support: {support['supported_reference_samples']}/{support['reference_samples']}"
-              f" | interpolation gap={support['interpolation_gap']}")
+              f" | interval coverage={interval} | interpolation gap={support['interpolation_gap']}")
+        for warning in support['warnings']:
+            print('WARNING:', warning, file=sys.stderr)
         if metrics := report['error_metrics']:
             print(f"  descriptive MAE={metrics['overlap_mae']:.6g} | RMSE={metrics['overlap_rmse']:.6g}")
     return 0 if eligibility.startswith('ELIGIBLE') else 1 if eligibility.startswith('INELIGIBLE') else 2
@@ -181,24 +186,17 @@ def main(argv: list[str] | None = None) -> int:
                     result['preflight'] = preflight
                     checks = preflight['checks']
                     checks['sample_support'] = {
-                        'status': 'PASS' if result['full_domain_eligible'] else 'FAIL',
+                        'status': 'PASS' if result['full_sample_support'] else 'FAIL',
                         'supported': result['supported_reference_samples'], 'total': len(ref.x),
                     }
-                    nodes = set(comp.x)
-                    interior = sum(comp.x[0] < x < comp.x[-1] and x not in nodes for x in ref.x)
-                    covered = sum(comp.x[0] <= x <= comp.x[-1] for x in ref.x)
-                    gap_status = 'NOT_APPLICABLE'
-                    if interior:
-                        if args.max_gap is None:
-                            gap_status = 'UNKNOWN'
-                        else:
-                            gap_status = 'PASS' if covered == result['supported_reference_samples'] else 'FAIL'
-                    checks['interpolation_gap'] = {
-                        'status': gap_status, 'max_gap': args.max_gap, 'interior_reference_samples': interior,
+                    checks['interval_support'] = {
+                        'status': 'PASS' if result['full_interval_support'] else 'FAIL',
+                        'length_coverage': result['interval_length_coverage'],
                     }
+                    gap_check = checks['interpolation_gap'] = interpolation_gap_check(ref, comp, args.max_gap, result)
                     if not result['full_domain_eligible']:
                         preflight['status'] = 'FAIL'
-                    if gap_status == 'UNKNOWN':
+                    if gap_check['status'] == 'UNKNOWN':
                         if preflight['status'] == 'PASS':
                             preflight['status'] = 'UNKNOWN'
                         if result['verdict'] not in ('FAIL_INCOMPLETE_SUPPORT', 'NOT_EVALUABLE'):

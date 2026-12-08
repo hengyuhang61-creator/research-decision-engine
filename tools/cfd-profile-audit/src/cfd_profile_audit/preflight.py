@@ -61,6 +61,23 @@ def read_preflight(path, *, ref_units, computed_units, coordinate_scale):
             "scope": "declared identity and configured sampling checks; scientific validation not assessed"}
 
 
+def interpolation_gap_check(ref, computed, max_gap, support):
+    start, end = computed.x[0], computed.x[-1]
+    nodes = set(computed.x)
+    interior = sum(start < x < end and x not in nodes for x in ref.x)
+    intersection = support["domain_intersection"]
+    interval_checked = max_gap is not None and intersection is not None and intersection[0] < intersection[1]
+    status = "NOT_APPLICABLE"
+    if interior and max_gap is None:
+        status = "UNKNOWN"
+    elif interior or interval_checked:
+        samples_in_hull = sum(start <= x <= end for x in ref.x)
+        excluded = (samples_in_hull > support["supported_reference_samples"]
+                    or support["gap_excludes_reference_interval"])
+        status = "FAIL" if excluded else "PASS"
+    return {"status": status, "max_gap": max_gap, "interior_reference_samples": interior}
+
+
 def validation_evidence(document):
     reference_kind = document.get("reference_kind")
     if reference_kind not in (None, "experiment", "analytic", "simulation"):
