@@ -99,6 +99,7 @@ RDE includes independently installable and runnable research assets. These are s
 
 - [CFD Profile Audit](tools/cfd-profile-audit/README.md): check physical definitions, coverage and comparison eligibility before interpreting CFD errors. Install without RDE: `python -m pip install ./tools/cfd-profile-audit`. [Pinned import provenance](tools/cfd-profile-audit/IMPORT_PROVENANCE.md).
 - [SolverFails regression casebook](benchmarks/solverfails/README.md): reproduce evidence-gate failures, survey denominator errors, coordinate and sampling counterexamples, and native-state regression checks. The existing [RDE outlet-traction adapter](examples/outlet-traction.json) remains available.
+- [Point-in-time feature witness](benchmarks/point-in-time/README.md): test whether future source inputs can change an earlier forecast feature despite exact timestamps.
 - [MachAtlas](https://github.com/hengyuhang61-creator/machatlas): native CFD research and public experimental-data comparisons. Full native solver evidence belongs there; the regression casebook retains only the portable evidence and checks needed for replay.
 
 The independent repositories remain available for historical releases, citations and standalone users. An import with matching source hashes is not a claim that integrated tests have passed.
