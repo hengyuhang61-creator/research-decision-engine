@@ -35,7 +35,7 @@ npx skills add hengyuhang61-creator/research-decision-engine --skill rde-scienti
 | Compare CFD profiles or investigate forecasting leakage | [Research audits](#standalone-audits-and-regression-assets) |
 | Find a suitable scientific tool or Skill for a new task | [Research tool discovery](skills/research-decision-engine/references/tool-discovery.md) |
 
-The latest stable release is [v1.2.0](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.2.0). [v1.3.0rc1](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.3.0rc1) bundles the standalone writing Skill and Python tools. The current checkout contains the standalone research audits and additional Skill references. The before/after example documents one real revision. Comparative model quality and editing-time savings remain unmeasured. [Full installation](docs/codex.md)
+The latest stable release is [v1.2.0](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.2.0). Use the [v1.3.0rc2 prerelease](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.3.0rc2) for the updated writing Skill and Python tools described here. The standalone research audits run from the source checkout. The before/after example documents one real revision. Comparative model quality and editing-time savings remain unmeasured. [Full installation](docs/codex.md)
 
 ## Plan an academic task
 

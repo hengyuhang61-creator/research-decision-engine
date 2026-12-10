@@ -4,10 +4,10 @@
 
 For writing guidance alone, install the [standalone Scientific Writing Skill](scientific-writing.md#install-in-codex). It needs ordinary file access.
 
-For the CLI, use a wheel from this repository's GitHub Releases or build one from the source checkout. Python 3.11+ is required. The public package index has a project under the old distribution name. Use a direct URL or a local wheel so the installer gets this RDE. For the published RC1 CLI and stdio server:
+For the CLI, use a wheel from this repository's GitHub Releases or build one from the source checkout. Python 3.11+ is required. The public package index has a project under the old distribution name. Use a direct URL or a local wheel so the installer gets this RDE. For the RC2 CLI and stdio server:
 
 ```sh
-uv tool install "research-decision-engine[mcp] @ https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v1.3.0rc1/research_decision_engine-1.3.0rc1-py3-none-any.whl"
+uv tool install "rde-science[mcp] @ https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v1.3.0rc2/rde_science-1.3.0rc2-py3-none-any.whl"
 rde doctor
 ```
 
@@ -17,7 +17,7 @@ To add the scientific and paper dependencies from a matching local wheel:
 uv tool install "rde-science[mcp,science,atlas] @ <absolute RC2 wheel path or URL>"
 ```
 
-The [public stable release](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.2.0) has a separate wheel. Its feature set predates the standalone Scientific Writing entry. The source version after RC1 changes its distribution name to `rde-science`. Its commands remain `rde` and `rde-mcp`, and Python code still imports `rde`. Install the new wheel in a fresh environment or uninstall the previous RDE wheel from its existing environment first. Confirm the old package through `python -m pip show research-decision-engine` and its recorded project URL before removing it; both distributions should not share one environment.
+The [public stable release](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.2.0) has a separate wheel. Its feature set predates the standalone Scientific Writing entry. RC2 changes the distribution name to `rde-science`. Its commands remain `rde` and `rde-mcp`, and Python code still imports `rde`. Install the new wheel in a fresh environment or uninstall the previous RDE wheel from its existing environment first. Confirm the old package through `python -m pip show research-decision-engine` and its recorded project URL before removing it; both distributions should not share one environment.
 
 ## Install or update the full Windows plugin
 
