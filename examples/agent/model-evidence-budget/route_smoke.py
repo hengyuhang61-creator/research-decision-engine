@@ -103,7 +103,7 @@ def main():
         "metrics": branch.get("result", {}).get("metrics", {}),
     } for branch in receipt["branches"]]
     result = {
-        "runtime": receipt["runtime"], "rde_version": version("research-decision-engine"),
+        "runtime": receipt["runtime"], "rde_version": version("rde-science"),
         "integrity": "verified", "proposal": design, "run_manifest": "run/study.json", "branches": branches,
     }
     save(output, "summary.json", result)

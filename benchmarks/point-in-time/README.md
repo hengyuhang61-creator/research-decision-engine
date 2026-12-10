@@ -29,3 +29,5 @@ Inspired by the [UCI Appliances Energy Prediction archive](https://archive.ics.u
 which documents interpolation of hourly weather. This witness is a
 synthetic regression, not a claim about the archive's publication latency,
 forecast performance, or suitability for its original retrospective purpose.
+
+The [UCI Bike Sharing example](../../examples/bike-sharing-forecast) applies the forecast-origin question to real rows. It measures how a target-component leak affects a chronological holdout and retains the editable figure and replay code.

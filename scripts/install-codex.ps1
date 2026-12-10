@@ -23,7 +23,7 @@ $source = Split-Path -Parent $PSScriptRoot
 $target = [IO.Path]::GetFullPath($InstallRoot)
 $version = [regex]::Match((Get-Content -Raw "$source/pyproject.toml"), '(?m)^version = "([A-Za-z0-9.]+)"').Groups[1].Value
 if (!$version) { throw 'Could not find the RDE package version.' }
-$wheelName = "research_decision_engine-$version-py3-none-any.whl"
+$wheelName = "rde_science-$version-py3-none-any.whl"
 $workspace = Join-Path $target 'codex-workspace'
 $marketplace = Join-Path $target 'codex-marketplace'
 $catalog = Join-Path $marketplace '.agents/plugins'
@@ -52,7 +52,7 @@ if (!(Test-Path -LiteralPath $python)) {
 }
 uv pip install --python $python "$Wheel[mcp,science,atlas]"
 Assert-NativeSuccess
-$installedVersion = & $python -c "from importlib.metadata import version; print(version('research-decision-engine'))"
+$installedVersion = & $python -c "from importlib.metadata import version; print(version('rde-science'))"
 Assert-NativeSuccess
 if ($installedVersion -ne $version) { throw "Installed unexpected RDE version $installedVersion." }
 $pluginVersion = $version -replace '\.dev(\d+)$', '-dev.$1' -replace 'rc(\d+)$', '-rc.$1'

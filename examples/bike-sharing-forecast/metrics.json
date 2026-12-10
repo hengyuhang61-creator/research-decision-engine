@@ -1,0 +1,40 @@
+{
+  "archive_sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+  "versions": {
+    "scikit-learn": "1.10.0",
+    "matplotlib": "3.11.2"
+  },
+  "archive_hours": 17379,
+  "excluded_missing_previous_hour": 76,
+  "train_hours": 8584,
+  "test_hours": 8719,
+  "train_range": [
+    "2011-01-01T01:00:00",
+    "2011-12-31T23:00:00"
+  ],
+  "test_range": [
+    "2012-01-01T00:00:00",
+    "2012-12-31T23:00:00"
+  ],
+  "forecast_origin_replay": {
+    "hour": "2012-01-01T00:00:00",
+    "prior_hour_invariant_when_truncated": true,
+    "prior_hour_invariant_when_target_component_changed": true,
+    "same_hour_feature_changed": true,
+    "casual_count_delta": 100
+  },
+  "metrics_rentals_per_hour": {
+    "calendar": {
+      "MAE": 119.37085641,
+      "RMSE": 167.21203881
+    },
+    "prior_hour": {
+      "MAE": 57.34104303,
+      "RMSE": 87.03089255
+    },
+    "same_hour_components": {
+      "MAE": 0.0,
+      "RMSE": 0.0
+    }
+  }
+}

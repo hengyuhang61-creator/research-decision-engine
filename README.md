@@ -2,7 +2,9 @@
 
 **From AI-generated text to real AI-executed work.**
 
-RDE gives AI the scientific judgment and tools to turn your research materials into an editable manuscript, a reproducible analysis, or a figure you can revise. Start with the writing Skill for a single paragraph or a whole section. Add the research tools when you need source lookup, calculations, figures, or evidence-linked revision.
+RDE gives AI agents scientific writing and reproducible research skills. Use it to read a paper's methods, revise a manuscript from evidence, run a scientific analysis, or produce a figure you can edit. The writing Skill works with ordinary file access. Python and MCP add source lookup, calculations and publication tools.
+
+[中文快速开始](docs/quickstart.zh-CN.md) · [Install the writing Skill](#start-with-the-writing-skill) · [Run a research audit](#standalone-audits-and-regression-assets) · [Installation help](https://github.com/hengyuhang61-creator/research-decision-engine/issues/new?template=research-case.yml)
 
 ## A real before and after
 
@@ -16,6 +18,12 @@ The edit gives the reader the actual comparison and its sample. The Discussion e
 
 Copy the [`rde-scientific-writing` folder](skills/rde-scientific-writing) into your project's `.agents/skills/` and start a new Codex chat in the project. The standalone Skill archive contains the same folder. Python, a paper database and an MCP server are optional. [Install and update](docs/scientific-writing.md#install-in-codex)
 
+From your research project, the Agent Skills CLI can also install just that folder for Codex:
+
+```sh
+npx skills add hengyuhang61-creator/research-decision-engine --skill rde-scientific-writing --agent codex -y
+```
+
 > Use `$rde-scientific-writing` to revise my Results and Discussion from the attached draft and analysis. Keep the reported values and citations, clarify what the comparison supports, and give me an editable revision.
 
 | What you need | Where to start |
@@ -24,8 +32,10 @@ Copy the [`rde-scientific-writing` folder](skills/rde-scientific-writing) into y
 | Learn from published methods, figures and reporting practice | [Source-located paper examples](skills/rde-scientific-writing/references/argument.md) and [Paper Atlas](docs/atlas2.md) |
 | Run an analysis, produce an editable figure, or follow changes through a manuscript | [Full CLI and Windows Codex plugin](docs/codex.md), [publication tools](docs/publication.md) and [research examples](#workflows-and-studies) |
 | Find standards for a research task or journal | [Academic Standards](docs/academic/README.md) and [Journal Atlas](docs/venue-practice.md) |
+| Compare CFD profiles or investigate forecasting leakage | [Research audits](#standalone-audits-and-regression-assets) |
+| Find a suitable scientific tool or Skill for a new task | [Research tool discovery](skills/research-decision-engine/references/tool-discovery.md) |
 
-This is the **1.3.0rc1** source candidate. The latest public stable release is [v1.2.0](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.2.0). The writing case demonstrates a real edit with source readback. Its single-task history leaves comparative model quality and editing-time savings unmeasured. The full toolset depends on the available backends, configured reference assets, and host permissions. [Release scope and limitations](docs/release-notes/1.3.0rc1.md)
+The latest stable release is [v1.2.0](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.2.0). [v1.3.0rc1](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.3.0rc1) bundles the standalone writing Skill and Python tools. The current checkout contains the standalone research audits and additional Skill references. The before/after example documents one real revision. Comparative model quality and editing-time savings remain unmeasured. [Full installation](docs/codex.md)
 
 ## Plan an academic task
 
@@ -97,9 +107,10 @@ Install the `engineering` extra for the CAD and FEA study and the `knowledge` ex
 
 RDE includes independently installable and runnable research assets. These are source-checkout tools, not automatic integrations into the RDE runtime.
 
-- [CFD Profile Audit](tools/cfd-profile-audit/README.md): check physical definitions, coverage and comparison eligibility before interpreting CFD errors. Install without RDE: `python -m pip install ./tools/cfd-profile-audit`. [Pinned import provenance](tools/cfd-profile-audit/IMPORT_PROVENANCE.md).
+- [CFD Profile Audit](tools/cfd-profile-audit/README.md) checks physical definitions and sample support before interpreting CFD errors. Run `python -m pip install ./tools/cfd-profile-audit` and `cfd-profile-audit demo`. The demo has zero clamped RMSE with support for 13 of 21 reference samples. [Pinned import provenance](tools/cfd-profile-audit/IMPORT_PROVENANCE.md)
 - [SolverFails regression casebook](benchmarks/solverfails/README.md): reproduce evidence-gate failures, survey denominator errors, coordinate and sampling counterexamples, and native-state regression checks. The existing [RDE outlet-traction adapter](examples/outlet-traction.json) remains available.
 - [Point-in-time feature witness](benchmarks/point-in-time/README.md): test whether future source inputs can change an earlier forecast feature despite exact timestamps.
+- [Bike Sharing forecast case](examples/bike-sharing-forecast): replay a real chronological holdout that achieves zero reported error by using target-hour components. Compare it with realistic feature sets and re-edit the SVG.
 - [MachAtlas](https://github.com/hengyuhang61-creator/machatlas): native CFD research and public experimental-data comparisons. Full native solver evidence belongs there; the regression casebook retains only the portable evidence and checks needed for replay.
 
 The independent repositories remain available for historical releases, citations and standalone users. An import with matching source hashes is not a claim that integrated tests have passed.

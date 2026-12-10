@@ -1,0 +1,17 @@
+name: Research case or installation problem
+description: Report a reproducible research workflow, installation problem, or scientific limitation.
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: Research task and expected result
+      description: Include the tool, Skill or example and the decision or artifact you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Version, steps and observed result
+      description: Include the host, platform, commands and a shareable minimal example or source link. Remove credentials, private data and unpublished material.
+    validations:
+      required: true

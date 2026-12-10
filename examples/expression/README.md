@@ -1,6 +1,6 @@
 # Writing, Figure and Mathematical Objects
 
-Install the open toolchain with `pip install "research-decision-engine[science,atlas]"`.
+From this checkout, install the open toolchain with `python -m pip install ".[science,atlas]"`. See the [wheel instructions](../../docs/codex.md) for an installation without a source checkout.
 Pandoc adds editable Word and standalone Office Math. Typst adds formula PDF.
 RDE discovers each command on PATH or through `RDE_PANDOC` and `RDE_TYPST`.
 
