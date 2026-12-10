@@ -1,0 +1,30 @@
+{
+  "source": "https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/",
+  "cohorts": {
+    "development": {
+      "year": 2024,
+      "stations": [
+        "AZ_Tucson_11_W",
+        "IL_Champaign_9_SW",
+        "ME_Limestone_4_NNW",
+        "NC_Asheville_13_S"
+      ]
+    },
+    "held_out": {
+      "year": 2025,
+      "stations": [
+        "CO_Boulder_14_W",
+        "FL_Everglades_City_5_NE",
+        "ND_Medora_7_E",
+        "WA_Quinault_4_NE"
+      ]
+    }
+  },
+  "sampling_budget": 6,
+  "reference": "T_HR_AVG complete 24-hour LST midpoint bins; exclude a date with missing or duplicate hours or negative sentinel; sample values as-is, no interpolation or site fitting.",
+  "contrasts": "Compare phase-selected uniform sampling, fixed dawn/afternoon clusters, solar-timed clusters, and solar anchors with gap filling. Include all four uniform phases in the receipt. Select the uniform phase on development only.",
+  "primary": "Held-out site-equal mean underestimation of the full hourly diurnal temperature range (degrees Celsius). Report mean and 90th percentile at each site, warm/cold contributions, per-site win/tie/loss and seasonal scope.",
+  "decision": "A geometry method is a practically promising replacement only if its per-site mean error falls by at least 0.25 C at 3 of 4 held-out sites and its per-site P90 never worsens by more than 0.50 C, relative to the phase-selected uniform baseline. This descriptive threshold is a design choice, not a statistical significance test.",
+  "per_day_diagnostics": "Report weather-stratified results for predeclared windows: cold half October–March, warm half April–September; and normal/overnight warmth, flagging full-data daily max before 06:00 or at/after 20:00 LST and min 10:00–18:59 LST. These use reference measurements for analysis only.",
+  "budget": "One benchmark, eight station-years, no look at held-out temperatures before freezing rules, no post-hoc schedule tuning."
+}

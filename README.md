@@ -35,7 +35,7 @@ npx skills add hengyuhang61-creator/research-decision-engine --skill rde-scienti
 | Compare CFD profiles or investigate forecasting leakage | [Research audits](#standalone-audits-and-regression-assets) |
 | Find a suitable scientific tool or Skill for a new task | [Research tool discovery](skills/research-decision-engine/references/tool-discovery.md) |
 
-The latest stable release is [v1.2.0](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.2.0). Use the [v1.3.0rc2 prerelease](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.3.0rc2) for the updated writing Skill and Python tools described here. The standalone research audits run from the source checkout. The before/after example documents one real revision. Comparative model quality and editing-time savings remain unmeasured. [Full installation](docs/codex.md)
+The [v1.3.0 stable release](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.3.0) includes both Agent Skills, the Python CLI, and the MCP server. The standalone research audits run from the source checkout. The before/after example documents one real revision. [Full installation](docs/codex.md)
 
 ## Plan an academic task
 
@@ -105,6 +105,8 @@ Install the `engineering` extra for the CAD and FEA study and the `knowledge` ex
 
 ## Standalone audits and regression assets
 
+- [Six readings, one day](benchmarks/sparse-temperature/README.md) replays equal-budget temperature sampling on NOAA stations. [Try an interactive comparison](https://hengyuhang61-creator.github.io/research-decision-engine/sparse-temperature/).
+
 RDE includes independently installable and runnable research assets. These are source-checkout tools, not automatic integrations into the RDE runtime.
 
 - [CFD Profile Audit](tools/cfd-profile-audit/README.md) checks physical definitions and sample support before interpreting CFD errors. Run `python -m pip install ./tools/cfd-profile-audit` and `cfd-profile-audit demo`. The demo has zero clamped RMSE with support for 13 of 21 reference samples. [Pinned import provenance](tools/cfd-profile-audit/IMPORT_PROVENANCE.md)
@@ -123,3 +125,5 @@ The independent repositories remain available for historical releases, citations
 - **Methods.** Import a structured source extraction, register reviewed adapters and qualify a reusable method using a successful run and an independent replay.
 
 The [protocol](docs/protocol.md) describes scientific decisions, environment checks, failure handling and evidence. The [schemas](spec) are machine readable. The [sources](references) and [upstream audit](docs/related-work) give the pinned inputs and licenses.
+
+<!-- mcp-name: io.github.hengyuhang61-creator/research-decision-engine -->

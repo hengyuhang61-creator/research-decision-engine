@@ -1,0 +1,57 @@
+name: Register the public MCP server
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published stable GitHub release tag (vX.Y.Z)
+        required: true
+        default: v1.3.0
+
+permissions: {}
+
+concurrency: rde-mcp-registry
+
+jobs:
+  register:
+    if: github.ref == 'refs/heads/main' && github.repository == 'hengyuhang61-creator/research-decision-engine'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Get and verify the released metadata
+        env:
+          TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" > release.json
+          jq -e '.draft == false and .prerelease == false' release.json >/dev/null
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern server.json
+          digest="$(jq -er '.assets[] | select(.name == "server.json") | .digest | select(test("^sha256:[a-f0-9]{64}$"))' release.json)"
+          printf '%s  %s\n' "${digest#sha256:}" server.json | sha256sum -c -
+          bundle="$(jq -er '.packages[] | select(.registryType == "mcpb") | .identifier' server.json)"
+          bundle_name="${bundle##*/}"
+          [[ "$bundle" == "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$bundle_name" ]]
+          expected="$(jq -er --arg name "$bundle_name" '.assets[] | select(.name == $name) | .digest' release.json)"
+          jq -e --arg v "${TAG#v}" --arg sha "${expected#sha256:}" '.version == $v and .packages[0].fileSha256 == $sha' server.json >/dev/null
+          if curl -fsS --retry 2 "https://pypi.org/pypi/rde-science/${TAG#v}/json" -o pypi.json; then
+            jq -e '.info.description | contains("mcp-name: io.github.hengyuhang61-creator/research-decision-engine")' pypi.json >/dev/null
+            jq '.packages = [{"registryType":"pypi","identifier":"rde-science","version":.version,
+              "transport":{"type":"stdio"},"runtimeHint":"uvx",
+              "runtimeArguments":[{"type":"named","name":"--from","value":("rde-science[mcp]==" + .version)}],
+              "packageArguments":[{"type":"positional","value":"rde-mcp","valueHint":"entry point"}],
+              "environmentVariables":[{"name":"RDE_MCP_WORKSPACE","description":"Absolute path to a dedicated research directory","isRequired":true}]}] + .packages' server.json > with-pypi.json
+            mv with-pypi.json server.json
+          fi
+      - name: Publish the server metadata with GitHub OIDC
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.23/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo 'd338561760933e87af6dfce4673b0b9e76d2bb7b954f8d090a9285a77a2d449c  publisher.tar.gz' | sha256sum -c -
+          tar -xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher validate server.json
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish server.json

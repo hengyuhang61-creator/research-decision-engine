@@ -1,0 +1,410 @@
+{
+  "sources": [
+    {
+      "file": "CRNH0203-2024-AZ_Tucson_11_W.txt",
+      "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2024/CRNH0203-2024-AZ_Tucson_11_W.txt",
+      "sha256": "df3770689f4cc18ae818ded93287d43da90a12943401ab7e114fcf0349ebcfea",
+      "cohort": "development",
+      "rows": 8784,
+      "complete_days": 314
+    },
+    {
+      "file": "CRNH0203-2024-IL_Champaign_9_SW.txt",
+      "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2024/CRNH0203-2024-IL_Champaign_9_SW.txt",
+      "sha256": "fa979f970a630f23774ce14746711c6108992ed1d6e7843be8d4a43e40fd882e",
+      "cohort": "development",
+      "rows": 8784,
+      "complete_days": 361
+    },
+    {
+      "file": "CRNH0203-2024-ME_Limestone_4_NNW.txt",
+      "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2024/CRNH0203-2024-ME_Limestone_4_NNW.txt",
+      "sha256": "249872e3610fdf22585ca7139204b3e988c76d8595358437a60a132925fca364",
+      "cohort": "development",
+      "rows": 8784,
+      "complete_days": 360
+    },
+    {
+      "file": "CRNH0203-2024-NC_Asheville_13_S.txt",
+      "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2024/CRNH0203-2024-NC_Asheville_13_S.txt",
+      "sha256": "084f5c684e7467c1db526679ca1b07c8aea9734d420c4e69fd7e7905396553f9",
+      "cohort": "development",
+      "rows": 8784,
+      "complete_days": 354
+    },
+    {
+      "file": "CRNH0203-2025-CO_Boulder_14_W.txt",
+      "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2025/CRNH0203-2025-CO_Boulder_14_W.txt",
+      "sha256": "76ae99ca0e2f65ca97094de965a9c9d26c80763b9cae4c254d0054163c2f16ae",
+      "cohort": "held_out",
+      "rows": 8760,
+      "complete_days": 362
+    },
+    {
+      "file": "CRNH0203-2025-FL_Everglades_City_5_NE.txt",
+      "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2025/CRNH0203-2025-FL_Everglades_City_5_NE.txt",
+      "sha256": "cc8aa749e3d319479f31f3551bce1542af595e901c9d97fd9969a39cd94865c3",
+      "cohort": "held_out",
+      "rows": 8760,
+      "complete_days": 336
+    },
+    {
+      "file": "CRNH0203-2025-ND_Medora_7_E.txt",
+      "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2025/CRNH0203-2025-ND_Medora_7_E.txt",
+      "sha256": "5b89e5d2d994e99835d1834ca34ca98f9cb17e284bdf001ef96a3dfb2ff44a93",
+      "cohort": "held_out",
+      "rows": 8760,
+      "complete_days": 364
+    },
+    {
+      "file": "CRNH0203-2025-WA_Quinault_4_NE.txt",
+      "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2025/CRNH0203-2025-WA_Quinault_4_NE.txt",
+      "sha256": "01bc504cbaf5992d4655243815f0875460c5aa9b542d297f32e9522a84354422",
+      "cohort": "held_out",
+      "rows": 8760,
+      "complete_days": 358
+    }
+  ],
+  "development_uniform_phase_mean_losses_c": {
+    "0": 1.2697744043,
+    "1": 1.0649360998,
+    "2": 0.9867795027,
+    "3": 0.9272822505
+  },
+  "selected_uniform_phase": 3,
+  "held_out_stations": {
+    "CO_Boulder_14_W": {
+      "uniform": {
+        "days": 362,
+        "mean_range_loss_c": 1.3878,
+        "p90_range_loss_c": 3.1,
+        "mean_missed_high_c": 0.6315,
+        "mean_missed_low_c": 0.7564,
+        "better_tied_worse_days": [
+          0,
+          362,
+          0
+        ]
+      },
+      "fixed-clusters": {
+        "days": 362,
+        "mean_range_loss_c": 3.3613,
+        "p90_range_loss_c": 7.3,
+        "mean_missed_high_c": 1.1657,
+        "mean_missed_low_c": 2.1956,
+        "better_tied_worse_days": [
+          86,
+          11,
+          265
+        ]
+      },
+      "solar-clusters": {
+        "days": 362,
+        "mean_range_loss_c": 3.2141,
+        "p90_range_loss_c": 7.1,
+        "mean_missed_high_c": 1.2099,
+        "mean_missed_low_c": 2.0041,
+        "better_tied_worse_days": [
+          99,
+          7,
+          256
+        ]
+      },
+      "solar-spread": {
+        "days": 362,
+        "mean_range_loss_c": 1.4669,
+        "p90_range_loss_c": 3.1,
+        "mean_missed_high_c": 0.692,
+        "mean_missed_low_c": 0.7749,
+        "better_tied_worse_days": [
+          101,
+          143,
+          118
+        ]
+      }
+    },
+    "FL_Everglades_City_5_NE": {
+      "uniform": {
+        "days": 336,
+        "mean_range_loss_c": 1.0384,
+        "p90_range_loss_c": 2.1,
+        "mean_missed_high_c": 0.6574,
+        "mean_missed_low_c": 0.381,
+        "better_tied_worse_days": [
+          0,
+          336,
+          0
+        ]
+      },
+      "fixed-clusters": {
+        "days": 336,
+        "mean_range_loss_c": 1.2893,
+        "p90_range_loss_c": 3.8,
+        "mean_missed_high_c": 0.9137,
+        "mean_missed_low_c": 0.3756,
+        "better_tied_worse_days": [
+          205,
+          14,
+          117
+        ]
+      },
+      "solar-clusters": {
+        "days": 336,
+        "mean_range_loss_c": 1.306,
+        "p90_range_loss_c": 3.8,
+        "mean_missed_high_c": 0.9012,
+        "mean_missed_low_c": 0.4048,
+        "better_tied_worse_days": [
+          201,
+          15,
+          120
+        ]
+      },
+      "solar-spread": {
+        "days": 336,
+        "mean_range_loss_c": 1.2,
+        "p90_range_loss_c": 2.4,
+        "mean_missed_high_c": 0.8286,
+        "mean_missed_low_c": 0.3714,
+        "better_tied_worse_days": [
+          65,
+          150,
+          121
+        ]
+      }
+    },
+    "ND_Medora_7_E": {
+      "uniform": {
+        "days": 364,
+        "mean_range_loss_c": 0.9898,
+        "p90_range_loss_c": 2.2,
+        "mean_missed_high_c": 0.5137,
+        "mean_missed_low_c": 0.4761,
+        "better_tied_worse_days": [
+          0,
+          364,
+          0
+        ]
+      },
+      "fixed-clusters": {
+        "days": 364,
+        "mean_range_loss_c": 1.7775,
+        "p90_range_loss_c": 4.6,
+        "mean_missed_high_c": 0.4956,
+        "mean_missed_low_c": 1.2819,
+        "better_tied_worse_days": [
+          146,
+          25,
+          193
+        ]
+      },
+      "solar-clusters": {
+        "days": 364,
+        "mean_range_loss_c": 1.6049,
+        "p90_range_loss_c": 4.7,
+        "mean_missed_high_c": 0.4341,
+        "mean_missed_low_c": 1.1709,
+        "better_tied_worse_days": [
+          193,
+          28,
+          143
+        ]
+      },
+      "solar-spread": {
+        "days": 364,
+        "mean_range_loss_c": 0.8637,
+        "p90_range_loss_c": 2.0,
+        "mean_missed_high_c": 0.356,
+        "mean_missed_low_c": 0.5077,
+        "better_tied_worse_days": [
+          186,
+          31,
+          147
+        ]
+      }
+    },
+    "WA_Quinault_4_NE": {
+      "uniform": {
+        "days": 358,
+        "mean_range_loss_c": 0.9444,
+        "p90_range_loss_c": 2.0,
+        "mean_missed_high_c": 0.6824,
+        "mean_missed_low_c": 0.262,
+        "better_tied_worse_days": [
+          0,
+          358,
+          0
+        ]
+      },
+      "fixed-clusters": {
+        "days": 358,
+        "mean_range_loss_c": 1.1173,
+        "p90_range_loss_c": 2.9,
+        "mean_missed_high_c": 0.3729,
+        "mean_missed_low_c": 0.7444,
+        "better_tied_worse_days": [
+          182,
+          19,
+          157
+        ]
+      },
+      "solar-clusters": {
+        "days": 358,
+        "mean_range_loss_c": 1.0427,
+        "p90_range_loss_c": 2.7,
+        "mean_missed_high_c": 0.3707,
+        "mean_missed_low_c": 0.6721,
+        "better_tied_worse_days": [
+          191,
+          23,
+          144
+        ]
+      },
+      "solar-spread": {
+        "days": 358,
+        "mean_range_loss_c": 1.0017,
+        "p90_range_loss_c": 2.1,
+        "mean_missed_high_c": 0.7335,
+        "mean_missed_low_c": 0.2682,
+        "better_tied_worse_days": [
+          120,
+          114,
+          124
+        ]
+      }
+    }
+  },
+  "station_equal_mean_loss_c": {
+    "uniform": 1.0901,
+    "fixed-clusters": 1.8863,
+    "solar-clusters": 1.7919,
+    "solar-spread": 1.1331
+  },
+  "diagnostics_pooled_days": {
+    "cold-typical": {
+      "uniform": {
+        "days": 610,
+        "mean_range_loss_c": 1.0636,
+        "p90_range_loss_c": 2.2,
+        "mean_missed_high_c": 0.581,
+        "mean_missed_low_c": 0.4826
+      },
+      "fixed-clusters": {
+        "days": 610,
+        "mean_range_loss_c": 1.7343,
+        "p90_range_loss_c": 5.4,
+        "mean_missed_high_c": 0.5243,
+        "mean_missed_low_c": 1.21
+      },
+      "solar-clusters": {
+        "days": 610,
+        "mean_range_loss_c": 1.8411,
+        "p90_range_loss_c": 5.5,
+        "mean_missed_high_c": 0.4659,
+        "mean_missed_low_c": 1.3752
+      },
+      "solar-spread": {
+        "days": 610,
+        "mean_range_loss_c": 1.0279,
+        "p90_range_loss_c": 2.2,
+        "mean_missed_high_c": 0.5559,
+        "mean_missed_low_c": 0.472
+      }
+    },
+    "cold-off-window": {
+      "uniform": {
+        "days": 91,
+        "mean_range_loss_c": 1.3571,
+        "p90_range_loss_c": 3.0,
+        "mean_missed_high_c": 1.0549,
+        "mean_missed_low_c": 0.3022
+      },
+      "fixed-clusters": {
+        "days": 91,
+        "mean_range_loss_c": 3.7187,
+        "p90_range_loss_c": 7.2,
+        "mean_missed_high_c": 1.7978,
+        "mean_missed_low_c": 1.9209
+      },
+      "solar-clusters": {
+        "days": 91,
+        "mean_range_loss_c": 4.0352,
+        "p90_range_loss_c": 7.9,
+        "mean_missed_high_c": 1.956,
+        "mean_missed_low_c": 2.0791
+      },
+      "solar-spread": {
+        "days": 91,
+        "mean_range_loss_c": 1.4626,
+        "p90_range_loss_c": 3.2,
+        "mean_missed_high_c": 0.9934,
+        "mean_missed_low_c": 0.4692
+      }
+    },
+    "warm-typical": {
+      "uniform": {
+        "days": 699,
+        "mean_range_loss_c": 1.0821,
+        "p90_range_loss_c": 2.2,
+        "mean_missed_high_c": 0.5906,
+        "mean_missed_low_c": 0.4916
+      },
+      "fixed-clusters": {
+        "days": 699,
+        "mean_range_loss_c": 1.7801,
+        "p90_range_loss_c": 4.5,
+        "mean_missed_high_c": 0.7481,
+        "mean_missed_low_c": 1.032
+      },
+      "solar-clusters": {
+        "days": 699,
+        "mean_range_loss_c": 1.4574,
+        "p90_range_loss_c": 4.2,
+        "mean_missed_high_c": 0.7665,
+        "mean_missed_low_c": 0.6908
+      },
+      "solar-spread": {
+        "days": 699,
+        "mean_range_loss_c": 1.181,
+        "p90_range_loss_c": 2.5,
+        "mean_missed_high_c": 0.6878,
+        "mean_missed_low_c": 0.4931
+      }
+    },
+    "warm-off-window": {
+      "uniform": {
+        "days": 20,
+        "mean_range_loss_c": 1.05,
+        "p90_range_loss_c": 1.9,
+        "mean_missed_high_c": 0.88,
+        "mean_missed_low_c": 0.17
+      },
+      "fixed-clusters": {
+        "days": 20,
+        "mean_range_loss_c": 2.82,
+        "p90_range_loss_c": 5.1,
+        "mean_missed_high_c": 1.83,
+        "mean_missed_low_c": 0.99
+      },
+      "solar-clusters": {
+        "days": 20,
+        "mean_range_loss_c": 2.54,
+        "p90_range_loss_c": 4.9,
+        "mean_missed_high_c": 1.675,
+        "mean_missed_low_c": 0.865
+      },
+      "solar-spread": {
+        "days": 20,
+        "mean_range_loss_c": 1.08,
+        "p90_range_loss_c": 2.3,
+        "mean_missed_high_c": 0.54,
+        "mean_missed_low_c": 0.54
+      }
+    }
+  },
+  "practical_threshold_pass": {
+    "fixed-clusters": false,
+    "solar-clusters": false,
+    "solar-spread": false
+  }
+}

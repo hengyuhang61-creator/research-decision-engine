@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare six retained hours with a full NOAA temperature record.">
+<title>Six readings, one day | Research Decision Engine</title>
+<link href="temperature.css" rel="stylesheet"><script defer src="temperature.js"></script>
+</head>
+<body><main>
+<header><a href="../">Research Decision Engine</a><a id="language" href="?lang=zh" hreflang="zh">中文</a></header>
+<h1 data-key="title">Six readings, one day</h1>
+<p class="intro" data-key="intro">How much of a day’s temperature range can you capture in six hourly readings? Change the sampling plan on a real NOAA temperature record.</p>
+<section class="panel">
+  <div class="controls">
+    <label><span data-key="day">Example day</span><select id="day" disabled></select></label>
+    <label><span data-key="plan">Sampling plan</span><select id="plan" disabled></select></label>
+    <span class="legend" data-key="legend">● Selected hourly means</span>
+  </div>
+  <div class="readout" role="status"><span><small data-key="full">Full range</small><strong id="full">—</strong></span><span><small data-key="captured">Captured range</small><strong id="captured">—</strong></span><span><small data-key="missed">Missed range</small><strong id="missed">—</strong></span></div>
+  <div id="chart"></div>
+  <div id="custom" hidden><p data-key="instructions">Choose six hours. Deselect a time before adding another.</p><div id="hours"></div></div>
+  <div class="links"><a id="svg" download="temperature.svg" data-key="svg">Editable SVG</a><a id="csv" download="temperature.csv" data-key="csv">Day’s CSV</a></div>
+</section>
+<h2 data-key="result">What happens over 1,420 days?</h2>
+<p data-key="finding">Uniform sampling missed 1.09 °C on average. Sampling around sunrise and mid-afternoon missed 1.79 °C. The clustered plan won more days than it lost at three stations, but its misses were larger and its average loss was higher at every station.</p>
+<div class="scroll"><table>
+<caption data-key="caption">Mean missed range, °C. Four held-out NOAA stations in 2025.</caption>
+<thead><tr><th scope="col" data-key="station">Station</th><th scope="col" data-key="uniform">Uniform</th><th scope="col" data-key="fixed-clusters">Fixed clusters</th><th scope="col" data-key="solar-clusters">Solar clusters</th><th scope="col" data-key="solar-spread">Solar + spread</th></tr></thead>
+<tbody id="result"></tbody>
+</table></div>
+<p class="note" data-key="scope">The reference is the range of 24 hourly means in a local-standard-time day. Example days illustrate where plans diverge. The table uses all eligible days.</p>
+<footer class="links">
+<a id="method" href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/benchmarks/sparse-temperature" data-key="method">Methods and replay</a>
+<a href="../#start" data-key="install">Install RDE</a>
+<a href="https://github.com/hengyuhang61-creator/research-decision-engine/issues/new?template=research-case.yml" data-key="feedback">Share a replication</a>
+<a href="https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/README.txt">NOAA USCRN</a>
+</footer>
+<noscript>Use the Methods and replay link for the results and code. The interactive plot needs JavaScript.</noscript>
+</main></body></html>

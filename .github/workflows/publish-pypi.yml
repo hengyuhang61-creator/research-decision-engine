@@ -1,0 +1,70 @@
+name: Publish rde-science to PyPI
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published stable GitHub release tag (vX.Y.Z)
+        required: true
+        default: v1.3.0
+
+permissions:
+  contents: read
+
+concurrency: rde-pypi-publish
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify public release assets and source commit
+        env:
+          TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          version="${TAG#v}"
+          git fetch --no-tags origin "refs/tags/$TAG"
+          commit="$(git rev-parse 'FETCH_HEAD^{commit}')"
+          git merge-base --is-ancestor "$commit" "$GITHUB_SHA"
+          git show "$commit:pyproject.toml" > released-pyproject.toml
+          python -c 'import sys,tomllib; p = tomllib.load(open("released-pyproject.toml", "rb"))["project"]; assert (p["name"],p["version"]) == ("rde-science",sys.argv[1])' "$version"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" > release.json
+          jq -e '.draft == false and .prerelease == false' release.json >/dev/null
+          wheel="rde_science-$version-py3-none-any.whl"
+          sdist="rde_science-$version.tar.gz"
+          gh release download "$TAG" --pattern "$wheel" --pattern "$sdist" --pattern source-commit.txt --dir dist
+          for asset in "$wheel" "$sdist" source-commit.txt; do
+            digest="$(jq -er --arg name "$asset" '.assets[] | select(.name == $name) | .digest | select(test("^sha256:[a-f0-9]{64}$"))' release.json)"
+            printf '%s  %s\n' "${digest#sha256:}" "dist/$asset" | sha256sum -c -
+          done
+          test "$(cat dist/source-commit.txt)" = "$commit"
+          python -m pip install twine
+          python -m twine check --strict "dist/$wheel" "dist/$sdist"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-distributions
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+          if-no-files-found: error
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/rde-science/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-distributions
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
