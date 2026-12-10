@@ -164,7 +164,7 @@ def compile_equation(spec):
         import sympy
         from sympy.printing.mathml import mathml
     except ImportError as exc:
-        raise ValueError("Install research-decision-engine[science] to use symbolic equations") from exc
+        raise ValueError("Install this RDE distribution with the science extra to use symbolic equations") from exc
 
     if not isinstance(spec, dict) or set(spec) - {
             "id", "symbols", "lhs", "rhs", "source", "relation", "identity", "samples"}:

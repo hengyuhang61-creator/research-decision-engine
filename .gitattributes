@@ -15,3 +15,5 @@ examples/scientific-writing-airfoil/condition-errors.csv -text whitespace=cr-at-
 examples/scientific-writing-airfoil/metrics.json -text whitespace=cr-at-eol
 examples/scientific-writing-airfoil/revision-readback.json -text whitespace=cr-at-eol
 examples/scientific-writing-airfoil/figure.svg -text whitespace=cr-at-eol,-blank-at-eol
+examples/bike-sharing-forecast/forecast-errors.svg -text whitespace=cr-at-eol,-blank-at-eol
+examples/bike-sharing-forecast/metrics.json -text whitespace=cr-at-eol

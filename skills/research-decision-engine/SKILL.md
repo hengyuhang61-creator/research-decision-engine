@@ -1,7 +1,7 @@
 ---
 name: research-decision-engine
 description: Plan and execute academic research from a brief, question, paper or dataset. Use for course papers, reports, theses, journal articles, literature reviews, scientific reproduction, tool selection, native studies and evidence-backed deliverables.
-compatibility: Python 3.11+, RDE CLI or RDE MCP. Native tools depend on the selected capability.
+compatibility: Guidance uses ordinary file access. Optional RDE CLI and MCP require Python 3.11+. Native dependencies vary by task.
 ---
 
 # Research Decision Engine
@@ -13,6 +13,8 @@ Identify the quantity, comparison, and decision the reader needs. Inspect the ma
 When the conclusion depends on the literature, open the primary text. Find the equation or methods passage that defines the observable, then inspect the figure, caption or table that supports the claim. Look for acquisition limits, normalization, conditions and competing explanations in the discussion or supplement. Record a precise locator in the deliverable. Use one or two relevant papers to learn a specific move that helps this study. See [working from papers and data](references/research-practice.md).
 
 Plan, calculate and draft with the tools available to the host. For institution rules and task evidence, open [academic task routing](references/academic.md). For a bounded paper case, cohort statistic, or native figure or publication operation, open [scientific artifacts](references/scientific-artifacts.md). Use whichever reference serves the task. The guidance here and those references are usable without RDE MCP.
+
+For an unfamiliar method, missing scientific software, or repeated failure, use [research tool discovery](references/tool-discovery.md) to identify and try a suitable existing tool. For a profile comparison, a numerical acceptance claim, or a prediction from time-dependent inputs, use [research validation](references/research-validation.md) to decide what evidence the reported score supports.
 
 ## Complete the professional work
 

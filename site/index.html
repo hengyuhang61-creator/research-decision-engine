@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Research Decision Engine runs reproducible scientific workflows and measures the effects of research decisions.">
-  <title>Research Decision Engine</title>
+  <meta name="description" content="Scientific writing and reproducible research skills for AI agents. Revise manuscripts from evidence, create editable figures, and audit CFD profiles and forecast features.">
+  <title>Research Decision Engine | Scientific writing and reproducible research</title>
   <link href="site.css" rel="stylesheet">
   <script defer src="lab.js"></script>
   <script defer src="atlas.js"></script>
@@ -16,15 +16,15 @@
   <header>
     <a class="mark" href="#home" aria-label="Research Decision Engine home">RDE</a>
     <nav aria-label="Primary">
-      <a href="#research">Research</a><a href="#academic">Academic tasks</a><a href="#standards">Standards</a><a href="#atlas">Paper Atlas</a><a href="#writing-results">Writing</a><a href="#publication">Publication</a><a href="#start">Install</a>
+      <a href="#research">Research</a><a href="#audits">Research audits</a><a href="#academic">Academic tasks</a><a href="#standards">Standards</a><a href="#atlas">Paper Atlas</a><a href="#writing-results">Writing</a><a href="#publication">Publication</a><a href="#start">Install</a>
     </nav>
   </header>
   <main id="home">
     <section class="hero">
       <div>
         <h1>Research Decision Engine</h1>
-        <p>Build research manuscripts from executable studies, measured comparisons, and traceable evidence.</p>
-        <div class="links"><a class="primary" href="#start">Install RDE</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine">Browse source ↗</a></div>
+        <p>Use AI to read research papers, revise manuscripts from evidence, run scientific analyses, and produce figures you can edit.</p>
+        <div class="links"><a class="primary" href="#start">Choose an installation</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/quickstart.zh-CN.md" lang="zh-CN">中文快速开始 ↗</a></div>
       </div>
       <div class="hero-results">
         <div><strong>6 of 6</strong><span>Double-precision Longley configurations met the certified fit gate</span></div>
@@ -39,6 +39,14 @@
           <div class="body"><h3>From editable CAD to elasticity</h3><p>RDE transfers a checked STEP file from build123d to scikit-fem. Three 3D meshes measure tip deflection against Euler–Bernoulli beam theory.</p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/docs/cases/cantilever">Geometry, drawing and method ↗</a></div>
         </article>
         <article class="evidence"><div class="body"><h3>From a public paper to a Skill</h3><p>Retrieve a public article, check a method mapping against cited pages, run the candidate with an approved adapter, and qualify it after an independent replay.</p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/knowledge">Run the paper-derived example ↗</a><h3>Open evidence</h3><p>Download native fields, calculations, workflow receipts, and the editable report source.</p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v0.2.0">Workflow release and data ↗</a></div></article>
+      </div>
+    </section>
+    <section id="audits">
+      <h2>Research audits and runnable cases</h2>
+      <div class="research">
+        <article><div class="body"><h3>Scientific writing from evidence</h3><p>Read a real prediction study's first draft and revision. Compare the changed claims, measured error, and editable figure.</p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/scientific-writing-airfoil">Read the before and after ↗</a></div></article>
+        <article><div class="body"><h3>CFD velocity profile comparison</h3><p>The reproducible example gives zero clamped RMSE with only 13 of 21 reference samples supported. Audit the physical definitions and support before interpreting the score.</p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/tools/cfd-profile-audit">Run CFD Profile Audit ↗</a></div></article>
+        <article><div class="body"><h3>Forecast data leakage and solver failures</h3><p>On the UCI Bike Sharing data, same-hour target components give zero reported error on a chronological split. Compare the results using inputs available at forecast time.</p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/bike-sharing-forecast">Replay the forecast case ↗</a> · <a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/benchmarks/solverfails">Browse SolverFails ↗</a></div></article>
       </div>
     </section>
 
@@ -261,13 +269,14 @@
       <p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/agent/model-evidence-budget">Frozen protocol and raw responses ↗</a></p>
     </section>
     <section id="start">
-      <h2>Run a study</h2>
-      <p>Install the wheel and the Agent Skill. Choose the CLI, Python SDK, or MCP interface. Optional packages supply the native engineering and paper tools.</p>
-      <pre><code>rde install-skill .agents/skills
-rde routes --target vtu
-rde workflow examples/stage2/cantilever.workflow.json runs/beam
-rde verify-workflow runs/beam</code></pre>
-      <div class="links"><a class="primary" href="https://github.com/hengyuhang61-creator/research-decision-engine/releases/latest">Get the release ↗</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/workflows.md">Workflow guide ↗</a></div>
+      <h2>Install RDE</h2>
+      <h3>Writing Skill for Codex</h3>
+      <p>Run this from a research project with Node.js and Git, then open a new Codex chat. The Skill works with ordinary file access. The guide also explains how to copy the folder manually.</p>
+      <pre><code>npx skills add hengyuhang61-creator/research-decision-engine --skill rde-scientific-writing --agent codex -y</code></pre>
+      <p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/scientific-writing.md#install-in-codex">Writing Skill installation ↗</a></p>
+      <h3>Python CLI, SDK and MCP</h3>
+      <p>Use a wheel from this project's GitHub Releases with Python 3.11 or later. The stable release is v1.2.0. The v1.3 prereleases add scientific writing features. The standalone audits come from the source checkout.</p>
+      <div class="links"><a class="primary" href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/codex.md">Full installation ↗</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/releases">Versions and downloads ↗</a></div>
     </section>
   </main>
   <footer><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/CITATION.cff">Citation</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/CONTRIBUTING.md">Contribute</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/docs/related-work">Sources</a></footer>

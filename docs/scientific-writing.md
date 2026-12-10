@@ -4,6 +4,8 @@ RDE Scientific Writing is an [Agent Skill](../skills/rde-scientific-writing/SKIL
 
 ## Install in Codex
 
+From your research project, run `npx skills add hengyuhang61-creator/research-decision-engine --skill rde-scientific-writing --agent codex -y` to install the current source Skill. This route uses Node.js and Git. The folder and ZIP options below work without Node.js.
+
 Copy `skills/rde-scientific-writing` from this checkout into your project's `.agents/skills/` directory. The resulting file path is `.agents/skills/rde-scientific-writing/SKILL.md`. Alternatively, extract the release's Skill archive into `.agents/skills/`. With PowerShell, from your research project:
 
 ```powershell

@@ -19,12 +19,14 @@ def create_server(workspace, registry=None):
 
     root = Path(workspace).resolve(strict=True)
     try:
-        build = version("research-decision-engine")
+        build = version("rde-science")
     except PackageNotFoundError:
         build = "source checkout"
     server = FastMCP("Research Decision Engine", instructions=(
         f"RDE {build}. "
-        "Find source-located practices, standards and reference cohorts. Run scientific operations on demand. "
+        "Find paper passages, research standards and evidence for manuscript revisions. "
+        "Discover available scientific methods before executing a calculation or producing an editable figure. "
+        "Some operations require configured reference data or an installed scientific backend. "
         "Use workspace-relative paths and a fresh destination for each run. Adapters are locally trusted by the host."))
     read_only = ToolAnnotations(readOnlyHint=True)
 
@@ -86,7 +88,10 @@ def create_server(workspace, registry=None):
     @server.tool(annotations=read_only)
     def discover(operation: str = "", domain: str = "", method: str = "",
                  question: str = "", input_types: list[str] | None = None) -> list[dict]:
-        """List supported research operations and their environment readiness."""
+        """Find installed scientific methods by question, operation, domain or input type.
+
+        Read the reported environment requirements before choosing an operation.
+        """
         query = {key: value for key, value in locals().items() if key != "question" and value}
         return Registry(registry).discover(query, question=question)
 

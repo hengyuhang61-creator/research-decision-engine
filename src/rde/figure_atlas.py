@@ -253,7 +253,7 @@ def _plot(spec, data):
         from matplotlib.backends.backend_agg import FigureCanvasAgg
         from matplotlib.figure import Figure
     except ImportError as exc:
-        raise ValueError("Install research-decision-engine[science] to render figures") from exc
+        raise ValueError("Install this RDE distribution with the science extra to render figures") from exc
 
     _keys(spec, {"id", "width_mm", "height_mm", "dpi", "font", "font_pt", "line_pt", "marker_pt",
                  "caption", "data_source", "columns", "panels"}, "figure")
@@ -402,7 +402,7 @@ def inspect_figure(path):
         try:
             from pypdf import PdfReader
         except ImportError as exc:
-            raise ValueError("Install research-decision-engine[atlas] for PDF figure readback") from exc
+            raise ValueError("Install this RDE distribution with the atlas extra for PDF figure readback") from exc
         pages = PdfReader(path).pages
         return {"format": "pdf", "page_count": len(pages),
                 "pages": [{"width_mm": float(page.mediabox.width) * _MM_IN / _PT_IN,
@@ -462,7 +462,7 @@ def render_figure(spec, data, output):
     try:
         import matplotlib
     except ImportError as exc:
-        raise ValueError("Install research-decision-engine[science] to render figures") from exc
+        raise ValueError("Install this RDE distribution with the science extra to render figures") from exc
     if not isinstance(spec, dict):
         raise ValueError("Provide a figure specification object")
 
