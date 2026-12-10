@@ -19,6 +19,12 @@ uv tool install "rde-science[mcp,science,atlas] @ <absolute v1.3.0 wheel path or
 
 The [previous v1.2.0 release](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.2.0) has a separate wheel. Its feature set predates the standalone Scientific Writing entry. Version 1.3 changes the distribution name to `rde-science`. Its commands remain `rde` and `rde-mcp`, and Python code still imports `rde`. Install the new wheel in a fresh environment or uninstall the previous RDE wheel from its existing environment first. Confirm the old package through `python -m pip show research-decision-engine` and its recorded project URL before removing it; both distributions should not share one environment.
 
+## Install from the MCP Registry
+
+Use the [official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.hengyuhang61-creator%2Fresearch-decision-engine) to find the public GitHub release and bundle checksum. For a client that accepts MCP Bundles and supports the uv runtime, open the [v1.3.0 bundle](https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v1.3.0/rde-science-1.3.0.mcpb) in the client. Keep `uv` on the client's PATH and choose a dedicated research directory when prompted. The bundle supplies the same wheel as the GitHub release.
+
+For a stdio client with no bundle support, install the public wheel above and configure the `rde-mcp` executable with `RDE_MCP_WORKSPACE` set to the absolute path of a dedicated research directory.
+
 ## Install or update the full Windows plugin
 
 Run the installer from a source checkout using PowerShell 7, `uv`, and Codex on PATH.
