@@ -18,3 +18,6 @@ examples/scientific-writing-airfoil/revision-readback.json -text whitespace=cr-a
 examples/scientific-writing-airfoil/figure.svg -text whitespace=cr-at-eol,-blank-at-eol
 examples/bike-sharing-forecast/forecast-errors.svg -text whitespace=cr-at-eol,-blank-at-eol
 examples/bike-sharing-forecast/metrics.json -text whitespace=cr-at-eol
+
+examples/living-manuscript/CLCD_Ladson_expdata.dat -text
+site/studio/*.docx binary

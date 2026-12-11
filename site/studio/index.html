@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Living Manuscript | Research Decision Engine</title>
+<link rel="stylesheet" href="studio.css">
+<script src="sample.js" defer></script>
+<script src="compute.js" defer></script>
+<script src="docx.js" defer></script>
+<script src="studio.js" defer></script>
+</head>
+<body>
+<header><a class="logo" href="https://hengyuhang61-creator.github.io/research-decision-engine/">RDE</a><span>Research Studio</span>
+<nav><button id="language">中文</button><button id="edit" data-zh="使用自己的数据">Use my data</button><button id="download" class="primary" data-zh="导出当前 Word ↓">Export Word ↓</button></nav></header>
+<main>
+<dialog id="editor">
+<form method="dialog" id="form">
+<h2 data-zh="用自己的数据复算">Analyze your measurements</h2>
+<p data-zh="首行为 series,x,y。每组至少 3 个拟合点和 1 个检验点。每组 x 不重复。数据仅在本页计算。可打开此前保存的 JSON 项目。">Paste series,x,y with unique x per group. Each needs three fit points and one test point. Files stay in this tab. You can also reopen a saved project.</p>
+<input type="file" id="load" accept=".csv,.json,.txt">
+<textarea id="csv" aria-label="CSV" rows="7" spellcheck="false"></textarea>
+<div class="fields"><label><span data-zh="横轴与单位">x and units</span><input id="xlabel" maxlength="36" required></label>
+<label><span data-zh="纵轴与单位">y and units</span><input id="ylabel" maxlength="36" required></label>
+<label><span data-zh="拟合上限 x">Fit through x</span><input type="number" step="any" id="cut" required></label>
+<label><span data-zh="绝对误差容限">Tolerance</span><input type="number" step="any" id="eps" required></label></div>
+<p id="warning" role="alert"></p>
+<div class="actions"><button type="button" id="cancel" data-zh="取消">Cancel</button><button type="submit" class="primary" data-zh="计算并更新">Apply data</button></div>
+</form></dialog>
+<div class="kicker"><span class="dot"></span><span data-zh="可更新稿件　/　本地实时计算">LIVING MANUSCRIPT　/　LOCAL COMPUTATION</span></div>
+<h1 id="title"></h1>
+<p class="intro" id="sub"></p>
+<div id="steps" class="actions">
+<button data-cap="10.5" data-zh="初稿　≤ 10.5°">First draft　≤ 10.5°</button>
+<button data-cap="17.5" data-zh="加入 21 个点　≤ 17.5°">Add 21 points　≤ 17.5°</button>
+<button data-cap="19.5" data-zh="全部测点　≤ 19.5°">All points　≤ 19.5°</button>
+</div>
+<div class="workspace">
+<section>
+<div class="toolbar"><button id="errorTab" data-zh="预测误差">Prediction errors</button><button id="fitTab" data-zh="拟合与实测">Fit and data</button><button id="svg" data-zh="下载 SVG ↓">Save SVG ↓</button></div>
+<div id="plot"></div><div id="legend"></div>
+<div class="range"><label for="limit" id="rangeLabel"></label><output id="rangeOut"></output></div>
+<input type="range" id="limit" min="0" step="1" aria-label="Test extent">
+<div class="range"><label for="tol" data-zh="绝对误差容限">Absolute tolerance</label><input type="number" step="any" min="0" id="tol"></div>
+<p id="hint"></p>
+</section>
+<article>
+<div class="kicker"><span data-zh="稿件　/　结果">MANUSCRIPT　/　RESULTS</span><span id="status"></span></div>
+<h2 id="headline"></h2>
+<p id="claim" aria-live="polite"></p>
+<div id="change"></div>
+<label class="kicker" for="note" data-zh="作者段落　/　可编辑，复算时保留">AUTHOR TEXT　/　EDIT TO KEEP</label>
+<textarea rows="3" id="note" maxlength="2500"></textarea>
+<div class="actions"><button id="save" data-zh="保存项目 ↓">Save project ↓</button><button id="export" data-zh="下载逐点结果 ↓">Pointwise results ↓</button></div>
+</article>
+</div>
+<details><summary data-zh="核对每个观测值与预测值">Check the observations and predictions</summary><div class="scroll"><table id="points"></table></div></details>
+<details><summary data-zh="为什么这样写？查看论文实例与 Writing Atlas 样本">Why write it this way? Sources and Writing Atlas sample</summary>
+<p data-zh="先给出比较对象和实测范围，再解释哪些结论仍成立。流体力学标签下，能识别 Results 且引用图的 58 篇中，42 篇在首段引图。计算机科学标签下是 32/60。标签有误差，数字只描述本次样本。">Name the comparison and observed range before interpreting the result. In the fluid-dynamics sample, 42 of 58 papers with a figure reference in detected Results cited a figure in the opening paragraph. For computing the count was 32/60. These are noisy subject labels and descriptive counts.</p>
+<p><a href="https://doi.org/10.1016/j.heliyon.2019.e02441" data-zh="涡轮载荷如何与图中叶片对应">Linking loads to individual blades</a> · <a href="https://doi.org/10.1371/journal.pone.0299998" data-zh="如何先报告对照再解释变化">Reporting the control first</a> · <a href="atlas.json" data-zh="400 篇的汇总与定位">Counts and source locators</a></p>
+</details>
+<details><summary data-zh="拟合方法、适用范围与来源">Method, scope and sources</summary>
+<p data-zh="每组独立做带截距的普通最小二乘拟合。每个检验点权重相同，任一点绝对误差超过容限即不通过。判定使用未舍入数值。此工具只检验单变量线性外推，不估计置信区间。容限由使用者选择。不对作者段落自动做语义审查。">Ordinary least squares with an intercept, separately by series. Any absolute test error above the chosen tolerance fails the check. Decisions use unrounded values. This checks one-variable linear extrapolation. It gives no confidence interval and does not review author text.</p>
+<p data-zh="示例取自 Ladson，NASA TM 4074，表 IX、XI、XIII，马赫数 0.15。TMR 在 80 号砂粒 8.30° 处给出 0.8873，原表是 0.8872。示例采用 TMR，替换后默认判定不变。">Example from Ladson, NASA TM 4074, Tables IX, XI and XIII at Mach 0.15. At 8.30° for No. 80 grit, TMR gives 0.8873 and the printed table 0.8872. The example uses TMR. The default decision survives substitution.</p>
+<a href="https://ntrs.nasa.gov/citations/19880019495">NASA TM 4074</a> · <a href="https://tmbwg.github.io/turbmodels/NACA0012_validation/CLCD_Ladson_expdata.dat">TMR data</a></details>
+<footer><div><b data-zh="完整案例　/　17.5° 固定版本">Full study　/　17.5° snapshot</b><p data-zh="下列文件来自 Python 实算。上方导出使用当前浏览器参数。">These files come from the Python run. Export above uses your live settings.</p></div>
+<div class="actions"><a href="study.pdf">PDF ↗</a><a href="study.docx">Word ↓</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/living-manuscript" data-zh="源码与复算 ↗">Python &amp; replay ↗</a><button id="reset" data-zh="恢复示例">Reset demo</button></div></footer>
+</main></body></html>
