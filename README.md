@@ -106,6 +106,7 @@ Install the `engineering` extra for the CAD and FEA study and the `knowledge` ex
 ## Standalone audits and regression assets
 
 - [Six readings, one day](benchmarks/sparse-temperature/README.md) replays equal-budget temperature sampling on NOAA stations. [Try an interactive comparison](https://hengyuhang61-creator.github.io/research-decision-engine/sparse-temperature/).
+- [Does adaptive sampling earn its cost?](benchmarks/sparse-temperature/adaptive/README.md) uses six new NOAA stations to compare a morning-driven observation schedule with a fixed shift. [Results and downloads](https://hengyuhang61-creator.github.io/research-decision-engine/sparse-temperature/#adaptive) · [中文](benchmarks/sparse-temperature/adaptive/README.zh-CN.md)
 
 RDE includes independently installable and runnable research assets. These are source-checkout tools, not automatic integrations into the RDE runtime.
 

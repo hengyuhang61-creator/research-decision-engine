@@ -1,0 +1,615 @@
+{
+  "sources": {
+    "development": [
+      {
+        "file": "CRNH0203-2022-AZ_Tucson_11_W.txt",
+        "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2022/CRNH0203-2022-AZ_Tucson_11_W.txt",
+        "sha256": "e7500b059bb6e2e65db5fdd2b82edf12d7ae5215cf9181f1be5a3e1d9ea6e2e5",
+        "complete_dates": 361,
+        "excluded_dates": 4
+      },
+      {
+        "file": "CRNH0203-2022-IL_Champaign_9_SW.txt",
+        "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2022/CRNH0203-2022-IL_Champaign_9_SW.txt",
+        "sha256": "d0dbacd433bdab0d2905df9e79ef1942383f720e8d7329d9fa1d261fee03eb6b",
+        "complete_dates": 359,
+        "excluded_dates": 6
+      },
+      {
+        "file": "CRNH0203-2022-ME_Limestone_4_NNW.txt",
+        "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2022/CRNH0203-2022-ME_Limestone_4_NNW.txt",
+        "sha256": "0eb67a10d5139ab4dcab13decd091deb236b3bade04b386f20221c8b7a54e54b",
+        "complete_dates": 359,
+        "excluded_dates": 6
+      },
+      {
+        "file": "CRNH0203-2022-NC_Asheville_13_S.txt",
+        "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2022/CRNH0203-2022-NC_Asheville_13_S.txt",
+        "sha256": "709714dac7651249af3da3365a15518144b995e49aa6e87ef1e778c9a65aaa73",
+        "complete_dates": 346,
+        "excluded_dates": 19
+      }
+    ],
+    "confirmation": [
+      {
+        "file": "CRNH0203-2023-CA_Bodega_6_WSW.txt",
+        "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2023/CRNH0203-2023-CA_Bodega_6_WSW.txt",
+        "sha256": "00aaebef0b9e3568a29dad584a3390db6e174d948a7422e1a38d4aecbbaef89e",
+        "complete_dates": 295,
+        "excluded_dates": 70
+      },
+      {
+        "file": "CRNH0203-2023-IA_Des_Moines_17_E.txt",
+        "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2023/CRNH0203-2023-IA_Des_Moines_17_E.txt",
+        "sha256": "55ceb1ae8b658fed22628f228237e3f207f5209bafd0deee62511fc8f7a8defc",
+        "complete_dates": 308,
+        "excluded_dates": 57
+      },
+      {
+        "file": "CRNH0203-2023-LA_Lafayette_13_SE.txt",
+        "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2023/CRNH0203-2023-LA_Lafayette_13_SE.txt",
+        "sha256": "65e3076f390dc1901498ca0097d8c01d5bacc68c79a655e3659a7c6b912fce52",
+        "complete_dates": 349,
+        "excluded_dates": 16
+      },
+      {
+        "file": "CRNH0203-2023-MN_Goodridge_12_NNW.txt",
+        "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2023/CRNH0203-2023-MN_Goodridge_12_NNW.txt",
+        "sha256": "84d6789229b22b2c3665fc0f3795aa57b6c8f768020ce862a89a709a0094328c",
+        "complete_dates": 331,
+        "excluded_dates": 34
+      },
+      {
+        "file": "CRNH0203-2023-NM_Los_Alamos_13_W.txt",
+        "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2023/CRNH0203-2023-NM_Los_Alamos_13_W.txt",
+        "sha256": "c368c747eafad6f2fb3487124e71b4c22e042abd3a3e7628b07e6f1acf0f4ea9",
+        "complete_dates": 361,
+        "excluded_dates": 4
+      },
+      {
+        "file": "CRNH0203-2023-WV_Elkins_21_ENE.txt",
+        "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2023/CRNH0203-2023-WV_Elkins_21_ENE.txt",
+        "sha256": "edad276bb305c007516ba1430c1b3ee99b224fbbf9cad3b6aac1a7dfbde7fb80",
+        "complete_dates": 361,
+        "excluded_dates": 4
+      }
+    ]
+  },
+  "policy": {
+    "phase": 3,
+    "static": -1,
+    "calendar": {
+      "cold": -1,
+      "warm": -1
+    },
+    "adaptive": {
+      "cold": {
+        "falling": -1,
+        "flat": -1,
+        "rising": -1
+      },
+      "warm": {
+        "falling": -1,
+        "flat": -1,
+        "rising": -1
+      }
+    }
+  },
+  "fitting": {
+    "static": {
+      "days": 1425,
+      "stations": 4,
+      "used_fallback": false,
+      "candidate_mean_loss_c": {
+        "0": 0.914549,
+        "-1": 0.851522,
+        "1": 1.291956,
+        "-2": 1.110544,
+        "2": 1.82185
+      }
+    },
+    "calendar": {
+      "cold": {
+        "days": 711,
+        "stations": 4,
+        "used_fallback": false,
+        "candidate_mean_loss_c": {
+          "0": 0.941293,
+          "-1": 0.816518,
+          "1": 1.429784,
+          "-2": 1.066548,
+          "2": 1.992017
+        }
+      },
+      "warm": {
+        "days": 714,
+        "stations": 4,
+        "used_fallback": false,
+        "candidate_mean_loss_c": {
+          "0": 0.887032,
+          "-1": 0.885603,
+          "1": 1.153884,
+          "-2": 1.153872,
+          "2": 1.65206
+        }
+      }
+    },
+    "adaptive": {
+      "cold": {
+        "falling": {
+          "days": 25,
+          "stations": 4,
+          "used_fallback": true,
+          "candidate_mean_loss_c": {
+            "0": 1.16125,
+            "-1": 1.16125,
+            "1": 1.16125,
+            "-2": 1.16125,
+            "2": 1.16125
+          }
+        },
+        "flat": {
+          "days": 50,
+          "stations": 4,
+          "used_fallback": false,
+          "candidate_mean_loss_c": {
+            "0": 1.285313,
+            "-1": 1.018125,
+            "1": 1.4175,
+            "-2": 1.074062,
+            "2": 1.497812
+          }
+        },
+        "rising": {
+          "days": 636,
+          "stations": 4,
+          "used_fallback": false,
+          "candidate_mean_loss_c": {
+            "0": 0.916597,
+            "-1": 0.781218,
+            "1": 1.455361,
+            "-2": 1.051685,
+            "2": 2.063507
+          }
+        }
+      },
+      "warm": {
+        "falling": {
+          "days": 4,
+          "stations": 2,
+          "used_fallback": true,
+          "candidate_mean_loss_c": {
+            "0": 0.716667,
+            "-1": 2.316667,
+            "1": 0.416667,
+            "-2": 2.316667,
+            "2": 0.616667
+          }
+        },
+        "flat": {
+          "days": 28,
+          "stations": 4,
+          "used_fallback": true,
+          "candidate_mean_loss_c": {
+            "0": 0.918452,
+            "-1": 1.147619,
+            "1": 0.752083,
+            "-2": 1.397917,
+            "2": 0.989286
+          }
+        },
+        "rising": {
+          "days": 682,
+          "stations": 4,
+          "used_fallback": false,
+          "candidate_mean_loss_c": {
+            "0": 0.88162,
+            "-1": 0.869277,
+            "1": 1.163873,
+            "-2": 1.140857,
+            "2": 1.671703
+          }
+        }
+      }
+    },
+    "uniform_phase_mean_loss_c": {
+      "0": 1.326919,
+      "1": 1.136352,
+      "2": 0.976512,
+      "3": 0.914549
+    }
+  },
+  "scored_dates": 2005,
+  "stations": {
+    "CA_Bodega_6_WSW": {
+      "uniform": {
+        "days": 295,
+        "mean_range_loss_c": 0.8003,
+        "p90_range_loss_c": 1.7,
+        "mean_missed_high_c": 0.4637,
+        "mean_missed_low_c": 0.3366
+      },
+      "static": {
+        "days": 295,
+        "mean_range_loss_c": 0.6451,
+        "p90_range_loss_c": 1.3,
+        "mean_missed_high_c": 0.3085,
+        "mean_missed_low_c": 0.3366
+      },
+      "calendar": {
+        "days": 295,
+        "mean_range_loss_c": 0.6451,
+        "p90_range_loss_c": 1.3,
+        "mean_missed_high_c": 0.3085,
+        "mean_missed_low_c": 0.3366
+      },
+      "adaptive": {
+        "days": 295,
+        "mean_range_loss_c": 0.6451,
+        "p90_range_loss_c": 1.3,
+        "mean_missed_high_c": 0.3085,
+        "mean_missed_low_c": 0.3366,
+        "wins_ties_losses_vs_uniform": [
+          111,
+          160,
+          24
+        ],
+        "wins_ties_losses_vs_static": [
+          0,
+          295,
+          0
+        ],
+        "wins_ties_losses_vs_calendar": [
+          0,
+          295,
+          0
+        ]
+      },
+      "oracle": {
+        "days": 295,
+        "mean_range_loss_c": 0.4698,
+        "p90_range_loss_c": 1.1,
+        "mean_missed_high_c": 0.1346,
+        "mean_missed_low_c": 0.3353
+      },
+      "permuted_mean_loss_c": 0.645085,
+      "adaptive_action_counts": {
+        "cold": {
+          "-1": 164
+        },
+        "warm": {
+          "-1": 131
+        }
+      }
+    },
+    "IA_Des_Moines_17_E": {
+      "uniform": {
+        "days": 308,
+        "mean_range_loss_c": 0.7883,
+        "p90_range_loss_c": 1.7,
+        "mean_missed_high_c": 0.3782,
+        "mean_missed_low_c": 0.4101
+      },
+      "static": {
+        "days": 308,
+        "mean_range_loss_c": 0.7334,
+        "p90_range_loss_c": 1.6,
+        "mean_missed_high_c": 0.3237,
+        "mean_missed_low_c": 0.4097
+      },
+      "calendar": {
+        "days": 308,
+        "mean_range_loss_c": 0.7334,
+        "p90_range_loss_c": 1.6,
+        "mean_missed_high_c": 0.3237,
+        "mean_missed_low_c": 0.4097
+      },
+      "adaptive": {
+        "days": 308,
+        "mean_range_loss_c": 0.7334,
+        "p90_range_loss_c": 1.6,
+        "mean_missed_high_c": 0.3237,
+        "mean_missed_low_c": 0.4097,
+        "wins_ties_losses_vs_uniform": [
+          130,
+          75,
+          103
+        ],
+        "wins_ties_losses_vs_static": [
+          0,
+          308,
+          0
+        ],
+        "wins_ties_losses_vs_calendar": [
+          0,
+          308,
+          0
+        ]
+      },
+      "oracle": {
+        "days": 308,
+        "mean_range_loss_c": 0.5211,
+        "p90_range_loss_c": 1.4,
+        "mean_missed_high_c": 0.1127,
+        "mean_missed_low_c": 0.4084
+      },
+      "permuted_mean_loss_c": 0.733442,
+      "adaptive_action_counts": {
+        "cold": {
+          "-1": 148
+        },
+        "warm": {
+          "-1": 160
+        }
+      }
+    },
+    "LA_Lafayette_13_SE": {
+      "uniform": {
+        "days": 349,
+        "mean_range_loss_c": 1.1547,
+        "p90_range_loss_c": 2.0,
+        "mean_missed_high_c": 0.4367,
+        "mean_missed_low_c": 0.7181
+      },
+      "static": {
+        "days": 349,
+        "mean_range_loss_c": 1.0086,
+        "p90_range_loss_c": 1.9,
+        "mean_missed_high_c": 0.302,
+        "mean_missed_low_c": 0.7066
+      },
+      "calendar": {
+        "days": 349,
+        "mean_range_loss_c": 1.0086,
+        "p90_range_loss_c": 1.9,
+        "mean_missed_high_c": 0.302,
+        "mean_missed_low_c": 0.7066
+      },
+      "adaptive": {
+        "days": 349,
+        "mean_range_loss_c": 1.0086,
+        "p90_range_loss_c": 1.9,
+        "mean_missed_high_c": 0.302,
+        "mean_missed_low_c": 0.7066,
+        "wins_ties_losses_vs_uniform": [
+          169,
+          82,
+          98
+        ],
+        "wins_ties_losses_vs_static": [
+          0,
+          349,
+          0
+        ],
+        "wins_ties_losses_vs_calendar": [
+          0,
+          349,
+          0
+        ]
+      },
+      "oracle": {
+        "days": 349,
+        "mean_range_loss_c": 0.794,
+        "p90_range_loss_c": 1.5,
+        "mean_missed_high_c": 0.0894,
+        "mean_missed_low_c": 0.7046
+      },
+      "permuted_mean_loss_c": 1.008596,
+      "adaptive_action_counts": {
+        "cold": {
+          "-1": 169
+        },
+        "warm": {
+          "-1": 180
+        }
+      }
+    },
+    "MN_Goodridge_12_NNW": {
+      "uniform": {
+        "days": 331,
+        "mean_range_loss_c": 1.0637,
+        "p90_range_loss_c": 2.5,
+        "mean_missed_high_c": 0.4647,
+        "mean_missed_low_c": 0.5991
+      },
+      "static": {
+        "days": 331,
+        "mean_range_loss_c": 1.0097,
+        "p90_range_loss_c": 2.6,
+        "mean_missed_high_c": 0.4106,
+        "mean_missed_low_c": 0.5991
+      },
+      "calendar": {
+        "days": 331,
+        "mean_range_loss_c": 1.0097,
+        "p90_range_loss_c": 2.6,
+        "mean_missed_high_c": 0.4106,
+        "mean_missed_low_c": 0.5991
+      },
+      "adaptive": {
+        "days": 331,
+        "mean_range_loss_c": 1.0097,
+        "p90_range_loss_c": 2.6,
+        "mean_missed_high_c": 0.4106,
+        "mean_missed_low_c": 0.5991,
+        "wins_ties_losses_vs_uniform": [
+          136,
+          101,
+          94
+        ],
+        "wins_ties_losses_vs_static": [
+          0,
+          331,
+          0
+        ],
+        "wins_ties_losses_vs_calendar": [
+          0,
+          331,
+          0
+        ]
+      },
+      "oracle": {
+        "days": 331,
+        "mean_range_loss_c": 0.7795,
+        "p90_range_loss_c": 2.2,
+        "mean_missed_high_c": 0.1804,
+        "mean_missed_low_c": 0.5991
+      },
+      "permuted_mean_loss_c": 1.009668,
+      "adaptive_action_counts": {
+        "cold": {
+          "-1": 164
+        },
+        "warm": {
+          "-1": 167
+        }
+      }
+    },
+    "NM_Los_Alamos_13_W": {
+      "uniform": {
+        "days": 361,
+        "mean_range_loss_c": 1.2751,
+        "p90_range_loss_c": 2.6,
+        "mean_missed_high_c": 0.5022,
+        "mean_missed_low_c": 0.7729
+      },
+      "static": {
+        "days": 361,
+        "mean_range_loss_c": 1.205,
+        "p90_range_loss_c": 2.5,
+        "mean_missed_high_c": 0.4321,
+        "mean_missed_low_c": 0.7729
+      },
+      "calendar": {
+        "days": 361,
+        "mean_range_loss_c": 1.205,
+        "p90_range_loss_c": 2.5,
+        "mean_missed_high_c": 0.4321,
+        "mean_missed_low_c": 0.7729
+      },
+      "adaptive": {
+        "days": 361,
+        "mean_range_loss_c": 1.205,
+        "p90_range_loss_c": 2.5,
+        "mean_missed_high_c": 0.4321,
+        "mean_missed_low_c": 0.7729,
+        "wins_ties_losses_vs_uniform": [
+          153,
+          112,
+          96
+        ],
+        "wins_ties_losses_vs_static": [
+          0,
+          361,
+          0
+        ],
+        "wins_ties_losses_vs_calendar": [
+          0,
+          361,
+          0
+        ]
+      },
+      "oracle": {
+        "days": 361,
+        "mean_range_loss_c": 0.9122,
+        "p90_range_loss_c": 2.2,
+        "mean_missed_high_c": 0.1393,
+        "mean_missed_low_c": 0.7729
+      },
+      "permuted_mean_loss_c": 1.204986,
+      "adaptive_action_counts": {
+        "cold": {
+          "-1": 178
+        },
+        "warm": {
+          "-1": 183
+        }
+      }
+    },
+    "WV_Elkins_21_ENE": {
+      "uniform": {
+        "days": 361,
+        "mean_range_loss_c": 0.931,
+        "p90_range_loss_c": 2.1,
+        "mean_missed_high_c": 0.5083,
+        "mean_missed_low_c": 0.4227
+      },
+      "static": {
+        "days": 361,
+        "mean_range_loss_c": 0.9108,
+        "p90_range_loss_c": 1.8,
+        "mean_missed_high_c": 0.4886,
+        "mean_missed_low_c": 0.4222
+      },
+      "calendar": {
+        "days": 361,
+        "mean_range_loss_c": 0.9108,
+        "p90_range_loss_c": 1.8,
+        "mean_missed_high_c": 0.4886,
+        "mean_missed_low_c": 0.4222
+      },
+      "adaptive": {
+        "days": 361,
+        "mean_range_loss_c": 0.9108,
+        "p90_range_loss_c": 1.8,
+        "mean_missed_high_c": 0.4886,
+        "mean_missed_low_c": 0.4222,
+        "wins_ties_losses_vs_uniform": [
+          123,
+          113,
+          125
+        ],
+        "wins_ties_losses_vs_static": [
+          0,
+          361,
+          0
+        ],
+        "wins_ties_losses_vs_calendar": [
+          0,
+          361,
+          0
+        ]
+      },
+      "oracle": {
+        "days": 361,
+        "mean_range_loss_c": 0.6903,
+        "p90_range_loss_c": 1.6,
+        "mean_missed_high_c": 0.2704,
+        "mean_missed_low_c": 0.4199
+      },
+      "permuted_mean_loss_c": 0.910803,
+      "adaptive_action_counts": {
+        "cold": {
+          "-1": 179
+        },
+        "warm": {
+          "-1": 182
+        }
+      }
+    }
+  },
+  "site_equal_mean_loss_c": {
+    "uniform": 1.0022,
+    "static": 0.9188,
+    "calendar": 0.9188,
+    "adaptive": 0.9188,
+    "oracle": 0.6945
+  },
+  "site_equal_permuted_mean_loss_c": 0.918763,
+  "paired_block_interval_adaptive_gain_c": {
+    "uniform": [
+      0.060005,
+      0.106965
+    ],
+    "calendar": [
+      0.0,
+      0.0
+    ]
+  },
+  "practical_gate": {
+    "pass": false,
+    "complete_date_gate": false,
+    "sites_with_mean_gain_vs_both": 0,
+    "p90_gate": true
+  }
+}

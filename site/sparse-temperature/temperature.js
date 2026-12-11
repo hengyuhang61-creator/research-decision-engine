@@ -10,6 +10,13 @@ const words = {
   caption: "2025 年 NOAA 四个留出站点平均少算的温差（°C）。", station: "站点", uniform: "每四小时",
   "fixed-clusters": "固定时刻集中", "solar-clusters": "太阳时刻集中", "solar-spread": "太阳锚点＋补空档",
   scope: "完整温差用当地标准时一天内 24 个小时均温计算。示例日期有意呈现正反结果，表格包含全部符合完整性要求的日子。",
+  adaptiveJump: "后续研究：自适应取样",
+  adaptiveTitle: "上午的读数能改善下午的取样决策吗？",
+  adaptiveResult: "在六个新站的 2,005 个完整日，把 15:00–16:00 的观测窗提前一小时，平均少算的日温差从 1.002°C 降至 0.919°C。根据上午温度变化制定的策略每天都提前同一个时段，结果与固定提前完全一致。",
+  adaptiveCaption: "2023 年留出站点平均少算的日温差（°C）。汇总时各站等权。",
+  adaptiveDates: "完整日数", adaptiveFixed: "固定提前", adaptiveLive: "上午读数决策", adaptiveAverage: "各站等权",
+  adaptiveScope: "全部方案用 2022 年数据拟合。自适应方案只根据 07:00 和 11:00 开始、且已观测完毕的两个小时均温作决策。Bodega 的 295 个完整日低于预设的 300 日门槛。Goodridge 的第 90 百分位误差从 2.5°C 升至 2.6°C。用全天数据事后挑选可降至 0.695°C，量化了五个候选时段内还有多大改善空间。",
+  adaptiveCsv: "下载逐日误差 CSV", adaptiveJson: "下载完整结果 JSON",
   method: "方法与复算", install: "安装 RDE", feedback: "分享复现结果",
 };
 const plans = {
@@ -25,8 +32,11 @@ if (zh) {
   document.documentElement.lang = "zh-CN";
   document.title = words.title + " | Research Decision Engine";
   for (const node of document.querySelectorAll("[data-key]")) node.textContent = words[node.dataset.key];
-  Object.assign(el("language"), {href:"./", hreflang:"en", textContent:"English"});
+  Object.assign(el("language"), {href:"./" + location.hash, hreflang:"en", textContent:"English"});
   el("method").href = "https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/benchmarks/sparse-temperature/README.zh-CN.md";
+  el("adaptive-method").href = "https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/benchmarks/sparse-temperature/adaptive/README.zh-CN.md";
+} else {
+  el("language").href += location.hash;
 }
 
 function plot(day, samples) {
