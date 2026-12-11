@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>录取率差为什么变号了？ | RDE Living Manuscript</title>
+<meta name="description" content="比较两组粗率与标化率，逐层剔除检验敏感性，导出可编辑 Word、SVG 和计算记录。">
+<link rel="canonical" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/studio/rates/">
+<link rel="alternate" hreflang="en" href="https://hengyuhang61-creator.github.io/research-decision-engine/studio/rates/"><link rel="alternate" hreflang="zh-Hans" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/studio/rates/">
+<link rel="stylesheet" href="../../../studio/studio.css">
+<script defer src="../../../studio/compute.js"></script><script defer src="../../../studio/docx.js"></script><script defer src="../../../studio/rates/rates.js"></script>
+</head><body>
+<header><a class="logo" href="https://hengyuhang61-creator.github.io/research-decision-engine/">RDE</a><span>可更新稿件</span><nav><a href="../">风洞案例</a><a href="../../../studio/rates/">English</a>
+<button id="edit">使用自己的数据</button><button class="primary" id="word">导出 Word ↓</button></nav></header>
+<main>
+<div class="kicker"><span class="dot"></span>两组比较　/　直接标化</div>
+<h1 id="title">录取率差为什么变号了？</h1>
+<p class="intro" id="sub">伯克利，1973 年。同一批 4,526 份申请，女性减男性录取率差可以是 −14.165，也可以是 +4.264 个百分点。切换院系权重，查看原因。</p>
+<div class="actions" id="steps"><button data-m="0">原始粗率</button><button data-m="1">共同权重</button><button data-m="2">等权</button><button data-m="3" id="mix0"></button><button data-m="4" id="mix1"></button></div>
+<div class="workspace"><section>
+<div class="toolbar"><button id="main">率差对比</button><button id="omit">逐层剔除</button><button id="svg">下载 SVG ↓</button></div>
+<div id="plot"></div><p id="hint"></p>
+<div class="scroll"><table id="rows"></table></div>
+</section>
+<article><div class="kicker">论文　/　结果</div>
+<h2 id="headline"></h2><p id="claim" aria-live="polite"></p><div id="change"></div>
+<label for="note" class="kicker">作者段落　/　复算时保留</label>
+<textarea id="note" maxlength="800" rows="4">汇总计数无法判定歧视是否存在。现有数据没有分离申请人资历与院系选择的影响。</textarea>
+<div class="actions"><button id="json">保存分析 JSON ↓</button><button id="reset">恢复示例</button></div></article></div>
+<details open><summary>两种算法各自回答什么问题</summary>
+<p>粗率保留各组自己的申请分布。标化率差把两组放在相同的院系构成下比较。每层的率差乘以该层在目标总体中的占比，再逐层求和。共同权重按两组合计人数计算。逐层剔除图每次去掉一层，再将剩余权重归一化。</p>
+<p>Δ = 100 Σ wₛ (p₁ₛ − p₂ₛ) · 单位为百分点。仅描述样本，不提供置信区间或因果解释。</p></details>
+<footer><div><b>原始案例 · 六个院系</b><p>下方为固定研究稿。当前计算请用顶部导出。</p></div><div class="actions"><a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/UCBAdmissions.html">R · UCBAdmissions</a><a href="../../../studio/rates/analysis.docx">Word ↓</a><a href="../../../studio/rates/targets.svg">SVG ↓</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/living-manuscript/ADMISSIONS.md">Python ↗</a></div></footer>
+<dialog id="editor"><h2>比较两组数据</h2><p>粘贴不含引号的 CSV，按首次出现顺序用第一组减第二组。要求 2–10 个完整分层、整数事件数和总数。仅在本页计算，更换数据会重置作者段落。</p>
+<label for="csv">CSV</label><textarea rows="12" maxlength="8000" id="csv">group,stratum,events,total
+Female,A,89,108
+Male,A,512,825
+Female,B,17,25
+Male,B,353,560
+Female,C,202,593
+Male,C,120,325
+Female,D,131,375
+Male,D,138,417
+Female,E,94,393
+Male,E,53,191
+Female,F,24,341
+Male,F,22,373</textarea><p id="warning" role="alert"></p><div class="actions"><button id="cancel">取消</button><button id="apply" class="primary">复算</button></div></dialog>
+</main></body></html>

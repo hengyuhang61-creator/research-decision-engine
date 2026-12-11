@@ -21,7 +21,7 @@ Try the [airfoil writing case](../examples/scientific-writing-airfoil/README.md)
 
 ## Add research tools on demand
 
-From an installed 1.3-series wheel, `rde install-skill .agents/skills --skill rde-scientific-writing` installs the same writing Skill. The [full Codex plugin](codex.md) packages both Skills plus the optional MCP server. When the plugin already supplies the writing Skill, select that entry in the host.
+With rde-science 1.4 installed, `rde install-skill .agents/skills --skill rde-scientific-writing` installs the same writing Skill. The [full Codex plugin](codex.md) packages both Skills plus the optional MCP server. When the plugin already supplies the writing Skill, select that entry in the host.
 
 Start with the research request and the evidence the reader should be able to trace. A predictive study calls for a meaningful baseline and a split that matches what will be unseen. A mechanism claim calls for discriminating observations. RDE suggests research purposes, methods, and presentation priorities, and a host can combine these.
 

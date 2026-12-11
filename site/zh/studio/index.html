@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<title>根据风洞数据更新 Word 论文和图表 | RDE 可更新稿件</title>
+<meta content="用分组线性回归检验新增数据，更新论文结果段并导出可编辑 Word、SVG 和误差表。" name="description"/>
+<link href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/studio/" rel="canonical"/>
+<link href="https://hengyuhang61-creator.github.io/research-decision-engine/studio/" hreflang="en" rel="alternate"/>
+<link href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/studio/" hreflang="zh-Hans" rel="alternate"/>
+<link href="../../studio/studio.css" rel="stylesheet"/>
+<script defer="" src="../../studio/sample.js"></script>
+<script defer="" src="../../studio/compute.js"></script>
+<script defer="" src="../../studio/docx.js"></script>
+<script defer="" src="../../studio/studio.js"></script>
+</head>
+<body>
+<header><a class="logo" href="https://hengyuhang61-creator.github.io/research-decision-engine/">RDE</a><span>Research Studio</span>
+<nav><a data-en="Compare two rates" data-zh="比较两组比例" href="rates/">比较两组比例</a><button id="language">English</button><button data-en="Use my data" data-zh="使用自己的数据" id="edit">使用自己的数据</button><button class="primary" data-en="Export Word ↓" data-zh="导出当前 Word ↓" id="download">导出当前 Word ↓</button></nav></header>
+<main>
+<dialog id="editor">
+<form id="form" method="dialog">
+<h2 data-en="Analyze your measurements" data-zh="用自己的数据复算">用自己的数据复算</h2>
+<p data-en="Paste series,x,y with unique x per group. Each needs three fit points and one test point. Files stay in this tab. You can also reopen a saved project." data-zh="首行为 series,x,y。每组至少 3 个拟合点和 1 个检验点。每组 x 不重复。数据仅在本页计算。可打开此前保存的 JSON 项目。">首行为 series,x,y。每组至少 3 个拟合点和 1 个检验点。每组 x 不重复。数据仅在本页计算。可打开此前保存的 JSON 项目。</p>
+<input accept=".csv,.json,.txt" id="load" type="file"/>
+<textarea aria-label="CSV" id="csv" rows="7" spellcheck="false"></textarea>
+<div class="fields"><label><span data-en="x and units" data-zh="横轴与单位">横轴与单位</span><input id="xlabel" maxlength="36" required=""/></label>
+<label><span data-en="y and units" data-zh="纵轴与单位">纵轴与单位</span><input id="ylabel" maxlength="36" required=""/></label>
+<label><span data-en="Fit through x" data-zh="拟合上限 x">拟合上限 x</span><input id="cut" required="" step="any" type="number"/></label>
+<label><span data-en="Tolerance" data-zh="绝对误差容限">绝对误差容限</span><input id="eps" required="" step="any" type="number"/></label></div>
+<p id="warning" role="alert"></p>
+<div class="actions"><button data-en="Cancel" data-zh="取消" id="cancel" type="button">取消</button><button class="primary" data-en="Apply data" data-zh="计算并更新" type="submit">计算并更新</button></div>
+</form></dialog>
+<div class="kicker"><span class="dot"></span><span data-en="LIVING MANUSCRIPT　/　LOCAL COMPUTATION" data-zh="可更新稿件　/　本地实时计算">可更新稿件　/　本地实时计算</span></div>
+<h1 id="title">升力曲线的线性近似能用到几度？</h1>
+<p class="intro" id="sub">用三组 NACA 0012 风洞数据拟合并检验外推。可导出 Word 报告和 SVG 图。</p>
+<div class="actions" id="steps">
+<button data-cap="10.5" data-en="First draft　≤ 10.5°" data-zh="初稿　≤ 10.5°">初稿　≤ 10.5°</button>
+<button data-cap="17.5" data-en="Add 21 points　≤ 17.5°" data-zh="加入 21 个点　≤ 17.5°">加入 21 个点　≤ 17.5°</button>
+<button data-cap="19.5" data-en="All points　≤ 19.5°" data-zh="全部测点　≤ 19.5°">全部测点　≤ 19.5°</button>
+</div>
+<div class="workspace">
+<section>
+<div class="toolbar"><button data-en="Prediction errors" data-zh="预测误差" id="errorTab">预测误差</button><button data-en="Fit and data" data-zh="拟合与实测" id="fitTab">拟合与实测</button><button data-en="Save SVG ↓" data-zh="下载 SVG ↓" id="svg">下载 SVG ↓</button></div>
+<div id="plot"></div><div id="legend"></div>
+<div class="range"><label for="limit" id="rangeLabel"></label><output id="rangeOut"></output></div>
+<input aria-label="Test extent" id="limit" min="0" step="1" type="range"/>
+<div class="range"><label data-en="Absolute tolerance" data-zh="绝对误差容限" for="tol">绝对误差容限</label><input id="tol" min="0" step="any" type="number"/></div>
+<p id="hint"></p>
+</section>
+<article>
+<div class="kicker"><span data-en="MANUSCRIPT　/　RESULTS" data-zh="稿件　/　结果">稿件　/　结果</span><span id="status"></span></div>
+<h2 id="headline"></h2>
+<p aria-live="polite" id="claim"></p>
+<div id="change"></div>
+<label class="kicker" data-en="AUTHOR TEXT　/　EDIT TO KEEP" data-zh="作者段落　/　可编辑，复算时保留" for="note">作者段落　/　可编辑，复算时保留</label>
+<textarea id="note" maxlength="2500" rows="3"></textarea>
+<div class="actions"><button data-en="Save project ↓" data-zh="保存项目 ↓" id="save">保存项目 ↓</button><button data-en="Pointwise results ↓" data-zh="下载逐点结果 ↓" id="export">下载逐点结果 ↓</button></div>
+</article>
+</div>
+<details><summary data-en="Check the observations and predictions" data-zh="核对每个观测值与预测值">核对每个观测值与预测值</summary><div class="scroll"><table id="points"></table></div></details>
+<details><summary data-en="Why write it this way? Sources and Writing Atlas sample" data-zh="为什么这样写？查看论文实例与 Writing Atlas 样本">为什么这样写？查看论文实例与 Writing Atlas 样本</summary>
+<p data-en="Name the comparison and observed range before interpreting the result. In the fluid-dynamics sample, 42 of 58 papers with a figure reference in detected Results cited a figure in the opening paragraph. For computing the count was 32/60. These are noisy subject labels and descriptive counts." data-zh="先给出比较对象和实测范围，再解释哪些结论仍成立。流体力学标签下，能识别 Results 且引用图的 58 篇中，42 篇在首段引图。计算机科学标签下是 32/60。标签有误差，数字只描述本次样本。">先给出比较对象和实测范围，再解释哪些结论仍成立。流体力学标签下，能识别 Results 且引用图的 58 篇中，42 篇在首段引图。计算机科学标签下是 32/60。标签有误差，数字只描述本次样本。</p>
+<p><a data-en="Linking loads to individual blades" data-zh="涡轮载荷如何与图中叶片对应" href="https://doi.org/10.1016/j.heliyon.2019.e02441">涡轮载荷如何与图中叶片对应</a> · <a data-en="Reporting the control first" data-zh="如何先报告对照再解释变化" href="https://doi.org/10.1371/journal.pone.0299998">如何先报告对照再解释变化</a> · <a data-en="Counts and source locators" data-zh="400 篇的汇总与定位" href="../../studio/atlas.json">400 篇的汇总与定位</a></p>
+</details>
+<details><summary data-en="Method, scope and sources" data-zh="拟合方法、适用范围与来源">拟合方法、适用范围与来源</summary>
+<p data-en="Ordinary least squares with an intercept, separately by series. Any absolute test error above the chosen tolerance fails the check. Decisions use unrounded values. This checks one-variable linear extrapolation. It gives no confidence interval and does not review author text." data-zh="每组独立做带截距的普通最小二乘拟合。每个检验点权重相同，任一点绝对误差超过容限即不通过。判定使用未舍入数值。此工具只检验单变量线性外推，不估计置信区间。容限由使用者选择。不对作者段落自动做语义审查。">每组独立做带截距的普通最小二乘拟合。每个检验点权重相同，任一点绝对误差超过容限即不通过。判定使用未舍入数值。此工具只检验单变量线性外推，不估计置信区间。容限由使用者选择。不对作者段落自动做语义审查。</p>
+<p data-en="Example from Ladson, NASA TM 4074, Tables IX, XI and XIII at Mach 0.15. At 8.30° for No. 80 grit, TMR gives 0.8873 and the printed table 0.8872. The example uses TMR. The default decision survives substitution." data-zh="示例取自 Ladson，NASA TM 4074，表 IX、XI、XIII，马赫数 0.15。TMR 在 80 号砂粒 8.30° 处给出 0.8873，原表是 0.8872。示例采用 TMR，替换后默认判定不变。">示例取自 Ladson，NASA TM 4074，表 IX、XI、XIII，马赫数 0.15。TMR 在 80 号砂粒 8.30° 处给出 0.8873，原表是 0.8872。示例采用 TMR，替换后默认判定不变。</p>
+<a href="https://ntrs.nasa.gov/citations/19880019495">NASA TM 4074</a> · <a href="https://tmbwg.github.io/turbmodels/NACA0012_validation/CLCD_Ladson_expdata.dat">TMR data</a></details>
+<footer><div><b data-en="Full study　/　17.5° snapshot" data-zh="完整案例　/　17.5° 固定版本">完整案例　/　17.5° 固定版本</b><p data-en="These files come from the Python run. Export above uses your live settings." data-zh="下列文件来自 Python 实算。上方导出使用当前浏览器参数。">下列文件来自 Python 实算。上方导出使用当前浏览器参数。</p></div>
+<div class="actions"><a href="../../studio/study.pdf">PDF ↗</a><a href="../../studio/study.docx">Word ↓</a><a data-en="Python &amp; replay ↗" data-zh="源码与复算 ↗" href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/living-manuscript">源码与复算 ↗</a><button data-en="Reset demo" data-zh="恢复示例" id="reset">恢复示例</button></div></footer>
+</main></body></html>

@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Living Manuscript | Research Decision Engine</title>
+<title>Update a Word report from wind-tunnel data | RDE Living Manuscript</title>
+<meta name="description" content="Fit grouped linear regressions, check new observations against a tolerance and revise a Word report locally.">
+<link rel="canonical" href="https://hengyuhang61-creator.github.io/research-decision-engine/studio/">
+<link rel="alternate" hreflang="en" href="https://hengyuhang61-creator.github.io/research-decision-engine/studio/">
+<link rel="alternate" hreflang="zh-Hans" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/studio/">
 <link rel="stylesheet" href="studio.css">
 <script src="sample.js" defer></script>
 <script src="compute.js" defer></script>
@@ -13,7 +17,7 @@
 </head>
 <body>
 <header><a class="logo" href="https://hengyuhang61-creator.github.io/research-decision-engine/">RDE</a><span>Research Studio</span>
-<nav><button id="language">中文</button><button id="edit" data-zh="使用自己的数据">Use my data</button><button id="download" class="primary" data-zh="导出当前 Word ↓">Export Word ↓</button></nav></header>
+<nav><a href="rates/" data-zh="比较两组比例">Compare two rates</a><button id="language">中文</button><button id="edit" data-zh="使用自己的数据">Use my data</button><button id="download" class="primary" data-zh="导出当前 Word ↓">Export Word ↓</button></nav></header>
 <main>
 <dialog id="editor">
 <form method="dialog" id="form">
@@ -29,8 +33,8 @@
 <div class="actions"><button type="button" id="cancel" data-zh="取消">Cancel</button><button type="submit" class="primary" data-zh="计算并更新">Apply data</button></div>
 </form></dialog>
 <div class="kicker"><span class="dot"></span><span data-zh="可更新稿件　/　本地实时计算">LIVING MANUSCRIPT　/　LOCAL COMPUTATION</span></div>
-<h1 id="title"></h1>
-<p class="intro" id="sub"></p>
+<h1 id="title">Where does the lift curve stop being linear?</h1>
+<p class="intro" id="sub">NACA 0012. Fit three wind-tunnel series and check new data. Export editable Word and SVG.</p>
 <div id="steps" class="actions">
 <button data-cap="10.5" data-zh="初稿　≤ 10.5°">First draft　≤ 10.5°</button>
 <button data-cap="17.5" data-zh="加入 21 个点　≤ 17.5°">Add 21 points　≤ 17.5°</button>

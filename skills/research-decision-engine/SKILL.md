@@ -6,6 +6,8 @@ compatibility: Guidance uses ordinary file access. Optional RDE CLI and MCP requ
 
 # Research Decision Engine
 
+When an analysis changes, compare the old and new quantities, definitions, units and references. With rde-science 1.4+, run `rde claims before.json after.json` or use `compare_manuscript_claims` on two workspace snapshots. Each maps stable IDs to numeric estimate and reference plus unit, comparison, method and source strings. A change in estimand can reverse the direction without disproving the earlier number. Review unbound prose and citations separately. Without these tools, compare the source tables directly.
+
 ## Start with the scientific decision
 
 Identify the quantity, comparison, and decision the reader needs. Inspect the materials for what was measured, what was calculated, and which links would need new evidence. Choose the work that can change the answer. A predictive result needs data held out in the way the method will be used. A mechanism claim needs an observation that could distinguish it from a competing explanation. An exploratory result needs its data scope and the next discriminating test.

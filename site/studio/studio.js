@@ -1,6 +1,6 @@
 "use strict";
 const $=id=>document.getElementById(id);
-let zh=location.hash==="#zh"||navigator.language.startsWith("zh"),fit=false;
+let zh=location.hash==="#zh"||document.documentElement.lang==="zh-CN",fit=false;
 const t=(en,cn)=>zh?cn:en;
 const demo={data:SAMPLE,cut:6.5,tol:.05,x:"Angle of attack (deg)",y:"Section lift coefficient",limit:17.5};
 let state,groups,caps,s,figures,claim,loaded;

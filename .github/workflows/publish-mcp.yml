@@ -6,7 +6,7 @@ on:
       tag:
         description: Published stable GitHub release tag (vX.Y.Z)
         required: true
-        default: v1.3.0
+        default: v1.4.0
 
 permissions: {}
 

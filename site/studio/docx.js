@@ -35,14 +35,14 @@ async function raster(svg){
     return new Uint8Array(await blob.arrayBuffer());
   } finally {URL.revokeObjectURL(url)}
 }
-async function wordReport({title,claim,method,note,source,table,figures}){
+async function wordReport({title,claim,method,note,source,table,figures,equation="e = (a + bx) − y"}){
   const ns="http://schemas.openxmlformats.org/", rel=ns+"officeDocument/2006/relationships";
   const relations=items=>`<Relationships xmlns="${ns}package/2006/relationships">${items.map(([type,path],i)=>`<Relationship Id="rId${i+1}" Type="${rel}/${type}" Target="${path}"/>`).join("")}</Relationships>`;
   const text=(s,size=24,bold=false)=>`<w:p><w:pPr><w:spacing w:after="125"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="SimSun"/>${bold?"<w:b/>":""}<w:sz w:val="${size}"/></w:rPr><w:t xml:space="preserve">${esc(s).replaceAll("\n","</w:t><w:br/><w:t>")}</w:t></w:r></w:p>`;
   const plot=i=>`<w:p><w:r><w:drawing><wp:inline><wp:extent cx="5334000" cy="${Math.round(5334000*Number(figures[i-1][0].match(/height="(\d+)"/)[1])/680)}"/><wp:docPr id="${i}" name="Figure ${i}"/><a:graphic><a:graphicData uri="${ns}drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${i}" name="plot${i}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId${i}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="5334000" cy="${Math.round(5334000*Number(figures[i-1][0].match(/height="(\d+)"/)[1])/680)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
   const grid=`<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/></w:tblPr><w:tblGrid>${table[0].map(()=>'<w:gridCol w:w="1800"/>').join("")}</w:tblGrid>${table.map((row,i)=>`<w:tr>${row.map(v=>`<w:tc><w:tcPr><w:shd w:fill="${i===0?'DDEBEA':i%2?'F0F5F5':'FFFFFF'}"/></w:tcPr>${text(v,21,!i)}</w:tc>`).join("")}</w:tr>`).join("")}</w:tbl>`;
   const body=text(title,36,true)+text(claim)+text(method)+
-    '<w:p><m:oMath><m:r><m:t>e = (a + bx) − y</m:t></m:r></m:oMath></w:p>'+grid+text(note)+text(source,20)+
+    '<w:p><m:oMath><m:r><m:t>'+esc(equation)+'</m:t></m:r></m:oMath></w:p>'+grid+text(note)+text(source,20)+
     '<w:p><w:r><w:br w:type="page"/></w:r></w:p>'+plot(1)+text(figures[0][1],21)+plot(2)+text(figures[1][1],21);
   const xml=`<w:document xmlns:w="${ns}wordprocessingml/2006/main" xmlns:m="${ns}officeDocument/2006/math" xmlns:r="${rel}" xmlns:wp="${ns}drawingml/2006/wordprocessingDrawing" xmlns:a="${ns}drawingml/2006/main" xmlns:pic="${ns}drawingml/2006/picture"><w:body>${body}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   if(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/.test(xml)) throw Error("Invalid control character");

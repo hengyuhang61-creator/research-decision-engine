@@ -4,26 +4,22 @@
 
 For writing guidance alone, install the [standalone Scientific Writing Skill](scientific-writing.md#install-in-codex). It needs ordinary file access.
 
-For the CLI, use a wheel from this repository's GitHub Releases or build one from the source checkout. Python 3.11+ is required. The public package index has a project under the old distribution name. Use a direct URL or a local wheel so the installer gets this RDE. For the v1.3.0 CLI and stdio server:
+Install [rde-science from PyPI](https://pypi.org/project/rde-science/) with Python 3.11+. The base install includes manuscript claim checks. For the CLI and stdio server use
 
 ```sh
-uv tool install "rde-science[mcp] @ https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v1.3.0/rde_science-1.3.0-py3-none-any.whl"
+uv tool install "rde-science[mcp]==1.4.0"
 rde doctor
 ```
 
-To add the scientific and paper dependencies from a matching local wheel:
-
-```text
-uv tool install "rde-science[mcp,science,atlas] @ <absolute v1.3.0 wheel path or URL>"
-```
+For scientific plots and paper lookup, use `python -m pip install "rde-science[mcp,science,atlas]==1.4.0"` in a dedicated environment. An offline install can use a verified GitHub release wheel with matching dependencies.
 
 The [previous v1.2.0 release](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.2.0) has a separate wheel. Its feature set predates the standalone Scientific Writing entry. Version 1.3 changes the distribution name to `rde-science`. Its commands remain `rde` and `rde-mcp`, and Python code still imports `rde`. Install the new wheel in a fresh environment or uninstall the previous RDE wheel from its existing environment first. Confirm the old package through `python -m pip show research-decision-engine` and its recorded project URL before removing it; both distributions should not share one environment.
 
 ## Install from the MCP Registry
 
-Use the [official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.hengyuhang61-creator%2Fresearch-decision-engine) to find the public GitHub release and bundle checksum. For a client that accepts MCP Bundles and supports the uv runtime, open the [v1.3.0 bundle](https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v1.3.0/rde-science-1.3.0.mcpb) in the client. Keep `uv` on the client's PATH and choose a dedicated research directory when prompted. The bundle supplies the same wheel as the GitHub release.
+Use the [official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.hengyuhang61-creator%2Fresearch-decision-engine) to find the public GitHub release and bundle checksum. For a client that accepts MCP Bundles and supports the uv runtime, open the [v1.4.0 bundle](https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/v1.4.0/rde-science-1.4.0.mcpb) in the client. Keep `uv` on the client's PATH and choose a dedicated research directory when prompted. The bundle supplies the same wheel as the GitHub release.
 
-For a stdio client with no bundle support, install the public wheel above and configure the `rde-mcp` executable with `RDE_MCP_WORKSPACE` set to the absolute path of a dedicated research directory.
+For a stdio client with no bundle support, install the PyPI package with the mcp extra and configure the `rde-mcp` executable with `RDE_MCP_WORKSPACE` set to the absolute path of a dedicated research directory.
 
 ## Install or update the full Windows plugin
 

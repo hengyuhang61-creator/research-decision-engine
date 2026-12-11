@@ -57,6 +57,19 @@ def create_server(workspace, registry=None):
             plan_location(parent, (*stack, path))
         return path
 
+    @server.tool(annotations=read_only)
+    def compare_manuscript_claims(before: str, after: str) -> dict:
+        """Find reversed, withdrawn or redefined numerical conclusions after a rerun.
+
+        Two workspace-relative JSON files map claim IDs to estimate and reference
+        (numbers in one unit), unit, comparison, method and source (strings).
+        Returns old/new sentences, changed fields and review flags per ID.
+        Descriptive only. No inference about significance or unbound prose.
+        """
+        from .claims import compare_claims
+
+        return compare_claims(read(location(before)), read(location(after)))
+
     @server.tool()
     def prepare_task(task: dict, specification: str) -> dict:
         """Save a new typed research task and resolve it without requiring a shell.
