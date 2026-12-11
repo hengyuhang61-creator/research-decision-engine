@@ -14,6 +14,8 @@ When the conclusion depends on the literature, open the primary text. Find the e
 
 For research ideation, look for precedent with the same decision or failure mode. Define a comparison that could reject your proposed improvement. The [worked design example](references/research-practice.md#turn-a-research-lead-into-a-discriminating-test) shows how to compare observation schedules under a shared budget.
 
+For a sequential or adaptive decision, use [the adaptive replay design](references/research-practice.md#test-whether-an-adaptive-decision-earns-its-cost) to compare a live input with a matched fixed policy and test the value of its input at decision time.
+
 Plan, calculate and draft with the tools available to the host. For institution rules and task evidence, open [academic task routing](references/academic.md). For a bounded paper case, cohort statistic, or native figure or publication operation, open [scientific artifacts](references/scientific-artifacts.md). Use whichever reference serves the task. The guidance here and those references are usable without RDE MCP.
 
 For an unfamiliar method, missing scientific software, or repeated failure, use [research tool discovery](references/tool-discovery.md) to identify and try a suitable existing tool. For a profile comparison, a numerical acceptance claim, or a prediction from time-dependent inputs, use [research validation](references/research-validation.md) to decide what evidence the reported score supports.

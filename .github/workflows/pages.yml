@@ -15,6 +15,8 @@ jobs:
           cp site/index.html site/*.css site/*.js _site/
           cp -r site/sparse-temperature _site/
           cp benchmarks/sparse-temperature/{example-days,results}.json _site/sparse-temperature/
+          cp benchmarks/sparse-temperature/adaptive/results.json _site/sparse-temperature/adaptive-results.json
+          cp benchmarks/sparse-temperature/adaptive/daily.csv _site/sparse-temperature/adaptive-daily.csv
           cp docs/stage3/atlas-summary.json docs/stage3/*-response.svg _site/assets/
           cp docs/stage2/cfl-response.png docs/stage2/cfl-study-data.json _site/assets/
           cp docs/cases/cantilever/drawing.svg _site/assets/

@@ -1,0 +1,27 @@
+{
+  "development": {
+    "year": 2022,
+    "stations": ["AZ_Tucson_11_W", "IL_Champaign_9_SW", "ME_Limestone_4_NNW", "NC_Asheville_13_S"]
+  },
+  "confirmation": {
+    "year": 2023,
+    "stations": ["CA_Bodega_6_WSW", "IA_Des_Moines_17_E", "LA_Lafayette_13_SE", "MN_Goodridge_12_NNW", "NM_Los_Alamos_13_W", "WV_Elkins_21_ENE"]
+  },
+  "station_selection": "Six stations chosen by geography from NOAA's public filename listing before inspecting temperatures. No station overlaps the prior 2024/2025 study or the 2022 development set. No replacement for incomplete stations.",
+  "reference": "NOAA USCRN Hourly02 T_HR_AVG; complete local-standard-time dates of 24 hourly averages, labelled by the midpoint of each interval. Exclude missing or duplicated bins; no interpolation. Compare reported hourly proxies only.",
+  "hypothesis": "The completed morning temperature change carries transferable information about the most useful afternoon slot, beyond time-of-year and an optimized static slot.",
+  "decision_clock": "Learn on 2022 alone. Select uniform phase p from 0..3 by site-equal mean range loss, earlier phase on ties. All methods use six distinct bins. Keep p, p+4, p+8, p+16 and p+20. Replace p+12 by one of p+12 + [0,-1,+1,-2,+2]. Decide at p+9 local standard time, when the third hourly average is complete and before any candidate window begins.",
+  "strategies": {
+    "uniform": "The 2022 phase-selected uniform schedule, delta 0.",
+    "static": "Choose one delta globally using the development loss.",
+    "calendar": "Choose one delta for each half-year, April–September (warm) and October–March (cold).",
+    "adaptive": "Choose a delta per season and morning change class from the same action set. Change is T[p+8]-T[p+4]; falling <= -1.0 C, rising >= +1.0 C, otherwise flat. Fall back to calendar for cells with fewer than 30 development days or fewer than two development stations.",
+    "permuted expectation": "Diagnostic only. Analytically reassign adaptive actions across all dates in the same confirmation station and season, holding the action distribution fixed and removing day-specific alignment. No significance test or deployable schedule.",
+    "oracle": "Diagnostic only. Choose the least-loss delta with the full day visible. Provides an upper bound on attainable mean improvement when only this one bin can move."
+  },
+  "fitting": "Minimize exact mean lost range on development, with each station contributing equal total weight within the selected training group. Break equal scores in delta order [0,-1,+1,-2,+2].",
+  "primary": "Confirmation site-equal mean of full 24-hour range minus six-bin range, in degrees C. Report all sites, nearest-rank P90, missed high and low separately, paired win/tie/loss and the action distribution. Report contrast against uniform, static, calendar and permutation expectation. Tails and wins apply to actual or oracle schedules only.",
+  "practical_gate": "Each confirmation site must have at least 300 complete dates. Adaptation must reduce mean loss by at least 0.10 C versus both uniform and calendar at the same four of six sites. At every site it must increase P90 by at most 0.25 C versus either baseline. This is a design threshold, not a significance criterion.",
+  "uncertainty": "Conditional on these stations and year, 2000 paired non-overlapping 7-calendar-day block bootstrap replicates per site, independent sampling across sites, seed 20261211. Report 2.5% and 97.5% percentiles of station-equal paired mean gains vs uniform and calendar. Descriptive temporal sensitivity, no national sampling or future-year inference.",
+  "freeze": "Record this file's SHA-256 before downloading or parsing either cohort. Train once and evaluate the confirmation cohort with the frozen policy. Code corrections preserving this contract are allowed and logged. Case examples may use the best and worst held-out adaptive-minus-calendar contrasts to show both outcomes."
+}

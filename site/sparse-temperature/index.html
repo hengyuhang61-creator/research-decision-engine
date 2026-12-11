@@ -10,6 +10,7 @@
 <header><a href="../">Research Decision Engine</a><a id="language" href="?lang=zh" hreflang="zh">中文</a></header>
 <h1 data-key="title">Six readings, one day</h1>
 <p class="intro" data-key="intro">How much of a day’s temperature range can you capture in six hourly readings? Change the sampling plan on a real NOAA temperature record.</p>
+<p><a href="#adaptive" data-key="adaptiveJump">Follow-up study on adaptive sampling</a></p>
 <section class="panel">
   <div class="controls">
     <label><span data-key="day">Example day</span><select id="day" disabled></select></label>
@@ -29,6 +30,29 @@
 <tbody id="result"></tbody>
 </table></div>
 <p class="note" data-key="scope">The reference is the range of 24 hourly means in a local-standard-time day. Example days illustrate where plans diverge. The table uses all eligible days.</p>
+<section id="adaptive" aria-labelledby="adaptive-title">
+  <h2 id="adaptive-title" data-key="adaptiveTitle">Can morning readings improve the next sampling decision?</h2>
+  <p data-key="adaptiveResult">On 2,005 complete dates at six new stations, advancing the 15:00–16:00 window by one hour reduced mean missed range from 1.002°C to 0.919°C. The morning-driven policy chose the same advance every day and matched the fixed schedule.</p>
+  <div class="scroll"><table>
+    <caption data-key="adaptiveCaption">Mean missed daily range (°C) on 2023 confirmation dates. Site-equal average gives every station the same weight.</caption>
+    <thead><tr><th scope="col" data-key="station">Station</th><th scope="col" data-key="adaptiveDates">Dates</th><th scope="col" data-key="uniform">Every four hours</th><th scope="col" data-key="adaptiveFixed">Fixed advance</th><th scope="col" data-key="adaptiveLive">Morning-driven</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Bodega, CA</th><td>295</td><td>0.800</td><td>0.645</td><td>0.645</td></tr>
+      <tr><th scope="row">Des Moines, IA</th><td>308</td><td>0.788</td><td>0.733</td><td>0.733</td></tr>
+      <tr><th scope="row">Lafayette, LA</th><td>349</td><td>1.155</td><td>1.009</td><td>1.009</td></tr>
+      <tr><th scope="row">Goodridge, MN</th><td>331</td><td>1.064</td><td>1.010</td><td>1.010</td></tr>
+      <tr><th scope="row">Los Alamos, NM</th><td>361</td><td>1.275</td><td>1.205</td><td>1.205</td></tr>
+      <tr><th scope="row">Elkins, WV</th><td>361</td><td>0.931</td><td>0.911</td><td>0.911</td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row" data-key="adaptiveAverage">Site-equal average</th><td>2,005</td><td>1.002</td><td>0.919</td><td>0.919</td></tr></tfoot>
+  </table></div>
+  <p class="note" data-key="adaptiveScope">The team fitted all schedules on 2022 dates and used only completed 07:00 and 11:00 intervals to make the adaptive decision. Bodega had 295 of the required 300 dates. Goodridge’s 90th-percentile loss increased from 2.5°C to 2.6°C. A hindsight-only schedule reached 0.695°C, showing how much room remained within the same five choices.</p>
+  <div class="links">
+    <a id="adaptive-method" href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/benchmarks/sparse-temperature/adaptive" data-key="method">Methods and replay</a>
+    <a href="adaptive-daily.csv" download data-key="adaptiveCsv">Daily losses CSV</a>
+    <a href="adaptive-results.json" download data-key="adaptiveJson">Full results JSON</a>
+  </div>
+</section>
 <footer class="links">
 <a id="method" href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/benchmarks/sparse-temperature" data-key="method">Methods and replay</a>
 <a href="../#start" data-key="install">Install RDE</a>
