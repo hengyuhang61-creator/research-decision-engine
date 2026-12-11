@@ -5,6 +5,8 @@ description: Draft or substantively revise scientific papers, theses, abstracts,
 
 # RDE Scientific Writing
 
+When an analysis changes, compare the old and new quantities, definitions, units and references. With rde-science 1.4+, run `rde claims before.json after.json` or use `compare_manuscript_claims` on two workspace snapshots. Each maps stable IDs to numeric estimate and reference plus unit, comparison, method and source strings. A change in estimand can reverse the direction without disproving the earlier number. Review unbound prose and citations separately. Without these tools, compare the source tables directly.
+
 Read the requested manuscript section and its supporting materials. For a quick language edit, work on the given passage and preserve its scientific meaning. For drafting or substantive revision, first establish what the reader needs to decide, which observation can support that decision, and where that observation comes from.
 
 - **Frame the question.** Name the phenomenon or outcome, the comparator, and the conditions. Keep background that explains why the comparison matters or helps interpret it. Distinguish prediction, explanation, description, and evaluation of a method.

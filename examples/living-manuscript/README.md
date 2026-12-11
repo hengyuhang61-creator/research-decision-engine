@@ -1,5 +1,7 @@
 # Living Manuscript
 
+[Compare two rates, revise a Word paper or connect an executed notebook](ADMISSIONS.md). This second study requires RDE 1.4. The original lift example below retains its own pinned requirements.
+
 [Open the interactive study](https://hengyuhang61-creator.github.io/research-decision-engine/studio/) · [Three-page paper](https://hengyuhang61-creator.github.io/research-decision-engine/studio/study.pdf) · [Editable Word](https://hengyuhang61-creator.github.io/research-decision-engine/studio/study.docx) · [Notebook](replay.ipynb)
 
 **Can you still use a low-angle lift slope when the next tunnel measurements arrive?** Choose the first draft, edit the author paragraph, then add 21 observations. Check the first miss, compare the measured and fitted curves and export a new report. The browser uses local JavaScript, no external scripts, uploads or model calls. To work offline, open `site/studio/index.html` from the repository with its sibling files.

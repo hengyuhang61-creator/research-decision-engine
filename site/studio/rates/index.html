@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>When does the admission gap change sign? | RDE Living Manuscript</title>
+<meta name="description" content="Recalculate standardized rate differences for two groups, check each stratum and update an editable Word report.">
+<link rel="canonical" href="https://hengyuhang61-creator.github.io/research-decision-engine/studio/rates/">
+<link rel="alternate" hreflang="en" href="https://hengyuhang61-creator.github.io/research-decision-engine/studio/rates/"><link rel="alternate" hreflang="zh-Hans" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/studio/rates/">
+<link rel="stylesheet" href="../studio.css">
+<script defer src="../compute.js"></script><script defer src="../docx.js"></script><script defer src="../rates/rates.js"></script>
+</head><body>
+<header><a class="logo" href="https://hengyuhang61-creator.github.io/research-decision-engine/">RDE</a><span>Living Manuscript</span><nav><a href="../">Wind tunnel</a><a href="../../zh/studio/rates/">中文</a>
+<button id="edit">Use my data</button><button class="primary" id="word">Export Word ↓</button></nav></header>
+<main>
+<div class="kicker"><span class="dot"></span>TWO GROUPS  /  DIRECT STANDARDIZATION</div>
+<h1 id="title">When does the admission gap change sign?</h1>
+<p class="intro" id="sub">Berkeley, 1973. The same 4,526 applications yield −14.165 or +4.264 percentage points. Change the department mix to see why.</p>
+<div class="actions" id="steps"><button data-m="0">Crude rates</button><button data-m="1">Pooled weights</button><button data-m="2">Equal weights</button><button data-m="3" id="mix0"></button><button data-m="4" id="mix1"></button></div>
+<div class="workspace"><section>
+<div class="toolbar"><button id="main">Rate difference</button><button id="omit">Leave one out</button><button id="svg">Save SVG ↓</button></div>
+<div id="plot"></div><p id="hint"></p>
+<div class="scroll"><table id="rows"></table></div>
+</section>
+<article><div class="kicker">MANUSCRIPT　/　RESULTS</div>
+<h2 id="headline"></h2><p id="claim" aria-live="polite"></p><div id="change"></div>
+<label for="note" class="kicker">AUTHOR NOTE　/　KEPT DURING RECALCULATION</label>
+<textarea id="note" maxlength="800" rows="4">The counts do not establish discrimination or its absence. Qualifications and selection into departments remain unresolved.</textarea>
+<div class="actions"><button id="json">Save analysis ↓</button><button id="reset">Reset sample</button></div></article></div>
+<details open><summary>Two different questions</summary>
+<p>Crude rates reflect where each group applied. A standardized gap compares both groups at a common mix. For each stratum s, multiply its rate difference by its share of the target, then sum. Pooled weights use both groups together. The leave-one-out graph removes a stratum and renormalizes pooled weights.</p>
+<p>Δ = 100 Σ wₛ (p₁ₛ − p₂ₛ) · percentage points. Descriptive only. No confidence intervals or causal interpretation.</p></details>
+<footer><div><b>Original example · six departments</b><p>Fixed study files below. Export above for live results.</p></div><div class="actions"><a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/UCBAdmissions.html">R · UCBAdmissions</a><a href="../rates/analysis.docx">Word ↓</a><a href="../rates/targets.svg">SVG ↓</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/living-manuscript/ADMISSIONS.md">Python ↗</a></div></footer>
+<dialog id="editor"><h2>Compare two groups</h2><p>Paste unquoted CSV. First group minus second. Use 2–10 complete strata, integer event counts and totals. Processed in this tab. Applying new data resets the note.</p>
+<label for="csv">CSV</label><textarea rows="12" maxlength="8000" id="csv">group,stratum,events,total
+Female,A,89,108
+Male,A,512,825
+Female,B,17,25
+Male,B,353,560
+Female,C,202,593
+Male,C,120,325
+Female,D,131,375
+Male,D,138,417
+Female,E,94,393
+Male,E,53,191
+Female,F,24,341
+Male,F,22,373</textarea><p id="warning" role="alert"></p><div class="actions"><button id="cancel">Cancel</button><button id="apply" class="primary">Recalculate</button></div></dialog>
+</main></body></html>

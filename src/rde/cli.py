@@ -33,6 +33,11 @@ def _parser():
     from .cli_v1 import configure as configure_v1
 
     commands.add_parser("doctor", help="Inspect local scientific tool availability")
+    claims = commands.add_parser("claims", help="Check changed numeric conclusions between JSON snapshots")
+    claims.add_argument("before", type=Path)
+    claims.add_argument("after", type=Path)
+    claims.add_argument("--draft", type=Path, help="Previous Markdown with managed lines")
+    claims.add_argument("--save", type=Path, help="Create new Markdown, never overwrite")
     configure_atlas(commands)
     configure_v1(commands)
     discover = commands.add_parser("discover", help="Match available capabilities to typed requirements")
@@ -168,7 +173,19 @@ def main(argv=None):
     status = 0
     try:
         command = args.command
-        if command == "install-skill":
+        if command == "claims":
+            from .claims import compare_claims, revise_markdown
+
+            before, after = read(args.before), read(args.after)
+            data = compare_claims(before, after)
+            if args.draft and not args.save:
+                raise ValueError("Use --save NEW.md with --draft")
+            if args.save:
+                draft = args.draft.read_bytes().decode("utf-8") if args.draft else None
+                updated = revise_markdown(before, after, draft)
+                with args.save.open("x", encoding="utf-8", newline="") as target:
+                    target.write(updated)
+        elif command == "install-skill":
             data = _install_skill(args.skills_directory, args.skill)
         elif command == "academic":
             from .academic_cli import execute as execute_academic

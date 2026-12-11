@@ -1,10 +1,21 @@
 # Research Decision Engine
 
-**From AI-generated text to real AI-executed work.**
+Check which numerical claims changed after a rerun, revise the results and export an editable manuscript.
+
+**[Compare two rates in your browser](https://hengyuhang61-creator.github.io/research-decision-engine/studio/rates/)** · [中文研究台](https://hengyuhang61-creator.github.io/research-decision-engine/zh/studio/rates/) · [Download the Word study](https://hengyuhang61-creator.github.io/research-decision-engine/studio/rates/analysis.docx) · [Python and Jupyter example](https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/examples/living-manuscript/ADMISSIONS.md)
+
+The same 4,526 Berkeley applications give a female minus male admission gap of −14.165 percentage points in aggregate and +4.264 under a common department mix. Remove department A and the standardized gap shrinks to +0.087. Try your own counts or track changes to estimates from any analysis.
+
+```sh
+python -m pip install rde-science
+rde claims before.json after.json
+```
+
+[Snapshot format and a runnable example](https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/claims.md) · [MCP setup](https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/codex.md) · [PyPI](https://pypi.org/project/rde-science/)
 
 **What happens to your paper when the next measurements disagree?**
 
-[**Open Living Manuscript**](https://hengyuhang61-creator.github.io/research-decision-engine/studio/) · [中文体验](https://hengyuhang61-creator.github.io/research-decision-engine/studio/#zh) · [Read the study](https://hengyuhang61-creator.github.io/research-decision-engine/studio/study.pdf) · [Download editable Word](https://hengyuhang61-creator.github.io/research-decision-engine/studio/study.docx)
+[**Open Living Manuscript**](https://hengyuhang61-creator.github.io/research-decision-engine/studio/) · [中文体验](https://hengyuhang61-creator.github.io/research-decision-engine/zh/studio/) · [Read the study](https://hengyuhang61-creator.github.io/research-decision-engine/studio/study.pdf) · [Download editable Word](https://hengyuhang61-creator.github.io/research-decision-engine/studio/study.docx)
 
 Six wind-tunnel measurements agree with a linear NACA 0012 lift model to within 0.05. Add 21 more and 15 miss that tolerance. Change the range or paste your own grouped CSV. The browser fits the lines locally, rewrites the result and exports a Word report with a native table, equation and two plots. No account or server needed.
 
@@ -45,7 +56,7 @@ npx skills add hengyuhang61-creator/research-decision-engine --skill rde-scienti
 | Compare CFD profiles or investigate forecasting leakage | [Research audits](#standalone-audits-and-regression-assets) |
 | Find a suitable scientific tool or Skill for a new task | [Research tool discovery](skills/research-decision-engine/references/tool-discovery.md) |
 
-The [v1.3.0 stable release](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.3.0) includes both Agent Skills, the Python CLI, and the MCP server. The standalone research audits run from the source checkout. The before/after example documents one real revision. [Full installation](docs/codex.md)
+The [v1.4.0 stable release](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.4.0) includes both Agent Skills, the Python CLI, and the MCP server. The standalone research audits run from the source checkout. The before/after example documents one real revision. [Full installation](docs/codex.md)
 
 ## Plan an academic task
 

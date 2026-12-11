@@ -4,14 +4,14 @@ Use the exact software version or Git commit you actually ran. Include the relev
 
 ## Software
 
-For the stable package or registered MCP bundle, cite **Research Decision Engine contributors. Research Decision Engine, v1.3.0. Computer software (MIT).** Use the [stable release](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.3.0) as the version URL. Cite installation from a later source checkout by its commit SHA. GitHub’s [project citation metadata](../CITATION.cff) intentionally identifies the project without assigning a version to every source checkout.
+For the stable package or registered MCP bundle, cite **Research Decision Engine contributors. Research Decision Engine, v1.4.0. Computer software (MIT).** Use the [stable release](https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.4.0) as the version URL. Cite installation from a later source checkout by its commit SHA. GitHub’s [project citation metadata](../CITATION.cff) intentionally identifies the project without assigning a version to every source checkout.
 
 ```bibtex
 @software{rde_v130,
   author  = {{Research Decision Engine contributors}},
   title   = {Research Decision Engine},
-  version = {1.3.0},
-  url     = {https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.3.0}
+  version = {1.4.0},
+  url     = {https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.4.0}
 }
 ```
 

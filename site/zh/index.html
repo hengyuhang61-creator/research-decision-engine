@@ -20,9 +20,12 @@
 <article>
 <h1>科研 Agent Skills 与可复算案例</h1>
 <p class="lead">用 RDE 从原始资料读论文、复核实验和编辑稿件。每个案例列出结果如何计算、数据从哪里来，以及证据适用于什么问题。</p>
+<h2>同一批数据，换一种权重，结论会变吗？</h2>
+<p>用伯克利 4,526 份申请比较粗率和标化率，检查结果对单个院系的依赖。可以粘贴自己的计数，下载 Word 和 SVG。</p>
+<div class="links"><a class="primary" href="studio/rates/">比较两组比例</a><a href="../studio/rates/analysis.docx">下载研究稿</a></div>
 <h2>追加 21 个测点，论文里的结论还成立吗？</h2>
 <p>NACA 0012 风洞实验中，前 6 个检验点都满足 0.05 的升力系数容限。扩展到 27 个后，有 15 个超限。改变范围或导入自己的 CSV，直接查看图、结果段和撤回原因，下载可编辑 Word。</p>
-<div class="links"><a class="primary" href="../studio/#zh">打开可更新稿件</a><a href="../studio/study.pdf">读完整论文</a><a href="../studio/study.docx">下载 Word</a></div>
+<div class="links"><a class="primary" href="studio/">打开可更新稿件</a><a href="../studio/study.pdf">读完整论文</a><a href="../studio/study.docx">下载 Word</a></div>
 <h2>从你要解决的问题出发</h2>
 <dl>
 <dt><a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/sparse-temperature/">每天量六次温度，如何尽量少漏日温差？</a></dt><dd>NOAA 留出检验比较固定提前与实时调整，另有可操作的逐时曲线。</dd>
@@ -30,10 +33,10 @@
 <dt><a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/forecast-data-leakage/">时间拆分之后，预测还能怎么泄漏？</a></dt><dd>以 UCI 和 NASA 的可复算案例核查特征发布时间与预测时点选择。</dd>
 <dt><a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/solver-verification/">残差下降后还要检查什么？</a></dt><dd>运行 SolverFails 复算数值误差、观测支持和接受规则。</dd>
 </dl>
-<h2>安装和使用</h2>
+<h2>安装和使用</h2><p>Python 3.11+ · <code>python -m pip install rde-science</code> · <a href="https://pypi.org/project/rde-science/">PyPI</a></p>
 <p>只需要论文阅读、稿件修改或规划，可先装项目级 Skill。需要运行计算或调用原生软件时，再按文档选择 CLI 或 MCP。</p>
 <pre><code>npx skills add hengyuhang61-creator/research-decision-engine --skill research-decision-engine --agent codex -y</code></pre>
-<p class="links"><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/quickstart.zh-CN.md">中文安装和快速开始</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/scientific-writing-airfoil">英文论文的可编辑修订案例</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.3.0">v1.3.0 正式发行</a></p>
+<p class="links"><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/quickstart.zh-CN.md">中文安装和快速开始</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/scientific-writing-airfoil">英文论文的可编辑修订案例</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.4.0">v1.4.0 正式发行</a></p>
 </article>
 </main>
 <footer aria-label="相关研究与引用">

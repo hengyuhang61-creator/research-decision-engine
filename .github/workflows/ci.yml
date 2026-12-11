@@ -99,13 +99,13 @@ jobs:
       - run: python replay/outlet_traction_witness.py
       - run: python challenge/verify.py
   release-stable:
-    name: Publish stable RDE 1.3.0
+    name: Publish stable RDE 1.4.0
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [protocol, native-su2, native-longley, standalone-profile-audit, standalone-solverfails]
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    concurrency: rde-release-v1.3.0
+    concurrency: rde-release-v1.4.0
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -117,7 +117,7 @@ jobs:
         run: |
           set -euo pipefail
           version="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
-          if [[ "$version" != "1.3.0" ]]; then exit 0; fi
+          if [[ "$version" != "1.4.0" ]]; then exit 0; fi
           tag="v$version"
           if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
           python -m pip install build twine
@@ -126,5 +126,5 @@ jobs:
           python scripts/package-release.py
           printf '%s\n' "$GITHUB_SHA" > dist/source-commit.txt
           gh release create "$tag" --target "$GITHUB_SHA" --latest \
-            --title "RDE 1.3.0" --notes-file "docs/release-notes/$version.md" \
+            --title "RDE 1.4.0" --notes-file "docs/release-notes/$version.md" \
             dist/*.whl dist/*.tar.gz dist/*.zip dist/*.mcpb dist/server.json dist/source-commit.txt dist/SHA256SUMS.txt
