@@ -8,3 +8,4 @@ label{display:grid;gap:.35rem;font-size:.84rem;font-weight:650;max-width:100%}se
 #chart svg{display:block;width:100%;height:auto}#hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.35rem,1fr));gap:.35rem;margin-bottom:.75rem}
 button[aria-pressed=true]{background:#e8f4ef;border-color:var(--green);font-weight:700}button:disabled{opacity:.55}
 .links,.note,caption{font-size:.9rem}.links{margin-top:1rem}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}caption{text-align:left;color:var(--muted);margin-bottom:.45rem}th,td{text-align:right;padding:.5rem;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}.note{color:var(--muted)}footer{border-top:1px solid var(--line);padding-top:.9rem}
+pre{overflow:auto;padding:1rem;background:white;border:1px solid var(--line);border-radius:.35rem}

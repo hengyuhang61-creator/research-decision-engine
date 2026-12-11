@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="每天测六次气温会漏掉多少日温差？查看 NOAA 留出站点的均匀、固定提前和自适应方案，下载数据和复算代码。">
+<title>小时气温取样：每天测六次会漏掉多少日温差？ | RDE</title>
+<link rel="canonical" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/sparse-temperature/">
+<link rel="alternate" hreflang="en" href="https://hengyuhang61-creator.github.io/research-decision-engine/sparse-temperature/">
+<link rel="alternate" hreflang="zh-Hans" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/sparse-temperature/">
+<link rel="alternate" hreflang="x-default" href="https://hengyuhang61-creator.github.io/research-decision-engine/sparse-temperature/">
+<link href="../../sparse-temperature/temperature.css" rel="stylesheet"><script defer src="../../sparse-temperature/temperature.js"></script>
+</head>
+<body><main>
+<header><a href="../">Research Decision Engine 中文</a><a id="language" href="../../sparse-temperature/" hreflang="en" lang="en">English</a></header>
+<h1>每天测六次气温会漏掉多少日温差？</h1>
+<p class="intro">用 NOAA 的真实小时均温查看日内变化，比较每天只保留六个观测时段会少算多少。你可以切换日期、方案，也可以自己选六个时段。</p>
+<p><a href="#adaptive">继续看实时读数驱动的取样研究</a></p>
+<section class="panel">
+  <div class="controls">
+    <label><span>示例日期</span><select id="day" disabled></select></label>
+    <label><span>取样方案</span><select id="plan" disabled></select></label>
+    <span class="legend">● 选中的小时均温</span>
+  </div>
+  <div class="readout" role="status"><span><small>完整温差</small><strong id="full">—</strong></span><span><small>测得温差</small><strong id="captured">—</strong></span><span><small>少算温差</small><strong id="missed">—</strong></span></div>
+  <div id="chart"></div>
+  <div id="custom" hidden><p>选六个时段。先取消一个时段，再添加另一个。</p><div id="hours"></div></div>
+  <div class="links"><a id="svg" download="temperature.svg">可编辑 SVG</a><a id="csv" download="temperature.csv">当日 CSV</a></div>
+</section>
+<h2>四站 1,420 个完整日，均匀取样漏得更少</h2>
+<p>均匀方案平均少算 1.09°C，太阳时刻集中方案少算 1.79°C。集中方案在三个站赢的日子比输的多，几次较大的误差使其四站平均结果都更差。</p>
+<div class="scroll"><table>
+<caption>2025 年 NOAA 四个留出站点平均少算的日温差（°C）。</caption>
+<thead><tr><th scope="col">站点</th><th scope="col">每四小时</th><th scope="col">固定时刻集中</th><th scope="col">太阳时刻集中</th><th scope="col">太阳锚点加补空档</th></tr></thead>
+<tbody>
+<tr><th scope="row">Boulder, CO</th><td>1.39</td><td>3.36</td><td>3.21</td><td>1.47</td></tr>
+<tr><th scope="row">Everglades City, FL</th><td>1.04</td><td>1.29</td><td>1.31</td><td>1.20</td></tr>
+<tr><th scope="row">Medora, ND</th><td>0.99</td><td>1.78</td><td>1.60</td><td>0.86</td></tr>
+<tr><th scope="row">Quinault, WA</th><td>0.94</td><td>1.12</td><td>1.04</td><td>1.00</td></tr>
+</tbody>
+</table></div>
+<p class="note">完整温差用当地标准时一天内 24 个小时均温计算。互动图有意呈现正反例，表格汇总所有合格日期。</p>
+<section id="adaptive" aria-labelledby="adaptive-title">
+<h2 id="adaptive-title">上午的读数能改善下午的取样决策吗？</h2>
+<p>在六个新站的 2,005 个完整日，把 15:00–16:00 的观测窗提前一小时，平均少算的日温差从 1.002°C 降至 0.919°C。按上午温度变化拟合的策略每天都选同一个时段，结果与固定提前完全一致。</p>
+<div class="scroll"><table>
+<caption>2023 年留出站点平均少算的日温差（°C）。汇总时各站等权。</caption>
+<thead><tr><th scope="col">站点</th><th scope="col">完整日数</th><th scope="col">每四小时</th><th scope="col">固定提前</th><th scope="col">上午读数决策</th></tr></thead>
+<tbody>
+<tr><th scope="row">Bodega, CA</th><td>295</td><td>0.800</td><td>0.645</td><td>0.645</td></tr>
+<tr><th scope="row">Des Moines, IA</th><td>308</td><td>0.788</td><td>0.733</td><td>0.733</td></tr>
+<tr><th scope="row">Lafayette, LA</th><td>349</td><td>1.155</td><td>1.009</td><td>1.009</td></tr>
+<tr><th scope="row">Goodridge, MN</th><td>331</td><td>1.064</td><td>1.010</td><td>1.010</td></tr>
+<tr><th scope="row">Los Alamos, NM</th><td>361</td><td>1.275</td><td>1.205</td><td>1.205</td></tr>
+<tr><th scope="row">Elkins, WV</th><td>361</td><td>0.931</td><td>0.911</td><td>0.911</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">各站等权</th><td>2,005</td><td>1.002</td><td>0.919</td><td>0.919</td></tr></tfoot>
+</table></div>
+<p class="note">全部方案用 2022 年数据拟合。Bodega 的 295 个完整日低于预设的 300 日门槛。Goodridge 的第 90 百分位误差从 2.5°C 升至 2.6°C。用全天数据事后挑选可降至 0.695°C，量化了五个候选时段内的改善空间。</p>
+<p class="links">
+<a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/60f993ad998c667638c92c578f2bbd04990a8bc3/benchmarks/sparse-temperature/adaptive/README.zh-CN.md">固定版方法与复算</a>
+<a href="../../sparse-temperature/adaptive-daily.csv" download>下载逐日误差 CSV</a>
+<a href="../../sparse-temperature/adaptive-results.json" download>下载完整结果 JSON</a>
+</p>
+</section>
+<h2>复算与时间标签勘误</h2>
+<p>在仓库根目录用 Python 3.11 或更新版本运行。第一条命令获取十个站点年的 NOAA 原始记录，核查哈希并计算结果。第二条独立拟合和复算。</p>
+<pre><code>python benchmarks/sparse-temperature/adaptive/replay_adaptive.py --cache uscrn-cache --out adaptive-results
+python benchmarks/sparse-temperature/adaptive/verify_adaptive.py --cache uscrn-cache --results adaptive-results</code></pre>
+<p>NOAA 原始当地标准时时标是小时的结束时刻。内部编号 11 对应 11:00–12:00，图上标在 11:30。12:00 作决定时，该小时均温已完成，最早候选 13:00 开始。</p>
+<p class="links"><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/benchmarks/sparse-temperature/adaptive/TIME_LABEL_ERRATUM.md#中文说明">时间标签勘误及校核</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/cite.md#evidence-snapshots">引用与数据来源</a></p>
+<footer class="links">
+<a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/v1.3.0/benchmarks/sparse-temperature/README.zh-CN.md">原始采样研究</a>
+<a href="../cases/forecast-data-leakage/">继续核查预测时点与数据可用性</a>
+<a href="../">更多案例</a>
+<a href="https://github.com/hengyuhang61-creator/research-decision-engine/issues/new?template=research-case.yml">分享复现结果</a>
+<a href="https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/README.txt">NOAA USCRN 字段定义</a>
+</footer>
+<noscript>研究正文、表格和下载无需 JavaScript；切换曲线及自选取样时段需要 JavaScript。</noscript>
+</main></body></html>

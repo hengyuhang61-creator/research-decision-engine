@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="复算 UCI 单车需求和 NASA C-MAPSS 剩余寿命实例，检查预测发出时哪些输入可见、发出时点如何选择。">
+<title>按时间切分也会发生预测信息泄漏 | Research Decision Engine</title>
+<link rel="canonical" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/forecast-data-leakage/">
+<link rel="alternate" hreflang="en" href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/forecast-data-leakage/">
+<link rel="alternate" hreflang="zh-Hans" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/forecast-data-leakage/">
+<link rel="alternate" hreflang="x-default" href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/forecast-data-leakage/">
+<link rel="stylesheet" href="https://hengyuhang61-creator.github.io/research-decision-engine/site.css">
+</head>
+<body>
+<header>
+<a class="mark" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/" aria-label="Research Decision Engine">RDE</a>
+<nav aria-label="导航"><a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/">研究案例</a><a href="https://hengyuhang61-creator.github.io/research-decision-engine/#start">安装</a><a href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/forecast-data-leakage/" hreflang="en" lang="en">English</a></nav>
+</header>
+<main class="case">
+<article>
+<h1>按时间切分也会发生预测信息泄漏</h1>
+<p class="lead">训练与测试按日期分开后，还要核查两个问题：特征何时发布，预测时点由什么决定。</p>
+<h2>单车需求：输入包含了目标分项</h2>
+<p>UCI 单车需求回放用同一线性模型和 8,719 个共同留出小时。仅用日历变量，MAE 为 119.37 次租借/小时。加上一小时总量，MAE 为 57.34。把本小时的临时用户数与注册用户数喂给模型，MAE 变成零，因为两者相加就是本小时总量。上一小时总量的收益也取决于数据是否能在预测发出前送达。</p>
+<figure><img src="https://hengyuhang61-creator.github.io/research-decision-engine/assets/forecast-errors.svg" alt="三种方案的留出误差：119.37、57.34 和 0 次租借每小时" width="800"><figcaption>零误差来自故意引入的泄漏，三个方案使用相同的留出行。</figcaption></figure>
+<h2>发动机剩余寿命：预测时点暴露了答案</h2>
+<p>另一个可复算示例取 NASA C-MAPSS FD001 的 100 条模拟轨迹，用事后已知的总寿命乘以 80% 后向下取整确定每条轨迹的预测时点。这会直接暴露 62 条轨迹的总寿命，另外 38 条也只剩两个候选值。因此不看任何传感器数据就可得到约 0.308 循环的中点 RMSE。NASA 未规定这种部署方法，示例也不表明已具备真实机队预报能力。</p>
+<h2>怎样复核一次预测</h2>
+<pre><code>cd examples/bike-sharing-forecast
+python -m pip install "scikit-learn&gt;=1.6,&lt;2" "matplotlib&gt;=3.9,&lt;4"
+python replay.py bike-sharing-dataset.zip run</code></pre>
+<p>锁定预测时点、输入发布时间和分组边界。删除目标时段及未来行后重算特征，再扰动不可见值验证模型输入是否变化。两种方案使用相同留出行，并单独检查发出时点是否利用了结局。</p>
+<p class="links"><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/60f993ad998c667638c92c578f2bbd04990a8bc3/examples/bike-sharing-forecast">固定版本单车回放</a><a href="https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip">下载 UCI 数据</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/aeb58fa34441437f80cc25ec53117f7533692322/benchmarks/point-in-time/cmapss-issue-time">FD001 开放 PR 固定源码</a><a href="https://data.nasa.gov/docs/legacy/CMAPSSData.zip">下载 NASA 归档</a><a href="https://doi.org/10.24432/C5W894">UCI 数据引用</a></p>
+</article>
+</main>
+<footer aria-label="相关研究与引用">
+<a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/sparse-temperature/">小时气温取样</a>
+<a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/cfd-profile-validation/">CFD 剖面对照</a>
+<a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/solver-verification/">求解结果验收</a>
+<a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/cite.md">引用与数据来源</a>
+<a href="https://github.com/hengyuhang61-creator/research-decision-engine/issues/new?template=research-case.yml">提交复现反馈</a>
+</footer>
+</body>
+</html>

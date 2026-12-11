@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="从真实资料复核科研结论、编辑稿件和复现实验。查看 NOAA 气温取样、CFD 数据覆盖、预测泄漏和求解器验收案例。">
+<title>科研 Agent Skills 与可复算研究案例 | Research Decision Engine</title>
+<link rel="canonical" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/">
+<link rel="alternate" hreflang="en" href="https://hengyuhang61-creator.github.io/research-decision-engine/">
+<link rel="alternate" hreflang="zh-Hans" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/">
+<link rel="alternate" hreflang="x-default" href="https://hengyuhang61-creator.github.io/research-decision-engine/">
+<link rel="stylesheet" href="https://hengyuhang61-creator.github.io/research-decision-engine/site.css">
+</head>
+<body>
+<header>
+<a class="mark" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/" aria-label="Research Decision Engine">RDE</a>
+<nav aria-label="导航"><a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/">研究案例</a><a href="https://hengyuhang61-creator.github.io/research-decision-engine/#start">安装</a><a href="https://hengyuhang61-creator.github.io/research-decision-engine/" hreflang="en" lang="en">English</a></nav>
+</header>
+<main class="case">
+<article>
+<h1>科研 Agent Skills 与可复算案例</h1>
+<p class="lead">用 RDE 从原始资料读论文、复核实验和编辑稿件。每个案例列出结果如何计算、数据从哪里来，以及证据适用于什么问题。</p>
+<h2>从你要解决的问题出发</h2>
+<dl>
+<dt><a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/sparse-temperature/">每天量六次温度，如何尽量少漏日温差？</a></dt><dd>NOAA 留出检验比较固定提前与实时调整，另有可操作的逐时曲线。</dd>
+<dt><a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/cfd-profile-validation/">CFD 剖面的零误差覆盖了多少实验测点？</a></dt><dd>用实测覆盖和插值限制复核 CFD 与实验可比的区间。</dd>
+<dt><a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/forecast-data-leakage/">时间拆分之后，预测还能怎么泄漏？</a></dt><dd>以 UCI 和 NASA 的可复算案例核查特征发布时间与预测时点选择。</dd>
+<dt><a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/solver-verification/">残差下降后还要检查什么？</a></dt><dd>运行 SolverFails 复算数值误差、观测支持和接受规则。</dd>
+</dl>
+<h2>安装和使用</h2>
+<p>只需要论文阅读、稿件修改或规划，可先装项目级 Skill。需要运行计算或调用原生软件时，再按文档选择 CLI 或 MCP。</p>
+<pre><code>npx skills add hengyuhang61-creator/research-decision-engine --skill research-decision-engine --agent codex -y</code></pre>
+<p class="links"><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/quickstart.zh-CN.md">中文安装和快速开始</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/scientific-writing-airfoil">英文论文的可编辑修订案例</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/v1.3.0">v1.3.0 正式发行</a></p>
+</article>
+</main>
+<footer aria-label="相关研究与引用">
+
+<a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/cite.md">引用与数据来源</a>
+<a href="https://github.com/hengyuhang61-creator/research-decision-engine/issues/new?template=research-case.yml">提交复现反馈</a>
+</footer>
+</body>
+</html>

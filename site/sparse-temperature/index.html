@@ -2,40 +2,49 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Compare six retained hours with a full NOAA temperature record.">
-<title>Six readings, one day | Research Decision Engine</title>
+<meta name="description" content="How much daily temperature range do six hourly readings miss? Replay uniform and adaptive sampling on held-out NOAA stations with data, code and interactive profiles.">
+<title>Hourly Temperature Sampling and Missed Daily Range | RDE</title>
+<link rel="canonical" href="https://hengyuhang61-creator.github.io/research-decision-engine/sparse-temperature/">
+<link rel="alternate" hreflang="en" href="https://hengyuhang61-creator.github.io/research-decision-engine/sparse-temperature/">
+<link rel="alternate" hreflang="zh-Hans" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/sparse-temperature/">
+<link rel="alternate" hreflang="x-default" href="https://hengyuhang61-creator.github.io/research-decision-engine/sparse-temperature/">
 <link href="temperature.css" rel="stylesheet"><script defer src="temperature.js"></script>
 </head>
 <body><main>
-<header><a href="../">Research Decision Engine</a><a id="language" href="?lang=zh" hreflang="zh">中文</a></header>
-<h1 data-key="title">Six readings, one day</h1>
-<p class="intro" data-key="intro">How much of a day’s temperature range can you capture in six hourly readings? Change the sampling plan on a real NOAA temperature record.</p>
-<p><a href="#adaptive" data-key="adaptiveJump">Follow-up study on adaptive sampling</a></p>
+<header><a href="../">Research Decision Engine</a><a id="language" href="../zh/sparse-temperature/" hreflang="zh-Hans" lang="zh-CN">中文</a></header>
+<h1>Hourly temperature sampling with six readings</h1>
+<p class="intro">How much of a day’s temperature range can you capture in six hourly readings? Change the sampling plan on a real NOAA temperature record.</p>
+<p><a href="#adaptive">Follow-up study on adaptive sampling</a></p>
 <section class="panel">
   <div class="controls">
-    <label><span data-key="day">Example day</span><select id="day" disabled></select></label>
-    <label><span data-key="plan">Sampling plan</span><select id="plan" disabled></select></label>
-    <span class="legend" data-key="legend">● Selected hourly means</span>
+    <label><span>Example day</span><select id="day" disabled></select></label>
+    <label><span>Sampling plan</span><select id="plan" disabled></select></label>
+    <span class="legend">● Selected hourly means</span>
   </div>
-  <div class="readout" role="status"><span><small data-key="full">Full range</small><strong id="full">—</strong></span><span><small data-key="captured">Captured range</small><strong id="captured">—</strong></span><span><small data-key="missed">Missed range</small><strong id="missed">—</strong></span></div>
+  <div class="readout" role="status"><span><small>Full range</small><strong id="full">—</strong></span><span><small>Captured range</small><strong id="captured">—</strong></span><span><small>Missed range</small><strong id="missed">—</strong></span></div>
   <div id="chart"></div>
-  <div id="custom" hidden><p data-key="instructions">Choose six hours. Deselect a time before adding another.</p><div id="hours"></div></div>
-  <div class="links"><a id="svg" download="temperature.svg" data-key="svg">Editable SVG</a><a id="csv" download="temperature.csv" data-key="csv">Day’s CSV</a></div>
+  <div id="custom" hidden><p>Choose six hours. Deselect a time before adding another.</p><div id="hours"></div></div>
+  <div class="links"><a id="svg" download="temperature.svg">Editable SVG</a><a id="csv" download="temperature.csv">Day’s CSV</a></div>
 </section>
-<h2 data-key="result">What happens over 1,420 days?</h2>
-<p data-key="finding">Uniform sampling missed 1.09 °C on average. Sampling around sunrise and mid-afternoon missed 1.79 °C. The clustered plan won more days than it lost at three stations, but its misses were larger and its average loss was higher at every station.</p>
+<h2>What happens over 1,420 days?</h2>
+<p>Uniform sampling missed 1.09 °C on average. Sampling around sunrise and mid-afternoon missed 1.79 °C. The clustered plan won more days than it lost at three stations, but its misses were larger and its average loss was higher at every station.</p>
 <div class="scroll"><table>
-<caption data-key="caption">Mean missed range, °C. Four held-out NOAA stations in 2025.</caption>
-<thead><tr><th scope="col" data-key="station">Station</th><th scope="col" data-key="uniform">Uniform</th><th scope="col" data-key="fixed-clusters">Fixed clusters</th><th scope="col" data-key="solar-clusters">Solar clusters</th><th scope="col" data-key="solar-spread">Solar + spread</th></tr></thead>
-<tbody id="result"></tbody>
+<caption>Mean missed range, °C. Four held-out NOAA stations in 2025.</caption>
+<thead><tr><th scope="col">Station</th><th scope="col">Uniform</th><th scope="col">Fixed clusters</th><th scope="col">Solar clusters</th><th scope="col">Solar + spread</th></tr></thead>
+<tbody>
+<tr><th scope="row">Boulder, CO</th><td>1.39</td><td>3.36</td><td>3.21</td><td>1.47</td></tr>
+<tr><th scope="row">Everglades City, FL</th><td>1.04</td><td>1.29</td><td>1.31</td><td>1.20</td></tr>
+<tr><th scope="row">Medora, ND</th><td>0.99</td><td>1.78</td><td>1.60</td><td>0.86</td></tr>
+<tr><th scope="row">Quinault, WA</th><td>0.94</td><td>1.12</td><td>1.04</td><td>1.00</td></tr>
+</tbody>
 </table></div>
-<p class="note" data-key="scope">The reference is the range of 24 hourly means in a local-standard-time day. Example days illustrate where plans diverge. The table uses all eligible days.</p>
+<p class="note">The reference is the range of 24 hourly means in a local-standard-time day. Example days illustrate where plans diverge. The table uses all eligible days.</p>
 <section id="adaptive" aria-labelledby="adaptive-title">
-  <h2 id="adaptive-title" data-key="adaptiveTitle">Can morning readings improve the next sampling decision?</h2>
-  <p data-key="adaptiveResult">On 2,005 complete dates at six new stations, advancing the 15:00–16:00 window by one hour reduced mean missed range from 1.002°C to 0.919°C. The morning-driven policy chose the same advance every day and matched the fixed schedule.</p>
+  <h2 id="adaptive-title">Can morning readings improve the next sampling decision?</h2>
+  <p>On 2,005 complete dates at six new stations, advancing the 15:00–16:00 window by one hour reduced mean missed range from 1.002°C to 0.919°C. The morning-driven policy chose the same advance every day and matched the fixed schedule.</p>
   <div class="scroll"><table>
-    <caption data-key="adaptiveCaption">Mean missed daily range (°C) on 2023 confirmation dates. Site-equal average gives every station the same weight.</caption>
-    <thead><tr><th scope="col" data-key="station">Station</th><th scope="col" data-key="adaptiveDates">Dates</th><th scope="col" data-key="uniform">Every four hours</th><th scope="col" data-key="adaptiveFixed">Fixed advance</th><th scope="col" data-key="adaptiveLive">Morning-driven</th></tr></thead>
+    <caption>Mean missed daily range (°C) on 2023 confirmation dates. Site-equal average gives every station the same weight.</caption>
+    <thead><tr><th scope="col">Station</th><th scope="col">Dates</th><th scope="col">Every four hours</th><th scope="col">Fixed advance</th><th scope="col">Morning-driven</th></tr></thead>
     <tbody>
       <tr><th scope="row">Bodega, CA</th><td>295</td><td>0.800</td><td>0.645</td><td>0.645</td></tr>
       <tr><th scope="row">Des Moines, IA</th><td>308</td><td>0.788</td><td>0.733</td><td>0.733</td></tr>
@@ -44,19 +53,26 @@
       <tr><th scope="row">Los Alamos, NM</th><td>361</td><td>1.275</td><td>1.205</td><td>1.205</td></tr>
       <tr><th scope="row">Elkins, WV</th><td>361</td><td>0.931</td><td>0.911</td><td>0.911</td></tr>
     </tbody>
-    <tfoot><tr><th scope="row" data-key="adaptiveAverage">Site-equal average</th><td>2,005</td><td>1.002</td><td>0.919</td><td>0.919</td></tr></tfoot>
+    <tfoot><tr><th scope="row">Site-equal average</th><td>2,005</td><td>1.002</td><td>0.919</td><td>0.919</td></tr></tfoot>
   </table></div>
-  <p class="note" data-key="adaptiveScope">The team fitted all schedules on 2022 dates and used only completed 07:00 and 11:00 intervals to make the adaptive decision. Bodega had 295 of the required 300 dates. Goodridge’s 90th-percentile loss increased from 2.5°C to 2.6°C. A hindsight-only schedule reached 0.695°C, showing how much room remained within the same five choices.</p>
+  <p class="note">The team fitted all schedules on 2022 dates and used only completed 07:00 and 11:00 intervals to make the adaptive decision. Bodega had 295 of the required 300 dates. Goodridge’s 90th-percentile loss increased from 2.5°C to 2.6°C. A hindsight-only schedule reached 0.695°C, showing how much room remained within the same five choices.</p>
   <div class="links">
-    <a id="adaptive-method" href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/benchmarks/sparse-temperature/adaptive" data-key="method">Methods and replay</a>
-    <a href="adaptive-daily.csv" download data-key="adaptiveCsv">Daily losses CSV</a>
-    <a href="adaptive-results.json" download data-key="adaptiveJson">Full results JSON</a>
+    <a id="adaptive-method" href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/60f993ad998c667638c92c578f2bbd04990a8bc3/benchmarks/sparse-temperature/adaptive">Pinned methods and replay</a>
+    <a href="adaptive-daily.csv" download>Daily losses CSV</a>
+    <a href="adaptive-results.json" download>Full results JSON</a>
   </div>
 </section>
+<h2>Replay and timing clarification</h2>
+<p>From the repository root, run the two commands below with Python 3.11+. The first retrieves the ten NOAA station-years and checks their hashes. The second independently refits and verifies the results.</p>
+<pre><code>python benchmarks/sparse-temperature/adaptive/replay_adaptive.py --cache uscrn-cache --out adaptive-results
+python benchmarks/sparse-temperature/adaptive/verify_adaptive.py --cache uscrn-cache --results adaptive-results</code></pre>
+<p>Raw NOAA timestamps mark the end of each hour. Here a bin named 11 begins at 11:00, is plotted at 11:30, and ends at 12:00. The causal decision occurs at 12:00 LST, one hour before the earliest candidate begins. Incomplete local dates and recorded missing-value sentinels are excluded.</p>
+<p class="links"><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/benchmarks/sparse-temperature/adaptive/TIME_LABEL_ERRATUM.md">Read the timing clarification and audit</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/cite.md#evidence-snapshots">Cite the study</a></p>
 <footer class="links">
-<a id="method" href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/benchmarks/sparse-temperature" data-key="method">Methods and replay</a>
-<a href="../#start" data-key="install">Install RDE</a>
-<a href="https://github.com/hengyuhang61-creator/research-decision-engine/issues/new?template=research-case.yml" data-key="feedback">Share a replication</a>
+<a id="method" href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/v1.3.0/benchmarks/sparse-temperature">Original sampling study</a>
+<a href="../cases/forecast-data-leakage/">Audit forecast availability</a>
+<a href="../#start">Install RDE</a>
+<a href="https://github.com/hengyuhang61-creator/research-decision-engine/issues/new?template=research-case.yml">Share a replication</a>
 <a href="https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/README.txt">NOAA USCRN</a>
 </footer>
 <noscript>Use the Methods and replay link for the results and code. The interactive plot needs JavaScript.</noscript>

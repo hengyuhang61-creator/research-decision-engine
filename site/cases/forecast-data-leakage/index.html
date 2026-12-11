@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Two reproducible point-in-time examples: same-hour demand components and an issue time derived from a simulated engine’s eventual lifetime.">
+<title>Forecast data leakage after a chronological split | Research Decision Engine</title>
+<link rel="canonical" href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/forecast-data-leakage/">
+<link rel="alternate" hreflang="en" href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/forecast-data-leakage/">
+<link rel="alternate" hreflang="zh-Hans" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/forecast-data-leakage/">
+<link rel="alternate" hreflang="x-default" href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/forecast-data-leakage/">
+<link rel="stylesheet" href="https://hengyuhang61-creator.github.io/research-decision-engine/site.css">
+</head>
+<body>
+<header>
+<a class="mark" href="https://hengyuhang61-creator.github.io/research-decision-engine/" aria-label="Research Decision Engine">RDE</a>
+<nav aria-label="Navigation"><a href="https://hengyuhang61-creator.github.io/research-decision-engine/#audits">Research cases</a><a href="https://hengyuhang61-creator.github.io/research-decision-engine/#start">Install</a><a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/forecast-data-leakage/" hreflang="zh-Hans" lang="zh-CN">中文</a></nav>
+</header>
+<main class="case">
+<article>
+<h1>Forecast data leakage after a chronological split</h1>
+<p class="lead">A correct train–test date split can still give a misleading forecast score. Check when features arrive and how the forecast issue time was chosen.</p>
+<h2>Hourly demand: the target can be inside a feature</h2>
+<p>The UCI Capital Bikeshare replay uses the same 8,719 held-out hours and linear model. Calendar-only MAE is 119.37 rentals/hour. Adding the previous hour's total gives 57.34. Using the current hour's casual and registered counts gives zero because they sum to the target. A real forecast at the start of the hour cannot use these current-hour totals. Even the lagged result assumes the previous total is released promptly.</p>
+<figure><img src="https://hengyuhang61-creator.github.io/research-decision-engine/assets/forecast-errors.svg" alt="Holdout MAE by feature set: calendar 119.37, prior total 57.34, same-hour components zero rentals per hour" width="800"><figcaption>The zero MAE is a deliberate leakage witness on the same evaluation population.</figcaption></figure>
+<h2>Engine lifetime: the forecast time can reveal the target</h2>
+<p>A separate NASA C-MAPSS FD001 witness selects the cutoff as the floor of 80% of each simulated lifetime. That intentionally invalid rule reveals 62 of 100 lifetimes exactly. The other 38 admit two candidates each, yielding about 0.308 cycles of midpoint RMSE without using a sensor value. NASA does not specify this rule for operation. The result illustrates retrospective selection and makes no claim about fleet prognosis or how often published papers have this defect.</p>
+<h2>Replay and audit your own forecast</h2>
+<pre><code>cd examples/bike-sharing-forecast
+python -m pip install "scikit-learn&gt;=1.6,&lt;2" "matplotlib&gt;=3.9,&lt;4"
+python replay.py bike-sharing-dataset.zip run</code></pre>
+<p>Record issue time, availability timestamps, group boundaries and publication delays. Recompute the features after dropping the target and later rows, and perturb any unavailable values as a separate check. Use the same eligible held-out rows across variants. Audit the issue policy independently from feature availability.</p>
+<p class="links"><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/60f993ad998c667638c92c578f2bbd04990a8bc3/examples/bike-sharing-forecast">Pinned bike replay</a><a href="https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip">Download UCI ZIP</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/aeb58fa34441437f80cc25ec53117f7533692322/benchmarks/point-in-time/cmapss-issue-time">FD001 source at the open PR’s pinned commit</a><a href="https://data.nasa.gov/docs/legacy/CMAPSSData.zip">Download NASA archive</a><a href="https://doi.org/10.24432/C5W894">UCI data citation</a></p>
+</article>
+</main>
+<footer aria-label="Related research and citation">
+<a href="https://hengyuhang61-creator.github.io/research-decision-engine/sparse-temperature/">Hourly temperature sampling</a>
+<a href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/cfd-profile-validation/">CFD profile comparison</a>
+<a href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/solver-verification/">Solver acceptance checks</a>
+<a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/cite.md">Citation and data sources</a>
+<a href="https://github.com/hengyuhang61-creator/research-decision-engine/issues/new?template=research-case.yml">Share a reproduction</a>
+</footer>
+</body>
+</html>

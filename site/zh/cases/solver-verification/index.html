@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="运行 SolverFails 网格外推、观测覆盖与出口验收反例，区分求解器运行、数值精度与实验验证。">
+<title>残差收敛以后，怎样验收求解结果 | Research Decision Engine</title>
+<link rel="canonical" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/solver-verification/">
+<link rel="alternate" hreflang="en" href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/solver-verification/">
+<link rel="alternate" hreflang="zh-Hans" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/solver-verification/">
+<link rel="alternate" hreflang="x-default" href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/solver-verification/">
+<link rel="stylesheet" href="https://hengyuhang61-creator.github.io/research-decision-engine/site.css">
+</head>
+<body>
+<header>
+<a class="mark" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/" aria-label="Research Decision Engine">RDE</a>
+<nav aria-label="导航"><a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/">研究案例</a><a href="https://hengyuhang61-creator.github.io/research-decision-engine/#start">安装</a><a href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/solver-verification/" hreflang="en" lang="en">English</a></nav>
+</header>
+<main class="case">
+<article>
+<h1>残差收敛以后，怎样验收求解结果</h1>
+<p class="lead">残差、数值精度与实验吻合都需要各自的证据。先用有确切答案的反例检验你的验收规则。</p>
+<h2>已知零极限的网格外推也要检查精度</h2>
+<p>SolverFails 在逐级变细的采样网上对同一精确抛物线采样。分段线性表述的均方根误差极限为零。回放依据这个独立答案，以 10<sup>−6</sup> 的绝对容差检查返回的极限估计。运行成功或两次结果接近，无法替代指定量上的精度判据。</p>
+<h2>把决定写回到实际观测量</h2>
+<p>案例还覆盖坐标与覆盖反例、分母核对和已存档的 SU2 出口对照。验收实际 CFD 工况时，应说明用于对照的原生场或积分量，检查对应区域内的守恒和局部行为。物理验证需要独立且可比的实验量。</p>
+<pre><code>cd benchmarks/solverfails
+node --test checks.test.mjs
+python replay/test_witness.py
+python replay/outlet_traction_witness.py
+python challenge/verify.py</code></pre>
+<p>验证流程使用 Python 3.12 和 Node.js 24。固定版本包含输入、证据来源和适用边界。出口案例使用已有存档，不需要重跑原生求解。</p>
+<p class="links"><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/60f993ad998c667638c92c578f2bbd04990a8bc3/benchmarks/solverfails">固定版案例、数据和脚本</a><a href="https://github.com/hengyuhang61-creator/solverfails/tree/72b0ece326037fcd3ca2e8977b5dcfe20ffa5220">SolverFails 原始归档</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/60f993ad998c667638c92c578f2bbd04990a8bc3/examples/outlet-traction.json">RDE 出口牵引力工作流输入</a></p>
+</article>
+</main>
+<footer aria-label="相关研究与引用">
+<a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/sparse-temperature/">小时气温取样</a>
+<a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/cfd-profile-validation/">CFD 剖面对照</a>
+<a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/forecast-data-leakage/">预测信息泄漏</a>
+<a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/cite.md">引用与数据来源</a>
+<a href="https://github.com/hengyuhang61-creator/research-decision-engine/issues/new?template=research-case.yml">提交复现反馈</a>
+</footer>
+</body>
+</html>

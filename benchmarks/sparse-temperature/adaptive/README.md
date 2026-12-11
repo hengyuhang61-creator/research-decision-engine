@@ -2,6 +2,8 @@
 
 [中文版](README.zh-CN.md) · [Read the results and download the data](https://hengyuhang61-creator.github.io/research-decision-engine/sparse-temperature/#adaptive)
 
+[Raw timestamp, slot index and decision-time clarification](TIME_LABEL_ERRATUM.md)
+
 Moving one observation window from 15:00–16:00 to 14:00–15:00 reduced site-equal mean missed daily temperature range from **1.0022°C to 0.9188°C** across 2,005 complete dates at six NOAA stations in 2023. The rule based on live morning readings used that same shift on **every date**. The observed gain over the calendar and fixed-shift schedules was **0.0000°C**. Three season-and-trend groups used the calendar fallback because of limited development data. The predeclared practical criterion failed.
 
 ## What was available when?

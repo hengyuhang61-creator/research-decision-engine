@@ -1,23 +1,13 @@
 "use strict";
 
 const el = id => document.getElementById(id);
-const zh = new URLSearchParams(location.search).get("lang") === "zh";
-const words = {
-  title: "一天只测六个小时", intro: "只保留六个小时的温度记录，会少算多少日温差？用 NOAA 的真实观测，在同一天比较不同方案。",
-  day: "示例日期", plan: "取样方案", legend: "● 选中的小时均温", full: "完整温差", captured: "测得温差", missed: "少算温差",
-  instructions: "选六个时段。先取消一个时段，再添加另一个。", svg: "可编辑 SVG", csv: "当日 CSV",
-  result: "看完 1,420 天，结论如何？", finding: "均匀方案平均少算 1.09°C，太阳时刻集中方案少算 1.79°C。集中方案在三个站赢的日子比输的多，但输时误差更大，导致四站平均误差都更高。",
-  caption: "2025 年 NOAA 四个留出站点平均少算的温差（°C）。", station: "站点", uniform: "每四小时",
-  "fixed-clusters": "固定时刻集中", "solar-clusters": "太阳时刻集中", "solar-spread": "太阳锚点＋补空档",
-  scope: "完整温差用当地标准时一天内 24 个小时均温计算。示例日期有意呈现正反结果，表格包含全部符合完整性要求的日子。",
-  adaptiveJump: "后续研究：自适应取样",
-  adaptiveTitle: "上午的读数能改善下午的取样决策吗？",
-  adaptiveResult: "在六个新站的 2,005 个完整日，把 15:00–16:00 的观测窗提前一小时，平均少算的日温差从 1.002°C 降至 0.919°C。根据上午温度变化制定的策略每天都提前同一个时段，结果与固定提前完全一致。",
-  adaptiveCaption: "2023 年留出站点平均少算的日温差（°C）。汇总时各站等权。",
-  adaptiveDates: "完整日数", adaptiveFixed: "固定提前", adaptiveLive: "上午读数决策", adaptiveAverage: "各站等权",
-  adaptiveScope: "全部方案用 2022 年数据拟合。自适应方案只根据 07:00 和 11:00 开始、且已观测完毕的两个小时均温作决策。Bodega 的 295 个完整日低于预设的 300 日门槛。Goodridge 的第 90 百分位误差从 2.5°C 升至 2.6°C。用全天数据事后挑选可降至 0.695°C，量化了五个候选时段内还有多大改善空间。",
-  adaptiveCsv: "下载逐日误差 CSV", adaptiveJson: "下载完整结果 JSON",
-  method: "方法与复算", install: "安装 RDE", feedback: "分享复现结果",
+const zh = document.documentElement.lang.startsWith("zh");
+const archive = new URL(".", document.currentScript.src);
+const planTranslations = {
+  uniform: "每四小时",
+  "fixed-clusters": "固定时刻集中",
+  "solar-clusters": "太阳时刻集中",
+  "solar-spread": "太阳锚点加补空档",
 };
 const plans = {
   uniform: "Uniform every four hours", "fixed-clusters": "Fixed dawn and afternoon clusters",
@@ -28,16 +18,16 @@ const time = h => String(h).padStart(2, "0") + ":30";
 const degrees = value => value.toFixed(1) + " °C";
 const range = values => Math.max(...values) - Math.min(...values);
 
-if (zh) {
-  document.documentElement.lang = "zh-CN";
-  document.title = words.title + " | Research Decision Engine";
-  for (const node of document.querySelectorAll("[data-key]")) node.textContent = words[node.dataset.key];
-  Object.assign(el("language"), {href:"./" + location.hash, hreflang:"en", textContent:"English"});
-  el("method").href = "https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/benchmarks/sparse-temperature/README.zh-CN.md";
-  el("adaptive-method").href = "https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/benchmarks/sparse-temperature/adaptive/README.zh-CN.md";
-} else {
-  el("language").href += location.hash;
+const alternate = el("language");
+function keepAnchor() {
+  const destination = new URL(alternate.href);
+  destination.hash = location.hash;
+  alternate.href = destination;
 }
+keepAnchor();
+window.addEventListener("hashchange", keepAnchor);
+const legacyChinese = !zh && new URLSearchParams(location.search).get("lang") === "zh";
+if (legacyChinese) location.replace(alternate.href);
 
 function plot(day, samples) {
   const lo = 5 * Math.floor(Math.min(...day.values) / 5);
@@ -59,11 +49,11 @@ function plot(day, samples) {
 }
 
 async function start() {
-  const responses = await Promise.all(["example-days.json", "results.json"].map(url => fetch(url)));
-  if (responses.some(r => !r.ok)) throw new Error("Data could not be loaded");
-  const [days, result] = await Promise.all(responses.map(r => r.json()));
+  const response = await fetch(new URL("example-days.json", archive));
+  if (!response.ok) throw new Error("Data could not be loaded");
+  const days = await response.json();
   for (const [index, day] of days.entries()) el("day").add(new Option(stations[day.station] + " · " + day.date, index));
-  for (const [name, label] of Object.entries(plans)) el("plan").add(new Option(zh ? words[name] : label, name));
+  for (const [name, label] of Object.entries(plans)) el("plan").add(new Option(zh ? planTranslations[name] : label, name));
   el("plan").add(new Option(zh ? "自选时段" : "Choose your hours", "custom"));
   el("day").value = days.findIndex(day => day.station === "ND_Medora_7_E" && day.off_window);
   el("plan").value = "solar-clusters";
@@ -109,15 +99,7 @@ async function start() {
     if (el("plan").value === "custom") picked = [...days[Number(el("day").value)].hours.uniform];
     render();
   });
-  for (const [station, counts] of Object.entries(result.held_out_stations)) {
-    const row = el("result").insertRow();
-    const name = document.createElement("th");
-    name.scope = "row";
-    name.textContent = stations[station];
-    row.append(name);
-    for (const method of Object.keys(plans)) row.insertCell().textContent = counts[method].mean_range_loss_c.toFixed(2);
-  }
   render();
 }
 
-start().catch(() => { el("chart").textContent = zh ? "数据未加载。可通过方法链接查看复算材料。" : "Data could not be loaded. The replay files are available in Methods and replay."; });
+if (!legacyChinese) start().catch(() => { el("chart").textContent = zh ? "数据未加载。可通过方法链接查看复算材料。" : "Data could not be loaded. The replay files are available in Methods and replay."; });
