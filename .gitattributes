@@ -2,6 +2,7 @@
 *.png -text
 *.pdf binary
 examples/v1-longley/Longley.dat binary
+site/googlec2c71734a5002a5a.html -text
 *.fig -text
 *.mat -text
 *.slx -text
