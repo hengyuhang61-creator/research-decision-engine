@@ -4,7 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Scientific writing and reproducible research skills for AI agents. Revise manuscripts from evidence, create editable figures, and audit CFD profiles and forecast features.">
-  <title>Research Decision Engine | Scientific writing and reproducible research</title>
+  <title>Research Decision Engine | Research Agent Skills and reproducible cases</title>
+  <link rel="canonical" href="https://hengyuhang61-creator.github.io/research-decision-engine/">
+  <link rel="alternate" hreflang="en" href="https://hengyuhang61-creator.github.io/research-decision-engine/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://hengyuhang61-creator.github.io/research-decision-engine/">
   <link href="site.css" rel="stylesheet">
   <script defer src="lab.js"></script>
   <script defer src="atlas.js"></script>
@@ -24,7 +28,7 @@
       <div>
         <h1>Research Decision Engine</h1>
         <p>Use AI to read research papers, revise manuscripts from evidence, run scientific analyses, and produce figures you can edit.</p>
-        <div class="links"><a class="primary" href="#start">Choose an installation</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/quickstart.zh-CN.md" lang="zh-CN">中文快速开始 ↗</a></div>
+        <div class="links"><a class="primary" href="#start">Choose an installation</a><a href="zh/" hreflang="zh-Hans" lang="zh-CN">中文科研案例</a></div>
       </div>
       <div class="hero-results">
         <div><strong>6 of 6</strong><span>Double-precision Longley configurations met the certified fit gate</span></div>
@@ -45,10 +49,12 @@
       <h2>Research audits and runnable cases</h2>
       <div class="research">
         <article><div class="body"><h3>Scientific writing from evidence</h3><p>Read a real prediction study's first draft and revision. Compare the changed claims, measured error, and editable figure.</p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/scientific-writing-airfoil">Read the before and after ↗</a></div></article>
-        <article><div class="body"><h3>Six readings, one day</h3><p>Choose which hours to retain and see how much of the daily temperature range you recover. A follow-up evaluates a morning-driven schedule at six more NOAA stations.</p><a href="sparse-temperature/">Try the sampling experiment</a> · <a href="sparse-temperature/?lang=zh#adaptive">中文</a></div></article>
-        <article><div class="body"><h3>CFD velocity profile comparison</h3><p>The reproducible example gives zero clamped RMSE with only 13 of 21 reference samples supported. Audit the physical definitions and support before interpreting the score.</p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/tools/cfd-profile-audit">Run CFD Profile Audit ↗</a></div></article>
-        <article><div class="body"><h3>Forecast data leakage and solver failures</h3><p>On the UCI Bike Sharing data, same-hour target components give zero reported error on a chronological split. Compare the results using inputs available at forecast time.</p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/examples/bike-sharing-forecast">Replay the forecast case ↗</a> · <a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/main/benchmarks/solverfails">Browse SolverFails ↗</a></div></article>
+        <article><div class="body"><h3>Hourly temperature sampling</h3><p>Compare six hourly means with a full daily record and see whether morning readings improve the schedule on held-out NOAA stations.</p><a href="sparse-temperature/">Replay the temperature sampling case</a> · <a href="zh/sparse-temperature/" hreflang="zh-Hans">中文</a></div></article>
+        <article><div class="body"><h3>CFD velocity profile comparison</h3><p>The demonstration gives zero clamped RMSE with only 13 of 21 reference samples supported. Audit the physical definitions and support before interpreting the score.</p><a href="cases/cfd-profile-validation/">Audit profile coverage and interpolation</a></div></article>
+        <article><div class="body"><h3>Forecast data leakage</h3><p>Reproduce two ways a future outcome can enter the analysis through the features or the forecast issue time.</p><a href="cases/forecast-data-leakage/">Audit what is available at forecast time</a></div></article>
+        <article><div class="body"><h3>Solver verification</h3><p>Replay exact counterexamples for coverage, mesh extrapolation and solver acceptance.</p><a href="cases/solver-verification/">Verify solver acceptance checks</a></div></article>
       </div>
+      <p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/cite.md">Cite the exact software and data used</a></p>
     </section>
 
     <section id="academic">

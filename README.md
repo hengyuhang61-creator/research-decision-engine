@@ -4,7 +4,7 @@
 
 RDE gives AI agents scientific writing and reproducible research skills. Use it to read a paper's methods, revise a manuscript from evidence, run a scientific analysis, or produce a figure you can edit. The writing Skill works with ordinary file access. Python and MCP add source lookup, calculations and publication tools.
 
-[中文快速开始](docs/quickstart.zh-CN.md) · [Install the writing Skill](#start-with-the-writing-skill) · [Run a research audit](#standalone-audits-and-regression-assets) · [Installation help](https://github.com/hengyuhang61-creator/research-decision-engine/issues/new?template=research-case.yml)
+[中文科研案例](https://hengyuhang61-creator.github.io/research-decision-engine/zh/) · [Install the writing Skill](#start-with-the-writing-skill) · [Research cases and data](https://hengyuhang61-creator.github.io/research-decision-engine/#audits) · [How to cite](docs/cite.md) · [Installation help](https://github.com/hengyuhang61-creator/research-decision-engine/issues/new?template=research-case.yml)
 
 ## A real before and after
 

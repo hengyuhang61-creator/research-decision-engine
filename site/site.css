@@ -6,6 +6,12 @@ section{padding:clamp(33px,6vw,72px) 0;border-bottom:1px solid var(--line)}h1,h2
 pre{background:#101820;border:1px solid var(--line);color:var(--text);padding:1.2em;border-radius:.4rem;overflow:auto;font-size:.91rem;margin:1.6em 0}.links{margin-top:1em}footer{padding:25px 0 35px}
 @media(max-width:690px){.hero,.lab,.research{grid-template-columns:1fr}.hero-results{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-results strong{font-size:2.4rem}.banner{align-items:start;flex-direction:column}.hero{align-items:start}header{align-items:start;padding:14px 0}}
 
+.case{max-width:56rem;padding:clamp(2rem,6vw,4rem) 0;border-bottom:1px solid var(--line)}
+.case h1{font-size:clamp(2.35rem,6vw,4.1rem);max-width:23ch}
+.case h2{font-size:clamp(1.35rem,3vw,2rem);margin:1.6em 0 .5em}
+.case .lead{font-size:1.15rem}.case figure{margin:1.8rem 0}.case img{display:block;width:100%;max-width:48rem;height:auto;background:white}
+.case figcaption,.case dd{color:var(--muted);margin:.5rem 0 1rem;max-width:67ch}.case dt{margin-top:1.2rem}
+
 
 .atlas-counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
 .atlas-counts div{border-top:1px solid var(--line);padding:12px 0}

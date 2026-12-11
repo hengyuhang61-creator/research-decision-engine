@@ -12,8 +12,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p _site/assets
-          cp site/index.html site/*.css site/*.js _site/
-          cp -r site/sparse-temperature _site/
+          cp site/index.html site/sitemap.xml site/*.css site/*.js _site/
+          cp -r site/sparse-temperature site/cases site/zh _site/
           cp benchmarks/sparse-temperature/{example-days,results}.json _site/sparse-temperature/
           cp benchmarks/sparse-temperature/adaptive/results.json _site/sparse-temperature/adaptive-results.json
           cp benchmarks/sparse-temperature/adaptive/daily.csv _site/sparse-temperature/adaptive-daily.csv
@@ -24,6 +24,8 @@ jobs:
           cp examples/v1-longley/Longley.dat _site/assets/
           cp docs/vnext/writing-results.json _site/assets/
           cp docs/academic/panel.json _site/assets/academic-panel.json
+          cp tools/cfd-profile-audit/docs/coverage-demo.svg _site/assets/profile-support.svg
+          cp examples/bike-sharing-forecast/forecast-errors.svg _site/assets/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

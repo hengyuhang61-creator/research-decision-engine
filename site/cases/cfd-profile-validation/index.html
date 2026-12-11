@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Audit CFD and experimental velocity profiles on common measurement support. Reproduce a zero-RMSE trap and inspect units, interpolation gaps and validation scope.">
+<title>Comparing CFD velocity profiles with experimental data | Research Decision Engine</title>
+<link rel="canonical" href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/cfd-profile-validation/">
+<link rel="alternate" hreflang="en" href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/cfd-profile-validation/">
+<link rel="alternate" hreflang="zh-Hans" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/cfd-profile-validation/">
+<link rel="alternate" hreflang="x-default" href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/cfd-profile-validation/">
+<link rel="stylesheet" href="https://hengyuhang61-creator.github.io/research-decision-engine/site.css">
+</head>
+<body>
+<header>
+<a class="mark" href="https://hengyuhang61-creator.github.io/research-decision-engine/" aria-label="Research Decision Engine">RDE</a>
+<nav aria-label="Navigation"><a href="https://hengyuhang61-creator.github.io/research-decision-engine/#audits">Research cases</a><a href="https://hengyuhang61-creator.github.io/research-decision-engine/#start">Install</a><a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/cfd-profile-validation/" hreflang="zh-Hans" lang="zh-CN">中文</a></nav>
+</header>
+<main class="case">
+<article>
+<h1>Comparing CFD velocity profiles with experimental data</h1>
+<p class="lead">A velocity-profile comparison can give zero RMSE while excluding 8 of 21 reference points. Use the audit to establish what the error score actually covers.</p>
+<figure><img src="https://hengyuhang61-creator.github.io/research-decision-engine/assets/profile-support.svg" alt="Synthetic velocity profiles with zero clamped error and only 13 of 21 reference locations supported" width="845"><figcaption>Synthetic, deterministic coverage example. The full-domain check fails with 13 of 21 reference points supported (61.9%).</figcaption></figure>
+<h2>Check comparable support before ranking models</h2>
+<p>Identify the physical quantity and match the station, coordinate origin and direction, component, units, reference scale and averaging. Choose an interpolation-gap limit in coordinate units. Report exact and interpolated support, the number of eligible reference points and any holes in the continuous interval. Flag errors computed on different domains before ranking solvers.</p>
+<p>In the example, clamping reuses an endpoint outside a calculated profile's domain. It yields zero apparent error. The overlap-only RMSE also equals zero on the supported samples, while full-domain eligibility fails. Discrete support and continuous interval support are separate checks. A point-to-point match can still leave an unobserved gap.</p>
+<h2>Replay the example or audit your data</h2>
+<pre><code>python -m pip install ./tools/cfd-profile-audit
+cfd-profile-audit demo --plot coverage.svg --write-csv demo-data
+cfd-profile-audit audit reference.csv computed.csv --coordinate "y [mm]" --field "U [m/s]" --output audit.json</code></pre>
+<p>Run these commands from the pinned repository checkout. The demonstration is self-contained. For real profiles, add declarations from each dataset's documentation and compare errors on known common support. Physical CFD validation also requires independent experimental evidence and relevant uncertainty. The preview does not establish wall shear or flow physics.</p>
+<p class="links"><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/60f993ad998c667638c92c578f2bbd04990a8bc3/tools/cfd-profile-audit">Pinned tool, examples and input format</a><a href="https://hengyuhang61-creator.github.io/research-decision-engine/assets/profile-support.svg" download>Download editable SVG</a><a href="https://tmbwg.github.io/turbmodels/flatplate_sa.html">NASA TMR flat-plate reference</a></p>
+</article>
+</main>
+<footer aria-label="Related research and citation">
+<a href="https://hengyuhang61-creator.github.io/research-decision-engine/sparse-temperature/">Hourly temperature sampling</a>
+<a href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/forecast-data-leakage/">Forecast data leakage</a>
+<a href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/solver-verification/">Solver acceptance checks</a>
+<a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/cite.md">Citation and data sources</a>
+<a href="https://github.com/hengyuhang61-creator/research-decision-engine/issues/new?template=research-case.yml">Share a reproduction</a>
+</footer>
+</body>
+</html>

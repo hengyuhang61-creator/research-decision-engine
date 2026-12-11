@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Replay SolverFails counterexamples for mesh-extrapolation tolerances, observable coverage and CFD acceptance gates before treating a converged run as evidence.">
+<title>Solver verification checks beyond residual convergence | Research Decision Engine</title>
+<link rel="canonical" href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/solver-verification/">
+<link rel="alternate" hreflang="en" href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/solver-verification/">
+<link rel="alternate" hreflang="zh-Hans" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/solver-verification/">
+<link rel="alternate" hreflang="x-default" href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/solver-verification/">
+<link rel="stylesheet" href="https://hengyuhang61-creator.github.io/research-decision-engine/site.css">
+</head>
+<body>
+<header>
+<a class="mark" href="https://hengyuhang61-creator.github.io/research-decision-engine/" aria-label="Research Decision Engine">RDE</a>
+<nav aria-label="Navigation"><a href="https://hengyuhang61-creator.github.io/research-decision-engine/#audits">Research cases</a><a href="https://hengyuhang61-creator.github.io/research-decision-engine/#start">Install</a><a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/solver-verification/" hreflang="zh-Hans" lang="zh-CN">中文</a></nav>
+</header>
+<main class="case">
+<article>
+<h1>Solver verification checks beyond residual convergence</h1>
+<p class="lead">Residuals, numerical accuracy, and agreement with an experiment answer different questions. Replay a verification failure before choosing what counts as an acceptable run.</p>
+<h2>A zero-limit mesh extrapolation can fail an accuracy budget</h2>
+<p>SolverFails samples the exact same parabola on successively finer grids. For the piecewise-linear representations, the limiting root-mean-square profile error is zero. The replay checks the reported limit against an absolute tolerance of 10<sup>−6</sup> using this known answer. Agreement between runs or successful execution cannot substitute for an independently defined accuracy target.</p>
+<h2>Change the gate and explain the decision</h2>
+<p>The casebook also contains coordinate and coverage counterexamples, denominator checks and archived SU2 outlet-state comparisons. For an actual CFD claim, state which native field or integral owns the quantity, check conservation and local behavior on the applicable domain, and use an independent physical comparison for validation. The supplied cases have specific definitions and boundaries.</p>
+<pre><code>cd benchmarks/solverfails
+node --test checks.test.mjs
+python replay/test_witness.py
+python replay/outlet_traction_witness.py
+python challenge/verify.py</code></pre>
+<p>Python 3.12 and Node.js 24 match the tested workflow. The pinned casebook contains fixtures and data provenance. The archived outlet case does not require a new native solve. A passing regression check measures the documented witness only.</p>
+<p class="links"><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/60f993ad998c667638c92c578f2bbd04990a8bc3/benchmarks/solverfails">Pinned cases, fixtures and replay</a><a href="https://github.com/hengyuhang61-creator/solverfails/tree/72b0ece326037fcd3ca2e8977b5dcfe20ffa5220">Original SolverFails archive</a><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/60f993ad998c667638c92c578f2bbd04990a8bc3/examples/outlet-traction.json">RDE outlet-traction workflow input</a></p>
+</article>
+</main>
+<footer aria-label="Related research and citation">
+<a href="https://hengyuhang61-creator.github.io/research-decision-engine/sparse-temperature/">Hourly temperature sampling</a>
+<a href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/cfd-profile-validation/">CFD profile comparison</a>
+<a href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/forecast-data-leakage/">Forecast data leakage</a>
+<a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/cite.md">Citation and data sources</a>
+<a href="https://github.com/hengyuhang61-creator/research-decision-engine/issues/new?template=research-case.yml">Share a reproduction</a>
+</footer>
+</body>
+</html>

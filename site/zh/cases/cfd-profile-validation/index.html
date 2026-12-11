@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="复算零 RMSE 却仅覆盖 13/21 个测点的剖面示例。检查 CFD 和实验的物理量、坐标、插值跨度与共同覆盖。">
+<title>CFD 速度剖面如何和实验数据对照 | Research Decision Engine</title>
+<link rel="canonical" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/cfd-profile-validation/">
+<link rel="alternate" hreflang="en" href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/cfd-profile-validation/">
+<link rel="alternate" hreflang="zh-Hans" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/cfd-profile-validation/">
+<link rel="alternate" hreflang="x-default" href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/cfd-profile-validation/">
+<link rel="stylesheet" href="https://hengyuhang61-creator.github.io/research-decision-engine/site.css">
+</head>
+<body>
+<header>
+<a class="mark" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/" aria-label="Research Decision Engine">RDE</a>
+<nav aria-label="导航"><a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/">研究案例</a><a href="https://hengyuhang61-creator.github.io/research-decision-engine/#start">安装</a><a href="https://hengyuhang61-creator.github.io/research-decision-engine/cases/cfd-profile-validation/" hreflang="en" lang="en">English</a></nav>
+</header>
+<main class="case">
+<article>
+<h1>CFD 速度剖面如何和实验数据对照</h1>
+<p class="lead">计算与实验的剖面误差显示为零时，仍可能有 8 个实验测点落在计算数据的有效范围之外。</p>
+<figure><img src="https://hengyuhang61-creator.github.io/research-decision-engine/assets/profile-support.svg" alt="合成速度剖面：端点填充误差为零，参考点仅覆盖 13 个" width="845"><figcaption>合成回归例覆盖 13/21 个参考测点（61.9%），完整区间验收失败。</figcaption></figure>
+<h2>先确认两套数据可比较的范围</h2>
+<p>核对剖面站位、坐标原点和正方向、分量、单位、归一化尺度及平均方式。根据坐标单位设定可跨越的最大插值间隔。分别报告命中测点和连续区间覆盖。比较多个模型时，把共同支持范围明确写进结果。</p>
+<p>这个例子用端点值填补区间外数据，得到零表观误差。已经匹配的 13 个点上 RMSE 也确实为零，完整区间仍不合格。即使所有离散点都能匹配，中间也可能存在不能跨越的间隔。</p>
+<h2>运行示例并检查自己的剖面</h2>
+<pre><code>python -m pip install ./tools/cfd-profile-audit
+cfd-profile-audit demo --plot coverage.svg --write-csv demo-data
+cfd-profile-audit audit reference.csv computed.csv --coordinate "y [mm]" --field "U [m/s]" --output audit.json</code></pre>
+<p>从固定提交的仓库目录执行。示例自带数据。对实际剖面，按各自资料补齐比较声明。误差及覆盖率只证明指定对照能做到哪一步，壁面剪切和真实流动预测仍需要各自独立的测量及不确定度证据。</p>
+<p class="links"><a href="https://github.com/hengyuhang61-creator/research-decision-engine/tree/60f993ad998c667638c92c578f2bbd04990a8bc3/tools/cfd-profile-audit">固定版工具、示例与输入格式</a><a href="https://hengyuhang61-creator.github.io/research-decision-engine/assets/profile-support.svg" download>下载可编辑 SVG</a><a href="https://tmbwg.github.io/turbmodels/flatplate_sa.html">NASA TMR 平板数据</a></p>
+</article>
+</main>
+<footer aria-label="相关研究与引用">
+<a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/sparse-temperature/">小时气温取样</a>
+<a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/forecast-data-leakage/">预测信息泄漏</a>
+<a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/cases/solver-verification/">求解结果验收</a>
+<a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/docs/cite.md">引用与数据来源</a>
+<a href="https://github.com/hengyuhang61-creator/research-decision-engine/issues/new?template=research-case.yml">提交复现反馈</a>
+</footer>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # 上午的读数能改善下午的取样决策吗？
 
-[English](README.md) · [在线查看结果与下载逐日数据](https://hengyuhang61-creator.github.io/research-decision-engine/sparse-temperature/?lang=zh#adaptive)
+[English](README.md) · [在线查看结果与下载逐日数据](https://hengyuhang61-creator.github.io/research-decision-engine/zh/sparse-temperature/#adaptive) · [时间标签勘误](TIME_LABEL_ERRATUM.md#中文说明)
 
 本研究在 2022 年四个站拟合取样策略，在 2023 年六个新站的 **2,005 个完整日**回放。把 15:00–16:00 观测窗提前到 14:00–15:00，各站等权的平均日温差少算量从 **1.0022°C 降到 0.9188°C**。根据上午读数拟合的策略每天都选择同一个时段，与固定提前和只看季节的方案完全一致。本次没有观察到实时输入带来的额外收益。三种季节与趋势组合因校准样本少而回退到季节规则。
 
