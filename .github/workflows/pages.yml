@@ -14,7 +14,7 @@ jobs:
           mkdir -p _site/assets
           cp site/index.html site/sitemap.xml site/*.css site/*.js _site/
           cp site/googlec2c71734a5002a5a.html _site/
-          cp -r site/sparse-temperature site/cases site/zh _site/
+          cp -r site/studio site/sparse-temperature site/cases site/zh _site/
           cp benchmarks/sparse-temperature/{example-days,results}.json _site/sparse-temperature/
           cp benchmarks/sparse-temperature/adaptive/results.json _site/sparse-temperature/adaptive-results.json
           cp benchmarks/sparse-temperature/adaptive/daily.csv _site/sparse-temperature/adaptive-daily.csv

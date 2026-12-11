@@ -2,6 +2,16 @@
 
 **From AI-generated text to real AI-executed work.**
 
+**What happens to your paper when the next measurements disagree?**
+
+[**Open Living Manuscript**](https://hengyuhang61-creator.github.io/research-decision-engine/studio/) · [中文体验](https://hengyuhang61-creator.github.io/research-decision-engine/studio/#zh) · [Read the study](https://hengyuhang61-creator.github.io/research-decision-engine/studio/study.pdf) · [Download editable Word](https://hengyuhang61-creator.github.io/research-decision-engine/studio/study.docx)
+
+Six wind-tunnel measurements agree with a linear NACA 0012 lift model to within 0.05. Add 21 more and 15 miss that tolerance. Change the range or paste your own grouped CSV. The browser fits the lines locally, rewrites the result and exports a Word report with a native table, equation and two plots. No account or server needed.
+
+[![Absolute lift errors increase beyond the chosen tolerance in all three series](site/studio/errors.svg)](https://hengyuhang61-creator.github.io/research-decision-engine/studio/)
+
+[Run both drafts in Jupyter or reuse the Python functions](examples/living-manuscript/). The full case uses RDE 1.3.0 for evidence checks and publication. It carries two author paragraphs forward from an edited Word draft. The live browser report is a separate, shorter export.
+
 RDE gives AI agents scientific writing and reproducible research skills. Use it to read a paper's methods, revise a manuscript from evidence, run a scientific analysis, or produce a figure you can edit. The writing Skill works with ordinary file access. Python and MCP add source lookup, calculations and publication tools.
 
 [中文科研案例](https://hengyuhang61-creator.github.io/research-decision-engine/zh/) · [Install the writing Skill](#start-with-the-writing-skill) · [Research cases and data](https://hengyuhang61-creator.github.io/research-decision-engine/#audits) · [How to cite](docs/cite.md) · [Installation help](https://github.com/hengyuhang61-creator/research-decision-engine/issues/new?template=research-case.yml)
