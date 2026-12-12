@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一万多篇论文，能告诉你第一张图放在哪里吗？ | RDE</title><meta name="description" content="如果一个工具告诉你某组论文的图数中位数是 4.5，你会准备四张图还是五张？这个问题缺了更有用的信息。读者看到第一处引图时，能否说出这张图在比较什么？">
+<link rel="canonical" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/studio/notes/atlas/"><link rel="alternate" hreflang="en" href="https://hengyuhang61-creator.github.io/research-decision-engine/studio/notes/atlas/"><link rel="alternate" hreflang="zh-Hans" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/studio/notes/atlas/">
+<meta property="og:image" content="https://hengyuhang61-creator.github.io/research-decision-engine/studio/notes/atlas-zh.jpg"><meta property="og:title" content="一万多篇论文，能告诉你第一张图放在哪里吗？"><link rel="stylesheet" href="https://hengyuhang61-creator.github.io/research-decision-engine/studio/notes/notes.css"></head>
+<body><header><b><a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/">RDE</a></b>研究手记　03 / 04 <a href="https://hengyuhang61-creator.github.io/research-decision-engine/studio/notes/atlas/">English</a></header>
+<main><nav><a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/studio/notes/lift/">风洞外推</a> <a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/studio/notes/rates/">录取率差</a> <b>首次引图</b> <a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/studio/notes/notebook/">论文同步</a></nav>
+<h1>一万多篇论文，能告诉你第一张图放在哪里吗？</h1>
+<p>如果一个工具告诉你某组论文的图数中位数是 4.5，你会准备四张图还是五张？这个问题缺了更有用的信息。读者看到第一处引图时，能否说出这张图在比较什么？</p>
+
+<aside><a href="https://hengyuhang61-creator.github.io/research-decision-engine/#atlas">查看图数分布</a> <a href="https://hengyuhang61-creator.github.io/research-decision-engine/#writing-results">写作参考集</a> <a href="https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/signal-20261212/walkthrough-zh.mp4">完整演示 · 2 分 09 秒</a></aside>
+<video controls playsinline preload="none" poster="https://hengyuhang61-creator.github.io/research-decision-engine/studio/notes/atlas-zh.jpg" src="https://hengyuhang61-creator.github.io/research-decision-engine/studio/notes/atlas-zh.mp4" aria-label="一万多篇论文，能告诉你第一张图放在哪里吗？"></video>
+<small>静音实录，含字幕。 </small>
+<h2>先拆开三个分母</h2>
+<p>早期 <a href="https://hengyuhang61-creator.github.io/research-decision-engine/#atlas">全文统计页</a> 记录 10,229 篇解析全文。选择流体力学、JATS、figure count，612 篇参考论文的图数中位数为 4.5，另有 150 篇留出。这个数字描述一组结构化文献，不能规定稿件配额。</p>
+<p><a href="https://hengyuhang61-creator.github.io/research-decision-engine/assets/writing-results.json">Writing Atlas 参考集</a> 按作品去重后有 10,521 篇，其中 8,460 篇训练、2,061 篇留出。研究引图位置时，从训练集四个标签各按文件哈希排序取前 100 篇符合条件的英文 PMC JATS 研究文章。这样能重复选样，也保留了来源偏差。</p>
+<h2>“42 篇”除以什么？</h2>
+<p>流体标签的 100 篇里，程序识别出 60 篇有结果部分，其中 58 篇在该部分引用了图。这 58 篇里有 42 篇在首段引图。42/58 约为 72%，而 42/100 是整批样本里能确认满足条件的比例。不能把解析器没找到的结果段全算成作者没有引图。</p>
+<p>同一条件下，材料为 35/43，地球环境为 36/60，计算为 32/60。学科标签可能混入心率湍流等跨领域记录。引图位置也不能说明图排版在哪一页。</p>
+<h2>改一句图注旁的正文</h2>
+<p>“如图所示，误差明显增加。”读者仍要自己找基线。换成“图中 80 组在 13.08° 的预测值比实测值高 0.064，超过虚线所示的 0.05 容限。”这里给出了组别、坐标、比较量与判据。可以继续追问虚线为何在这里，避免把观察直接写成机理。</p>
+<p>对读 <a href="https://doi.org/10.1016/j.heliyon.2019.e02441">水轮机叶片与载荷</a> 和 <a href="https://doi.org/10.1371/journal.pone.0299998">降雨实验中的对照</a>，在首次引图旁各标出比较对象和定位词。<a href="https://hengyuhang61-creator.github.io/research-decision-engine/studio/atlas.json">汇总与段落定位</a> · <a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/examples/living-manuscript/atlas.py">抽样代码</a>。完整复算需要相同的索引和原文，公开汇总不能重建全文库。</p>
+
+<footer>RDE 项目手记 · AI 辅助撰写与测试 · 2026 年 12 月 12 日<br><a href="https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/signal-20261212">实录与字幕</a> · <a href="https://github.com/hengyuhang61-creator/research-decision-engine/issues/new">报告复算差异</a></footer></main></body></html>

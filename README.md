@@ -2,6 +2,8 @@
 
 Check which numerical claims changed after a rerun, revise the results and export an editable manuscript.
 
+[Four illustrated research notes](https://hengyuhang61-creator.github.io/research-decision-engine/studio/notes/lift/) · [中文实录](https://hengyuhang61-creator.github.io/research-decision-engine/zh/studio/notes/lift/) · [Run a self-contained Jupyter example](examples/living-manuscript/rerun.ipynb)
+
 **[Compare two rates in your browser](https://hengyuhang61-creator.github.io/research-decision-engine/studio/rates/)** · [中文研究台](https://hengyuhang61-creator.github.io/research-decision-engine/zh/studio/rates/) · [Download the Word study](https://hengyuhang61-creator.github.io/research-decision-engine/studio/rates/analysis.docx) · [Python and Jupyter example](https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/examples/living-manuscript/ADMISSIONS.md)
 
 The same 4,526 Berkeley applications give a female minus male admission gap of −14.165 percentage points in aggregate and +4.264 under a common department mix. Remove department A and the standardized gap shrinks to +0.087. Try your own counts or track changes to estimates from any analysis.

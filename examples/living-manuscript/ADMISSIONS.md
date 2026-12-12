@@ -41,6 +41,8 @@ with open("counts.csv", encoding="utf-8") as f:
 
 ## Update a Jupyter export
 
+[Start with one self-contained notebook](rerun.ipynb). It includes the counts, a frozen baseline, a real nbconvert export and an intentional edit conflict. [Watch the output](https://hengyuhang61-creator.github.io/research-decision-engine/studio/notes/notebook/).
+
 [Download the two-cell notebook](rates.ipynb). It intentionally starts with the crude-rate sentence and code for a pooled comparison. For a ready-to-run check, install `nbclient nbconvert ipykernel` with rde-science 1.4 and use this directory as the working directory. Read the two cells before executing.
 
 ```python
