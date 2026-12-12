@@ -35,7 +35,34 @@ with open("counts.csv", encoding="utf-8") as f:
     print(standardize(csv.DictReader(f), "Female", "Male"))
 ```
 
+## Connect a paper-specific MCP server
+
+[Run the four Paper2Agent verification cases](bridge/). Compare two snapshots in one FastMCP tool, including an explicit change of reference. Only the RDE base package is needed alongside FastMCP.
+
 ## Update a Jupyter export
+
+[Download the two-cell notebook](rates.ipynb). It intentionally starts with the crude-rate sentence and code for a pooled comparison. For a ready-to-run check, install `nbclient nbconvert ipykernel` with rde-science 1.4 and use this directory as the working directory. Read the two cells before executing.
+
+```python
+import nbformat
+from nbclient import NotebookClient
+from nbconvert import MarkdownExporter
+from notebook_claims import bind_result
+from admissions import analyze, snapshot
+
+book = nbformat.read("rates.ipynb", as_version=4)
+previous = snapshot(analyze(), "crude")  # for this fixed, hash-checked table only
+NotebookClient(book, kernel_name="python3", timeout=45).execute()
+plain, _ = MarkdownExporter().from_notebook_node(book)
+exporter = MarkdownExporter()
+exporter.register_preprocessor(bind_result, enabled=True)
+body, audit = exporter.from_notebook_node(book, resources={"previous": previous})
+assert "below the reference" in plain and "above the reference" in body
+assert audit["changes"]["gap"]["action"] == "direction_reversed"
+print(body)
+```
+
+For your own study, retain a separate frozen snapshot. The following example uses first/claims.json from the rebuild above.
 
 Install nbconvert 7 and nbformat 5 in your notebook environment. Use a trusted, freshly executed notebook. Tag one Markdown cell `result` with the generated lines from [revise_markdown](../../docs/claims.md) and one code cell `snapshot` with a single JSON display, e.g. `from admissions import analyze, snapshot` and `from IPython.display import JSON, display` followed by `display(JSON(snapshot(analyze(), "pooled")))`. Save the notebook after running it.
 
