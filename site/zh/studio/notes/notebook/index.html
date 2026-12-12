@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notebook 已经重跑，论文里为什么还有旧数字？ | RDE</title><meta name="description" content="把录取率的计算从实际构成改为共同权重，输出会从 −14.165 变成 +4.264 个百分点。Markdown 里的旧句子却是一段静态文字。内核运行成功，照样能把旧结论导出。">
+<link rel="canonical" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/studio/notes/notebook/"><link rel="alternate" hreflang="en" href="https://hengyuhang61-creator.github.io/research-decision-engine/studio/notes/notebook/"><link rel="alternate" hreflang="zh-Hans" href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/studio/notes/notebook/">
+<meta property="og:image" content="https://hengyuhang61-creator.github.io/research-decision-engine/studio/notes/notebook-zh.jpg"><meta property="og:title" content="Notebook 已经重跑，论文里为什么还有旧数字？"><link rel="stylesheet" href="https://hengyuhang61-creator.github.io/research-decision-engine/studio/notes/notes.css"></head>
+<body><header><b><a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/">RDE</a></b>研究手记　04 / 04 <a href="https://hengyuhang61-creator.github.io/research-decision-engine/studio/notes/notebook/">English</a></header>
+<main><nav><a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/studio/notes/lift/">风洞外推</a> <a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/studio/notes/rates/">录取率差</a> <a href="https://hengyuhang61-creator.github.io/research-decision-engine/zh/studio/notes/atlas/">首次引图</a> <b>论文同步</b></nav>
+<h1>Notebook 已经重跑，论文里为什么还有旧数字？</h1>
+<p>把录取率的计算从实际构成改为共同权重，输出会从 −14.165 变成 +4.264 个百分点。Markdown 里的旧句子却是一段静态文字。内核运行成功，照样能把旧结论导出。</p>
+
+<aside><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/examples/living-manuscript/rerun.ipynb">查看已执行的 Notebook</a> <a href="https://raw.githubusercontent.com/hengyuhang61-creator/research-decision-engine/main/examples/living-manuscript/rerun.ipynb">下载 .ipynb</a> <a href="https://github.com/hengyuhang61-creator/research-decision-engine/releases/download/signal-20261212/walkthrough-zh.mp4">完整演示 · 2 分 09 秒</a></aside>
+<video controls playsinline preload="none" poster="https://hengyuhang61-creator.github.io/research-decision-engine/studio/notes/notebook-zh.jpg" src="https://hengyuhang61-creator.github.io/research-decision-engine/studio/notes/notebook-zh.mp4" aria-label="Notebook 已经重跑，论文里为什么还有旧数字？"></video>
+<small>静音实录，含字幕。 展示已执行的输出。</small>
+<h2>冻结一份不能随意重算的基线</h2>
+<p>给“女性录取率减男性录取率”取一个稳定标识 gap，另外记录估计值、比较参照、单位、方法、来源和数据摘要。把审核过的旧快照与新计算分开放。假如把新公式同时用于生成两份快照，测试就可能拿新结果与自己比较。</p>
+<h2>运行四步实验</h2>
+<p>下载下方 Notebook，在可信的 Python 3.12 内核按第一格说明安装依赖，依次运行全部单元。第 1 步给出初稿，第 2 步用内嵌 12 行数据重新加权。检查输出中同时出现 +4.264 和去掉 A 后的 +0.087。</p>
+<p>第 3 步把新快照作为带 snapshot 标签的 JSON 显示交给 nbconvert。导出器在副本里更新带 result 标签的 Markdown 中的标记行，变更记录列出 estimate 和 method。作者解释原样保留。此处的 direction_reversed 说明相对零的方向改变，不能代替对目标人群的判断。</p>
+<h2>最重要的是最后一次故意失败</h2>
+<p>将受控行里的 −14.164543 手改成 −14.0。即便这看起来只是一次舍入，原句与冻结版本也已经不同。第 4 步捕获冲突，报告第 3 行，避免静默覆盖。再把参照从零换成一，输出应分类为 redefined，提醒作者重新定义问题。</p>
+<p>这个演示只处理显式绑定的行。保存的输出可能来自旧内核，导出器无法鉴别新鲜度。自由文本里的因果解释、摘要、图注和未绑定数字仍要逐项审阅。Word 案例只在约定模板内保留两段作者纯文字。</p>
+<p><a href="https://github.com/hengyuhang61-creator/research-decision-engine/blob/main/examples/living-manuscript/ADMISSIONS.md#update-a-jupyter-export">接入自己的 Notebook</a> · <a href="https://nbconvert.readthedocs.io/en/latest/nbconvert_library.html">nbconvert 预处理器</a> · <a href="https://github.com/jmiao24/Paper2Agent/issues/23">冻结参照的社区问题</a></p>
+
+<footer>RDE 项目手记 · AI 辅助撰写与测试 · 2026 年 12 月 12 日<br><a href="https://github.com/hengyuhang61-creator/research-decision-engine/releases/tag/signal-20261212">实录与字幕</a> · <a href="https://github.com/hengyuhang61-creator/research-decision-engine/issues/new">报告复算差异</a></footer></main></body></html>
