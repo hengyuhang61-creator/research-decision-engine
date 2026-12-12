@@ -27,6 +27,8 @@ RDE gives AI agents scientific writing and reproducible research skills. Use it 
 
 [中文科研案例](https://hengyuhang61-creator.github.io/research-decision-engine/zh/) · [Install the writing Skill](#start-with-the-writing-skill) · [Research cases and data](https://hengyuhang61-creator.github.io/research-decision-engine/#audits) · [How to cite](docs/cite.md) · [Installation help](https://github.com/hengyuhang61-creator/research-decision-engine/issues/new?template=research-case.yml)
 
+[Update a Jupyter export after rerunning cells](examples/living-manuscript/ADMISSIONS.md#update-a-jupyter-export) · [Check a paper-specific MCP server against frozen results](examples/living-manuscript/bridge/)
+
 ## A real before and after
 
 > **First draft:** “The full ridge model significantly outperformed both the training-mean baseline and the frequency-only ridge model …”

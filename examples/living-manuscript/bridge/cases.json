@@ -1,0 +1,121 @@
+[
+  {
+    "name": "reweighted",
+    "tool": "audit_result",
+    "arguments": {
+      "before": {
+        "gap": {
+          "comparison": "Female minus male admission rate",
+          "estimate": -14.164543,
+          "method": "Observed composition",
+          "reference": 0,
+          "source": "UCBAdmissions, 1973, A-F / counts.csv / b6432dbb679eeefd431b7b5ecfa53cb83067648d6ce5a66830c7e7ccb446016a",
+          "unit": "percentage points"
+        }
+      },
+      "after": {
+        "gap": {
+          "comparison": "Female minus male admission rate",
+          "estimate": 4.26368,
+          "method": "Pooled weights",
+          "reference": 0,
+          "source": "UCBAdmissions, 1973, A-F / counts.csv / b6432dbb679eeefd431b7b5ecfa53cb83067648d6ce5a66830c7e7ccb446016a",
+          "unit": "percentage points"
+        }
+      }
+    },
+    "expected_subset": {
+      "gap": {
+        "action": "direction_reversed",
+        "review": true
+      }
+    },
+    "required_inputs": [
+      "before",
+      "after"
+    ]
+  },
+  {
+    "name": "fixed",
+    "tool": "audit_result",
+    "arguments": {
+      "before": {
+        "gap": {
+          "comparison": "Female minus male admission rate",
+          "estimate": -14.164543,
+          "method": "Observed composition",
+          "reference": 0,
+          "source": "UCBAdmissions, 1973, A-F / counts.csv / b6432dbb679eeefd431b7b5ecfa53cb83067648d6ce5a66830c7e7ccb446016a",
+          "unit": "percentage points"
+        }
+      },
+      "after": {
+        "gap": {
+          "comparison": "Female minus male admission rate",
+          "estimate": -14.164543,
+          "method": "Observed composition",
+          "reference": 0,
+          "source": "UCBAdmissions, 1973, A-F / counts.csv / b6432dbb679eeefd431b7b5ecfa53cb83067648d6ce5a66830c7e7ccb446016a",
+          "unit": "percentage points"
+        }
+      }
+    },
+    "expected_subset": {
+      "gap": {
+        "action": "unchanged",
+        "review": false
+      }
+    },
+    "required_inputs": [
+      "before",
+      "after"
+    ]
+  },
+  {
+    "name": "threshold",
+    "tool": "audit_result",
+    "arguments": {
+      "before": {
+        "point": {
+          "comparison": "Measured fraction",
+          "unit": "fraction",
+          "estimate": 0.6,
+          "reference": 0.5,
+          "method": "threshold",
+          "source": "synthetic boundary check"
+        }
+      },
+      "after": {
+        "point": {
+          "comparison": "Measured fraction",
+          "unit": "fraction",
+          "estimate": 0.6,
+          "reference": 0.7,
+          "method": "threshold",
+          "source": "synthetic boundary check"
+        }
+      }
+    },
+    "expected_subset": {
+      "point": {
+        "action": "redefined",
+        "review": true
+      }
+    },
+    "required_inputs": [
+      "before",
+      "after"
+    ]
+  },
+  {
+    "name": "reject",
+    "tool": "audit_result",
+    "arguments": {
+      "before": {},
+      "after": {
+        "a": {}
+      }
+    },
+    "error_contains": "Provide exactly"
+  }
+]
